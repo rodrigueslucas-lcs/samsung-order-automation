@@ -184,3 +184,23 @@ After an actual Samsung callback reaches same-origin SystemParking, recovery
 uses getcookie then the canonical EPP root in the same context. It never repeats
 the password submit. Existing visible getcookie readiness is reused. A greeting
 or checkAccess=true without independently accepted identity remains unproven.
+
+### Closing the authenticated native window
+
+After recovery, maintenance recaptures any dedicated browser still running.
+A surviving browser must provide its own independently verified programme
+snapshot; an older exported snapshot cannot authorize closing a newer Account
+challenge. A surviving browser without that proof reports
+`EPP_NATIVE_CLOSE_NOT_PROVEN` and is preserved for investigation.
+
+Once that native identity/entitlement/UI proof is exported successfully, its
+browser closes before bundle packaging and Jenkins publication. A publication
+failure retains the pending acknowledgement and reports publication failure;
+it does not keep an already verified auth window open. CAPTCHA, MFA and
+programme verification-code gates remain unconfirmed until their required
+step and independent verification complete.
+
+An empty code field showing "Por favor, introduce un código de verificación
+válido" remains a required-code gate, not proof of a rejected submission.
+Explicit rejection messages and invalid-code feedback with a populated field
+remain blocked. A missing/invalid programme code cannot establish session health.

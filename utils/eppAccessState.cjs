@@ -28,10 +28,14 @@ async function observeEppAccess(page, config) {
   try {
     dom = await page.evaluate(({allowProgrammeWelcome}) => {
       const visible = e => !!(e.getBoundingClientRect().width && e.getBoundingClientRect().height);
+      const codeInputs=[...document.querySelectorAll('input')].filter(e=>visible(e)&&/verification|access code|c[oó]digo|clave de acceso/i.test(`${e.placeholder} ${e.getAttribute('aria-label')||''} ${[...(e.labels||[])].map(label=>label.textContent).join(' ')}`));
+      const hasCodeValue=codeInputs.some(e=>String(e.value||'').trim());
       return { body: document.body?.innerText || "",
         corporateEmailVisible: [...document.querySelectorAll('input[type="email"]')].some(visible),
-        codeVisible: [...document.querySelectorAll("input")].some(e => visible(e) && /verification|access code|c[oó]digo|clave de acceso/i.test(`${e.placeholder} ${e.getAttribute("aria-label") || ""} ${[...(e.labels || [])].map(label => label.textContent).join(" ")}`)),
-        codeRejected: [...document.querySelectorAll('mat-error,.mat-mdc-form-field-error,[role="alert"]')].some(e => visible(e) && /c[oó]digo.*(?:v[aá]lido|incorrecto)|invalid.*verification code|verification code.*invalid/i.test(e.textContent)),
+        codeVisible: codeInputs.length>0,
+        codeRejected: [...document.querySelectorAll('mat-error,.mat-mdc-form-field-error,[role="alert"]')].some(e => visible(e) &&
+          (/c[oó]digo.*(?:inv[aá]lido|incorrecto|no\s+(?:es\s+)?v[aá]lido)|invalid.*verification code|verification code.*invalid/i.test(e.textContent)||
+           (hasCodeValue&&/c[oó]digo.*v[aá]lido/i.test(e.textContent)))),
         commerceVisible: [...document.querySelectorAll('.product-card,.product-detail,.product-details,.product-detail-container,.pdp,cx-page-layout.ProductDetailsPageTemplate,[data-component="product-card"]')].some(visible),
         authenticatedHomepageVisible: (!!document.querySelector('cx-page-layout.LandingPage2Template')||allowProgrammeWelcome) && [...document.querySelectorAll('a,button,span,div,p,h1,h2,h3')].some(e => visible(e) && /^Cerrar sesi[oó]n$|^Sign out$|^Salir$|^Welcome,\s+\S+|^Bienvenid[oa],?\s+\S+/i.test(e.textContent.trim())) };
     },{allowProgrammeWelcome:!!config.programNamespace});

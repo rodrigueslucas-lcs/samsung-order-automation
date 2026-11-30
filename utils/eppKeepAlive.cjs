@@ -150,10 +150,31 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
       outcome=await d.verify(config,d.load(config));
       if(outcome.status!=='HEALTHY')return finish(outcome.status==='BLOCKED'?'BLOCKED':'UNPROVEN',outcome.reason);
       recovered=true;
-      nativeVerified=true;
+      // A fresh recovery can create Chrome after the initial capture. The
+      // child closing it is not guaranteed: recapture any survivor and prove
+      // that exact browser before closing it, never a newer human challenge.
+      await owned?.dispose();
+      owned=await d.capture(config);
+      nativeVerified=false;
+      if(owned){
+        const native=await owned.readEppSnapshot(config.rootUrl.href);
+        if(!native)return finish('UNPROVEN','EPP_NATIVE_CLOSE_NOT_PROVEN');
+        const checked=await d.verify(config,native);
+        if(checked.status!=='HEALTHY')return finish('UNPROVEN','EPP_NATIVE_CLOSE_NOT_PROVEN');
+        outcome=checked;nativeVerified=true;
+      }
     }
     // Verification includes exact programme, server FIRST/SECOND identity and UI.
     d.persist(config,outcome.snapshot);
+    // The authenticated snapshot is safely exported. Browser lifetime must
+    // not depend on Jenkins publication; a publishing failure keeps its own
+    // acknowledgement/retry state without leaving an authenticated window.
+    if(owned&&nativeVerified)await owned.closeVerified();
+    if(!owned||nativeVerified){
+      d.clearHandoff(config);
+      checkpoint={...checkpoint,human:false,blockedReason:null};
+      d.save(config,checkpoint);
+    }
     const bundle=makeBundle(config,outcome.snapshot),hash=contentHash(bundle);
     const file=await d.package(config,bundle);
     let published=false;
@@ -161,8 +182,6 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
     const humanPending=!!(checkpoint.human&&owned&&!nativeVerified);
     if(!humanPending)d.clearHandoff(config);
     d.save(config,{...checkpoint,human:humanPending,blockedReason:null,securityAutomaticRetryAt:null,contentHash:hash,...(published?{publishedHash:hash}:{})});
-    // Only an exact owned EPP browser, after independent proof and publication.
-    if(owned&&nativeVerified)await owned.closeVerified();
     return finish(recovered?'REFRESHED':'KEEP_ALIVE_OK',null,{action:recovered?'REFRESHED':'SESSION_REUSED',proof:outcome.proof,bundleChanged:checkpoint.contentHash!==hash,published,...(humanPending?{humanPending:true}:{})});
   } catch(error) { return finish(error.code==='AUTH_BUSY'?'BUSY':'UNPROVEN',error.code==='AUTH_BUSY'?'EPP_IDENTITY_BUSY':error.code==='EPP_NATIVE_SNAPSHOT_TIMEOUT'?error.code:'EPP_MAINTENANCE_UNPROVEN'); }
   finally {await owned?.dispose();lease?.release();}

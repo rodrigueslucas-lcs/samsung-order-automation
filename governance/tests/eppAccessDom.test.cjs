@@ -29,8 +29,17 @@ test("real corporate-email form remains a human activation prerequisite", async 
   assert.equal((await observe('<label>Correo corporativo<input type="email"></label>')).reason, "CORPORATE_ACTIVATION_REQUIRED");
 });
 test('visible invalid-code rejection is a data blocker, not a generic timeout', async () => {
-  const state = await observe('<label>Código de verificación<input type="text"></label><mat-error>Por favor, introduce un código de verificación válido</mat-error>');
+  const state = await observe('<label>Código de verificación<input type="text" value="synthetic-rejected-code"></label><mat-error>Por favor, introduce un código de verificación válido</mat-error>');
   assert.deepEqual(state,{status:'BLOCKED',reason:'VERIFICATION_CODE_REJECTED'});
+});
+
+test('an empty required code field does not falsely report a rejected submission',async()=>{
+ const state=await observe('<label>Código de verificación<input type="text"></label><mat-error>Por favor, introduce un código de verificación válido</mat-error>');
+ assert.deepEqual(state,{status:'CODE_REQUIRED',reason:'VERIFICATION_CODE_GATE'});
+});
+test('an explicit provider rejection remains blocked even if it cleared the code field',async()=>{
+ const state=await observe('<label>Código de verificación<input type="text"></label><mat-error>El código no es válido</mat-error>');
+ assert.deepEqual(state,{status:'BLOCKED',reason:'VERIFICATION_CODE_REJECTED'});
 });
 test("real rendered shell cannot masquerade as access", async () => {
   assert.equal((await observe('<main>Skip to Header Skip to Main Content Copyright Samsung</main>', "")).status, "BLOCKED");
