@@ -98,7 +98,7 @@ async function refresh(market, environment) {
   const credentials = getPrimaryEppCredentials(config);
   const lease = acquireEppLease(config);
   fs.mkdirSync(files.directory, { recursive: true });
-  let browser, guard, success = false, humanRequired = false, startedNewAccountFlow = false, stage = "CONNECT_BROWSER";
+  let browser, guard, success = false, humanRequired = false, endedReason, startedNewAccountFlow = false, stage = "CONNECT_BROWSER";
   const report = message => console.log(`[auth:epp] ${config.market} ${config.environment} ${config.authSlot === 'second' ? 'SECOND' : 'FIRST'} · ${message}`);
   try {
     // The operator may have renewed the owned native profile after the export.
@@ -308,7 +308,10 @@ async function refresh(market, environment) {
       error.eppReason = denied.reason; error.exitCode = 78;
     }
     error.eppStage = error.eppStage || stage;
-    humanRequired = error.exitCode === 79 || error.eppReason === 'CORPORATE_ACTIVATION_REQUIRED';
+    // Exit 79 alone means a resumable human handoff. A terminal activation
+    // denial (78) must not strand the owned Chrome indefinitely.
+    humanRequired = error.exitCode === 79;
+    endedReason = error.eppReason;
     if (error.exitCode === 78 || error.eppReason === 'CORPORATE_ACTIVATION_REQUIRED') {
       writeJsonAtomically(files.handoff, { ...readHandoff(files), blockedReason: error.eppReason, blockedAt: new Date().toISOString() });
     }
@@ -318,7 +321,13 @@ async function refresh(market, environment) {
     finally {
       if (success && browser) try { const cdp = await browser.newBrowserCDPSession(); await cdp.send("Browser.close"); } catch {}
       if (!success && browser) try {
-        if (await require('../utils/authIdleBrowser.cjs').closeIdleAuthBrowser(browser, {
+        const cleanup = require('../utils/authIdleBrowser.cjs');
+        const blockedClosed = await cleanup.closeBlockedEppAuthBrowser(browser, {
+          market: config.market.toLowerCase(), environment: config.environment, rootUrl: config.rootUrl.href,
+          reason: endedReason, recordedReason: readHandoff(files).blockedReason, humanRequired,
+        });
+        if (blockedClosed) report('Ended refresh: recorded programme denial; owned Chrome closed');
+        else if (await cleanup.closeIdleAuthBrowser(browser, {
           market: config.market.toLowerCase(), environment: config.environment, rootUrl: config.rootUrl.href, identityEntryUrl: config.identityEntryUrl?.href, humanRequired,
         })) report('Ended refresh: idle dedicated Chrome closed; no human gate was pending');
       } catch { report('Idle browser cleanup unproven; unrelated windows preserved'); }

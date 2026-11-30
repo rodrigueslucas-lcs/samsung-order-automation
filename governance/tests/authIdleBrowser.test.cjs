@@ -1,12 +1,48 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {closeIdleAuthBrowser}=require('../../utils/authIdleBrowser.cjs');
+const {closeIdleAuthBrowser,closeBlockedEppAuthBrowser}=require('../../utils/authIdleBrowser.cjs');
 function fixture(urls,{gate=false}={}){
  let closes=0;
  const browser={isConnected:()=>true,contexts:()=>[{pages:()=>urls.map(url=>({isClosed:()=>false,url:()=>url,locator:()=>({filter:()=>({count:async()=>gate?1:0})})}))}],newBrowserCDPSession:async()=>({send:async command=>{assert.equal(command,'Browser.close');closes++;}})};
  return{browser,closes:()=>closes};
 }
 const options={market:'mx',environment:'S2',rootUrl:'https://stg2.shop.samsung.com/mx/multistore/pymesmx/pymesmx/'};
+for(const market of ['mx','pe','co','cl'])test('recorded ended EPP denial closes exact '+market+' programme, not an active handoff',async()=>{
+ const rootUrl=`https://stg2.shop.samsung.com/${market}/multistore/fixture_program/fixture_program/`;
+ const scoped={market,environment:'S2',rootUrl,reason:'CORPORATE_ACTIVATION_REQUIRED',recordedReason:'CORPORATE_ACTIVATION_REQUIRED'};
+ const closed=fixture([rootUrl+'registration','about:blank'],{gate:true});
+ assert.equal(await closeBlockedEppAuthBrowser(closed.browser,scoped),true);assert.equal(closed.closes(),1);
+ for(const humanRequired of [true]){const human=fixture([rootUrl+'registration'],{gate:true});assert.equal(await closeBlockedEppAuthBrowser(human.browser,{...scoped,humanRequired}),false);assert.equal(human.closes(),0);}
+ for(const extra of ['https://account.samsung.com/iam/oauth2/authorize',rootUrl+'checkout/one',rootUrl.replaceAll('fixture_program','another_program'),'https://www.samsung.com/'+market+'/']){
+  const unrelated=fixture([rootUrl+'registration',extra]);assert.equal(await closeBlockedEppAuthBrowser(unrelated.browser,scoped),false);assert.equal(unrelated.closes(),0);
+ }
+ for(const change of [{recordedReason:null},{recordedReason:'VERIFICATION_CODE_REJECTED'},{reason:'NETWORK_ERROR',recordedReason:'NETWORK_ERROR'}]){
+  const missing=fixture([rootUrl+'registration']);assert.equal(await closeBlockedEppAuthBrowser(missing.browser,{...scoped,...change}),false);assert.equal(missing.closes(),0);
+ }
+});
+
+test('blocked EPP cleanup rejects an unscoped root and never closes a blank-only browser',async()=>{
+ const f=fixture(['about:blank']);const scoped={...options,reason:'CORPORATE_ACTIVATION_REQUIRED',recordedReason:'CORPORATE_ACTIVATION_REQUIRED'};
+ assert.equal(await closeBlockedEppAuthBrowser(f.browser,scoped),false);
+ await assert.rejects(closeBlockedEppAuthBrowser(f.browser,{...scoped,rootUrl:'https://www.samsung.com/mx/'}),/exact staging programme/);
+ assert.equal(f.closes(),0);
+});
+
+test('a newer Account challenge during CDP attachment prevents terminal programme closure',async()=>{
+ let url=options.rootUrl+'registration',closed=false,detached=false;
+ const page={isClosed:()=>false,url:()=>url};
+ const browser={isConnected:()=>true,contexts:()=>[{pages:()=>[page]}],newBrowserCDPSession:async()=>{url='https://account.samsung.com/iam/oauth2/authorize';return{send:async()=>{closed=true;},detach:async()=>{detached=true;}};}};
+ assert.equal(await closeBlockedEppAuthBrowser(browser,{...options,reason:'CORPORATE_ACTIVATION_REQUIRED',recordedReason:'CORPORATE_ACTIVATION_REQUIRED'}),false);
+ assert.equal(closed,false);assert.equal(detached,true);
+});
+
+test('real Chromium closes a recorded blocked programme with an email form without external requests',async()=>{
+ const {chromium}=require('@playwright/test');const browser=await chromium.launch({headless:true});
+ try{const context=await browser.newContext(),page=await context.newPage();await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<input type="email"><h1>Registration</h1>'}));await page.goto(options.rootUrl+'registration');
+  assert.equal(await closeBlockedEppAuthBrowser(browser,{...options,reason:'CORPORATE_ACTIVATION_REQUIRED',recordedReason:'CORPORATE_ACTIVATION_REQUIRED'}),true);
+  if(browser.isConnected())await new Promise(resolve=>browser.once('disconnected',resolve));assert.equal(browser.isConnected(),false);
+ }finally{await browser.close();}
+});
 for(const urls of [['about:blank'],['chrome-error://chromewebdata/','about:blank'],[options.rootUrl,'https://stg2.shop.samsung.com/getcookie.html','about:blank'],[options.rootUrl,'devtools://devtools/bundled/devtools_app.html']])test('ended owned auth closes its idle pages: '+urls.map(u=>new URL(u).pathname).join(','),async()=>{const f=fixture(urls);assert.equal(await closeIdleAuthBrowser(f.browser,options),true);assert.equal(f.closes(),1);});
 for(const url of ['https://account.samsung.com/iam/oauth2/authorize','https://account.samsung.com/iam/blocked','https://www.samsung.com/mx/','https://stg2.shop.samsung.com/co/','https://stg2.shop.samsung.com/mx/multistore/pymesmx/pymesmx/checkout/one','https://example.invalid/'])test('idle cleanup preserves unknown, human or business page '+url,async()=>{const f=fixture(['about:blank',url]);assert.equal(await closeIdleAuthBrowser(f.browser,options),false);assert.equal(f.closes(),0);});
 test('an explicit human handoff survives even on a blank/loading view',async()=>{const f=fixture(['about:blank']);assert.equal(await closeIdleAuthBrowser(f.browser,{...options,humanRequired:true}),false);assert.equal(f.closes(),0);});

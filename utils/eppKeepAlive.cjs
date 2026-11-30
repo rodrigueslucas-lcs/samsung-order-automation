@@ -71,6 +71,16 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
   const base={market:config.market,environment:config.environment,slot:config.authSlot||'primary',store:'EPP',program:config.rootUrl.pathname};
   let lease,owned,checkpoint;
   const finish=(status,reason,extra={})=>({...base,status,...(reason?{reason}:{}),...extra});
+  const closeRecordedDenial=async reason=>{
+    if(!allowRefresh)return;
+    // Persist the failure before closing. Cleanup is not authentication and
+    // must never turn an external entitlement denial into HEALTHY.
+    checkpoint={...checkpoint,blockedReason:reason};d.save(config,checkpoint);
+    if(!owned)owned=await d.capture(config);
+    if(await owned?.closeBlockedEpp?.({rootUrl:config.rootUrl.href,reason,recordedReason:checkpoint.blockedReason,humanRequired:checkpoint.human===true})){
+      d.clearHandoff(config);checkpoint={...checkpoint,human:false};d.save(config,checkpoint);base.browserClosed=true;
+    }
+  };
   try {
     // A historical programme restriction forbids *login recovery*, not read-only
     // verification of a valid session already owned by the exact S2 programme.
@@ -111,6 +121,7 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
       checkpoint={...checkpoint,blockedReason:null,...(reviewSecurity?{securityReviewAt:new Date().toISOString(),...(!retrySecurityBlocked?{securityAutomaticRetryAt:new Date().toISOString()}:{})}:{})};d.save(config,checkpoint);
     }
     if(outcome.status!=='HEALTHY') {
+      if(outcome.status==='BLOCKED')await closeRecordedDenial(outcome.reason);
       // Never initiate Account login for restricted programmes. Still report
       // the observed verifier result to distinguish policy from live evidence.
       if(policyReason)return finish('BLOCKED',outcome.status==='BLOCKED'?outcome.reason:policyReason,{blockerSource:outcome.status==='BLOCKED'?'CURRENT':'PROGRAM_POLICY',currentReason:outcome.reason||'SESSION_NOT_VERIFIED',programPolicyReason:policyReason,proof:outcome.proof,loginAttempts:0,session:base.session});
@@ -137,8 +148,10 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
         if(recovery.reason==='AUTHORIZATION_EXPIRED'){d.clearHandoff(config);d.save(config,{...checkpoint,human:false,blockedReason:null});}
         if(recovery.status==='HUMAN_REQUIRED')d.save(config,{...checkpoint,human:true});
         if(recovery.status==='BLOCKED') {
-          checkpoint={...checkpoint,blockedReason:recovery.reason,...(recovery.reason==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED'?{human:false,blockerObservedAt:new Date().toISOString()}:{})};
+          checkpoint={...checkpoint,human:false,blockedReason:recovery.reason,...(recovery.reason==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED'?{blockerObservedAt:new Date().toISOString()}:{})};
           d.save(config,checkpoint);
+          await owned?.dispose();owned=null;
+          await closeRecordedDenial(recovery.reason);
           if(recovery.reason==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED') {
             let denied;
             try {denied=await d.capture(config);if(await denied?.closeSecurityBlocked?.(()=>d.save(config,checkpoint)))d.clearHandoff(config);}

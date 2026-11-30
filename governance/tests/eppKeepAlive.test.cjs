@@ -12,6 +12,22 @@ function fixture(sequence=['HEALTHY']){
   d.clearHandoff=()=>calls.push('clearHandoff');
   return{d,calls,get state(){return checkpoint;},set state(value){checkpoint=value;}};
 }
+
+for(const market of ['MX','PE','CO','CL'])test('ended '+market+' corporate denial is recorded and closed without login or healthy claim',async()=>{
+ const scoped=getEppConfig(market,{ENVIRONMENT:'S2'}),f=fixture([{status:'BLOCKED',reason:'CORPORATE_ACTIVATION_REQUIRED'}]);let visible=true;
+ f.d.capture=async()=>visible?{readEppSnapshot:async()=>null,closeBlockedEpp:async options=>{assert.equal(f.state.blockedReason,'CORPORATE_ACTIVATION_REQUIRED');assert.equal(options.recordedReason,options.reason);visible=false;return true;},dispose:async()=>{}}:null;
+ const r=await maintainIdentity(scoped,{allowRefresh:true},f.d);assert.equal(r.status,'BLOCKED');assert.equal(r.reason,'CORPORATE_ACTIVATION_REQUIRED');assert.equal(r.browserClosed,true);assert.equal(visible,false);assert.ok(f.calls.includes('clearHandoff'));assert.ok(!f.calls.includes('refresh'));assert.ok(!f.calls.includes('persist'));assert.equal(f.calls.at(-1),'release');
+});
+test('read-only EPP check cannot close an ended corporate window',async()=>{
+ const f=fixture([{status:'BLOCKED',reason:'CORPORATE_ACTIVATION_REQUIRED'}]);f.d.capture=async()=>({readEppSnapshot:async()=>null,closeBlockedEpp:()=>assert.fail('read-only closure'),dispose:async()=>{}});
+ assert.equal((await maintainIdentity(cfg,{allowRefresh:false},f.d)).status,'BLOCKED');
+});
+test('a blocked fresh refresh recaptures its newly opened programme window and clears stale human state',async()=>{
+ const f=fixture(['INVALID','INVALID']);let visible=false;f.state={human:true};
+ f.d.capture=async()=>visible?{closeBlockedEpp:async options=>{assert.equal(options.humanRequired,false);assert.equal(f.state.blockedReason,'CORPORATE_ACTIVATION_REQUIRED');visible=false;return true;},dispose:async()=>{}}:null;
+ f.d.refresh=async()=>{visible=true;return{status:'BLOCKED',reason:'CORPORATE_ACTIVATION_REQUIRED'};};
+ const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(result.status,'BLOCKED');assert.equal(result.browserClosed,true);assert.equal(visible,false);assert.equal(f.state.human,false);
+});
 test('healthy EPP reuses one verification and never launches login',async()=>{const f=fixture();const r=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(r.status,'KEEP_ALIVE_OK');assert.equal(r.action,'SESSION_REUSED');assert.equal(f.calls.filter(c=>c==='verify').length,1);assert.ok(!f.calls.includes('refresh'));assert.equal(f.calls.at(-1),'release');});
 
 

@@ -204,3 +204,24 @@ An empty code field showing "Por favor, introduce un código de verificación
 válido" remains a required-code gate, not proof of a rejected submission.
 Explicit rejection messages and invalid-code feedback with a populated field
 remain blocked. A missing/invalid programme code cannot establish session health.
+
+### Ended programme-denial windows
+
+A terminal `CORPORATE_ACTIVATION_REQUIRED` result (exit 78) is not a pending
+CAPTCHA/MFA handoff (exit 79). Refresh records the programme denial before
+closing its exact owned landing/registration window. Maintenance also cleans
+that window when a current native verification reports the same recorded
+denial, including browsers left by an older refresh implementation.
+
+The rule applies to all four EPP markets. Cleanup requires the exact dedicated
+profile and staging programme, a matching recorded terminal reason, and no
+active human handoff. Account challenges, checkout/business tabs, other
+programmes, PreQA and unrelated browsers are preserved. Read-only health checks
+never close windows. A closed denied window stays `BLOCKED`: closure does not
+grant entitlement, replace a session, resend activation email or publish READY.
+
+On 2026-11-30 the CO registration survivor was traced to the old catch branch
+which marked every corporate-activation reason as human-required, even when
+the process had already ended with exit 78. The keep-alive also returned the
+blocker before any terminal programme cleanup. Both paths now use the same
+scoped cleanup rule; lease ownership still takes precedence over cleanup.
