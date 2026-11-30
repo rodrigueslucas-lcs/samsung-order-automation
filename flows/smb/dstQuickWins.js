@@ -1,0 +1,137 @@
+import { expect } from '@playwright/test';
+import mxConfig from '../../utils/mxConfig';
+import peConfig from '../../config/markets/pe';
+import coConfig from '../../config/markets/co';
+import clConfig from '../../config/markets/cl';
+import mxAuth from '../../utils/mxAuthState';
+import peAuth from '../../utils/peAuthState';
+import coAuth from '../../utils/coAuthState';
+import clAuth from '../../utils/clAuthState';
+import pilot from '../../utils/dstPilot.cjs';
+import evidence from '../../reporting/evidence/evidenceContext';
+import MxCheckoutPage from '../../pages/MxCheckoutPage';
+import CheckoutPage from '../../pages/CheckoutPage';
+import { testData } from '../../utils/testData';
+import { prepareMxQstCart } from '../../tests/markets/mx/qst/base-store/mxQstFlows';
+import { addConfiguredProductToPeCart } from '../pe/storefrontCheckout';
+import { addConfiguredProductToCoCart } from '../../tests/markets/co/qst/base-store/coQstFlows';
+import { addConfiguredProductToClCart } from '../cl/qstFlows';
+import { observeCart } from './dstQuickWinAssertions';
+import coReminder from '../co/notificationReminder.cjs';
+
+const markets = {
+  MX: { config: mxConfig.getMxConfig, auth: () => mxAuth, add: prepareMxQstCart },
+  PE: { config: peConfig.getPeQstConfig, auth: peAuth.getPeAuthState, add: addConfiguredProductToPeCart },
+  CO: { config: coConfig.getCoQstConfig, auth: coAuth.getCoAuthState, add: addConfiguredProductToCoCart },
+  CL: { config: clConfig.getClQstConfig, auth: clAuth.getClAuthState, add: addConfiguredProductToClCart },
+};
+
+// Independent context, existing identity only, no auth recovery/export. This
+// wrapper neither registers QST tests nor changes the existing QST fixtures.
+export async function withDstRegistered(browser, testInfo, market, id, run) {
+  const selected = markets[market];
+  const config = selected.config();
+  const url = new URL(config.baseUrl);
+  if (!['stg.shop.samsung.com', 'stg2.shop.samsung.com'].includes(url.hostname) ||
+      url.pathname.split('/').filter(Boolean)[0] !== market.toLowerCase()) {
+    throw new Error('DST_QUICK_WINS_REQUIRE_CONFIGURED_BASE_STORE_STAGING');
+  }
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const prohibited = [];
+  await context.route('**/*', async route => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (pilot.isFinancialSubmission(request.method(), request.url()) ||
+        (!['GET', 'HEAD', 'OPTIONS'].includes(request.method()) && /cronjobs?|backoffice/i.test(path))) {
+      prohibited.push('financial-or-backoffice-write');
+      return route.abort('blockedbyclient');
+    }
+    return route.fallback();
+  });
+  let observer;
+  try {
+    const auth = selected.auth();
+    if (!auth.hasAuthState()) throw new Error(`DST_AUTH_REQUIRED: ${market}; no renewal requested by this spec.`);
+    const page = await context.newPage();
+    if (market === 'CO') await coReminder.installCoNotificationReminder(page);
+    await auth.installPersistedBrowserState(context, page);
+    const setup = config.bootstrapUrl || config.setupUrl;
+    if (setup) {
+      await page.goto(String(setup), { waitUntil: 'domcontentloaded' });
+      await expect(page.getByText(/You can access pages now/i)).toBeVisible();
+    }
+    await page.goto(String(config.baseUrl), { waitUntil: 'domcontentloaded' });
+    await auth.validateCurrentPageAuthenticated(page);
+    await page.keyboard.press('Escape');
+    await page.mouse.move(0, 0);
+    observer = observeCart(page, market, config.environment);
+    evidence.recordBusinessEvidence(testInfo, {
+      suite: 'DST', market, store: 'BASE_STORE', environment: config.environment,
+      zephyrId: id, definitionSource: 'docs/dst/dst-official-scope.csv',
+    });
+    await run({ page, config, addCart: () => selected.add(page, config), readback: observer });
+    expect(prohibited, 'No financial/BackOffice write attempted').toEqual([]);
+  } finally {
+    observer?.stop();
+    await context.close();
+  }
+}
+
+async function fillAndAssert(field, value) {
+  await expect(field).toBeVisible();
+  await field.fill(value);
+  await expect(field).toHaveValue(value);
+}
+
+export async function contact(page, market) {
+  await expect(page).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/, { timeout: 30000 });
+  const field = name => page.getByRole('textbox', { name, exact: true }).filter({ visible: true });
+  const email = field('email');
+  await expect(email).toBeVisible();
+  await expect(email, 'Registered email must already be populated').toHaveValue(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  if (market === 'PE') {
+    await expect(field('firstName'), 'Registered first name is prefilled').not.toHaveValue('');
+    await expect(field('lastName'), 'Registered last name is prefilled').not.toHaveValue('');
+    // Existing PO owns document-type selection, value readback, acknowledgement
+    // and transition. Preserve the name/email snapshots before it fills fields.
+    const names = await Promise.all(['firstName', 'lastName'].map(n => field(n).inputValue()));
+    await new CheckoutPage(page).fillCustomerData({ ...testData.customer, firstName: names[0], lastName: names[1] });
+    return;
+  }
+  for (const [name, value] of [['firstName', 'Cliente'], ['lastName', 'Prueba'], ['phone', market === 'MX' ? '5512345678' : market === 'CO' ? '3001234567' : '987654321']]) {
+    await fillAndAssert(field(name), value);
+  }
+  if (market === 'MX') {
+    await new MxCheckoutPage(page).fillRegisteredContact({ firstName: 'Cliente', lastName: 'Prueba', phone: '5512345678' });
+  } else if (market === 'CL') {
+    await fillAndAssert(field('vatNumber'), '12357399-4'); // Zephyr's explicit valid RUT.
+    await page.getByRole('button', { name: /Continuar a despacho/i }).filter({ visible: true }).click();
+  } else {
+    // Native CO company controls/data already used by the current QST flow.
+    const documentType = page.locator('mat-select[name="identificationType"]');
+    await documentType.click();
+    await page.getByRole('option').filter({ hasText: /Pasaporte/i }).first().click();
+    await expect(documentType).toContainText(/Pasaporte/i);
+    await fillAndAssert(field('vatNumber'), 'AB1234567');
+    const natural = page.getByRole('checkbox', { name: 'Persona Natural', exact: true });
+    await natural.check();
+    const company = page.locator('input[name="purchaseCompany"]');
+    await company.check();
+    await expect(company).toBeChecked();
+    for (const [name, value] of [['companyEmail', 'co-qst-company@mailinator.com'], ['companyName', 'QA Automation'], ['companyId', '9001234567'], ['companyPhone', '3001234567']]) {
+      await fillAndAssert(field(name), value);
+    }
+    const next = page.getByRole('button', { name: /Continuar con el m[eé]todo de env[ií]o/i });
+    await expect(next).toBeEnabled();
+    await next.click();
+  }
+  await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/, { timeout: 60000 });
+}
+
+export async function reachDelivery(page, cart, market) {
+  await cart.proceedToAuthenticatedCheckout();
+  await expect(page).toHaveURL(/CHECKOUT_STEP_(CONTACT_INFO|DELIVERY)/, { timeout: 60000 });
+  if (/CHECKOUT_STEP_CONTACT_INFO/.test(page.url())) await contact(page, market);
+  await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/, { timeout: 60000 });
+}
+
