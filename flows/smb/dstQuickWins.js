@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, devices } from '@playwright/test';
 import mxConfig from '../../utils/mxConfig';
 import peConfig from '../../config/markets/pe';
 import coConfig from '../../config/markets/co';
@@ -28,7 +28,13 @@ const markets = {
 
 // Independent context, existing identity only, no auth recovery/export. This
 // wrapper neither registers QST tests nor changes the existing QST fixtures.
-export async function withDstRegistered(browser, testInfo, market, id, run) {
+export function dstContextOptions({ mobile = false } = {}) {
+  return mobile
+    ? { ...devices['Pixel 5'], viewport: { width: 390, height: 844 } }
+    : { viewport: { width: 1440, height: 1000 } };
+}
+
+export async function withDstRegistered(browser, testInfo, market, id, run, options = {}) {
   const selected = markets[market];
   const config = selected.config();
   const url = new URL(config.baseUrl);
@@ -36,7 +42,7 @@ export async function withDstRegistered(browser, testInfo, market, id, run) {
       url.pathname.split('/').filter(Boolean)[0] !== market.toLowerCase()) {
     throw new Error('DST_QUICK_WINS_REQUIRE_CONFIGURED_BASE_STORE_STAGING');
   }
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext(dstContextOptions(options));
   const prohibited = [];
   await context.route('**/*', async route => {
     const request = route.request();
@@ -84,6 +90,14 @@ async function fillAndAssert(field, value) {
 }
 
 export async function contact(page, market) {
+  if (market === 'CL' && /CHECKOUT_STEP_DELIVERY/.test(page.url())) {
+    // Captured CL registered checkout resumes Delivery with saved Contact.
+    // Reopen through that step's native Edit, never the unrelated cart Edit.
+    const saved = page.locator('[data-activestepname="CHECKOUT_STEP_CONTACT_INFO"]');
+    const edit = saved.locator('a.actions__edit').filter({ hasText: /Editar/i, visible: true });
+    await expect(edit).toHaveCount(1);
+    await edit.click();
+  }
   await expect(page).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/, { timeout: 30000 });
   const field = name => page.getByRole('textbox', { name, exact: true }).filter({ visible: true });
   const email = field('email');

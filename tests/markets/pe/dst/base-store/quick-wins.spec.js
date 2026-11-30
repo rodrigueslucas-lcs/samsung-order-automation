@@ -28,7 +28,6 @@ test('SAM-25092 @dst @pe @base-store @p2 - Invalid address has its associated fi
 });
 test('SAM-25108 @dst @pe @base-store @p2 - Mobile sticky CTA on cart and checkout', async ({ browser }, info) => {
   await withDstRegistered(browser, info, 'PE', 'SAM-25108', async ({ page, addCart }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
     const cart = await addCart();
     await stickyAtScrollPositions(page, cart.continueButton, 'PE Cart checkout CTA');
     await reachDelivery(page, cart, 'PE');
@@ -39,5 +38,5 @@ test('SAM-25108 @dst @pe @base-store @p2 - Mobile sticky CTA on cart and checkou
     await checkout.acceptTerms();
     await stickyAtScrollPositions(page, checkout.paymentContinueButton, 'PE Checkout continue CTA');
     // Do not click the payment CTA or enter a financial journey.
-  });
+  }, { mobile: true });
 });

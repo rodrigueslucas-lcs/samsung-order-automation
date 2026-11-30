@@ -17,12 +17,16 @@ export function observeCart(page, market, environment) {
         subTotal: cart.subTotal, totalPrice: cart.totalPrice, totalTax: cart.totalTax,
         totalDiscounts: cart.totalDiscounts,
         vouchers: (cart.appliedVouchers || []).map(v => v.voucherCode || v.code),
+        // The captured PE DTO exposes promotion.firedMessages, including an
+        // empty array for applied rules with no public message. A rule code is
+        // not UI copy and must not be invented as an expected description.
         promotions: [...(cart.appliedOrderPromotions || []), ...(cart.appliedProductPromotions || [])]
-          .map(p => {
-            if (typeof p.description !== 'string' || !p.description.trim()) {
-              throw new Error('DST_APPLIED_PROMOTION_DESCRIPTION_UNPROVEN');
+          .flatMap(p => {
+            if (typeof p.description === 'string' && p.description.trim()) return [p.description];
+            if (!Array.isArray(p.promotion?.firedMessages) || p.promotion.firedMessages.some(m => typeof m !== 'string')) {
+              throw new Error('DST_PROMOTION_MESSAGES_CONTRACT_UNPROVEN');
             }
-            return p.description;
+            return p.promotion.firedMessages.filter(m => m.trim());
           }),
       };
     });
@@ -51,44 +55,61 @@ function amount(text) {
 
 async function priceRow(panel, label, expected) {
   if (!expected || !Number.isFinite(expected.value)) throw new Error('DST_CART_PRICE_CONTRACT_MISSING');
-  const row = panel.getByText(label, { exact: true }).filter({ visible: true }).first().locator('..');
+  const row = panel.getByText(label, { exact: true }).filter({ visible: true }).first()
+    .locator("xpath=ancestor::*[contains(concat(' ',normalize-space(@class),' '),' cx-summary-row ')][1]");
   await expect(row).toBeVisible();
-  expect(amount(await row.innerText()), 'Rendered price must match native current-cart value').toBeCloseTo(expected.value, 2);
+  const value = row.locator('.cx-summary-amount');
+  await expect(value).toHaveCount(1);
+  await expect.poll(async () => amount(await value.innerText()), { message: 'Rendered price must match native current-cart value' }).toBeCloseTo(expected.value, 2);
 }
 
 export async function summary(page, cart, readback, { rightSide = false, mxCart = false } = {}) {
   const heading = page.getByRole('heading', { name: /Resumen de (?:tu pedido|la orden)|^Resumen$/i })
     .filter({ visible: true }).first();
   await expect(heading).toBeVisible();
-  const panel = heading.locator("xpath=ancestor::*[.//*[normalize-space()='Subtotal'] and .//*[starts-with(normalize-space(),'Total')]][1]");
+  // Captured native component, shared by these four snapshots. In CO the
+  // subtotal row is labelled "23 productos", not "Subtotal".
+  const panel = heading.locator('xpath=ancestor::cx-cart-totals-v2[1]');
   await expect(panel).toBeVisible();
   const model = await readback.read();
-  await priceRow(panel, 'Subtotal', model.subTotal);
+  const market = new URL(page.url()).pathname.split('/')[1];
+  if (!model.subTotal || !model.totalDiscounts || !Number.isFinite(model.subTotal.value) || !Number.isFinite(model.totalDiscounts.value)) {
+    throw new Error('DST_CART_SUBTOTAL_CONTRACT_MISSING');
+  }
+  // CL/PE captured summaries show gross Subtotal and a separate discount;
+  // cart.subTotal is already net. MX/CO captured zero-discount values coincide.
+  const gross = { value: model.subTotal.value + model.totalDiscounts.value };
+  await priceRow(panel, market === 'co' ? /^\s*\d+\s+productos?\s*$/i : 'Subtotal', gross);
+  if (model.totalDiscounts.value > 0) await priceRow(panel, /ahorro|descuento total|total savings/i, model.totalDiscounts);
   const total = panel.getByRole('heading', { name: /^Total(?: con IVA| incluyendo IVA)?$/i }).filter({ visible: true }).first();
   await expect(total).toBeVisible();
   if (!model.totalPrice || !Number.isFinite(model.totalPrice.value)) throw new Error('DST_CART_TOTAL_CONTRACT_MISSING');
-  expect(amount(await total.locator('..').innerText())).toBeCloseTo(model.totalPrice.value, 2);
+  const totalValue = total.locator('..').locator('.summary-total__amount');
+  await expect(totalValue).toHaveCount(1);
+  await expect.poll(async () => amount(await totalValue.innerText())).toBeCloseTo(model.totalPrice.value, 2);
   expect(model.totalPrice.value).toBeGreaterThan(0);
   for (const code of model.vouchers) {
     if (!code) throw new Error('DST_VOUCHER_CODE_MISSING');
     await expect(panel.getByText(code, { exact: false }).first(), 'Applied voucher must appear in summary').toBeVisible();
   }
   for (const description of model.promotions) {
-    await expect(panel.getByText(description, { exact: false }).first(), 'Applied promotion message').toBeVisible();
+    const rendered = await page.evaluate(html => new DOMParser().parseFromString(html, 'text/html').body.textContent.trim(), description);
+    expect(rendered.length, 'Public promotion message cannot be empty').toBeGreaterThan(0);
+    await expect(panel.getByText(rendered, { exact: false }).first(), 'Applied promotion message').toBeVisible();
   }
   if (rightSide) {
-    // Checkout may keep the SKU attached but collapsed. Compare the rendered
-    // delivery form's native field, rather than requiring a hidden SKU label.
+    // A saved Delivery can contain no visible textbox/radio. The captured
+    // checkout-steps accordion still identifies the actual left column.
     const content = /\/checkout\//.test(page.url())
-      ? page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]')
-        .getByRole('textbox').or(page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]').getByRole('radio'))
+      ? page.locator('mat-accordion.checkout-steps')
       : page.getByText(cart.sku, { exact: true });
     const left = await content.filter({ visible: true }).first().boundingBox();
     const right = await panel.boundingBox();
-    expect(left && right && right.x > left.x, 'Summary is right of product/details').toBe(true);
+    expect(left && right && right.x >= left.x + left.width - 1, 'Summary is right of product/details without overlap').toBe(true);
   }
   if (mxCart) {
     await expect(page.getByText(/ver.*cupon|cupones disponibles|view available coupon/i).filter({ visible: true }).first()).toBeVisible();
+    if (model.totalDiscounts.value === 0) throw Object.assign(new Error('DST_DATA_REQUIRED: SAM-24973 requires a Savings row; captured MX zero-discount cart omits it. Supply approved discount data; assertion is not skipped.'), { code: 'DST_DATA_REQUIRED' });
     await priceRow(panel, /ahorro|descuento total|total savings/i, model.totalDiscounts);
     await priceRow(panel, /^IVA$/i, model.totalTax);
     await expect(panel.getByText(/Rewards/i).filter({ visible: true }).first()).toBeVisible();
@@ -103,7 +124,10 @@ export async function invalidPeAddress(page, checkout, address) {
   const street = page.getByRole('textbox', { name: 'line1', exact: true }).filter({ visible: true });
   await street.fill('');
   await street.blur();
-  await expect(street).toHaveAttribute('aria-invalid', 'true');
+  // Captured PE renders a field-specific mat-error and native required
+  // invalidity while omitting aria-invalid. The official result is the error,
+  // not a particular accessibility attribute implementation.
+  await expect.poll(() => street.evaluate(input => input.validity.valid), { message: 'The empty required address must actually be invalid' }).toBe(false);
   const descriptions = (await street.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
   if (!descriptions.length) throw new Error('DST_ADDRESS_ERROR_ASSOCIATION_MISSING');
   let errors = 0;

@@ -1,0 +1,113 @@
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { chromium, expect: baseExpect } = require('@playwright/test');
+const presentation = require('../../flows/smb/cartPresentation');
+const expect = baseExpect.configure({ timeout: 300 });
+const source = fs.readFileSync('flows/smb/dstQuickWinAssertions.js', 'utf8')
+  .replace(/^import .*;\r?\n/gm, '').replace(/export (?=(?:async )?function)/g, '');
+const api = vm.runInNewContext(source + '\n({observeCart,summary,invalidPeAddress,stickyAtScrollPositions});', { expect, presentation, URL });
+let browser;
+before(async () => { browser = await chromium.launch({ headless: true }); });
+after(async () => { await browser?.close(); });
+
+async function fixture(market, html, action, checkout = false) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    await context.route('**/*', route => route.fulfill({ contentType: 'text/html', body: html }));
+    const page = await context.newPage();
+    await page.goto(`https://stg2.shop.samsung.com/${market}/${checkout ? 'checkout/one?step=CHECKOUT_STEP_DELIVERY' : 'cart'}`);
+    return await action(page);
+  } finally { await context.close(); }
+}
+
+function summaryHtml({ label = 'Subtotal', subtotal, total, discount = '', promotion = '', checkout = false, wrongTotal = false }) {
+  return `<style>body{margin:0}.left{position:absolute;left:30px;top:20px;width:650px}cx-cart-totals-v2{display:block;position:absolute;left:850px;width:400px;top:20px}</style>
+    ${checkout ? '<mat-accordion class="checkout-steps left">Saved delivery, no textbox or radio</mat-accordion>' : '<div class="left">SKU-FIXTURE</div>'}
+    <cx-cart-totals-v2><cx-order-summary-v2><h2>Resumen</h2>
+    <div class="cx-summary-row"><div class="cx-summary-label">${label}</div><div class="cx-summary-amount">${subtotal}</div></div>
+    ${discount ? `<div class="cx-summary-row"><div class="cx-summary-label">Descuento Total</div><div class="cx-summary-amount">${discount}</div></div>` : ''}
+    <div class="cx-summary-row cart-summary-wrapper"><h3>Total</h3><div class="cx-summary-amount summary-total__amount">${wrongTotal ? '$1' : total}</div></div>
+    ${promotion}</cx-order-summary-v2></cx-cart-totals-v2>`;
+}
+
+test('CL gross subtotal and separate discount match captured DTO semantics; bad total still fails', async () => {
+  const model = { subTotal: { value: 1414980 }, totalDiscounts: { value: 1924999 }, totalPrice: { value: 1414980 }, vouchers: [], promotions: [] };
+  const data = { subtotal: '$3.339.979', discount: '$1.924.999', total: '$1.414.980' };
+  await fixture('cl', summaryHtml(data), page => api.summary(page, { sku: 'SKU-FIXTURE' }, { read: async () => model }, { rightSide: true }));
+  await fixture('cl', summaryHtml({ ...data, wrongTotal: true }), page => assert.rejects(api.summary(page, { sku: 'SKU-FIXTURE' }, { read: async () => model })));
+});
+
+test('CO numeric-products row replaces Subtotal label without dropping price proof', async () => {
+  const model = { subTotal: { value: 349597700 }, totalDiscounts: { value: 0 }, totalPrice: { value: 349597700 }, vouchers: [], promotions: [] };
+  await fixture('co', summaryHtml({ label: ' 23 productos ', subtotal: '$ 349.597.700', total: '$ 349.597.700' }), page => api.summary(page, { sku: 'SKU-FIXTURE' }, { read: async () => model }));
+  await fixture('co', summaryHtml({ label: '23 productos', subtotal: '$1', total: '$ 349.597.700' }), page => assert.rejects(api.summary(page, { sku: 'SKU-FIXTURE' }, { read: async () => model })));
+});
+
+test('checkout right-side assertion works for saved delivery without any visible field', async () => {
+  const model = { subTotal: { value: 24999 }, totalDiscounts: { value: 0 }, totalPrice: { value: 24999 }, vouchers: [], promotions: [] };
+  await fixture('mx', summaryHtml({ subtotal: '$24,999.00', total: '$24,999.00', checkout: true }), page => api.summary(page, {}, { read: async () => model }, { rightSide: true }), true);
+});
+
+test('PE applied rules with empty firedMessages are valid; unsupported message contracts fail', async () => {
+  let listener;
+  const page = { on: (_event, fn) => { listener = fn; }, off() {} };
+  const observer = api.observeCart(page, 'PE', 'S2');
+  const cart = { entries: [], appliedProductPromotions: [{ promotion: { firedMessages: [] } }] };
+  const emit = body => listener({ url: () => 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/pe/users/current/carts/current', request: () => ({ method: () => 'GET' }), ok: () => true, json: async () => body });
+  emit(cart); assert.equal((await observer.read()).promotions.length, 0);
+  emit({ ...cart, appliedProductPromotions: [{ promotion: { firedMessages: ['Public fixture promotion'] } }] });
+  assert.equal((await observer.read()).promotions[0], 'Public fixture promotion');
+  emit({ ...cart, appliedProductPromotions: [{ promotion: {} }] });
+  await assert.rejects(observer.read(), /DST_PROMOTION_MESSAGES_CONTRACT_UNPROVEN/);
+});
+
+test('applied promotion and voucher must actually be visible; no silent conditional pass', async () => {
+  const model = { subTotal: { value: 9889.2 }, totalDiscounts: { value: 1108.8 }, totalPrice: { value: 9889.2 }, vouchers: ['QA-VOUCHER'], promotions: ['<b>Public fixture promotion</b>'] };
+  const base = { subtotal: 'S/ 10,998.00', discount: 'S/ 1,108.80', total: 'S/ 9,889.20' };
+  await fixture('pe', summaryHtml({ ...base, promotion: '<span>QA-VOUCHER</span><span>Public fixture promotion</span>' }), page => api.summary(page, {}, { read: async () => model }));
+  await fixture('pe', summaryHtml(base), page => assert.rejects(api.summary(page, {}, { read: async () => model })));
+});
+
+test('MX zero-discount fixture cannot silently pass the mandatory Savings requirement', async () => {
+  const model = { subTotal: { value: 24999 }, totalDiscounts: { value: 0 }, totalPrice: { value: 24999 }, vouchers: [], promotions: [] };
+  const html = summaryHtml({ subtotal: '$24,999.00', total: '$24,999.00', promotion: '<a>Ver cupones disponibles</a>' });
+  await fixture('mx', html, page => assert.rejects(api.summary(page, { sku: 'SKU-FIXTURE' }, { read: async () => model }, { mxCart: true }), /DST_DATA_REQUIRED/));
+});
+
+test('PE invalid address proves native invalidity and associated mat-error without aria-invalid', async () => {
+  const html = `<input aria-label="line1" required aria-describedby="address-error" value="Valid fixture street" onblur="document.querySelector('mat-error').hidden=this.validity.valid"><mat-error id="address-error" hidden>Por favor, ingrese dirección.</mat-error>`;
+  await fixture('pe', html, page => api.invalidPeAddress(page, { selectNewAuthenticatedAddress: async () => {}, fillAddress: async () => {} }, {}), true);
+  await fixture('pe', html.replace('aria-describedby="address-error"', ''), page => assert.rejects(api.invalidPeAddress(page, { selectNewAuthenticatedAddress: async () => {}, fillAddress: async () => {} }, {}), /DST_ADDRESS_ERROR_ASSOCIATION_MISSING/), true);
+});
+
+test('mobile sticky still rejects an ordinary delivery CTA and accepts a real fixed CTA', async () => {
+  await fixture('pe', '<button>Continue fixture</button>', page => assert.rejects(api.stickyAtScrollPositions(page, page.getByRole('button'), 'Checkout fixture'), /not inside a sticky/));
+  await fixture('pe', '<div style="position:fixed;bottom:0"><button>Continue fixture</button></div>', page => api.stickyAtScrollPositions(page, page.getByRole('button'), 'Checkout fixture'));
+});
+
+test('mobile quick win uses mobile UA, touch and mobile context rather than only resizing Desktop Chrome', async () => {
+  const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
+  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function withDstRegistered')).replace('export function', 'function') + '\ndstContextOptions;', { devices: require('@playwright/test').devices });
+  const context = await browser.newContext(options({ mobile: true }));
+  try {
+    const page = await context.newPage();
+    assert.match(await page.evaluate(() => navigator.userAgent), /Android.*Mobile/);
+    assert.ok(await page.evaluate(() => navigator.maxTouchPoints > 0));
+    assert.equal(page.viewportSize().width, 390);
+    assert.equal(options().isMobile, undefined);
+  } finally { await context.close(); }
+});
+
+test('CL saved contact reopens only its native Edit and validates the actual form', async () => {
+  const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
+  const contact = vm.runInNewContext(flow.slice(flow.indexOf('async function fillAndAssert'), flow.indexOf('export async function reachDelivery')).replace('export async function contact', 'async function contact') + '\ncontact;', { expect });
+  const html = `<div data-activestepname="CHECKOUT_STEP_CONTACT_INFO"><div role="tab" aria-disabled="true"><a class="actions__edit" onclick="document.querySelector('form').hidden=false;history.pushState({},'', '?step=CHECKOUT_STEP_CONTACT_INFO')">Editar</a></div></div>
+    <a onclick="window.wrongEdit=true">Editar</a><form hidden onsubmit="return false"><input aria-label="email" value="fixture@example.invalid"><input aria-label="firstName"><input aria-label="lastName"><input aria-label="phone"><input aria-label="vatNumber"><button onclick="history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY')">Continuar a despacho</button></form>`;
+  await fixture('cl', html, async page => {
+    await contact(page, 'CL'); assert.match(page.url(), /CHECKOUT_STEP_DELIVERY/);
+    assert.equal(await page.getByRole('textbox', { name: 'vatNumber', exact: true }).inputValue(), '12357399-4');
+    assert.equal(await page.evaluate(() => window.wrongEdit), undefined);
+  }, true);
+});
