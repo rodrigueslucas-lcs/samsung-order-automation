@@ -1,0 +1,26 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
+const actualCare=require('../../flows/cl/careFlows.cjs');
+const business=require('../../utils/eppBusinessAssertions.cjs');
+function fixture({plan='SYNTHETIC-PLAN',persisted=true,deleteVisible=true,offersOk=true,saveOk=true,dirty=false}={}) {
+ const calls=[];let added=false,terms=false;const sku='SYNTHETIC-SKU';
+ const cfg={market:'CL',environment:'S2',program:'synthetic',apiSite:'synthetic',sku,rootUrl:new URL('https://stg2.shop.samsung.com/cl/multistore/synthetic/synthetic/'),cartUrl:new URL('https://stg2.shop.samsung.com/cl/multistore/synthetic/synthetic/cart')};
+ const before={entries:[{product:{code:sku},quantity:1,selectedAddedServices:dirty?[{}]:[]}],totalPrice:{value:100}};
+ const after={entries:[{product:{code:sku},quantity:1,selectedAddedServices:persisted?[{serviceProduct:{code:plan},quantity:1}]:[]},{product:{code:plan},isServiceEntry:true,quantity:1,totalPrice:{value:20}}],totalPrice:{value:120}};
+ const node=key=>({key,first(){return this;},filter(){return this;},getByRole(role,opts){return node(opts.name==='Agregar al carro'?'add':opts.name==='Eliminar Samsung Care+'?'remove':role==='checkbox'?'terms':role);},locator(s){return node(s.includes('mdc-checkbox')?'terms-click':s==='mat-radio-button'?'plan':s);},async press(){calls.push('open-offers');},async click(){calls.push(key);if(key==='terms-click')terms=true;if(key==='add')added=true;}});
+ const page={getByRole(role,opts={}){if(role==='dialog')return node('dialog');return node(role).getByRole(role,opts);},async goto(){calls.push('native-cart-read');},async waitForResponse(predicate){
+  const response=(method,path)=>({url:()=>`https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/synthetic/${path}`,request:()=>({method:()=>method}),ok:()=>path.includes('externalService')?offersOk:path.endsWith('/services')?saveOk:true,finished:async()=>null,json:async()=>added?after:before});
+  const wrong={...response('GET','users/current/carts/current'),url:()=> 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/current'};
+  assert.equal(predicate(wrong),false,'Base Store response must never satisfy programme proof');
+  const found=[response('GET','users/current/carts/current'),response('GET',`servicesv2/externalService/${sku}`),response('POST','users/current/carts/synthetic-cart/entries/0/services')].find(predicate);
+  assert.ok(found);return found;
+ }};
+ function expect(value){return{async toBeVisible(){if(value.key==='remove')assert.ok(deleteVisible);},async toHaveCount(n){assert.equal(n,1);},async toBeChecked(){if(value.key==='terms')assert.ok(terms);},async toBeDisabled(){assert.equal(terms,false);},async toBeEnabled(){assert.equal(terms,true);},async toBeHidden(){assert.equal(added,true);},toBeCloseTo(n){assert.equal(value,n);},not:{async toBeChecked(){assert.equal(terms,false);}}};}
+ const source=fs.readFileSync('flows/smb/dstServices.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+ const api=vm.runInNewContext(source+'\n({addClProgrammeCare,runServiceCase});',{expect,clCare:actualCare,business,URL,process:{env:{}}});
+ return{calls,run:()=>api.addClProgrammeCare(page,cfg,plan),api,page,cfg};
+}
+test('CL programme Care+ requires terms, exact persisted linked plan/price and delete control after navigation',async()=>{const f=fixture();const proof=await f.run();assert.equal(proof.planSku,'SYNTHETIC-PLAN');assert.equal(f.calls.filter(x=>x==='native-cart-read').length,2);assert.ok(f.calls.indexOf('terms-click')<f.calls.indexOf('add'));});
+test('missing plan or dirty cart cannot submit service',async()=>{for(const options of [{plan:''},{dirty:true}]){const f=fixture(options);await assert.rejects(f.run());assert.ok(!f.calls.includes('add'));}});
+test('failed offers/mutation or missing backend/delete evidence cannot pass and submit is never replayed',async()=>{for(const options of [{offersOk:false},{saveOk:false},{persisted:false},{deleteVisible:false}]){const f=fixture(options);await assert.rejects(f.run());assert.ok(f.calls.filter(x=>x==='add').length<=1);}});
+test('PE Care+ partial checks native plan/terms without submitting; Trade-in partial checks applied message and valuation',async()=>{const f=fixture();const calls=[];const cart={async addFunctionalAdditionalService(options){assert.equal(options.acceptTerms,true);assert.equal(options.submit,false);calls.push('care-terms');},async openTradeInJourney(){calls.push('trade-open');},async completeTradeInJourney(){calls.push('trade-fixture');},async validateTradeInAdded(){calls.push('trade-applied');},async validateTradeInSummaryAmount(){calls.push('trade-value');}};for(const action of ['care','tradein'])await assert.rejects(f.api.runServiceCase(f.page,cart,{market:'PE'},{market:'PE',store:'EPP',action}),/DST_OFFICIAL_GAP/);assert.deepEqual(calls,['care-terms','trade-open','trade-fixture','trade-applied','trade-value']);});
+test('unreviewed service market/type fails without a cart action',async()=>{const f=fixture();await assert.rejects(f.api.runServiceCase({}, {}, {}, {market:'MX',store:'EPP',action:'tradeup'}),/SCOPE_NOT_REVIEWED/);});

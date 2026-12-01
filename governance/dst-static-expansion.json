@@ -1208,6 +1208,110 @@
       "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
       "stepsSha256": "28a65b033534bd0a3c76e1453c1f1fd042e428159e6a34dde2f26a012a5a60d0",
       "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-24848",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/services.spec.js",
+      "kind": "services",
+      "action": "care",
+      "title": "SC+ on cart page",
+      "block": "services",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+      ],
+      "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+      "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+    },
+    {
+      "id": "SAM-25074",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/services.spec.js",
+      "kind": "services",
+      "action": "care",
+      "title": "SC+ on cart page",
+      "block": "services",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+      ],
+      "remainingGap": "SC+ native plan and terms/Add enablement implemented; missing persisted plan/price linkage and dedicated delete-control contract.",
+      "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+      "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+    },
+    {
+      "id": "SAM-25120",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/services.spec.js",
+      "kind": "services",
+      "action": "care",
+      "title": "SC+ on cart page",
+      "block": "services",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+      ],
+      "remainingGap": "SC+ native plan and terms/Add enablement implemented; missing persisted plan/price linkage and dedicated delete-control contract.",
+      "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+      "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+    },
+    {
+      "id": "SAM-25075",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/services.spec.js",
+      "kind": "services",
+      "action": "tradein",
+      "title": "Verfiy Trade-in on cart page",
+      "block": "services",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+      ],
+      "remainingGap": "Native Trade-in model/capacity/valuation journey, applied message and summary implemented; missing dedicated delete icon and persisted service linkage.",
+      "stepsSha256": "13df822485a0685b3f777bbe38e3fe02e44a494e9bedecb8e058d42d077f06cd",
+      "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+    },
+    {
+      "id": "SAM-25119",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/services.spec.js",
+      "kind": "services",
+      "action": "tradein",
+      "title": "Verfiy Trade-in on cart page",
+      "block": "services",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+      ],
+      "remainingGap": "Native Trade-in model/capacity/valuation journey, applied message and summary implemented; missing dedicated delete icon and persisted service linkage.",
+      "stepsSha256": "4bd0f0cf659f719ec344b867c7348a663c4e7e22552623a90178ce9e6343426d",
+      "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
     }
   ]
 }

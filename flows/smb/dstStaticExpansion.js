@@ -10,6 +10,7 @@ import { runSummaryCase } from './dstSummaryScenarios';
 import { runMxEppQuantity } from './dstQuantity';
 import { runPeAddressCase } from './dstPeAddresses';
 import { runClAddressCase } from './dstClAddresses';
+import { runServiceCase } from './dstServices';
 
 export async function cartUi(page, cart) {
   const target = new URL(cart.cartUrl);
@@ -64,6 +65,7 @@ export async function runDstStaticCase(browser, info, entry) {
     const cart = await addCart();
     if (entry.kind === 'pe-address') return runPeAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'cl-address') return runClAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
+    if (entry.kind === 'services') return runServiceCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'quantity') return runMxEppQuantity(page, cart, entry);
     if (entry.kind === 'cart-ui') return cartUi(page, cart);
     if (entry.kind === 'back-to-top') return business.proveTooltipAboveBackToTop(page);
