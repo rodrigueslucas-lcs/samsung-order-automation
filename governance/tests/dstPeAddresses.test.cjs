@@ -1,0 +1,37 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+function fixture({store='BASE_STORE',action='billing',missing=false,same=false,companyReadback=true,shippingReadback=true}={}) {
+  const calls=[];
+  const shipping={department:'D',province:'P',district:'T',street:'SYNTHETIC SHIPPING',number:'1'};
+  const billing={...shipping,street:same?shipping.street:'SYNTHETIC BILLING',companyName:'SYNTHETIC CO',companyTaxNumber:'SYNTHETIC TAX'};
+  let save=true;let url='https://stg2.shop.samsung.com/pe/checkout/one?step=CHECKOUT_STEP_DELIVERY';
+  const checkbox={async isChecked(){return save;},async uncheck(){save=false;calls.push('no-profile-save');}};
+  const node={getByRole(role,opts){if(role==='checkbox'&&opts.name==='Deseo factura')return{checked:true};if(role==='checkbox')return checkbox;if(role==='textbox')return{value:companyReadback?({'companyName':billing.companyName,'companyTaxNumber':billing.companyTaxNumber,line1:billing.street,line2:billing.number}[opts.name]):'WRONG'};return{async textContent(){return {'Departamento':billing.department,'Provincia':billing.province,'Distrito':billing.district}[opts.name];}};}};
+  const page={url:()=>url,getByRole:()=>node,locator:()=>node};
+  function expect(value){return{async toBeVisible(){calls.push('visible');},async toBeChecked(){assert.equal(value===checkbox?save:value.checked,true);},not:{async toBeChecked(){assert.equal(save,false);}},async toHaveValue(v){assert.equal(value.value,v);},toBe(v){assert.equal(value,v);},async toHaveURL(pattern){assert.match(url,pattern);}};}
+  class CheckoutPage {
+    constructor(p,opts){calls.push(opts?'programme-po':'base-po');}
+    async selectNewAuthenticatedAddress(){calls.push('new');}
+    async fillAddress(value){assert.equal(value,shipping);calls.push('fill-shipping');}
+    async validateAddressValues(value){assert.ok(shippingReadback,'shipping overwritten');calls.push('shipping-readback');}
+    async validateDifferentBillingAddress(value){assert.equal(value,billing);calls.push('fill-billing');}
+    async selectSavedAddressAndValidate(){calls.push('existing-saved');}
+    async selectShippingMethod(){calls.push('shipping-mode');}
+    async acceptTerms(){calls.push('base-terms');}
+    async continueToPayment(){calls.push('payment-navigation-only');url=url.replace('DELIVERY','PAYMENT');}
+  }
+  const source=fs.readFileSync('flows/smb/dstPeAddresses.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+  const api=vm.runInNewContext(source+'\n({runPeAddressCase,peAddressFixtures});',{expect,CheckoutPage,testData:{address:missing?null:shipping,billingAddress:missing?null:billing},runtime:{getEppRuntimeData:()=>missing?null:{delivery:shipping}},business:{proveCheckout:async()=>calls.push('programme-checkout-proof'),assertStoreRoute:()=>calls.push('programme-payment-proof')},reachDelivery:async()=>calls.push('base-delivery'),eppContact:async()=>{throw Error('not in Contact');},acceptPeEppTerms:async()=>calls.push('programme-terms')});
+  const cart={async proceedToAuthenticatedCheckout(){calls.push('programme-checkout');}};
+  return{run:()=>api.runPeAddressCase(page,cart,{market:'PE'},{market:'PE',store,action}),calls};
+}
+for(const store of ['BASE_STORE','EPP']){
+ test(`${store} new proves shipping, distinct billing identity/readbacks and stays at Delivery`,async()=>{const f=fixture({store,action:'new'});await f.run();assert.equal(f.calls.filter(c=>c==='shipping-readback').length,2);assert.ok(f.calls.includes('fill-billing'));assert.ok(!f.calls.includes('payment-navigation-only'));assert.ok(f.calls.includes('no-profile-save'));});
+ test(`${store} billing reaches Payment only after all readbacks and native shipping/terms`,async()=>{const f=fixture({store});await f.run();assert.ok(f.calls.indexOf('shipping-mode')>f.calls.indexOf('fill-billing'));assert.ok(f.calls.indexOf('payment-navigation-only')>f.calls.indexOf(store==='EPP'?'programme-terms':'base-terms'));});
+ test(`${store} saved uses existing address and needs no new address fixture`,async()=>{const f=fixture({store,action:'saved',missing:true});await f.run();assert.ok(f.calls.includes('existing-saved'));assert.ok(!f.calls.includes('fill-billing'));assert.ok(f.calls.includes('payment-navigation-only'));});
+}
+test('missing/identical fixtures cannot start checkout',async()=>{for(const opts of [{missing:true},{same:true}]){const f=fixture(opts);await assert.rejects(f.run(),/FIXTURE_REQUIRED/);assert.deepEqual(f.calls,[]);}});
+test('billing identity mismatch or shipping overwritten fails before Payment',async()=>{for(const opts of [{companyReadback:false},{shippingReadback:false}]){const f=fixture(opts);await assert.rejects(f.run());assert.ok(!f.calls.includes('payment-navigation-only'));}});
+test('Save/Edit partials explicitly fail at remaining official gap; no fake PASS/profile write',async()=>{for(const action of ['save','edit']){const f=fixture({action});await assert.rejects(f.run(),/DST_OFFICIAL_GAP/);assert.ok(f.calls.includes('fill-billing'));assert.ok(!f.calls.includes('payment-navigation-only'));assert.ok(f.calls.includes('no-profile-save'));}});

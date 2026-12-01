@@ -796,6 +796,210 @@
       ],
       "stepsSha256": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
       "expectedSha256": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841"
+    },
+    {
+      "id": "SAM-25085",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+    },
+    {
+      "id": "SAM-25129",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+    },
+    {
+      "id": "SAM-25087",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-25131",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-25089",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+    },
+    {
+      "id": "SAM-25132",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa"
+    },
+    {
+      "id": "SAM-25086",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Hybris shipping AND billing persistence/readback contract missing.",
+      "stepsSha256": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-25130",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Hybris shipping AND billing persistence/readback contract missing.",
+      "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-25084",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Save and Payment-to-Edit roundtrip with updated backend readback missing.",
+      "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-25128",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "pe-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+      ],
+      "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Save and Payment-to-Edit roundtrip with updated backend readback missing.",
+      "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
     }
   ]
 }
