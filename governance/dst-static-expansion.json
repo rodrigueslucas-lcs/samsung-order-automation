@@ -1000,6 +1000,214 @@
       "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Save and Payment-to-Edit roundtrip with updated backend readback missing.",
       "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
       "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-24812",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+    },
+    {
+      "id": "SAM-24855",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+    },
+    {
+      "id": "SAM-24814",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-24857",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-24816",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+    },
+    {
+      "id": "SAM-24858",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa"
+    },
+    {
+      "id": "SAM-24813",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-24856",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-24811",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "45358a6b36be4d7e24c9c861c944f7d24a795ebebf06255cd18d387098dbe022",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-24854",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
+      "kind": "cl-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "cl-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+      ],
+      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "stepsSha256": "28a65b033534bd0a3c76e1453c1f1fd042e428159e6a34dde2f26a012a5a60d0",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
     }
   ]
 }

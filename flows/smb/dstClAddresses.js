@@ -1,0 +1,73 @@
+import { expect } from '@playwright/test';
+import { reachDelivery } from './dstQuickWins';
+import { eppContact } from './dstSummaryScenarios';
+import runtime from '../../utils/eppRuntimeData.cjs';
+import business from '../../utils/eppBusinessAssertions.cjs';
+import { selectClCheckoutOption } from '../cl/qstFlows';
+import { continueClRegisteredDeliveryToPayment } from '../cl/paymentFlows';
+import { selectClEppReceipt } from '../eppClCheckout';
+
+export function clShippingFixture(config, store) {
+  // Base values are the existing QST new-address fixture, not a new mass/SKU.
+  const value = store === 'EPP' ? runtime.getEppRuntimeData(config)?.delivery
+    : { region: 'Metropolitana', commune: config.checkoutCommune, street: 'QA AUTOMATION CHECKOUT', number: '123' };
+  if (!value || !['region', 'commune', 'street', 'number'].every(key => typeof value[key] === 'string' && value[key].trim())) throw new Error('DST_APPROVED_CL_SHIPPING_FIXTURE_REQUIRED');
+  return value;
+}
+
+export async function selectClSavedDestination(shipping, commune) {
+  const saved = shipping.getByRole('radio', { name: /^Mis direcciones$/i });
+  await expect(saved).toBeVisible();
+  if (!(await saved.isChecked())) await saved.locator('xpath=ancestor::mat-radio-button[1]').click();
+  await expect(saved).toBeChecked();
+  const pattern = new RegExp(commune.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  const address = shipping.getByRole('radio', { name: pattern });
+  // Never pick an arbitrary address or create profile data to satisfy this TC.
+  await expect(address).toHaveCount(1);
+  await expect(address).toBeVisible();
+  if (!(await address.isChecked())) await address.locator('xpath=ancestor::mat-radio-button[1]').click();
+  await expect(address).toBeChecked();
+}
+
+export async function enterClShipping(page, shipping, address) {
+  const fresh = page.getByRole('radio', { name: /A[nñ]adir nueva direcci[oó]n/i });
+  await expect(fresh).toBeVisible();
+  if (!(await fresh.isChecked())) await fresh.locator('xpath=ancestor::mat-radio-button[1]').click();
+  await expect(fresh).toBeChecked();
+  const region = shipping.locator('mat-select[name="regionIso"]:visible').first();
+  const town = shipping.locator('mat-select[name="town"]:visible').first();
+  await selectClCheckoutOption(page, region, new RegExp(address.region.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+  await selectClCheckoutOption(page, town, address.commune);
+  await expect(region).toContainText(address.region);
+  await expect(town).toContainText(address.commune);
+  for (const [name, value] of [['line2', address.street], ['line1', address.number]]) {
+    const field = shipping.locator(`input[name="${name}"]:visible`).first();
+    await field.fill(value); await expect(field).toHaveValue(value);
+  }
+  const save = shipping.locator('input[name="saveInAddressBook"]:visible').first();
+  await expect(save).toBeVisible();
+  if (await save.isChecked()) await save.uncheck({ force: true });
+  await expect(save).not.toBeChecked();
+}
+
+export async function runClAddressCase(page, cart, config, entry) {
+  if (entry.market !== 'CL' || !['BASE_STORE', 'EPP'].includes(entry.store)) throw new Error('DST_CL_ADDRESS_SCOPE_NOT_REVIEWED');
+  const address = clShippingFixture(config, entry.store);
+  if (entry.store === 'EPP') {
+    await cart.proceedToAuthenticatedCheckout();
+    await business.proveCheckout(page, config);
+    if (/CHECKOUT_STEP_CONTACT_INFO/.test(page.url())) await eppContact(page, config);
+  } else await reachDelivery(page, cart, 'CL');
+  await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
+  const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+  if (entry.action === 'saved') {
+    await selectClSavedDestination(shipping, address.commune);
+    if (entry.store === 'EPP') await selectClEppReceipt(shipping);
+    await continueClRegisteredDeliveryToPayment(page, { ...(entry.store === 'EPP' ? { storefront: config } : {}) });
+    await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+    if (entry.store === 'EPP') business.assertStoreRoute(page.url(), config, /^checkout\//);
+    return;
+  }
+  await enterClShipping(page, shipping, address);
+  throw new Error(`DST_OFFICIAL_GAP: ${entry.action}: new Shipping field/readback and unchecked Save control proven; Billing entry, Hybris persistence or Payment-to-Edit contract required by this SAM remains unverified. No profile write or payment submitted.`);
+}
