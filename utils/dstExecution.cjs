@@ -1,6 +1,7 @@
 const path = require('node:path');
 const { validateSources } = require('./dstPilot.cjs');
 const phase2 = require('../governance/dst-phase2-pilot.json');
+const expansion = require('../governance/dst-static-expansion.json');
 const { loadOfficialInventory } = require('./officialSmbInventory');
 
 function executionPlan(argv, env = process.env) {
@@ -23,6 +24,14 @@ function executionPlan(argv, env = process.env) {
   validateSources();
   const official = loadOfficialInventory().markets[market].contexts[store].rows;
   const cases = ids.map(id => {
+    // New DST definitions were reconciled against the current detailed export.
+    // The legacy QST inventory has priority drift (e.g. CO SAM-24882); it must
+    // not silently reclassify these reviewed DST cases or change QST scope.
+    const reviewed = expansion.cases.find(entry => entry.id === id && entry.market === market && entry.store === store);
+    if (reviewed) {
+      if (reviewed.priority !== priority) throw new Error(`DST_OFFICIAL_SELECTION_MISMATCH: ${id}`);
+      return reviewed;
+    }
     const row = official.find(row => (row.officialId || row.sourceRowKey) === id);
     if (!row || row.priority !== priority) throw new Error(`DST_OFFICIAL_SELECTION_MISMATCH: ${id}`);
     const entry = phase2.cases.find(entry => entry.id === id && entry.market === market && entry.store === store);

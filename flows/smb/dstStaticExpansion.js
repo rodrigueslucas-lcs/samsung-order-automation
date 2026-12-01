@@ -1,0 +1,66 @@
+import { expect } from '@playwright/test';
+import presentation from './cartPresentation';
+import business from '../../utils/eppBusinessAssertions.cjs';
+import screenshotSafety from './dstPilotSafety';
+import { withDstRegistered } from './dstQuickWins';
+import { withDstEpp } from './dstEppContext';
+import catalog from '../../governance/dst-static-expansion.json';
+
+export async function cartUi(page, cart) {
+  const target = new URL(cart.cartUrl);
+  await expect(page).toHaveURL(url => url.origin === target.origin && url.pathname === target.pathname);
+  await cart.validateProductInCart();
+  const item = await presentation.findCartItemBySku(page, cart.sku);
+  const name = item.getByRole('heading').first();
+  await expect(name, 'Official cart product name').toBeVisible();
+  expect((await name.innerText()).trim().length).toBeGreaterThan(0);
+  await presentation.validateCartItemPresentation(page, { sku: cart.sku, currencyPattern: cart.currencyPattern });
+  const image = item.locator('img:visible').first();
+  await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0), { message: 'Product thumbnail must actually load' }).toBe(true);
+  const services = await presentation.inspectAvailableServices(page);
+  await expect(cart.orderSummaryTitle, 'Official order summary').toBeVisible();
+  await expect(cart.totalTitle, 'Official summary total').toBeVisible();
+  const icons = page.getByRole('main').getByRole('img', { name: 'service-item-title-tooltip', exact: true });
+  await expect(icons.first(), 'Official cart information icons').toBeVisible();
+  const footer = page.getByRole('contentinfo');
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer).toBeVisible();
+  expect(await footer.getByRole('link').filter({ visible: true }).count(), 'Footer must contain rendered navigation').toBeGreaterThan(0);
+  return { services, infoIcons: await icons.count(), clauses: 7 };
+}
+
+export const accountOptions = [
+  /My page|Mi p[aá]gina|My Account|Mi cuenta/i,
+  /My Products|Mis productos/i,
+  /My Rewards|Mis recompensas|Mis Rewards/i,
+  /My Orders|Mis pedidos|Mis [oó]rdenes/i,
+  /Wishlist|Wish List|Lista de deseos/i,
+  /My sub(?:s)?criptions|Mis suscripciones/i,
+  /Services|Servicios/i,
+  /Logout|Cerrar Sesi[oó]n/i,
+];
+
+export async function accountMenu(page) {
+  const profile = page.getByRole('button', { name: 'My Profile', exact: true });
+  await page.mouse.move(0, 0);
+  await profile.hover();
+  const menu = page.locator('[role="menu"].profile-menu:not(.mat-menu-panel-exit-animation):not(.mat-menu-panel-animating)').filter({ visible: true }).last();
+  await expect(menu).toBeVisible();
+  for (const option of accountOptions) await expect(menu.getByText(option).first(), `Official account option ${option}`).toBeVisible();
+}
+
+export async function runDstStaticCase(browser, info, entry) {
+  if (!catalog.cases.some(item => ['id','market','store','kind'].every(key => item[key] === entry[key]))) throw new Error('DST_UNREGISTERED_STATIC_SCENARIO');
+  const run = async ({ page, addCart }) => {
+    const screenshot = page.screenshot.bind(page);
+    page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
+    if (entry.kind === 'account-menu') return accountMenu(page);
+    const cart = await addCart();
+    if (entry.kind === 'cart-ui') return cartUi(page, cart);
+    if (entry.kind === 'back-to-top') return business.proveTooltipAboveBackToTop(page);
+    throw new Error(`DST_UNKNOWN_STATIC_SCENARIO: ${entry.kind}`);
+  };
+  return entry.store === 'EPP'
+    ? withDstEpp(browser, info, entry.market, entry.id, run)
+    : withDstRegistered(browser, info, entry.market, entry.id, run);
+}
