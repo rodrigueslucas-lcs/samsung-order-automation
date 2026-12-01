@@ -89,7 +89,7 @@ test('mobile sticky still rejects an ordinary delivery CTA and accepts a real fi
 
 test('mobile quick win uses mobile UA, touch and mobile context rather than only resizing Desktop Chrome', async () => {
   const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
-  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function withDstRegistered')).replace('export function', 'function') + '\ndstContextOptions;', { devices: require('@playwright/test').devices });
+  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function assertDstCommerceAvailable')).replace('export function', 'function') + '\ndstContextOptions;', { devices: require('@playwright/test').devices });
   const context = await browser.newContext(options({ mobile: true }));
   try {
     const page = await context.newPage();
@@ -98,6 +98,22 @@ test('mobile quick win uses mobile UA, touch and mobile context rather than only
     assert.equal(page.viewportSize().width, 390);
     assert.equal(options().isMobile, undefined);
   } finally { await context.close(); }
+});
+
+test('SAP maintenance is an explicit prerequisite blocker for all markets, never session expiry', async () => {
+  const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
+  const preflight = vm.runInNewContext(flow.slice(flow.indexOf('export async function assertDstCommerceAvailable'), flow.indexOf('export async function withDstRegistered')).replace('export async function', 'async function') + '\nassertDstCommerceAvailable;', { URL, AbortSignal });
+  for (const market of ['mx','pe','co','cl']) {
+    const config = { environment: 'S2', baseUrl: `https://stg2.shop.samsung.com/${market}/` };
+    await assert.rejects(preflight(config, { request: async (url, options) => {
+      assert.equal(new URL(url).pathname, `/tokocommercewebservices/v2/${market}/users/current`);
+      assert.equal(options.redirect, 'manual');
+      return { status: 503, text: async () => '<html><title>SAP Commerce Cloud - Maintenance</title></html>' };
+    } }), error => error.code === 'DST_ENVIRONMENT_BLOCKED' && /identity is unproven, not expired/.test(error.message));
+    for (const status of [200,401,403]) await preflight(config, { request: async () => ({ status }) });
+  }
+  await assert.rejects(preflight({ environment: 'S2', baseUrl: 'https://www.samsung.com/mx/' }, { request: () => assert.fail('Production must never be probed') }), /REQUIRES_STAGING/);
+  await assert.rejects(preflight({ environment: 'S2', baseUrl: 'https://stg2.shop.samsung.com/mx/' }, { request: async () => { throw Error('fixture DNS failure'); } }), error => error.code === 'DST_COMMERCE_PREFLIGHT_UNPROVEN');
 });
 
 test('CL saved contact reopens only its native Edit and validates the actual form', async () => {

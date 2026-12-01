@@ -34,6 +34,27 @@ export function dstContextOptions({ mobile = false } = {}) {
     : { viewport: { width: 1440, height: 1000 } };
 }
 
+export async function assertDstCommerceAvailable(config, { request = fetch } = {}) {
+  const storefront = new URL(config.baseUrl);
+  const market = storefront.pathname.split('/').filter(Boolean)[0];
+  const host = { S1: 'stg.shop.samsung.com', S2: 'stg2.shop.samsung.com' }[config.environment];
+  if (storefront.protocol !== 'https:' || storefront.hostname !== host || !['mx','pe','co','cl'].includes(market)) {
+    throw new Error('DST_COMMERCE_PREFLIGHT_REQUIRES_STAGING');
+  }
+  // A public, read-only probe distinguishes the captured SAP maintenance page
+  // from a rejected identity. 401/403 never prove session expiry here: the
+  // existing browser identity check remains authoritative once API is up.
+  const url = `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/${market}/users/current`;
+  let response;
+  try { response = await request(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) }); }
+  catch { throw Object.assign(new Error('DST_COMMERCE_PREFLIGHT_UNPROVEN: API reachability was not confirmed; no session refresh was requested.'), { code: 'DST_COMMERCE_PREFLIGHT_UNPROVEN' }); }
+  if (response.status >= 500 && response.status <= 599) {
+    const text = (await response.text()).slice(0, 65536);
+    const maintenance = response.status === 503 && /<title[^>]*>\s*SAP Commerce Cloud - Maintenance\s*<\/title>/i.test(text);
+    throw Object.assign(new Error(`DST_ENVIRONMENT_BLOCKED: ${config.environment} ${market.toUpperCase()} Commerce API HTTP ${response.status}${maintenance ? ' SAP Commerce Cloud - Maintenance' : ''}; identity is unproven, not expired; no login or refresh started.`), { code: 'DST_ENVIRONMENT_BLOCKED' });
+  }
+}
+
 export async function withDstRegistered(browser, testInfo, market, id, run, options = {}) {
   const selected = markets[market];
   const config = selected.config();
@@ -42,6 +63,7 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
       url.pathname.split('/').filter(Boolean)[0] !== market.toLowerCase()) {
     throw new Error('DST_QUICK_WINS_REQUIRE_CONFIGURED_BASE_STORE_STAGING');
   }
+  await assertDstCommerceAvailable(config);
   const context = await browser.newContext(dstContextOptions(options));
   const prohibited = [];
   await context.route('**/*', async route => {
