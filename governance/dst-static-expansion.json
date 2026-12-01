@@ -778,6 +778,24 @@
       "executionStatus": "NOT_VERIFIED",
       "stepsSha256": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
       "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
+    },
+    {
+      "id": "SAM-25023",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/quantity.spec.js",
+      "kind": "quantity",
+      "title": "Increase/decrease/delete the quantity",
+      "block": "quantity",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Single controlled configured MX EPP product, quantity 1, eligible for quantity 2; existing native MX confirmation dialog/readback"
+      ],
+      "stepsSha256": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
+      "expectedSha256": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841"
     }
   ]
 }

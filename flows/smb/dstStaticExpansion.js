@@ -7,6 +7,7 @@ import { withDstEpp } from './dstEppContext';
 import catalog from '../../governance/dst-static-expansion.json';
 import { runCatalogCase } from './dstCatalog';
 import { runSummaryCase } from './dstSummaryScenarios';
+import { runMxEppQuantity } from './dstQuantity';
 
 export async function cartUi(page, cart) {
   const target = new URL(cart.cartUrl);
@@ -59,6 +60,7 @@ export async function runDstStaticCase(browser, info, entry) {
     if (entry.kind === 'account-menu') return accountMenu(page);
     if (['facets','pdp-add'].includes(entry.kind)) return runCatalogCase(page, config, entry);
     const cart = await addCart();
+    if (entry.kind === 'quantity') return runMxEppQuantity(page, cart, entry);
     if (entry.kind === 'cart-ui') return cartUi(page, cart);
     if (entry.kind === 'back-to-top') return business.proveTooltipAboveBackToTop(page);
     if (['cart-summary','checkout-summary','checkout-cta','contact','promotion','sticky'].includes(entry.kind)) return runSummaryCase(page, cart, config, entry, readback);
