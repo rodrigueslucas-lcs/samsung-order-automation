@@ -196,6 +196,204 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "sourcePriority": "High"
+    },
+    {
+      "id": "SAM-25020",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/mx/dst/epp/catalog.spec.js",
+      "kind": "facets",
+      "title": "Facets/Filter on PLP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: MX_EPP_QST_PLP_URL; configured product must be offered by its native link"
+      ]
+    },
+    {
+      "id": "SAM-24929",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/co/dst/epp/catalog.spec.js",
+      "kind": "facets",
+      "title": "Facets/Filter on PLP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: CO_EPP_QST_PLP_URL; configured product must be offered by its native link"
+      ]
+    },
+    {
+      "id": "SAM-25112",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/catalog.spec.js",
+      "kind": "facets",
+      "title": "Facets/Filter on PLP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: PE_EPP_QST_PLP_URL; configured product must be offered by its native link"
+      ]
+    },
+    {
+      "id": "SAM-24839",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/catalog.spec.js",
+      "kind": "facets",
+      "title": "Facets/Filter on PLP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: CL_EPP_QST_PLP_URL; configured product must be offered by its native link"
+      ]
+    },
+    {
+      "id": "SAM-25059",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/catalog.spec.js",
+      "kind": "facets",
+      "title": "Facets/Filter on PLP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: DST_PE_PLP_URL; configured product must be offered by its native link"
+      ]
+    },
+    {
+      "id": "SAM-24788",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/base-store/catalog.spec.js",
+      "kind": "facets",
+      "title": "Facets/Filter on PLP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: DST_CL_PLP_URL; configured product must be offered by its native link"
+      ]
+    },
+    {
+      "id": "SAM-25021",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/mx/dst/epp/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "Able to add to Cart from PDP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: MX_EPP_QST_PLP_URL; configured product must be offered by its native link",
+        "An available alternate native variant with changed SKU; never substitute an invented product"
+      ]
+    },
+    {
+      "id": "SAM-25113",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/epp/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "Able to add to Cart from PDP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: PE_EPP_QST_PLP_URL; configured product must be offered by its native link",
+        "An available alternate native variant with changed SKU; never substitute an invented product"
+      ]
+    },
+    {
+      "id": "SAM-24930",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/co/dst/epp/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "Able to add to Cart from PDP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: CO_EPP_QST_PLP_URL; configured product must be offered by its native link",
+        "An available alternate native variant with changed SKU; never substitute an invented product"
+      ]
+    },
+    {
+      "id": "SAM-24840",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/epp/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "Able to add to Cart from PDP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: CL_EPP_QST_PLP_URL; configured product must be offered by its native link",
+        "An available alternate native variant with changed SKU; never substitute an invented product"
+      ]
+    },
+    {
+      "id": "SAM-25061",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/pe/dst/base-store/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "Able to add to Cart from PDP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: DST_PE_PLP_URL; configured product must be offered by its native link",
+        "An available alternate native variant with changed SKU; never substitute an invented product"
+      ]
+    },
+    {
+      "id": "SAM-24790",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "Able to add to Cart from PDP",
+      "block": "catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Approved PLP: DST_CL_PLP_URL; configured product must be offered by its native link",
+        "An available alternate native variant with changed SKU; never substitute an invented product"
+      ]
     }
   ]
 }

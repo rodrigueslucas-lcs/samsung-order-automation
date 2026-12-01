@@ -5,6 +5,7 @@ import screenshotSafety from './dstPilotSafety';
 import { withDstRegistered } from './dstQuickWins';
 import { withDstEpp } from './dstEppContext';
 import catalog from '../../governance/dst-static-expansion.json';
+import { runCatalogCase } from './dstCatalog';
 
 export async function cartUi(page, cart) {
   const target = new URL(cart.cartUrl);
@@ -51,10 +52,11 @@ export async function accountMenu(page) {
 
 export async function runDstStaticCase(browser, info, entry) {
   if (!catalog.cases.some(item => ['id','market','store','kind'].every(key => item[key] === entry[key]))) throw new Error('DST_UNREGISTERED_STATIC_SCENARIO');
-  const run = async ({ page, addCart }) => {
+  const run = async ({ page, config, addCart }) => {
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
     if (entry.kind === 'account-menu') return accountMenu(page);
+    if (['facets','pdp-add'].includes(entry.kind)) return runCatalogCase(page, config, entry);
     const cart = await addCart();
     if (entry.kind === 'cart-ui') return cartUi(page, cart);
     if (entry.kind === 'back-to-top') return business.proveTooltipAboveBackToTop(page);
