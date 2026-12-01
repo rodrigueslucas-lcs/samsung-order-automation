@@ -3,10 +3,16 @@ import presentation from './cartPresentation';
 
 // DST-only additions. Selectors below reuse the native roles/labels in the
 // existing CartPage, CheckoutPage and market checkout flows.
-export function observeCart(page, market, environment) {
+export function observeCart(page, market, environment, { site = market.toLowerCase(), rootUrl = null } = {}) {
+  if (site !== market.toLowerCase()) {
+    const root = new URL(rootUrl);
+    const host = { S1: 'stg.shop.samsung.com', S2: 'stg2.shop.samsung.com' }[environment];
+    if (!/^[a-z0-9_]+$/.test(site) || root.protocol !== 'https:' || root.hostname !== host || root.username || root.password ||
+        root.pathname !== `/${market.toLowerCase()}/multistore/${site}/${site}/`) throw new Error('DST_CART_PROGRAMME_SCOPE_MISMATCH');
+  }
   let latest = null;
   const origin = `https://${environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com`;
-  const pathname = `/tokocommercewebservices/v2/${market.toLowerCase()}/users/current/carts/current`;
+  const pathname = `/tokocommercewebservices/v2/${site}/users/current/carts/current`;
   const listener = response => {
     const url = new URL(response.url());
     if (response.request().method() !== 'GET' || url.origin !== origin || url.pathname !== pathname) return;
@@ -53,7 +59,7 @@ function amount(text) {
   return Number(digits) / (decimal ? 100 : 1);
 }
 
-async function priceRow(panel, label, expected) {
+export async function priceRow(panel, label, expected) {
   if (!expected || !Number.isFinite(expected.value)) throw new Error('DST_CART_PRICE_CONTRACT_MISSING');
   const row = panel.getByText(label, { exact: true }).filter({ visible: true }).first()
     .locator("xpath=ancestor::*[contains(concat(' ',normalize-space(@class),' '),' cx-summary-row ')][1]");

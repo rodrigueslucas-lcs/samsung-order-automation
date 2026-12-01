@@ -6,13 +6,14 @@ import navigation from '../../utils/eppNavigationGuard.cjs';
 import pilot from '../../utils/dstPilot.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
+import { observeCart } from './dstQuickWinAssertions';
 
 // DST uses the same programme identity, entitlement and navigation guards as
 // QST. Loading these modules during discovery never loads a session/browser.
 export async function withDstEpp(browser, info, market, id, run) {
   const config = eppConfig.getEppConfig(market);
   const lease = sessionStore.acquireEppLease(config);
-  let context, guard, proof;
+  let context, guard, proof, readback;
   const forbidden = [];
   try {
     const session = sessionStore.loadEppSession(config);
@@ -31,16 +32,17 @@ export async function withDstEpp(browser, info, market, id, run) {
     proof = serverProof.watchEppServerProof(context, config);
     const page = await context.newPage();
     await guard.protectPage(page);
+    readback = observeCart(page, market, config.environment, { site: config.program, rootUrl: config.rootUrl });
     await openEppStore(page, config, { identityProof: proof });
     await proof.settle();
     if (!proof.accepted()) throw new Error('DST_EPP_IDENTITY_OR_ENTITLEMENT_NOT_PROVEN');
     evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'EPP', environment: config.environment, zephyrId: id });
-    await run({ page, config, addCart: () => addConfiguredEppProduct(page, config, {
+    await run({ page, config, readback, addCart: () => addConfiguredEppProduct(page, config, {
       currencyPattern: market === 'PE' ? /S\/\s*[\d,.]+/ : /\$\s*[\d,.]+/,
     }) });
     expect(forbidden, 'DST never submits orders/payments or administrative writes').toEqual([]);
   } finally {
-    try { proof?.stop(); }
+    try { readback?.stop(); proof?.stop(); }
     finally {
       try { await guard?.dispose(); }
       finally { try { await context?.close(); } finally { lease.release(); } }

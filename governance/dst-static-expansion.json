@@ -13,7 +13,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
     },
     {
       "id": "SAM-25062",
@@ -26,7 +28,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "09014921b7451d387a99cd1b7426730c9aff9fbc23359759df643978038aa0c3"
     },
     {
       "id": "SAM-25114",
@@ -39,7 +43,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
     },
     {
       "id": "SAM-24882",
@@ -52,7 +58,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
     },
     {
       "id": "SAM-24931",
@@ -65,7 +73,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
     },
     {
       "id": "SAM-24791",
@@ -78,7 +88,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "09014921b7451d387a99cd1b7426730c9aff9fbc23359759df643978038aa0c3"
     },
     {
       "id": "SAM-24841",
@@ -91,7 +103,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+      "expectedSha256": "09014921b7451d387a99cd1b7426730c9aff9fbc23359759df643978038aa0c3"
     },
     {
       "id": "SAM-24963",
@@ -104,7 +118,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "01d0ade97ceb2e43977e060f354bfcad3b24f278e6def32a1fd3f5b0f7a59b2d",
+      "expectedSha256": "bf58a2b03771fe3268ce29b4763a43cfa1d3cb6aaaba5455f0745e7aee8a3f51"
     },
     {
       "id": "SAM-24874",
@@ -117,7 +133,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "01d0ade97ceb2e43977e060f354bfcad3b24f278e6def32a1fd3f5b0f7a59b2d",
+      "expectedSha256": "bf58a2b03771fe3268ce29b4763a43cfa1d3cb6aaaba5455f0745e7aee8a3f51"
     },
     {
       "id": "SAM-25001",
@@ -130,7 +148,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+      "expectedSha256": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
     },
     {
       "id": "SAM-25094",
@@ -143,7 +163,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+      "expectedSha256": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
     },
     {
       "id": "SAM-24911",
@@ -156,7 +178,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+      "expectedSha256": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
     },
     {
       "id": "SAM-24821",
@@ -169,7 +193,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "Critical"
+      "sourcePriority": "Critical",
+      "stepsSha256": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+      "expectedSha256": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
     },
     {
       "id": "SAM-25137",
@@ -182,7 +208,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "High"
+      "sourcePriority": "High",
+      "stepsSha256": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+      "expectedSha256": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
     },
     {
       "id": "SAM-24863",
@@ -195,7 +223,9 @@
       "block": "cart-ui-navigation",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "sourcePriority": "High"
+      "sourcePriority": "High",
+      "stepsSha256": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+      "expectedSha256": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
     },
     {
       "id": "SAM-25020",
@@ -211,7 +241,9 @@
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
         "Approved PLP: MX_EPP_QST_PLP_URL; configured product must be offered by its native link"
-      ]
+      ],
+      "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+      "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
     },
     {
       "id": "SAM-24929",
@@ -227,7 +259,9 @@
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
         "Approved PLP: CO_EPP_QST_PLP_URL; configured product must be offered by its native link"
-      ]
+      ],
+      "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+      "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
     },
     {
       "id": "SAM-25112",
@@ -243,7 +277,9 @@
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
         "Approved PLP: PE_EPP_QST_PLP_URL; configured product must be offered by its native link"
-      ]
+      ],
+      "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+      "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
     },
     {
       "id": "SAM-24839",
@@ -259,7 +295,9 @@
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
         "Approved PLP: CL_EPP_QST_PLP_URL; configured product must be offered by its native link"
-      ]
+      ],
+      "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+      "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
     },
     {
       "id": "SAM-25059",
@@ -275,7 +313,9 @@
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
         "Approved PLP: DST_PE_PLP_URL; configured product must be offered by its native link"
-      ]
+      ],
+      "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+      "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
     },
     {
       "id": "SAM-24788",
@@ -291,7 +331,9 @@
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
         "Approved PLP: DST_CL_PLP_URL; configured product must be offered by its native link"
-      ]
+      ],
+      "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+      "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
     },
     {
       "id": "SAM-25021",
@@ -308,7 +350,9 @@
       "dependencies": [
         "Approved PLP: MX_EPP_QST_PLP_URL; configured product must be offered by its native link",
         "An available alternate native variant with changed SKU; never substitute an invented product"
-      ]
+      ],
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     },
     {
       "id": "SAM-25113",
@@ -325,7 +369,9 @@
       "dependencies": [
         "Approved PLP: PE_EPP_QST_PLP_URL; configured product must be offered by its native link",
         "An available alternate native variant with changed SKU; never substitute an invented product"
-      ]
+      ],
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     },
     {
       "id": "SAM-24930",
@@ -342,7 +388,9 @@
       "dependencies": [
         "Approved PLP: CO_EPP_QST_PLP_URL; configured product must be offered by its native link",
         "An available alternate native variant with changed SKU; never substitute an invented product"
-      ]
+      ],
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     },
     {
       "id": "SAM-24840",
@@ -359,7 +407,9 @@
       "dependencies": [
         "Approved PLP: CL_EPP_QST_PLP_URL; configured product must be offered by its native link",
         "An available alternate native variant with changed SKU; never substitute an invented product"
-      ]
+      ],
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     },
     {
       "id": "SAM-25061",
@@ -376,7 +426,9 @@
       "dependencies": [
         "Approved PLP: DST_PE_PLP_URL; configured product must be offered by its native link",
         "An available alternate native variant with changed SKU; never substitute an invented product"
-      ]
+      ],
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     },
     {
       "id": "SAM-24790",
@@ -393,7 +445,339 @@
       "dependencies": [
         "Approved PLP: DST_CL_PLP_URL; configured product must be offered by its native link",
         "An available alternate native variant with changed SKU; never substitute an invented product"
-      ]
+      ],
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+    },
+    {
+      "id": "SAM-25024",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/summary-contact.spec.js",
+      "kind": "cart-summary",
+      "title": "Order Summary on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured product must expose the official Savings row; zero is valid only when rendered and equal to native pricing. Do not invent coupon/product data"
+      ],
+      "stepsSha256": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+      "expectedSha256": "d321e71f8be68efb4100080b47b2cd663677fcf275428176f7c0d6e1dd1cdefe"
+    },
+    {
+      "id": "SAM-25116",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/summary-contact.spec.js",
+      "kind": "cart-summary",
+      "title": "Order Summary on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured product must expose the official Savings row; zero is valid only when rendered and equal to native pricing. Do not invent coupon/product data"
+      ],
+      "stepsSha256": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+      "expectedSha256": "ec9b520898ce78c92fbc8e1fbddf9eb41149561d6f948ad520c34cf2fca856be"
+    },
+    {
+      "id": "SAM-24933",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/summary-contact.spec.js",
+      "kind": "cart-summary",
+      "title": "Order Summary on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured product must expose the official Savings row; zero is valid only when rendered and equal to native pricing. Do not invent coupon/product data"
+      ],
+      "stepsSha256": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+      "expectedSha256": "d321e71f8be68efb4100080b47b2cd663677fcf275428176f7c0d6e1dd1cdefe"
+    },
+    {
+      "id": "SAM-24843",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/summary-contact.spec.js",
+      "kind": "cart-summary",
+      "title": "Order Summary on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+      "expectedSha256": "1d419963e4c62eda716664d5f644816c53a5a8e9183cdd0f6ec1e9a6217f56f9"
+    },
+    {
+      "id": "SAM-24884",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/summary-contact.spec.js",
+      "kind": "cart-summary",
+      "title": "Order Summary on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured product must expose the official Savings row; zero is valid only when rendered and equal to native pricing. Do not invent coupon/product data"
+      ],
+      "stepsSha256": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+      "expectedSha256": "d321e71f8be68efb4100080b47b2cd663677fcf275428176f7c0d6e1dd1cdefe"
+    },
+    {
+      "id": "SAM-25033",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/summary-contact.spec.js",
+      "kind": "checkout-summary",
+      "title": "Order Summary on checkout page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+      "expectedSha256": "609b5f7297d4940d80ee82d63e2114c198c5cd9a0311baf42b9b91f5bd8f5a26"
+    },
+    {
+      "id": "SAM-25126",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/summary-contact.spec.js",
+      "kind": "checkout-summary",
+      "title": "Order Summary on checkout page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+      "expectedSha256": "324a41be481f01784db83125d17243de578a5798e6b2278ba79d557772021729"
+    },
+    {
+      "id": "SAM-24941",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/summary-contact.spec.js",
+      "kind": "checkout-summary",
+      "title": "Order Summary on checkout page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+      "expectedSha256": "609b5f7297d4940d80ee82d63e2114c198c5cd9a0311baf42b9b91f5bd8f5a26"
+    },
+    {
+      "id": "SAM-24852",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/summary-contact.spec.js",
+      "kind": "checkout-summary",
+      "title": "Order Summary on checkout page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+      "expectedSha256": "030f32c441b0dcce273bbab359b361c3b883732d1105f90c7dc65b5bf38ecf58"
+    },
+    {
+      "id": "SAM-24809",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/base-store/summary-contact.spec.js",
+      "kind": "checkout-summary",
+      "title": "Order Summary on checkout page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+      "expectedSha256": "030f32c441b0dcce273bbab359b361c3b883732d1105f90c7dc65b5bf38ecf58"
+    },
+    {
+      "id": "SAM-25032",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/summary-contact.spec.js",
+      "kind": "checkout-cta",
+      "title": "Checkout button on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+    },
+    {
+      "id": "SAM-24940",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/summary-contact.spec.js",
+      "kind": "checkout-cta",
+      "title": "Checkout button on cart page",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+    },
+    {
+      "id": "SAM-25127",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/summary-contact.spec.js",
+      "kind": "contact",
+      "title": "Step 1: Contact Details",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Existing ignored EPP QA contact/document fixture for the exact programme; native registered prefill"
+      ],
+      "stepsSha256": "8eb3835c2e8e93d6cc33219ac0303e6210f2d4a90f2261a857afecb258e80e5c",
+      "expectedSha256": "d29759c365543a963dc827d04c3c8edb0005857ecb20bd441a368a290f93978e"
+    },
+    {
+      "id": "SAM-24853",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/summary-contact.spec.js",
+      "kind": "contact",
+      "title": "Step 1 : Contact Details Section",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Existing ignored EPP QA contact/document fixture for the exact programme; native registered prefill"
+      ],
+      "stepsSha256": "f3e52bcfcecab4aac0caaaa2824376ad14180c22157c11b535ca7df6ecdbba30",
+      "expectedSha256": "d29759c365543a963dc827d04c3c8edb0005857ecb20bd441a368a290f93978e"
+    },
+    {
+      "id": "SAM-24978",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/summary-contact.spec.js",
+      "kind": "promotion",
+      "title": "Promotion message on checkout",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured approved product with a real public applied promotion message; zero-message carts cannot pass"
+      ],
+      "stepsSha256": "6f1022706d97349b38c4c51abdf000cc348d51f0a8acc2aa4d08fcc642dd760d",
+      "expectedSha256": "3d242892813b0147c1918a3126b55e7fd7c378c696b9ac70be75d78a755336c9"
+    },
+    {
+      "id": "SAM-25069",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/summary-contact.spec.js",
+      "kind": "promotion",
+      "title": "Promotion message on checkout",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured approved product with a real public applied promotion message; zero-message carts cannot pass"
+      ],
+      "stepsSha256": "6f1022706d97349b38c4c51abdf000cc348d51f0a8acc2aa4d08fcc642dd760d",
+      "expectedSha256": "3d242892813b0147c1918a3126b55e7fd7c378c696b9ac70be75d78a755336c9"
+    },
+    {
+      "id": "SAM-24889",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/summary-contact.spec.js",
+      "kind": "promotion",
+      "title": "Promotion message on checkout",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured approved product with a real public applied promotion message; zero-message carts cannot pass"
+      ],
+      "stepsSha256": "6f1022706d97349b38c4c51abdf000cc348d51f0a8acc2aa4d08fcc642dd760d",
+      "expectedSha256": "3d242892813b0147c1918a3126b55e7fd7c378c696b9ac70be75d78a755336c9"
+    },
+    {
+      "id": "SAM-24798",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/base-store/summary-contact.spec.js",
+      "kind": "promotion",
+      "title": "Promotion message on checkout",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Configured approved product with a real public applied promotion message; zero-message carts cannot pass"
+      ],
+      "stepsSha256": "6f1022706d97349b38c4c51abdf000cc348d51f0a8acc2aa4d08fcc642dd760d",
+      "expectedSha256": "3d242892813b0147c1918a3126b55e7fd7c378c696b9ac70be75d78a755336c9"
+    },
+    {
+      "id": "SAM-24925",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/co/dst/base-store/summary-contact.spec.js",
+      "kind": "sticky",
+      "title": "Mobile Sticky checkout",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
+      "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
+    },
+    {
+      "id": "SAM-24835",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/base-store/summary-contact.spec.js",
+      "kind": "sticky",
+      "title": "Mobile Sticky checkout",
+      "block": "summary-contact",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "stepsSha256": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
+      "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
     }
   ]
 }

@@ -29,6 +29,16 @@ test('targeted runner rejects wrong market/store/priority and never falls back t
   }
 });
 
+test('new SAMs have exactly one executable DST title in their market/store, including legacy specs', () => {
+  const walk = folder => fs.readdirSync(folder,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(folder+'/'+entry.name):entry.name.endsWith('.spec.js')?[folder+'/'+entry.name]:[]);
+  for (const row of catalog.cases) {
+    const root=`tests/markets/${row.market.toLowerCase()}/dst/${row.store==='EPP'?'epp':'base-store'}`;
+    const owners=[];
+    for(const file of walk(root))for(const match of fs.readFileSync(file,'utf8').matchAll(/\btest\(\s*(['"])(.*?)\1/g))if(new RegExp(`\\b${row.id}\\b`).test(match[2]))owners.push(file);
+    assert.deepEqual(owners,[row.spec],row.id);
+  }
+});
+
 function fakeExpect(value) {
   return {
     async toBeVisible(){assert.ok(value?.visible !== false,'required native element missing');},
