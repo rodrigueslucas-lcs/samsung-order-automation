@@ -149,6 +149,17 @@ test('hidden widget response cannot release an unchecked visible checkbox',async
 
 test('email replaced after CAPTCHA advances to password instead of waiting on the stale email locator',async()=>{let state='email',clock=0,url='https://account.samsung.com/accounts/fixture';const calls=[];const loc=(visible,extra={})=>({filter(){return this;},first(){return this;},last(){return this;},isVisible:async()=>visible(),count:async()=>Number(visible()),...extra});const email=loc(()=>state==='email',{fill:async()=>calls.push('email-fill'),inputValue:async options=>{assert.equal(options.timeout,1500);state='password';throw Object.assign(new Error('fixture replaced email'),{name:'TimeoutError'});}});const password=loc(()=>state==='password',{fill:async()=>calls.push('password-fill')});const page={isClosed:()=>false,url:()=>url,locator:selector=>selector.includes('iframe')?loc(()=>state==='captcha'):selector.includes('password')?password:email,getByText:()=>loc(()=>false),getByRole:()=>loc(()=>true,{click:async()=>{if(state==='email'){calls.push('next');state='captcha';}else{calls.push('sign-in');url='https://stg2.shop.samsung.com/cl/';}}})};await completeAccountLogin(page,{market:'cl',hostname:'stg2.shop.samsung.com',credentials:{email:'fixture@example.test',password:'fixture-only'},timeout:5000,now:()=>clock,pause:async ms=>{clock+=ms;if(state==='captcha'&&clock>=500)state='email';},log(){}});assert.deepEqual(calls,['email-fill','next','password-fill','sign-in']);});
 
+for (const [closed, passwordAttempted, expected] of [[true, false, 76], [false, false, 78], [true, true, 78]]) test(`expired pre-challenge authorization restarts only after closure and before password: ${closed}/${passwordAttempted}`, async () => {
+  const locator = { filter() { return this; }, first() { return this; } };
+  let closes = 0;
+  const page = { isClosed: () => false, url: () => 'https://account.samsung.com/iam/error/authorize', locator: () => locator,
+    close: async () => { closes++; if (!closed) throw Error('fixture close failed'); } };
+  await assert.rejects(completeAccountLogin(page, { market: 'pe', hostname: 'stg2.shop.samsung.com', passwordAlreadySubmitted: passwordAttempted,
+    credentials: () => assert.fail('rejected authorization must not read credentials'), log() {} }),
+    error => error.code === 'AUTH_PROVIDER_ERROR' && error.exitCode === expected && error.authorizationClosed === closed);
+  assert.equal(closes, 1);
+});
+
 test('a new refresh discards only positively rejected official authorization pages', async () => {
   const {discardRejectedAccountPages}=require('../../utils/authAccountLogin.cjs');
   const page=url=>({closed:false,url:()=>url,isClosed(){return this.closed},async close(){this.closed=true}});

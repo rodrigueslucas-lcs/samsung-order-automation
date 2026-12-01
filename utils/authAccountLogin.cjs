@@ -75,7 +75,7 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       const error = new Error('AUTHORIZATION_EXPIRED: Samsung Account rejected the current authorization. No credential step will be repeated on this error page; start a fresh authorized refresh.');
       error.code = 'AUTH_PROVIDER_ERROR';
       error.authorizationClosed = authorizationClosed;
-      error.exitCode = authorizationClosed && !passwordSubmitted && (human || emailChallengePending) ? 76 : 78;
+      error.exitCode = authorizationClosed && !passwordSubmitted ? 76 : 78;
       throw error;
     }
     let {visual:visualChallenge,pending:challenge,checkbox:captchaCheckbox}=await captchaGate();

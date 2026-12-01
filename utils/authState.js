@@ -3,6 +3,7 @@ const path = require("node:path");
 const { writeJsonAtomically } = require("./atomicJson");
 const { bypassStagingHttpCache } = require("./authNavigation.cjs");
 const { assertAuthDocumentHealth } = require('./authStorefrontHealth.cjs');
+const { observeAnonymousCart, recoverAnonymousCart } = require('./authAnonymousCartRecovery.cjs');
 
 function createAuthState({
   authStatePath,
@@ -148,6 +149,7 @@ function createAuthState({
   }
 
   async function gotoWithNetworkRetry(page, url, options = {}) {
+    observeAnonymousCart(page, validationUrl);
     await bypassStagingHttpCache(page, url);
     const effectiveOptions = {
       ...options,
@@ -191,6 +193,11 @@ function createAuthState({
       .then(() => true)
       .catch(() => false);
     if (!profileVisible) {
+      if (await recoverAnonymousCart(page)) {
+        console.warn(`[auth-state:${label}] inaccessible anonymous cart binding removed once; rechecking the native profile.`);
+        await gotoWithNetworkRetry(page, validationUrl, { waitUntil: 'domcontentloaded' });
+        return validateProfileMenu(page, menuAttempt);
+      }
       throw new Error(
         `The saved ${label} storefront access/auth state is not usable; the storefront did not render its profile control. ${AUTH_REFRESH_INSTRUCTION}`
       );

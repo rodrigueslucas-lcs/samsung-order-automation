@@ -116,6 +116,15 @@ test('SAP maintenance is an explicit prerequisite blocker for all markets, never
   await assert.rejects(preflight({ environment: 'S2', baseUrl: 'https://stg2.shop.samsung.com/mx/' }, { request: async () => { throw Error('fixture DNS failure'); } }), error => error.code === 'DST_COMMERCE_PREFLIGHT_UNPROVEN');
 });
 
+test('DST registered initialization preserves the QST storage and session-recovery contract', () => {
+  const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
+  const wrapper = flow.slice(flow.indexOf('export async function withDstRegistered'), flow.indexOf('async function fillAndAssert'));
+  assert.match(wrapper, /storageState: auth\.requireAuthState\(\)/);
+  assert.match(wrapper, /applyAuthSessionStorage\(context, \{ guardFuturePages: false \}\)/);
+  assert.match(wrapper, /await auth\.validateAuthenticatedSession\(page\)/);
+  assert.doesNotMatch(wrapper, /installPersistedBrowserState|validateCurrentPageAuthenticated|page\.goto/);
+});
+
 test('CL saved contact reopens only its native Edit and validates the actual form', async () => {
   const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
   const contact = vm.runInNewContext(flow.slice(flow.indexOf('async function fillAndAssert'), flow.indexOf('export async function reachDelivery')).replace('export async function contact', 'async function contact') + '\ncontact;', { expect });

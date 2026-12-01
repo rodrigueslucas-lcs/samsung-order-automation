@@ -1,5 +1,6 @@
 const { prepareAuthBrowserWindow } = require('./authBrowserWindow.cjs');
 const { assertAuthStorefrontHealth, waitForAuthControl } = require('./authStorefrontHealth.cjs');
+const { observeAnonymousCart, recoverAnonymousCart } = require('./authAnonymousCartRecovery.cjs');
 
 function findAuthBootstrapPage(context, { market, homeUrl }) {
   const home = new URL(homeUrl);
@@ -94,6 +95,7 @@ async function prepareAuthStorefront(page, {
   const setup = setupUrl ? new URL(setupUrl) : null;
   if (setup && (setup.origin !== home.origin || setup.pathname !== '/getcookie.html')) throw new Error('Auth bootstrap must use getcookie.html on the same staging origin.');
   const report = message => log(`[auth:login:${market}] ${message}`);
+  observeAnonymousCart(page, homeUrl);
   // Newly restored CDP targets can briefly report an empty URL. Treat that as
   // an uninitialized tab, never as a trusted storefront or an auth failure.
   const current = () => { try { return new URL(page.url()); } catch { return new URL('about:blank'); } };
@@ -134,6 +136,10 @@ async function prepareAuthStorefront(page, {
         return;
       } catch (error) {
         if (error.code === 'AUTH_STOREFRONT_UNAVAILABLE') throw error;
+        if (!attempt && target.href === home.href && await recoverAnonymousCart(page)) {
+          report('inaccessible anonymous cart binding removed once; restoring the native sign-in control');
+          continue;
+        }
         if (page.isClosed() || /Target page, context or browser has been closed|Browser has been closed|browser.*disconnected/i.test(String(error.message))) {
           const closed = new Error(`${market.toUpperCase()} dedicated browser/page closed while ${label}; profile readiness could not be checked.`, { cause: error });
           closed.exitCode = 75;

@@ -26,8 +26,8 @@ const markets = {
   CL: { config: clConfig.getClQstConfig, auth: clAuth.getClAuthState, add: addConfiguredProductToClCart },
 };
 
-// Independent context, existing identity only, no auth recovery/export. This
-// wrapper neither registers QST tests nor changes the existing QST fixtures.
+// Independent context using the existing QST identity and recovery contract.
+// This wrapper neither registers QST tests nor changes the QST fixtures.
 export function dstContextOptions({ mobile = false } = {}) {
   return mobile
     ? { ...devices['Pixel 5'], viewport: { width: 390, height: 844 } }
@@ -64,7 +64,9 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
     throw new Error('DST_QUICK_WINS_REQUIRE_CONFIGURED_BASE_STORE_STAGING');
   }
   await assertDstCommerceAvailable(config);
-  const context = await browser.newContext(dstContextOptions(options));
+  const auth = selected.auth();
+  if (!auth.hasAuthState()) throw new Error(`DST_AUTH_REQUIRED: ${market}; use the existing auth refresh mechanism.`);
+  const context = await browser.newContext({ ...dstContextOptions(options), storageState: auth.requireAuthState() });
   const prohibited = [];
   await context.route('**/*', async route => {
     const request = route.request();
@@ -78,18 +80,10 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
   });
   let observer;
   try {
-    const auth = selected.auth();
-    if (!auth.hasAuthState()) throw new Error(`DST_AUTH_REQUIRED: ${market}; no renewal requested by this spec.`);
+    await auth.applyAuthSessionStorage(context, { guardFuturePages: false });
     const page = await context.newPage();
     if (market === 'CO') await coReminder.installCoNotificationReminder(page);
-    await auth.installPersistedBrowserState(context, page);
-    const setup = config.bootstrapUrl || config.setupUrl;
-    if (setup) {
-      await page.goto(String(setup), { waitUntil: 'domcontentloaded' });
-      await expect(page.getByText(/You can access pages now/i)).toBeVisible();
-    }
-    await page.goto(String(config.baseUrl), { waitUntil: 'domcontentloaded' });
-    await auth.validateCurrentPageAuthenticated(page);
+    await auth.validateAuthenticatedSession(page);
     await page.keyboard.press('Escape');
     await page.mouse.move(0, 0);
     observer = observeCart(page, market, config.environment);

@@ -9,6 +9,7 @@ function scenario({ failures = 1, blank = true, truncated = true, status = 200, 
   const logout = { waitFor: async () => { logoutChecks++; if (signedOut) throw Error('logout absent'); } };
   const chain = value => ({ filter() { return this; }, last() { return this; }, ...value });
   const page = {
+    on() {},
     context: () => ({ newCDPSession: async () => ({ send: async method => cdp.push(method) }) }),
     goto: async target => {
       url = foreign ? 'https://foreign.example/' : target;
