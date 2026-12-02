@@ -5,6 +5,24 @@ const os = require('node:os');
 const path = require('node:path');
 const { connectAuthBrowser } = require('../../utils/authDedicatedBrowser.cjs');
 
+test('dedicated connection awaits an asynchronous owned launcher before checking its status', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'auth-async-launch-'));
+  const directory = path.join(root, 's2-mx-qa');
+  const browser = {};
+  try {
+    const result = await connectAuthBrowser({ market: 'mx', environment: 'S2', profileDir: directory,
+      chromium: { connectOverCDP: async () => browser },
+    }, { recoverEndpoint: async () => ({ absent: true }), hasWindow: async () => true, log() {},
+      launch: async () => {
+        await Promise.resolve();
+        fs.writeFileSync(path.join(directory, 'DevToolsActivePort'), '12345\n/devtools/browser/async-fixture\n');
+        return { status: 0 };
+      },
+    });
+    assert.equal(result, browser);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 for (const market of ['mx', 'pe', 'co', 'cl']) for (const environment of ['S1', 'S2']) {
   test(`${market} ${environment} reuses its exact dedicated CDP profile without another launcher`, async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'auth-cdp-'));

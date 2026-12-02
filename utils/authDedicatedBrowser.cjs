@@ -55,7 +55,7 @@ async function connectAuthBrowser({ chromium, profileDir, market, environment, s
   // A live verified background browser may need one native window. Unknown
   // ownership fails above, so retries cannot accumulate windows in that profile.
   log(`[auth:login:${market}] opening its maximized Chrome window`);
-  const result = launch(path.resolve(`scripts/auth-open-profile-${market}.cjs`));
+  const result = await launch(path.resolve(`scripts/auth-open-profile-${market}.cjs`));
   if (result.status !== 0) throw new Error(`Dedicated ${market.toUpperCase()} Chrome launcher failed.`);
   const deadline = now() + 30000;
   while (now() < deadline) {
