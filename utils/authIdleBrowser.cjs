@@ -1,6 +1,6 @@
 // Call only for an owned dedicated profile after its refresh has ended.
 // A login challenge, activation form or unrelated tab must survive failure.
-async function closeIdleAuthBrowser(browser, { market, environment, rootUrl, identityEntryUrl, humanRequired = false }) {
+async function closeIdleAuthBrowser(browser, { market, environment, rootUrl, identityEntryUrl, profileDir, humanRequired = false }) {
   if (!['mx','pe','co','cl'].includes(market) || !['S1','S2'].includes(environment)) throw Error('Invalid idle auth identity.');
   const origin = environment === 'S2' ? 'https://stg2.shop.samsung.com' : 'https://stg.shop.samsung.com';
   const root = new URL(rootUrl || `/${market}/`, origin);
@@ -12,7 +12,8 @@ async function closeIdleAuthBrowser(browser, { market, environment, rootUrl, ide
     idlePaths.add(entry.pathname);
   }
   if (humanRequired || !browser?.isConnected()) return false;
-  const pages = browser.contexts().flatMap(context => context.pages());
+  const mayClose=async()=>{
+    const pages = browser.contexts().flatMap(context => context.pages());
   if (!pages.length) return false;
   for (const page of pages) {
     if (page.isClosed()) continue;
@@ -25,15 +26,16 @@ async function closeIdleAuthBrowser(browser, { market, environment, rootUrl, ide
     const gate = page.locator('input[type="email"],input[type="password"],input[autocomplete="one-time-code"],input[inputmode="numeric"]').filter({ visible: true });
     if (await gate.count()) return false;
   }
-  const cdp = await browser.newBrowserCDPSession();
-  try { await cdp.send('Browser.close'); }
-  catch (error) { if (browser.isConnected()) throw error; }
+    return true;
+  };
+  if(!await mayClose())return false;
+  await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir,canClose:mayClose});
   return true;
 }
 // An ended, recorded programme denial is different from an active human
 // handoff. Close only the exact dedicated programme's landing/registration;
 // never an Account challenge, checkout, another programme or an unrelated tab.
-async function closeBlockedEppAuthBrowser(browser, { market, environment, rootUrl, reason, recordedReason, humanRequired = false }) {
+async function closeBlockedEppAuthBrowser(browser, { market, environment, rootUrl, reason, recordedReason, profileDir, humanRequired = false }) {
   if (!['mx','pe','co','cl'].includes(market) || !['S1','S2'].includes(environment)) throw Error('Invalid blocked EPP identity.');
   const root = new URL(rootUrl);
   const origin = environment === 'S2' ? 'https://stg2.shop.samsung.com' : 'https://stg.shop.samsung.com';
@@ -59,8 +61,26 @@ async function closeBlockedEppAuthBrowser(browser, { market, environment, rootUr
   // A newer human page can appear while CDP is attaching. Its current state,
   // not the older ended registration, decides whether closure is still safe.
   if (!endedProgrammeOnly()) { await cdp.detach?.(); return false; }
-  try { await cdp.send('Browser.close'); }
-  catch (error) { if (browser.isConnected()) throw error; }
+  await cdp.detach?.();
+  await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir,canClose:endedProgrammeOnly});
   return true;
 }
-module.exports = { closeIdleAuthBrowser, closeBlockedEppAuthBrowser };
+// This is an ended attempt, not a growing list of provider error strings.
+// The persisted lifecycle state and exact auth-only routes decide closure.
+async function closeEndedAuthBrowser(browser,{market,environment,rootUrl,profileDir,attemptState,humanRequired=false}={}) {
+  if(attemptState!=='ENDED'||humanRequired||!browser?.isConnected())return false;
+  if(!['mx','pe','co','cl'].includes(market)||!['S1','S2'].includes(environment))throw Error('Invalid ended auth identity.');
+  const origin=environment==='S2'?'https://stg2.shop.samsung.com':'https://stg.shop.samsung.com';
+  const root=new URL(rootUrl||`/${market}/`,origin);
+  if(root.origin!==origin||!root.pathname.startsWith('/'+market+'/')||root.search||root.hash)throw Error('Ended auth cleanup requires exact staging root.');
+  const routes=new Set(['/getcookie.html',`/${market}/`,root.pathname,root.pathname+'registration',root.pathname+'auth/multistore',root.pathname+'multistore-register-success']);
+  const allowed=()=>{
+    const pages=browser.contexts().flatMap(c=>c.pages()).filter(p=>!p.isClosed());
+    return pages.length>0&&pages.every(p=>{const value=p.url();if(value==='about:blank'||value==='chrome-error://chromewebdata/'||value.startsWith('devtools://'))return true;
+      try{const u=new URL(value);const callback=[`/${market}/login/returnURL`,'/login/returnURL'].includes(u.pathname);return u.origin===origin&&(routes.has(u.pathname)||callback)&&(callback||!u.search)&&!u.hash;}catch{return false;}});
+  };
+  if(!allowed())return false;
+  await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir,canClose:allowed});
+  return true;
+}
+module.exports = { closeIdleAuthBrowser, closeBlockedEppAuthBrowser, closeEndedAuthBrowser };

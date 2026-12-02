@@ -8,6 +8,15 @@ async function boundedRead(operation, timeout, code) {
   })]); } finally { clearTimeout(timer); }
 }
 
+function verifiedBrowserMayClose(browser,{market,environment}) {
+  const origin=environment==='S2'?'https://stg2.shop.samsung.com':'https://stg.shop.samsung.com';
+  return !browser.contexts?.().some(c=>c.pages().some(p=>{
+    const value=p.url();
+    if(value==='about:blank'||value==='chrome-error://chromewebdata/'||value.startsWith('devtools://'))return false;
+    try{const u=new URL(value);return u.origin!==origin||!(u.pathname==='/getcookie.html'||u.pathname===`/${market}/`||u.pathname.startsWith(`/${market}/mypage`)||new RegExp(`^/${market}/multistore/[a-z0-9_]+/[a-z0-9_]+/(?:auth/multistore|registration|multistore-register-success)?$`).test(u.pathname));}catch{return true;}
+  }));
+}
+
 // Capture the exact native browser after login, before verification. Holding
 // this connection avoids reconnecting to a port reused by another browser.
 async function captureAuthBrowser({ market, environment, slot }, {
@@ -33,25 +42,26 @@ async function captureAuthBrowser({ market, environment, slot }, {
   return {
     fingerprint: require('node:crypto').createHash('sha256').update(endpoint).digest('hex'),
     closeIdle(options = {}) {
-      return require('./authIdleBrowser.cjs').closeIdleAuthBrowser(browser, { market, environment, ...options });
+      return require('./authIdleBrowser.cjs').closeIdleAuthBrowser(browser, { market, environment, profileDir:path.join(profilesRoot,profile), ...options });
     },
     closeBlockedEpp(options = {}) {
-      return require('./authIdleBrowser.cjs').closeBlockedEppAuthBrowser(browser, { market, environment, ...options });
+      return require('./authIdleBrowser.cjs').closeBlockedEppAuthBrowser(browser, { market, environment, profileDir:path.join(profilesRoot,profile), ...options });
     },
-    async hasAccountHandoff(){return browser.contexts()[0]?.pages().some(p=>{try{return new URL(p.url()).origin==='https://account.samsung.com';}catch{return false;}})===true;},
+    closeEnded(options={}) {return require('./authIdleBrowser.cjs').closeEndedAuthBrowser(browser,{market,environment,profileDir:path.join(profilesRoot,profile),...options});},
+    async hasAccountHandoff(){return browser.contexts?.()[0]?.pages().some(p=>{try{return new URL(p.url()).origin==='https://account.samsung.com';}catch{return false;}})===true;},
     async closeSecurityBlocked(persist){
       const page=browser.contexts()[0]?.pages().find(p=>{try{const u=new URL(p.url());return u.origin==='https://account.samsung.com'&&/^\/iam\/blocked(?:\/|$)/i.test(u.pathname);}catch{return false;}});
       if(!page)return false;
       if(typeof persist!=='function')throw Error('Security denial must be recorded before closing.');
       await persist();
-      return require('./authAccountLogin.cjs').closeRejectedAccountWindow(page,{includeSecurityBlocked:true});
+      return require('./authAccountLogin.cjs').closeRejectedAccountWindow(page,{includeSecurityBlocked:true,profileDir:path.join(profilesRoot,profile)});
     },
     async closeRejected() {
       const pages=browser.contexts()[0]?.pages()||[];
       const page=pages.find(p=>{try{const u=new URL(p.url());return u.origin==='https://account.samsung.com'&&/^\/iam\/error(?:\/|$)/i.test(u.pathname);}catch{return false;}});
       if(!page)return false;
       const liveOther=pages.some(p=>{try{const u=new URL(p.url());return !(u.origin==='https://account.samsung.com'&&/^\/iam\/error(?:\/|$)/i.test(u.pathname))&&p.url()!=='about:blank'&&!(u.protocol==='https:'&&['stg.shop.samsung.com','stg2.shop.samsung.com'].includes(u.hostname)&&u.pathname==='/getcookie.html');}catch{return true;}});
-      const closed=await require('./authAccountLogin.cjs').closeRejectedAccountWindow(page);
+      const closed=await require('./authAccountLogin.cjs').closeRejectedAccountWindow(page,{profileDir:path.join(profilesRoot,profile)});
       return closed&&!liveOther;
     },
     async readEppSnapshot(rootValue) {
@@ -69,9 +79,8 @@ async function captureAuthBrowser({ market, environment, slot }, {
     },
     async closeVerified() {
       if (!browser.isConnected()) return;
-      const session = await browser.newBrowserCDPSession();
-      try { await session.send('Browser.close'); }
-      catch (error) { if (browser.isConnected()) throw error; }
+      if(await this.hasAccountHandoff())throw Object.assign(new Error('A newer Account handoff must remain open.'),{code:'AUTH_BROWSER_HUMAN_PENDING'});
+      await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir:path.join(profilesRoot,profile),canClose:()=>verifiedBrowserMayClose(browser,{market,environment})});
     },
       async dispose() { await boundedRead(()=>browser.close(),disconnectTimeoutMs,'AUTH_BROWSER_DISCONNECT_TIMEOUT').catch(() => {}); },
   };
@@ -91,7 +100,7 @@ function authBrowserClosed({market,environment,slot}, {platform=process.platform
     return snapshot.profiles.every(profile=>typeof profile==='string'&&normalize(profile)!==target);
   } catch {return false;}
 }
-module.exports = { captureAuthBrowser, authBrowserClosed };
+module.exports = { captureAuthBrowser, authBrowserClosed, verifiedBrowserMayClose };
 
 // Read only the exact dedicated browser's target inventory. No CDP attachment,
 // navigation, credentials, process control or browser-close operation.

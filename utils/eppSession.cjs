@@ -111,8 +111,9 @@ function acquireEppLease(config, environment = process.env, { io = fs, acquire =
   if ([...new Set([files.lock,authorityLock])].some(file=>io.existsSync(file))) throw Object.assign(new Error("EPP profile has an existing refresh owner."), { code: "AUTH_BUSY", exitCode: 73 });
   const directory = path.join(authority || path.join(root, "playwright", ".auth", "epp"), ".leases");
   const release = acquire(config.market.toLowerCase(), config.environment, { directory, env: { AUTH_MARKET_LEASE: environment.EPP_LEASE_TOKEN } });
-  const unregister = register(release.env);
-  return { env: { ...release.env, EPP_LEASE_TOKEN: release.env.AUTH_MARKET_LEASE }, release: () => { unregister(); release(); } };
+  let unregister;
+  try { unregister = register(release.env); } catch(error) { release(); throw error; }
+  return { env: { ...release.env, EPP_LEASE_TOKEN: release.env.AUTH_MARKET_LEASE }, release: () => { try { unregister(); } finally { release(); } } };
 }
 
 function eppLoginResumeOptions(handoff = {}, startedNewFlow = false) {

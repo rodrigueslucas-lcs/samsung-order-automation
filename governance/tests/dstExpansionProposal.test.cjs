@@ -129,7 +129,16 @@ test('Phase3 follow-up preserves the functional FAIL separately from successful 
     }
     assert.equal(digest(file),expected,file);
   }
-  for (const [file,sha] of Object.entries(followUp.authProbeValidation.sourceHashes)) assert.equal(digest(file),sha,file);
+  for (const [file,sha] of Object.entries(followUp.authProbeValidation.sourceHashes)) {
+    let expected=sha;
+    for(const revision of (followUp.authProbeValidation.subsequentSourceRevisions||[]).filter(r=>r.file===file)) {
+      assert.equal(revision.previousSha256,expected,'Auth probe history must remain continuous');
+      assert.match(revision.previousCommit,/^[a-f0-9]{40}$/);
+      assert.ok(revision.reason.length>30);
+      expected=revision.currentSha256;
+    }
+    assert.equal(digest(file),expected,file);
+  }
   assert.equal(followUp.authProbeValidation.temporaryProfilesOnly,true);
   assert.equal(followUp.authProbeValidation.unknownOwnerStillBlocked,true);
   assert.equal(followUp.fullSuiteApproval,false);

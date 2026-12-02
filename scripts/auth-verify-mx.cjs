@@ -33,8 +33,9 @@ async function verifyMxAuthentication() {
   // readiness gate does not reject a valid Chrome session only because bundled
   // Chromium has different Samsung session behavior.
 
-  const browser = await chromium.launch(launchOptions);
+  const verifier = await require('../utils/authBrowserTermination.cjs').launchAuthVerifier(chromium,launchOptions);
 
+  const browser = verifier.browser;
   let healthAudit;
   try {
     const context = await browser.newContext({
@@ -105,8 +106,7 @@ async function verifyMxAuthentication() {
     healthAudit.persisted();
     console.log("[auth:verify:mx] refreshed MX session state preserved and marked as verified for the target environment");
   } finally {
-    healthAudit?.report();
-    await browser.close();
+    try { healthAudit?.report(); } finally { await verifier.close(); }
   }
 }
 

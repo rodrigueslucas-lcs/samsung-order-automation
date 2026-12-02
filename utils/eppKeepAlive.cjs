@@ -9,15 +9,18 @@ const {runNodeScript, limitConcurrency} = require('./authKeepAliveRunner.cjs');
 const {canonical} = require('./authBundleContent.cjs');
 const {writeJsonAtomically} = require('./atomicJson');
 
+const EPP_RECOVERY_TIMEOUT_MS=25*60000;
 const TRANSIENT_VERIFY = new Set(['NETWORK_ERROR','EPP_VERIFY_UNAVAILABLE','EPP_VERIFICATION_DEADLINE','EPP_NAVIGATION_OR_RENDER_TIMEOUT']);
 const AUTH_INVALID = new Set(['SERVER_IDENTITY_NOT_PROVEN','SERVER_AUTH_REJECTED']);
-const EXTERNAL = new Set(['PRODUCTION_NAVIGATION_BLOCKED','UNAPPROVED_NAVIGATION_BLOCKED','VERIFICATION_CODE_REJECTED','CORPORATE_ACTIVATION_REQUIRED','EPP_ENTITLEMENT_NOT_PROVEN','SAMSUNG_ACCOUNT_SECURITY_BLOCKED','COMMERCE_CONTENT_NOT_RENDERED','EPP_COMMERCE_NOT_RENDERED','EPP_SECOND_IDENTITY_NOT_PROVISIONED','EPP_SECOND_IDENTITY_NOT_INDEPENDENT']);
+const EXTERNAL = new Set(['PRODUCTION_NAVIGATION_BLOCKED','UNAPPROVED_NAVIGATION_BLOCKED','VERIFICATION_CODE_REJECTED','VERIFICATION_CODE_GATE','CORPORATE_ACTIVATION_REQUIRED','EPP_ENTITLEMENT_NOT_PROVEN','SAMSUNG_ACCOUNT_SECURITY_BLOCKED','COMMERCE_CONTENT_NOT_RENDERED','EPP_COMMERCE_NOT_RENDERED','EPP_SECOND_IDENTITY_NOT_PROVISIONED','EPP_SECOND_IDENTITY_NOT_INDEPENDENT']);
 function checkpointPath(config) { return path.join(sessions.getEppSessionPaths(config).directory, 'keepalive.json'); }
-function readCheckpoint(config) {
+function readCheckpoint(config,{io=fs}={}) {
   try { const files=sessions.getEppSessionPaths(config);
-    const state=fs.existsSync(checkpointPath(config))?JSON.parse(fs.readFileSync(checkpointPath(config),'utf8')):{};
-    if(fs.existsSync(files.handoff)){const handoff=JSON.parse(fs.readFileSync(files.handoff,'utf8'));
-      if(handoff.blockedReason&&EXTERNAL.has(handoff.blockedReason))return {...state,blockedReason:handoff.blockedReason,blockerObservedAt:handoff.blockedAt};
+    const state=io.existsSync(checkpointPath(config))?JSON.parse(io.readFileSync(checkpointPath(config),'utf8')):{};
+    if(io.existsSync(files.handoff)){const handoff=JSON.parse(io.readFileSync(files.handoff,'utf8'));
+      if(handoff.blockedReason&&EXTERNAL.has(handoff.blockedReason))return {...state,human:handoff.attemptState==='HUMAN_PENDING',cleanupPending:handoff.attemptState==='ENDED',blockedReason:handoff.blockedReason,blockerObservedAt:handoff.blockedAt};
+      if(handoff.attemptState==='ENDED')return {...state,human:false,cleanupPending:true};
+      if(handoff.attemptState==='HUMAN_PENDING'&&handoff.endedStage==='EPP_ACCESS'&&config.accessMode==='verification-code'&&config.verificationCode&&!handoff.corporateLinkRequestedAt)return {...state,human:false,cleanupPending:true};
       return {...state,human:true};
     }
     return state;
@@ -48,20 +51,20 @@ function packageBundle(config,bundle) {
 }
 async function verify(config,snapshot) {
   try {
-    const proved=await verifyEppSnapshot(config,snapshot,{expectedEmail:sessions.getPrimaryEppCredentials(config).email,timeout:30000});
+    const proved=await verifyEppSnapshot(config,snapshot,{expectedEmail:sessions.getPrimaryEppCredentials(config).email,timeout:60000});
     return {status:'HEALTHY',snapshot:proved,proof:proved.proof};
   } catch (error) {
     const reason=error.eppReason||'EPP_VERIFY_UNAVAILABLE';
     return {status:AUTH_INVALID.has(reason)?'INVALID':EXTERNAL.has(reason)?'BLOCKED':'UNPROVEN',reason,proof:error.eppProof};
   }
 }
-async function refresh(config,env,{resumeOnly=false,onHuman=()=>{}}={}) {
+async function refresh(config,env,{resumeOnly=false,onHuman=()=>{}}={}, {runScript=runNodeScript}={}) {
   let result,tail='';
   const output=chunk=>{
     tail=(tail+String(chunk)).slice(-12000);
     if (/CAPTCHA\/MFA requires human completion|HUMAN_REQUIRED|SECOND.*QR/i.test(String(chunk))) onHuman();
   };
-  const child=await runNodeScript('scripts/auth-epp-maintenance-child.cjs',{...env,[`${config.market}_EPP_AUTH_SLOT`]:config.authSlot||'primary',[`${config.market}_QST_ENVIRONMENT`]:config.environment,[`${config.market}_EPP_PROGRAM`]:config.program,EPP_KEEPALIVE_MARKET:config.market,EPP_KEEPALIVE_ENVIRONMENT:config.environment,EPP_AUTH_SLOT:config.authSlot||'primary',EPP_AUTH_MAINTENANCE:'1',EPP_AUTH_RESUME_ONLY:resumeOnly?'1':'0',EPP_AUTH_INTERACTIVE_TIMEOUT_MS:'600000'}, {timeoutMs:700000,stdout:output,stderr:output});
+  const child=await runScript('scripts/auth-epp-maintenance-child.cjs',{...env,[`${config.market}_EPP_AUTH_SLOT`]:config.authSlot||'primary',[`${config.market}_QST_ENVIRONMENT`]:config.environment,[`${config.market}_EPP_PROGRAM`]:config.program,EPP_KEEPALIVE_MARKET:config.market,EPP_KEEPALIVE_ENVIRONMENT:config.environment,EPP_AUTH_SLOT:config.authSlot||'primary',EPP_AUTH_MAINTENANCE:'1',EPP_AUTH_RESUME_ONLY:resumeOnly?'1':'0',EPP_AUTH_INTERACTIVE_TIMEOUT_MS:'600000'}, {timeoutMs:EPP_RECOVERY_TIMEOUT_MS,stdout:output,stderr:output});
   const line=tail.split(/\r?\n/).findLast(value=>value.startsWith('EPP_AUTH_RESULT '));
   try { result=JSON.parse(line.slice(16)); } catch { result={status:child.code===79?'HUMAN_REQUIRED':child.code===78?'BLOCKED':'UNPROVEN',reason:'EPP_REFRESH_NOT_PROVEN'}; }
   return result;
@@ -87,6 +90,7 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
     // The verifier retains the staging/Production navigation guard.
     const policyReason=config.programPolicy?.allowAutomaticRetry===false&&['BLOCKED_CALLBACK_TO_PRODUCTION','BLOCKED_EXTERNAL','STORE_FRONT_RENDER_BLOCKED','ENTITLEMENT_OR_STOREFRONT_RENDER_BLOCKED','VERIFICATION_CODE_REJECTED','PROGRAM_CONTEXT_NOT_PROVEN'].includes(config.programPolicy.knownStatus)?config.programPolicy.knownStatus:null;
     lease=d.acquire(config,env);checkpoint=d.read(config);
+    if(checkpoint.cleanupPending)d.save(config,checkpoint);
     const runtimeEnv={...env,...lease.env};
     const existing=d.load(config);
     base.session=existing.storageState.cookies.length||existing.storageState.origins.length?'FOUND':'NOT_FOUND';
@@ -96,7 +100,10 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
     if(!checkpoint.human&&outcome.status==='UNPROVEN'&&TRANSIENT_VERIFY.has(outcome.reason))outcome=await d.verify(config,existing);
     if(outcome.status!=='HEALTHY'||checkpoint.human||allowRefresh) {
       owned=await d.capture(config);
-      if(allowRefresh&&await owned?.closeSecurityBlocked?.(()=>{checkpoint={...checkpoint,human:false,blockedReason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',blockerObservedAt:new Date().toISOString()};d.save(config,checkpoint);d.clearHandoff(config);})){await owned.dispose();owned=null;if(outcome.status!=='HEALTHY'&&!retrySecurityBlocked)return finish('BLOCKED','SAMSUNG_ACCOUNT_SECURITY_BLOCKED',{proof:outcome.proof});}
+      if(allowRefresh&&checkpoint.cleanupPending&&await owned?.closeEnded?.({rootUrl:config.rootUrl.href,attemptState:'ENDED',humanRequired:false})) {
+        await owned.dispose();owned=null;d.clearHandoff(config);checkpoint={...checkpoint,cleanupPending:false,human:false};d.save(config,checkpoint);
+      }
+      if(allowRefresh&&await owned?.closeSecurityBlocked?.(()=>{checkpoint={...checkpoint,human:false,blockedReason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',blockerObservedAt:new Date().toISOString()};d.save(config,checkpoint);d.clearHandoff(config);})){base.browserClosed=true;await owned.dispose();owned=null;if(outcome.status!=='HEALTHY'&&!retrySecurityBlocked)return finish('BLOCKED','SAMSUNG_ACCOUNT_SECURITY_BLOCKED',{proof:outcome.proof});}
       if(allowRefresh&&await owned?.closeRejected?.()){await owned.dispose();owned=null;checkpoint={...checkpoint,human:false};d.clearHandoff(config);d.save(config,checkpoint);}
 
       const native=await owned?.readEppSnapshot(config.rootUrl.href);
@@ -126,7 +133,7 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
       // the observed verifier result to distinguish policy from live evidence.
       if(policyReason)return finish('BLOCKED',outcome.status==='BLOCKED'?outcome.reason:policyReason,{blockerSource:outcome.status==='BLOCKED'?'CURRENT':'PROGRAM_POLICY',currentReason:outcome.reason||'SESSION_NOT_VERIFIED',programPolicyReason:policyReason,proof:outcome.proof,loginAttempts:0,session:base.session});
       if(outcome.status==='BLOCKED') {d.save(config,{...checkpoint,blockedReason:outcome.reason});return finish('BLOCKED',outcome.reason,{proof:outcome.proof});}
-      if(checkpoint.blockedReason)return finish('BLOCKED',checkpoint.blockedReason,{proof:outcome.proof,blockerSource:'CHECKPOINT',currentReason:outcome.reason,blockerObservedAt:checkpoint.blockerObservedAt});
+      if(checkpoint.blockedReason)return finish('BLOCKED',checkpoint.blockedReason,{proof:outcome.proof,blockerSource:'CHECKPOINT',currentReason:outcome.reason,blockerObservedAt:checkpoint.blockerObservedAt,loginAttempts:0});
       const activeHuman=!!(checkpoint.human&&owned&&(typeof owned.hasAccountHandoff!=='function'||await owned.hasAccountHandoff()));
       // Resume an audited existing human handoff only; never start a new login
       // because a network/context check was inconclusive.
@@ -145,6 +152,7 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
       if(confirmedInvalid&&checkpoint.human&&owned?.hasAccountHandoff&&!await owned.hasAccountHandoff()){checkpoint={...checkpoint,human:false};d.save(config,checkpoint);d.clearHandoff(config);}
       const recovery=await d.refresh(config,runtimeEnv,{resumeOnly:activeHuman,onHuman:()=>{checkpoint={...checkpoint,human:true};d.save(config,checkpoint);onProgress({...base,status:'HUMAN_REQUIRED',reason:'EPP_HUMAN_PENDING'});}});
       if(recovery.status!=='REFRESHED') {
+        if(recovery.status!=='HUMAN_REQUIRED'){checkpoint={...checkpoint,human:false};d.save(config,checkpoint);}
         if(recovery.reason==='AUTHORIZATION_EXPIRED'){d.clearHandoff(config);d.save(config,{...checkpoint,human:false,blockedReason:null});}
         if(recovery.status==='HUMAN_REQUIRED')d.save(config,{...checkpoint,human:true});
         if(recovery.status==='BLOCKED') {
@@ -196,27 +204,29 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
     if(!humanPending)d.clearHandoff(config);
     d.save(config,{...checkpoint,human:humanPending,blockedReason:null,securityAutomaticRetryAt:null,contentHash:hash,...(published?{publishedHash:hash}:{})});
     return finish(recovered?'REFRESHED':'KEEP_ALIVE_OK',null,{action:recovered?'REFRESHED':'SESSION_REUSED',proof:outcome.proof,bundleChanged:checkpoint.contentHash!==hash,published,...(humanPending?{humanPending:true}:{})});
-  } catch(error) { return finish(error.code==='AUTH_BUSY'?'BUSY':'UNPROVEN',error.code==='AUTH_BUSY'?'EPP_IDENTITY_BUSY':error.code==='EPP_NATIVE_SNAPSHOT_TIMEOUT'?error.code:'EPP_MAINTENANCE_UNPROVEN'); }
-  finally {await owned?.dispose();lease?.release();}
+  } catch(error) { return finish(error.code==='AUTH_BUSY'?'BUSY':'UNPROVEN',error.code==='AUTH_BUSY'?'EPP_IDENTITY_BUSY':['EPP_NATIVE_SNAPSHOT_TIMEOUT','AUTH_BROWSER_CLOSE_TIMEOUT'].includes(error.code)?error.code:'EPP_MAINTENANCE_UNPROVEN'); }
+  finally {try {await owned?.dispose();} finally {lease?.release();}}
 }
 async function runCycle({environment='S2',markets=['MX','PE','CO','CL'],slot='primary',onProgress=()=>{},...options}={},dependencies={}) {
   // FIRST programmes are isolated by market leases. A human gate in one
   // market must not starve the other FIRST recoveries. SECOND remains a
   // separate CLI phase guarded by firstPhaseReady, never mixed into this wave.
+  let processCleanup;try{processCleanup=await (dependencies.reapVerifiers||(async()=>({tracked:0,active:0,closed:0,absent:0,unproven:0})))();}catch{processCleanup={unproven:1};}
   const lane=limitConcurrency(4),verificationLane=limitConcurrency(2),recoveryLane=limitConcurrency(slot==='primary'?4:1),results=[];
   const performRefresh=dependencies.refresh||refresh;
   const scopedDependencies={...dependencies,verify:(...args)=>verificationLane(()=>(dependencies.verify||verify)(...args)),refresh:(config,env,recoveryOptions)=>recoveryLane(()=>performRefresh(config,env,recoveryOptions))};
   await Promise.all(markets.map(market=>lane(async()=>{
+    let configured=false;
     try {const scoped={...options.env,ENVIRONMENT:environment,EPP_AUTH_SLOT:slot};
       if(environment==='S2'&&!scoped[`${market}_EPP_PROGRAM`]&&!scoped.EPP_PROGRAM)scoped[`${market}_EPP_PROGRAM`]=S2_OPERATIONAL_PROGRAMMES[market];
-      const config=getEppConfig(market,scoped);
+      const config=getEppConfig(market,scoped);configured=true;
       onProgress({market,environment,slot,status:'VERIFYING'});
       const result=await maintainIdentity(config,{...options,onProgress},scopedDependencies);
 
       results.push(result);onProgress(result);
-    } catch {results.push({market,environment,slot,store:'EPP',status:'BLOCKED',reason:'UNSUPPORTED_EPP_IDENTITY'});}
+    } catch(error) {results.push({market,environment,slot,store:'EPP',status:!configured?'BLOCKED':error.code==='AUTH_BUSY'?'BUSY':'UNPROVEN',reason:!configured?'UNSUPPORTED_EPP_IDENTITY':error.code==='AUTH_BUSY'?'EPP_IDENTITY_BUSY':'EPP_MAINTENANCE_CLEANUP_FAILED'});}
   })));
   results.sort((a,b)=>markets.indexOf(a.market)-markets.indexOf(b.market));
-  return {environment,store:'EPP',identities:results,ok:results.every(r=>['KEEP_ALIVE_OK','REFRESHED'].includes(r.status))};
+  return {environment,store:'EPP',identities:results,processCleanup,ok:!processCleanup.unproven&&results.every(r=>['KEEP_ALIVE_OK','REFRESHED'].includes(r.status))};
 }
-module.exports={AUTH_INVALID,EXTERNAL,makeBundle,validateBundle,contentHash,packageBundle,bundlePath,readCheckpoint,verify,refresh,maintainIdentity,runCycle};
+module.exports={EPP_RECOVERY_TIMEOUT_MS,AUTH_INVALID,EXTERNAL,makeBundle,validateBundle,contentHash,packageBundle,bundlePath,readCheckpoint,verify,refresh,maintainIdentity,runCycle};

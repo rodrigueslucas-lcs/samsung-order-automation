@@ -26,6 +26,21 @@ async function completeEppAccountLogin(page, {
     ...eppLoginResumeOptions(handoff, startedNewAccountFlow) });
 }
 
+async function prepareConfiguredEppIdentity(page,config,{resumeOnly=false,accountNavigationObserved=false,passwordAttempted=false}={}, {prepare=prepareEppIdentityEntry,control=authProfileControl,profile=openAuthProfile}={}) {
+  if(resumeOnly||accountNavigationObserved||passwordAttempted||!config.identityEntryUrl)return null;
+  const target=new URL(config.identityEntryUrl),root=new URL(config.rootUrl);
+  if(target.origin!==root.origin||target.pathname!==`/${config.market.toLowerCase()}/`||target.search||target.hash||target.username||target.password)throw Error('Identity fallback must be the configured staging market home.');
+  await prepare(page,config);
+  await control(page).waitFor({state:'visible',timeout:30000});
+  return profile(page,{market:config.market.toLowerCase(),prepareWindow:async()=>{}});
+}
+
+async function closeRecordedEppProviderDenial(browser,{reason,recordedReason,humanRequired=false,profileDir}={}, {close=closeRejectedAccountWindow}={}) {
+  if(reason!=='SAMSUNG_ACCOUNT_SECURITY_BLOCKED'||recordedReason!==reason||humanRequired||!browser)return false;
+  const denied=browser.contexts().flatMap(c=>c.pages()).find(p=>{try{const u=new URL(p.url());return u.origin==='https://account.samsung.com'&&/^\/iam\/blocked(?:\/|$)/i.test(u.pathname);}catch{return false;}});
+  return denied?close(denied,{includeSecurityBlocked:true,profileDir}):false;
+}
+
 function isEppPage(page, config) {
   try { const url = new URL(page.url()); return !page.isClosed() && url.origin === config.rootUrl.origin && url.pathname.startsWith(config.rootUrl.pathname); }
   catch { return false; }
@@ -44,7 +59,7 @@ async function prepareEppCookie(page,config){
   const ready=page.getByText(/You can access pages now/i).filter({visible:true}).first();
   const alreadyReady=async()=>{try{const u=new URL(page.url());return u.origin===target.origin&&u.pathname===target.pathname&&await ready.isVisible();}catch{return false;}};
   if(!(await alreadyReady())){
-    try{await page.goto(target.href,{waitUntil:'commit',timeout:30000});}
+    try{await page.goto(target.href,{waitUntil:'commit',timeout:60000});}
     catch(error){if(!(await alreadyReady()))throw error;}
   }
   await ready.waitFor({timeout:15000});
@@ -75,7 +90,7 @@ async function reuseNativeEppSession(config,{capture=require('../utils/authBrows
   try{
     const snapshot=await owned.readEppSnapshot(config.rootUrl.href);
     if(!snapshot)return false;
-    const verified=await verify(config,snapshot,{expectedEmail:credentials(config).email,timeout:30000});
+    const verified=await verify(config,snapshot,{expectedEmail:credentials(config).email,timeout:60000});
     persist(config,verified);
     await owned.closeVerified();
     return true;
@@ -129,7 +144,7 @@ async function refresh(market, environment) {
     }
     if(fs.existsSync(files.metadata)&&!nativeInvalid){
       try{
-        const verified=await verifyEppSnapshot(config,require('../utils/eppSession.cjs').loadEppSession(config),{expectedEmail:credentials.email,timeout:20000});
+        const verified=await verifyEppSnapshot(config,require('../utils/eppSession.cjs').loadEppSession(config),{expectedEmail:credentials.email,timeout:60000});
         persistVerifiedEppSession(config,verified);report('READY · current programme session reused; no login window');return;
       }catch(error){
         if(!canContinueApprovedProgrammeGate(config,error))throw error;
@@ -143,8 +158,10 @@ async function refresh(market, environment) {
         const chrome = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", path.join(process.env.LOCALAPPDATA || "", "Google/Chrome/Application/chrome.exe")].find(file => fs.existsSync(file));
         if (!chrome) throw new Error("Chrome executable is unavailable.");
         const child = spawn(chrome, [`--user-data-dir=${files.profile}`, "--remote-debugging-port=0", "--disable-background-mode", "--start-maximized", "--no-first-run", "--no-default-browser-check", "--hide-crash-restore-bubble", "--new-window", "about:blank"], { detached: true, stdio: "ignore", windowsHide: true });
-        child.unref();
-        return { status: 0 };
+        return new Promise(resolve=>{
+          child.once('spawn',()=>{child.unref();resolve({status:0});});
+          child.once('error',()=>resolve({status:1}));
+        });
       },
     });
     const context = browser.contexts()[0];
@@ -199,10 +216,10 @@ async function refresh(market, environment) {
         const identity=await openAuthProfile(page,{market:config.market.toLowerCase(),prepareWindow:async()=>{}});
         if(identity.state==='signed-out')loginAction=identity.login;
         else if(identity.state==='authenticated')await page.goto(config.rootUrl.href,{waitUntil:'commit',timeout:30000});
-        else throw Object.assign(new Error('Samsung identity entry is not ready; no blind authorization.'),{exitCode:79,eppReason:'EPP_IDENTITY_ENTRY_NOT_READY'});
+        else throw Object.assign(new Error('Samsung identity entry is not ready; no blind authorization.'),{exitCode:1,eppReason:'EPP_IDENTITY_ENTRY_NOT_READY'});
       }
       if (loginAction) {
-        if (resumeOnly) throw Object.assign(new Error('Retained EPP login is not in progress; no new authorization.'), { exitCode: 79, eppReason: 'EPP_HANDOFF_NOT_READY' });
+        if (resumeOnly) throw Object.assign(new Error('Retained EPP login is not in progress; no new authorization.'), { exitCode: 1, eppReason: 'EPP_HANDOFF_NOT_READY' });
         stage = "EPP_LOGIN_ACTION";
         report("opening the official EPP Samsung Account action once");
         await page.waitForFunction(() => typeof window.samsung?.account?.signIn === "function", null, { timeout: 30000 });
@@ -212,6 +229,10 @@ async function refresh(market, environment) {
         const prior = readHandoff(files);
         writeJsonAtomically(files.handoff, { ...(prior.corporateLinkRequestedAt ? { corporateLinkRequestedAt: prior.corporateLinkRequestedAt } : {}), emailPhase: 'NONE', passwordAttempted: false });
         startedNewAccountFlow = true;
+        let accountNavigationObserved=false;
+        const observeAccount=request=>{try{if(request.isNavigationRequest()&&new URL(request.url()).origin==='https://account.samsung.com')accountNavigationObserved=true;}catch{}};
+        context.on('request',observeAccount);
+        try {
         await loginAction.click();
         const deadline = Date.now() + 60000;
         while (Date.now() < deadline) {
@@ -219,6 +240,17 @@ async function refresh(market, environment) {
           if (account) { page = account; break; }
           await page.waitForTimeout(250);
         }
+        if(!accountNavigationObserved&&!context.pages().some(p=>{try{return new URL(p.url()).origin==='https://account.samsung.com';}catch{return false;}})) {
+          assertEppAuthContinuation(page,guard);
+          const identity=await prepareConfiguredEppIdentity(page,config,{resumeOnly,accountNavigationObserved,passwordAttempted:readHandoff(files).passwordAttempted===true});
+          if(identity?.state==='signed-out') {
+            report('programme action did not open Account; using the configured official identity entry once');
+            await identity.login.click();
+            const fallbackDeadline=Date.now()+60000;
+            while(Date.now()<fallbackDeadline){assertEppAuthContinuation(page,guard);const candidate=context.pages().find(p=>{try{return new URL(p.url()).origin==='https://account.samsung.com';}catch{return false;}});if(candidate){page=candidate;break;}await page.waitForTimeout(250);}
+          } else if(identity?.state==='authenticated') await page.goto(config.rootUrl.href,{waitUntil:'commit',timeout:60000});
+        }
+        } finally {context.off('request',observeAccount);}
       }
     }
     if (new URL(page.url()).hostname === "account.samsung.com") {
@@ -242,7 +274,7 @@ async function refresh(market, environment) {
         if (new URL(page.url()).hostname === 'account.samsung.com') throw Object.assign(new Error('EPP SECOND needs human verification.'), {exitCode:79,eppReason:'EPP_SECOND_HUMAN_REQUIRED'});
       } else {
       try { await completeEppAccountLogin(page, { market: config.market.toLowerCase(), hostname: config.rootUrl.hostname, credentials,
-        timeout: interactiveTimeout, handoff, startedNewAccountFlow, restrictedToExistingFlow: resumeOnly,
+        timeout: interactiveTimeout, handoff, startedNewAccountFlow, restrictedToExistingFlow: !startedNewAccountFlow,
         pause: async ms => { assertEppAuthContinuation(page,guard); await new Promise(resolve=>setTimeout(resolve,ms)); },
         log: message => {
           if (message.startsWith("AUTH_HANDOFF_AUDIT ")) {
@@ -307,11 +339,11 @@ async function refresh(market, environment) {
       }
       await page.waitForTimeout(500);
     } while (Date.now() < deadline);
-    if (state.status !== "READY") throw Object.assign(new Error(`EPP access not proven: ${state.reason}.`), { exitCode: state.status === "HUMAN_REQUIRED" ? 79 : 1, eppReason: state.reason });
+    if (state.status !== "READY") throw Object.assign(new Error(`EPP access not proven: ${state.reason}.`), { exitCode: state.reason === "VERIFICATION_CODE_GATE" ? 78 : 1, eppReason: state.reason });
     await installEppOverlayDismissal(page,config);
     if(state.reason!=='AUTHENTICATED_EPP_HOMEPAGE'){
       const identity = await openAuthProfile(page, { market: config.market.toLowerCase(), prepareWindow: async () => {} });
-      if (identity.state !== "authenticated") throw Object.assign(new Error("EPP registered identity was not proven."), { exitCode: 79, eppReason: "EPP_IDENTITY_REQUIRED" });
+      if (identity.state !== "authenticated") throw Object.assign(new Error("EPP registered identity was not proven."), { exitCode: 1, eppReason: "EPP_IDENTITY_REQUIRED" });
     }
     stage = "INDEPENDENT_VERIFY";
     report("EPP storefront observed; independently verifying identity, programme access and UI");
@@ -336,27 +368,32 @@ async function refresh(market, environment) {
     // denial (78) must not strand the owned Chrome indefinitely.
     humanRequired = error.exitCode === 79;
     endedReason = error.eppReason;
+    writeJsonAtomically(files.handoff,{...readHandoff(files),attemptState:humanRequired?'HUMAN_PENDING':'ENDED',endedAt:new Date().toISOString(),endedStage:stage});
     if (error.exitCode === 78 || ['CORPORATE_ACTIVATION_REQUIRED', 'VERIFICATION_CODE_GATE', 'ACCESS_GATE_VISIBLE'].includes(error.eppReason)) {
       writeJsonAtomically(files.handoff, { ...readHandoff(files), blockedReason: error.eppReason, blockedAt: new Date().toISOString() });
     }
     throw error;
   } finally {
-    try { await guard?.dispose(); }
+    try { await require('../utils/authBrowserTermination.cjs').boundedAuthCleanup(()=>guard?.dispose()).catch(()=>report('Navigation guard cleanup deadline; closing the owned attempt next.')); }
     finally {
-      if (success && browser) try { const cdp = await browser.newBrowserCDPSession(); await cdp.send("Browser.close"); } catch {}
+      try {
+      if (success && browser) await require('../utils/authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir:files.profile});
       if (!success && browser) try {
         const cleanup = require('../utils/authIdleBrowser.cjs');
+        if(await closeRecordedEppProviderDenial(browser,{reason:endedReason,recordedReason:readHandoff(files).blockedReason,humanRequired,profileDir:files.profile}))report('Recorded provider security denial closed; no login retry.');
         const blockedClosed = await cleanup.closeBlockedEppAuthBrowser(browser, {
           market: config.market.toLowerCase(), environment: config.environment, rootUrl: config.rootUrl.href,
-          reason: endedReason, recordedReason: readHandoff(files).blockedReason, humanRequired,
+          profileDir:files.profile, reason: endedReason, recordedReason: readHandoff(files).blockedReason, humanRequired,
         });
         if (blockedClosed) report('Ended refresh: recorded programme denial; owned Chrome closed');
+        else if (await cleanup.closeEndedAuthBrowser(browser,{market:config.market.toLowerCase(),environment:config.environment,rootUrl:config.rootUrl.href,profileDir:files.profile,attemptState:readHandoff(files).attemptState,humanRequired})) report('Ended refresh: owned auth-only browser closed.');
         else if (await cleanup.closeIdleAuthBrowser(browser, {
-          market: config.market.toLowerCase(), environment: config.environment, rootUrl: config.rootUrl.href, identityEntryUrl: config.identityEntryUrl?.href, humanRequired,
+          market: config.market.toLowerCase(), environment: config.environment, rootUrl: config.rootUrl.href, profileDir:files.profile, identityEntryUrl: config.identityEntryUrl?.href, humanRequired,
         })) report('Ended refresh: idle dedicated Chrome closed; no human gate was pending');
       } catch { report('Idle browser cleanup unproven; unrelated windows preserved'); }
-      try { await browser?.close(); }
-      finally { lease.release(); }
+      } finally {
+        try { await require('../utils/authBrowserTermination.cjs').disconnectAuthBrowser(browser); } finally { lease.release(); }
+      }
     }
   }
 }
@@ -364,7 +401,7 @@ async function refresh(market, environment) {
 if (require.main === module) refresh(process.argv[2], process.argv[3] || "S2").catch(error => {
   const status = error.exitCode === 79 ? "HUMAN_REQUIRED" : error.exitCode === 78 ? 'BLOCKED' : error.exitCode === 73 || error.code === "AUTH_BUSY" ? "BUSY" : "FAIL";
   const code = typeof error.code === "string" && /^[A-Z_0-9]{1,60}$/.test(error.code) ? error.code : error.name;
-  console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · browser preserved when intervention is needed; no raw provider error or credential printed.`);
+  console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · inspect the preceding cleanup outcome; no raw provider error or credential printed.`);
   process.exitCode = error.exitCode || 1;
 });
-module.exports = { canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
+module.exports = { closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };

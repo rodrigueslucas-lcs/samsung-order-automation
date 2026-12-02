@@ -44,7 +44,7 @@ for (const market of ['mx', 'pe', 'co', 'cl']) for (const environment of ['S1', 
 }
 
 for (const failurePhase of [null, 'verify', 'package', 'publish']) {
-  test(`browser closes only after every phase succeeds (${failurePhase || 'success'})`, async () => {
+  test(`verified browser closes before independent packaging/publication (${failurePhase || 'success'})`, async () => {
     const events = [];
     const pending = refreshAuth({ market: 'pe', environment: 'S2', env: { JENKINS_AUTH_PUBLISH: '1' }, publishScript: 'scripts/publish.cjs' }, {
       acquireMarket: () => () => {}, acquire: () => () => events.push('release'), log() {},
@@ -52,8 +52,8 @@ for (const failurePhase of [null, 'verify', 'package', 'publish']) {
       securityGate: async()=>null, async captureBrowser() { events.push('capture'); return { async closeVerified() { events.push('close'); }, async dispose() { events.push('disconnect'); } }; },
     });
     if (failurePhase) await assert.rejects(pending); else await pending;
-    assert.equal(events.includes('close'), !failurePhase);
-    if (!failurePhase) assert.ok(events.indexOf('close') > events.indexOf('publish'));
+    assert.equal(events.includes('close'), failurePhase!=='verify');
+    if (failurePhase!=='verify') {assert.ok(events.indexOf('close') > events.indexOf('verify'));if(events.includes('package'))assert.ok(events.indexOf('close') < events.indexOf('package'));}
     assert.deepEqual(events.slice(-2), ['disconnect', 'release']);
   });
 }

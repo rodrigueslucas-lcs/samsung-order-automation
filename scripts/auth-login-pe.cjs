@@ -233,7 +233,7 @@ async function loginPeSamsungAccount() {
     await exportAuthenticatedState(context, page);
     console.log("[auth:login:pe] ignored PE auth state exported successfully");
   } finally {
-    await browser.close().catch(() => {});
+    await require('../utils/authBrowserTermination.cjs').disconnectAuthBrowser(browser).catch(() => {});
   }
 }
 

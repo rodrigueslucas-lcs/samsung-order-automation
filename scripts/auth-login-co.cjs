@@ -266,10 +266,10 @@ async function loginCoPreQa2SharedChrome() {
     await exportAuthenticatedState(context, page);
     console.log("[auth:login:co] authenticated CO S2 state exported from the shared PreQA2 Chrome");
   } finally {
-    if (temporaryPage) await temporaryPage.close().catch(() => {});
+    if (temporaryPage) await require('../utils/authBrowserTermination.cjs').boundedAuthCleanup(()=>temporaryPage.close()).catch(()=>{});
     // connectOverCDP owns only this client connection; keep the external Chrome
     // context and every pre-existing tab open for the PreQA2 test campaign.
-    await browser.close().catch(() => {});
+    await require('../utils/authBrowserTermination.cjs').disconnectAuthBrowser(browser).catch(() => {});
   }
 }
 
@@ -372,7 +372,7 @@ async function loginCoSamsungAccount() {
     await exportAuthenticatedState(context, page);
     console.log("[auth:login:co] ignored CO auth state exported successfully");
   } finally {
-    await browser.close().catch(() => {});
+    await require('../utils/authBrowserTermination.cjs').disconnectAuthBrowser(browser).catch(() => {});
   }
 }
 

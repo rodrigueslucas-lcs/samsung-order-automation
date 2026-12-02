@@ -241,7 +241,7 @@ async function exportState(context, page) {
 
     await exportState(context, page);
   } finally {
-    await browser.close().catch(() => {});
+    await require('../utils/authBrowserTermination.cjs').disconnectAuthBrowser(browser).catch(() => {});
   }
 })().catch((error) => {
   if (/Opening in existing browser session|ProcessSingleton|profile.*already in use/i.test(String(error.message))) {

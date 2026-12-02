@@ -15,11 +15,12 @@ async function verifyClAuthentication() {
   const auth = getClAuthState();
   const ci = ["1", "true"].includes(String(process.env.CI || "").toLowerCase());
   const headless = ci || process.env.AUTH_KEEPALIVE === "1";
-  const browser = await chromium.launch({
+  const verifier = await require('../utils/authBrowserTermination.cjs').launchAuthVerifier(chromium,{
     channel: "chrome",
     headless,
     args: headless ? [] : ["--start-maximized"],
   });
+  const browser = verifier.browser;
   let healthAudit;
   try {
     const context = await browser.newContext({
@@ -46,8 +47,7 @@ async function verifyClAuthentication() {
     healthAudit.persisted();
     console.log(`[auth:verify:cl] READY · CL ${config.environment} authenticated state verified and persisted.`);
   } finally {
-    healthAudit?.report();
-    await browser.close();
+    try { healthAudit?.report(); } finally { await verifier.close(); }
   }
 }
 

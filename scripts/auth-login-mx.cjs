@@ -221,6 +221,6 @@ async function exportState(context, page) {
     console.error(`[auth:login:mx] ${redactMxAuthError(error)}`);
     process.exitCode = require('../utils/authLoginExitCode.cjs').authLoginExitCode(error);
   } finally {
-    await browser?.close().catch(() => {});
+    await require('../utils/authBrowserTermination.cjs').disconnectAuthBrowser(browser).catch(() => {});
   }
 })();

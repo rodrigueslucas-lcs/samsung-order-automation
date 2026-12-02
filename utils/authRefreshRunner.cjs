@@ -2,7 +2,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
-function acquireRefreshLock(market, environment, slot, directory = path.resolve('playwright/.auth')) {
+function acquireRefreshLock(market, environment, slot, directory = path.resolve('playwright/.auth'), {bootStartedAt=Date.now()-require('node:os').uptime()*1000}={}) {
   if (!['mx', 'pe', 'co', 'cl'].includes(market) || !['S1', 'S2'].includes(environment) || !['primary', 'second'].includes(slot)) throw new Error('Invalid refresh lock identity.');
   fs.mkdirSync(directory, { recursive: true });
   const file = path.join(directory, `.refresh-${market}-${environment.toLowerCase()}-${slot}.lock`);
@@ -17,12 +17,15 @@ function acquireRefreshLock(market, environment, slot, directory = path.resolve(
       if (error.code !== 'EEXIST') throw error;
       let owner;
       try { owner = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
-      let alive = true;
-      if (Number.isInteger(owner?.pid) && owner.pid > 0) {
+      let alive = !(Number.isFinite(owner?.started)&&owner.started<bootStartedAt-5000);
+      if (alive && Number.isInteger(owner?.pid) && owner.pid > 0) {
         try { process.kill(owner.pid, 0); } catch (error) { if (error.code === 'ESRCH') alive = false; }
       }
       if (alive || attempt) throw new Error(`${market.toUpperCase()} ${environment} ${slot} refresh is already active. Keep the existing command/window; a second refresh cannot share this profile.`);
-      fs.rmSync(file, { force: true });
+      const reaperDirectory=path.join(directory,'.refresh-reapers');
+      const releaseReaper=require('./authMarketLease.cjs').acquireMarketLease(market,environment,{directory:reaperDirectory,env:{}});
+      try{const latest=JSON.parse(fs.readFileSync(file,'utf8'));if(latest.pid!==owner.pid||latest.started!==owner.started)throw Object.assign(new Error('Refresh lock owner changed.'),{code:'AUTH_BUSY'});fs.rmSync(file,{force:true});}
+      finally{releaseReaper();try{fs.rmdirSync(reaperDirectory);}catch(error){if(!['ENOENT','ENOTEMPTY','EEXIST'].includes(error.code))throw error;}}
     }
   }
 }
@@ -48,7 +51,7 @@ function runAuthChild(script, env, { label, log, timeoutMs, heartbeatMs = 15000,
     child.once('error', () => { cleanup(); reject(new Error(`${label} could not start its Node process.`)); });
     child.once('close', (code, signal) => {
       cleanup();
-      if (timedOut) reject(new Error(`${label} exceeded its bounded wait. Chrome was left for inspection; no further login was submitted.`));
+      if (timedOut) reject(new Error(`${label} exceeded its bounded wait. Owned ended-attempt cleanup follows; live human gates remain preserved. No further login was submitted.`));
       else if (cancelled || signal) reject(new Error(`${label} interrupted (${cancelled || signal}); no automatic login restart.`));
       else resolve(code ?? 1);
     });
@@ -70,7 +73,7 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   const releaseMarket = acquireMarket(market, environment, { env });
   let release;
   let ownedBrowser;
-  let loginStarted = false, completed = false, humanRequired = false;
+  let loginStarted = false, completed = false, humanRequired = false, verifiedClosed = false;
   try {
     env = { ...env, ...releaseMarket.env };
     release = acquire(market, environment, slot);
@@ -109,11 +112,16 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
         throw new Error(`${label} failed (exit ${status}). No blind login retry; inspect the visible browser and the specific message above.`);
       }
       report(`${phase} complete`);
+      if (phase === 'verify' && ownedBrowser) {
+        await ownedBrowser.closeVerified();
+        verifiedClosed = true;
+        report('Verified dedicated Chrome closed; packaging/publication are independent.');
+      }
       if (phase === 'login' && !(market === 'co' && env.CO_STOREFRONT_URL && new URL(env.CO_STOREFRONT_URL).hostname === 'p6-pre-qa2.samsung.com')) {
         ownedBrowser = await captureBrowser({ market, environment, slot });
       }
     }
-    if (ownedBrowser) {
+    if (ownedBrowser && !verifiedClosed) {
       await ownedBrowser.closeVerified();
       report('Verified dedicated Chrome closed.');
     }
@@ -122,10 +130,11 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
     completed = true;
   } finally {
     try {
-      if (loginStarted && !completed && !humanRequired) {
+      if (loginStarted && !completed && !humanRequired && !verifiedClosed) {
         try {
           ownedBrowser ||= await captureBrowser({ market, environment, slot });
-          if (await ownedBrowser?.closeIdle?.()) report('Ended refresh: idle dedicated Chrome closed.');
+          if (await ownedBrowser?.closeEnded?.({attemptState:'ENDED',humanRequired:false})) report('Ended refresh: owned auth-only Chrome closed.');
+          else if (await ownedBrowser?.closeIdle?.()) report('Ended refresh: idle dedicated Chrome closed.');
         } catch { report('Idle browser cleanup unproven; no unrelated window was closed.'); }
       }
     } finally { try { await ownedBrowser?.dispose(); } finally { try { release?.(); } finally { releaseMarket(); } } }

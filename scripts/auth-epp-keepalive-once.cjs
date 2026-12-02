@@ -48,7 +48,8 @@ async function main({argv=process.argv.slice(2),env=process.env,cycle=runCycle,a
     try{save(summaryFile,{generatedAt:new Date().toISOString(),cycleStartedAt,state:'RUNNING',environment:args.environment,store:'EPP',identities:[...progress.values()],ok:false});}
     catch{log('[EPP] Progress persistence unavailable; auth outcome is unchanged');}
   };
-  const summary=await cycle({...args,env,onProgress});
+  const summary=await cycle({...args,env,onProgress},{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers});
+  log('[EPP] Owned verifier cleanup: '+JSON.stringify(summary.processCleanup||{}));
   summary.identities=summary.identities.map(row=>progress.get(row.market)?.status===row.status?{...row,observedAt:progress.get(row.market).observedAt}:row);
   for(const r of summary.identities)log(`[EPP][${r.market}][${r.environment}][${r.slot==='second'?'SECOND':'FIRST'}] session=${r.session||'UNPROVEN'} program=${r.program||'UNSUPPORTED'} users/current=${r.proof?.userAccepted?'AUTHENTICATED':'UNPROVEN'} entitlement=${r.proof?.accessAccepted?'VALID':'UNPROVEN'} action=${r.status} reuse=${r.action||'NONE'} reason=${r.reason||'NONE'} source=${r.blockerSource||'CURRENT'}${r.currentReason?' currentReason='+r.currentReason:''}${r.phase?' phase='+r.phase:''}${r.kind?' kind='+r.kind:''}`);
   save(summaryFile,{generatedAt:new Date().toISOString(),cycleStartedAt,state:'COMPLETE',...summary});

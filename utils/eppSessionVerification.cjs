@@ -10,21 +10,37 @@ async function terminateOwnedVerifier(server,timeout=30000){
   const child=server.process?.();
   if(!child||typeof child.once!=='function'||typeof child.kill!=='function')return server.kill();
   const exited=()=>child.exitCode!=null||child.signalCode!=null;
-  if(exited())return;
-  let timer,onExit;
+  const pipes=Array.isArray(child.stdio)?child.stdio.filter(s=>s&&typeof s.destroy==='function'):[];
+  const pipesClosed=()=>pipes.every(s=>s.destroyed===true);
+  if(exited()&&pipesClosed())return;
+  let timer,graceTimer,onExit,onClose;
   try{await new Promise((resolve,reject)=>{
-    onExit=resolve;child.once('exit',onExit);
-    timer=setTimeout(()=>reject(Object.assign(new Error('Owned verifier process did not exit.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'})),timeout);
-    // BrowserServer owns this isolated launch and its renderer processes.
-    // Direct child.kill bypasses Playwright's Windows process-family cleanup.
-    // Use the launcher handle, never PID discovery or an operator profile.
-    // Exit is the completion proof: unrelated temporary-directory cleanup must
-    // not keep the market lease after the owned browser process has exited.
-    Promise.resolve().then(()=>server.kill()).then(()=>{if(exited())resolve();},()=>{
-      if(exited())resolve();
+    // Chromium can exit before inherited pipe handles close on Windows.
+    // Playwright shuts its BrowserServer only on ChildProcess 'close'. Drain
+    // this launch's own streams after proven exit so that event can arrive.
+    const finishExit=()=>{
+      if(!exited())return;
+      if(!pipes.length){resolve();return;}
+      for(const pipe of pipes)if(!pipe.destroyed)pipe.destroy();
+    };
+    onExit=finishExit;onClose=resolve;
+    child.once('exit',onExit);child.once('close',onClose);
+    timer=setTimeout(()=>reject(Object.assign(new Error('Owned verifier process/transport did not close.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'})),timeout);
+    if(exited()){finishExit();return;}
+    // The launcher owns the isolated process family; never discover/kill a
+    // PID from another browser or touch an operator profile here.
+    let forceStarted=false;
+    const force=()=>{if(forceStarted||exited()){finishExit();return;}forceStarted=true;Promise.resolve().then(()=>server.kill()).then(()=>{if(exited())finishExit();},()=>{
+      if(exited())finishExit();
       else reject(Object.assign(new Error('Owned verifier could not be stopped.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'}));
-    });
-  });}finally{clearTimeout(timer);child.removeListener('exit',onExit);}
+    });};
+    // Healthy verification must not invoke Windows taskkill on every cycle.
+    // Gracefully close the owned server first; force only a stalled close.
+    if(typeof server.close==='function'){
+      graceTimer=setTimeout(force,Math.min(5000,Math.max(1,Math.floor(timeout/3))));
+      Promise.resolve().then(()=>server.close()).then(()=>{if(exited())finishExit();},force);
+    }else force();
+  });}finally{clearTimeout(timer);clearTimeout(graceTimer);child.removeListener('exit',onExit);child.removeListener('close',onClose);}
 }
 
 async function recoverEppParkingReturn(page,config){
@@ -53,6 +69,7 @@ async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60
   // Own the verifier's process explicitly so a stalled CDP disconnect cannot
   // retain the market lease or be mistaken for rejected authentication.
   const server = await chromium.launchServer({ channel: "chrome", headless: true });
+  const registration=require('./authVerifierRegistry.cjs').registerVerifier(server);
   let browser, guard, proof, page, ui, timer, failure, stage='CONTEXT';
   try {
     browser=await chromium.connect(server.wsEndpoint(),{timeout:15000});
@@ -148,6 +165,7 @@ async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60
       })]);}catch(error){if(index===1&&!failure)failure=error;}
       finally{clearTimeout(deadline);}
     }
+    registration.release();
     if(failure?.eppReason==='EPP_VERIFIER_CLEANUP_TIMEOUT')throw failure;
   }
 }

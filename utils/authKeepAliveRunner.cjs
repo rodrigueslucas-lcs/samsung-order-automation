@@ -158,8 +158,9 @@ function limitConcurrency(maximum) {
     finally { const next = pending.shift(); if (next) next(); else active--; }
   };
 }
-async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MARKET_SLOTS), publish = true, retrySecurityBlocked = false, env = process.env, onEvent = () => {} } = {}, { verify = verifyIdentity, recover = recoverIdentity, resume = resumeIdentity, captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser, browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed, finalize = packageAndPublishMarket, acquireMarket = acquireMarketLease, readState = readCheckpoint, saveState = saveCheckpoint, hash = fileHash, log = console.log, now = Date.now } = {}) {
+async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MARKET_SLOTS), publish = true, retrySecurityBlocked = false, env = process.env, onEvent = () => {} } = {}, { verify = verifyIdentity, recover = recoverIdentity, resume = resumeIdentity, captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser, browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed, finalize = packageAndPublishMarket, acquireMarket = acquireMarketLease, readState = readCheckpoint, saveState = saveCheckpoint, hash = fileHash, log = console.log, now = Date.now, reapVerifiers=async()=>({tracked:0,active:0,closed:0,absent:0,unproven:0}) } = {}) {
   const target = normalizeEnvironment(environment);
+  let processCleanup;try{processCleanup=await reapVerifiers();}catch{processCleanup={unproven:1};}
   if (!Array.isArray(markets) || !markets.length || markets.some(m => !MARKET_SLOTS[m])) throw new Error('Unsupported keep-alive market scope.');
   const selected = [...new Set(markets)], verifyLane = limitConcurrency(4), refreshLane = limitConcurrency(4);
   // Observability cannot change authentication, publication or lock outcomes.
@@ -293,7 +294,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
           try{const handle=await captureBrowser({market,environment,slot});if(handle){record.resumeHandles||={};record.resumeHandles[slot]=handle;record.state.pendingClose={...record.state.pendingClose,[slot]:handle.fingerprint};saveState(market,target,record.state);}}catch{record.cleanupUnproven=true;}
         }}
         catch {record.checked[index]={market,environment,slot,status:'FAILED'};}
-      })));
+      }).finally(()=>slot==='primary'?finishPrimaryOnly(record):undefined)));
     };
     const finalizeRecords=async targets=>Promise.all(targets.map(async record=>{
       record.final={market:record.market,status:'SKIPPED',published:false};
@@ -304,55 +305,67 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         // A user may finish and export the preserved login before this cycle.
         // Fresh health then bypasses resume, but its own window still needs
         // deferred cleanup after package/publication, never before proof.
-        for(const result of record.checked.filter(r=>r.status==='HEALTHY'&&human[r.slot])) {
-          let handle;
-          try {handle=await captureBrowser({market:record.market,environment:target,slot:result.slot});}
+        for(const result of record.checked.filter(r=>['HEALTHY','RECOVERED'].includes(r.status))) {
+          let handle=record.resumeHandles?.[result.slot];
+          try {if(!handle)handle=await captureBrowser({market:record.market,environment:target,slot:result.slot});}
           catch {record.cleanupUnproven=true;}
-          if(handle){record.resumeHandles||={};record.resumeHandles[result.slot]=handle;record.state.pendingClose={...record.state.pendingClose,[result.slot]:handle.fingerprint};}
+          if(handle){record.resumeHandles||={};record.resumeHandles[result.slot]=handle;record.state.pendingClose={...record.state.pendingClose,[result.slot]:record.state.pendingClose?.[result.slot]||handle.fingerprint};}
         }
         for(const result of record.checked){if(record.state?.securityBlocks?.[result.slot]){delete human[result.slot];delete handoff[result.slot];}else if(result.status==='HUMAN_REQUIRED'||result.humanPending){human[result.slot]=true;handoff[result.slot]={passwordAttempted:result.passwordAttempted??handoff[result.slot]?.passwordAttempted??true,emailPhase:['READY','CHALLENGE'].includes(result.emailPhase)?result.emailPhase:'NONE'};}else if(['HEALTHY','RECOVERED'].includes(result.status)){delete human[result.slot];delete handoff[result.slot];if(record.state.securityReview)delete record.state.securityReview[result.slot];}}
         record.state={...record.state,human,handoff};saveState(record.market,target,record.state);
-        if(record.checked.every(r=>['HEALTHY','RECOVERED'].includes(r.status))) record.final=await finalize({market:record.market,environment:target,publish,env:record.env,state:record.state,beforeHash:record.beforeHash});
-        if(record.final.status==='READY'&&record.cleanupUnproven)record.final={...record.final,status:'BROWSER_CLOSE_FAILED'};
-        if(record.final.status==='READY'&&Object.keys(record.state.pendingClose||{}).length) {
+        const allHealthy=record.checked.every(r=>['HEALTHY','RECOVERED'].includes(r.status));
+        let cleanupFailed=!!record.cleanupUnproven;
+        // Exported verified state is independent of package/publication outcome.
+        if(allHealthy&&Object.keys(record.state.pendingClose||{}).length) {
           try {
           const pendingClose={...record.state.pendingClose};
           for(const [slot,fingerprint] of Object.entries(pendingClose)) {
             let handle=record.resumeHandles?.[slot];
             if(!handle)handle=await captureBrowser({market:record.market,environment:target,slot});
-            try {if(handle&&handle.fingerprint===fingerprint)await handle.closeVerified();if(!handle&&!await browserClosed({market:record.market,environment:target,slot}))throw new Error('Retained browser closure is unproven.');delete pendingClose[slot];}
+            try {if(handle){if(handle.fingerprint!==fingerprint)throw new Error('Retained browser identity changed; preserve pending closure.');await handle.closeVerified();}if(!handle&&!await browserClosed({market:record.market,environment:target,slot}))throw new Error('Retained browser closure is unproven.');delete pendingClose[slot];}
             finally {await handle?.dispose();if(record.resumeHandles)delete record.resumeHandles[slot];}
           }
           // The publisher may have acknowledged a new digest. Preserve that
           // checkpoint instead of overwriting it with the pre-publication copy.
           saveState(record.market,target,{...readState(record.market,target),pendingClose});
-          } catch {record.final={...record.final,status:'BROWSER_CLOSE_FAILED'};}
+          } catch {cleanupFailed=true;}
         }
+        if(allHealthy)record.final=await finalize({market:record.market,environment:target,publish,env:record.env,state:readState(record.market,target),beforeHash:record.beforeHash});
+        if(cleanupFailed)record.final={...record.final,status:'BROWSER_CLOSE_FAILED'};
         notify({kind:'bundle',...record.final});
-      } catch {fail(record);}
+      } catch {record.final={market:record.market,status:'FINALIZE_FAILED',published:false};}
     }));
     // Startup must reach all four FIRST login windows before spending time on
     // SECOND health checks. Four independent FIRST gates must not queue behind
     // two ten-minute CAPTCHA waits while holding every market lease.
+    const finishPrimaryOnly=async record=>{
+      if(MARKET_SLOTS[record.market].includes('second')||record.primaryFinalized)return;
+      record.primaryFinalized=true;
+      try{await finalizeRecords([record]);}
+      finally{
+        try{for(const handle of Object.values(record.resumeHandles||{}))await handle.dispose();record.resumeHandles={};}
+        catch{record.final={market:record.market,status:'BROWSER_CLOSE_FAILED',published:false};}
+        finally{try{record.release?.();record.release=null;}catch{record.final={market:record.market,status:'LEASE_RELEASE_FAILED',published:false};}}
+      }
+    };
     await verifySlot('primary');
-    await recoverSlot('primary');
-    // PE/CL have no SECOND account. Publish/close/release them now instead of
-    // keeping their completed profiles BUSY during MX/CO QR intervention.
-    const primaryOnly=records.filter(record=>!MARKET_SLOTS[record.market].includes('second'));
-    await finalizeRecords(primaryOnly);
-    for(const record of primaryOnly){try{record.release?.();record.release=null;}catch{fail(record);record.final={market:record.market,status:'SKIPPED',published:false};}}
+    // Healthy single-account markets finish independently of a different
+    // country's FIRST human gate. The global FIRST-before-SECOND rule remains.
+    const readyPrimaryOnly=records.filter(r=>!MARKET_SLOTS[r.market].includes('second')&&r.checked.every(x=>['HEALTHY','RECOVERED'].includes(x.status)));
+    await Promise.all([recoverSlot('primary'),...readyPrimaryOnly.map(finishPrimaryOnly)]);
+    await Promise.all(records.filter(r=>!MARKET_SLOTS[r.market].includes('second')&&!r.primaryFinalized).map(finishPrimaryOnly));
     await verifySlot('second');
     await recoverSlot('second');
     await finalizeRecords(records.filter(record=>MARKET_SLOTS[record.market].includes('second')));
   } finally {
     for(const record of records)for(const handle of Object.values(record.resumeHandles||{}))try{await handle.dispose();}catch{}
-    for(const record of records)try{record.release?.();}catch{fail(record);record.final={market:record.market,status:'SKIPPED',published:false};}
+    for(const record of records)try{record.release?.();}catch{record.final={market:record.market,status:'LEASE_RELEASE_FAILED',published:false};}
   }
   const identities=records.flatMap(r=>r.checked),finalized=records.map(r=>r.final||{market:r.market,status:'SKIPPED',published:false});
   for(const r of identities)log('[auth:keepalive] '+r.market.toUpperCase()+' '+r.slot+': '+r.status);
   for(const r of finalized)log('[auth:keepalive] '+r.market.toUpperCase()+' bundle: '+r.status+', publish='+(r.published?'updated':'unchanged'));
   const busy=identities.filter(r=>r.status==='BUSY'),blocking=identities.filter(r=>!['HEALTHY','RECOVERED','BUSY'].includes(r.status));
-  return {environment:target,identities,finalized,blocking,busy,ok:blocking.length===0&&busy.length===0&&finalized.every(r=>r.status==='READY')};
+  return {environment:target,identities,finalized,blocking,busy,processCleanup,ok:!processCleanup.unproven&&blocking.length===0&&busy.length===0&&finalized.every(r=>r.status==='READY')};
 }
 
 module.exports = { MARKET_SLOTS, PACKAGE_SCRIPTS, PUBLISH_SCRIPTS, sessionBundlePath, fileHash, identityEnv, runNodeScript, verifyIdentity, recoverIdentity, resumeIdentity, packageAndPublishMarket, runKeepAliveCycle, readCheckpoint, saveCheckpoint, limitConcurrency };

@@ -25,6 +25,7 @@ function verifierFixture(blocked=null, healthy=false, uiOverride=null, serverOve
   const context={newPage:async()=>page,storageState:async()=>({cookies:[],origins:[]})};
   const browser={newContext:async()=>context,close:async()=>calls.push('close')};
   const dependencies={
+    './authVerifierRegistry.cjs':{registerVerifier:()=>({registered:false,release(){}})},
     '@playwright/test':{chromium:{launchServer:async()=>({wsEndpoint:()=> 'ws://fixture-verifier',kill:async()=>calls.push('close')}),connect:async()=>browser}},
     './eppSession.cjs':{installEppSessionStorage:async()=>{},captureEppPageState:async(ctx,page)=>({storageState:await ctx.storageState(),sessionStorage:await page.evaluate()})},
     './eppAccessState.cjs':{proveEppAccess:async()=>{if(accessError)throw accessError;if(uiOverride)return uiOverride;if(healthy)return{status:'READY',reason:'AUTHENTICATED_EPP_HOMEPAGE'};throw new Error('Must not claim access after navigation failure');}},
@@ -123,3 +124,8 @@ for(const identity of [{userAccepted:true,accessAccepted:true,reason:'SERVER_ACC
  const {verify}=verifierFixture(null,true,{status:'HUMAN_REQUIRED',reason:'CORPORATE_ACTIVATION_REQUIRED'},identity);
  await assert.rejects(verify({rootUrl:new URL('https://stg2.shop.samsung.com/co/multistore/co_epp_agre/co_epp_agre/')},{storageState:{},sessionStorage:{}}),e=>e.eppReason==='CORPORATE_ACTIVATION_REQUIRED'&&e.exitCode===78);
 });
+
+test('Windows verifier exit drains only its own pipes and waits for launcher close event',async()=>{const {EventEmitter}=require('node:events'),{terminateOwnedVerifier}=require('../../utils/eppSessionVerification.cjs');const child=new EventEmitter();child.exitCode=null;child.signalCode=null;child.kill=()=>assert.fail('no direct PID kill');const calls=[];child.stdio=[null,{destroyed:false,destroy(){assert.notEqual(child.exitCode,null);this.destroyed=true;calls.push('pipe-drained');queueMicrotask(()=>child.emit('close'));}}];await terminateOwnedVerifier({process:()=>child,kill:()=>{calls.push('launcher');child.exitCode=0;child.emit('exit');return new Promise(()=>{});}},100);assert.deepEqual(calls,['launcher','pipe-drained']);assert.equal(child.listenerCount('close'),0);});
+
+test('healthy verifier closes gracefully without invoking process-family force termination',async()=>{const {EventEmitter}=require('node:events'),{terminateOwnedVerifier}=require('../../utils/eppSessionVerification.cjs');const child=new EventEmitter();child.kill=()=>{};child.exitCode=null;child.signalCode=null;let graceful=0;await terminateOwnedVerifier({process:()=>child,close:async()=>{graceful++;child.exitCode=0;child.emit('exit');},kill:()=>assert.fail('healthy verifier must not force-kill')},100);assert.equal(graceful,1);});
+test('stalled graceful verifier close falls back once to its owned launcher',async()=>{const {EventEmitter}=require('node:events'),{terminateOwnedVerifier}=require('../../utils/eppSessionVerification.cjs');const child=new EventEmitter();child.kill=()=>{};child.exitCode=null;child.signalCode=null;let forced=0;await terminateOwnedVerifier({process:()=>child,close:()=>new Promise(()=>{}),kill:async()=>{forced++;child.signalCode='SIGKILL';child.emit('exit');}},60);assert.equal(forced,1);});

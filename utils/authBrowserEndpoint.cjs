@@ -2,11 +2,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-function probeOwnedProfile(profileDir, { includeListeners = true } = {}) {
+function probeOwnedProfile(profileDir, { includeListeners = true, ownerPid } = {}) {
   const shell = path.join(process.env.SystemRoot || 'C:/Windows', 'System32/WindowsPowerShell/v1.0/powershell.exe');
   try {
     return JSON.parse(execFileSync(shell, ['-NoProfile', '-NonInteractive', '-File',
-      path.resolve(__dirname, '../scripts/auth-probe-browser.ps1'), '-ProfileDirectory', profileDir, ...includeListeners ? [] : ['-SkipListeners']],
+      path.resolve(__dirname, '../scripts/auth-probe-browser.ps1'), '-ProfileDirectory', profileDir, ...(includeListeners ? [] : ['-SkipListeners']),...(ownerPid ? ['-OwnerPid',String(ownerPid)] : [])],
     { encoding: 'utf8', windowsHide: true, timeout: 20000, maxBuffer: 131072 }));
   } catch (error) { return { known: false, reason: error.code === 'ETIMEDOUT' ? 'PROBE_TIMEOUT' : 'PROBE_FAILED' }; }
 }
@@ -29,13 +29,13 @@ async function recoverAuthBrowserEndpoint(profileDir, {
     let state;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       state = await probe(folder, includeListeners ? undefined : { includeListeners: false });
-      if (state?.known === true && Array.isArray(state.browsers)) return state;
+      if ((state?.known === true || (state?.targetKnown === true && state.browsers?.length === 1)) && Array.isArray(state.browsers)) return state;
       if (attempt < 2) await pause(200);
     }
     return state;
   };
   const snapshot = await inspect();
-  if (snapshot?.known !== true || !Array.isArray(snapshot.browsers)) throw unavailable();
+  if ((snapshot?.known !== true && !(snapshot?.targetKnown === true && snapshot.browsers?.length === 1)) || !Array.isArray(snapshot.browsers)) throw unavailable();
   if (!snapshot.browsers.length) return { occupied: false, absent: true };
   if (snapshot.browsers.length !== 1) throw unavailable();
   const owner = snapshot.browsers[0];
@@ -58,11 +58,11 @@ async function recoverAuthBrowserEndpoint(profileDir, {
   // The connection uses the verified browser-specific WS path, so a later port
   // reuse rejects the handshake instead of attaching to a different browser.
   const current = await inspect(false);
-  const same = current?.known === true && current.browsers?.length === 1 && current.browsers[0];
+  const same = (current?.known === true || current?.targetKnown === true) && current.browsers?.length === 1 && current.browsers[0];
   const found = endpoints[0];
   if (!same || same.pid !== owner.pid || same.createdAt !== owner.createdAt) throw unavailable();
   write(path.join(folder, 'DevToolsActivePort'), `${found.port}\n${found.browserPath}\n`, 'utf8');
   return { occupied: true, endpoint: found.endpoint };
 }
 
-module.exports = { recoverAuthBrowserEndpoint };
+module.exports = { recoverAuthBrowserEndpoint, probeOwnedProfile };

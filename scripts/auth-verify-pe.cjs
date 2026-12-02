@@ -48,12 +48,13 @@ async function verifyPeAuthentication() {
   const auth = getPeAuthState();
   const ci = ["1", "true"].includes(String(process.env.CI || "").toLowerCase());
   const headless = ci || process.env.AUTH_KEEPALIVE === "1";
-  const browser = await chromium.launch({
+  const verifier = await require('../utils/authBrowserTermination.cjs').launchAuthVerifier(chromium,{
     channel: "chrome",
     headless,
     args: headless ? [] : ["--start-maximized"],
   });
 
+  const browser = verifier.browser;
   let healthAudit;
   try {
     const context = await browser.newContext({
@@ -128,8 +129,7 @@ async function verifyPeAuthentication() {
     healthAudit.persisted();
     console.log(`[auth:verify:pe] refreshed ${config.environment} PE session state preserved and marked as verified for the test fixture`);
   } finally {
-    healthAudit?.report();
-    await browser.close();
+    try { healthAudit?.report(); } finally { await verifier.close(); }
   }
 }
 

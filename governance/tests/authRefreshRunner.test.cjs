@@ -114,3 +114,5 @@ test('a silent child emits progress and its watchdog bounds stalled startup', as
 });
 
 test('recorded security denial prevents all refresh children and closes only a denied owned window',async()=>{let recorded=0,closed=0;await assert.rejects(refreshAuth({market:'pe',environment:'S2',env:{}},{acquireMarket:()=>()=>{},acquire:()=>()=>{},log(){},securityGate:async()=>({reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED'}),recordSecurity:()=>recorded++,captureBrowser:async()=>({closeSecurityBlocked:async persist=>{await persist();closed++;},dispose:async()=>{}}),runChild:()=>assert.fail('provider denial cannot replay login')}),{code:'AUTH_SECURITY_BLOCKED'});assert.equal(recorded,1);assert.equal(closed,1);});
+
+test('pre-reboot refresh lock is reclaimed even if Windows has recycled its PID',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'auth-reboot-lock-'));try{const file=path.join(dir,'.refresh-mx-s2-primary.lock');fs.writeFileSync(file,JSON.stringify({pid:process.pid,started:1}));const release=acquireRefreshLock('mx','S2','primary',dir,{bootStartedAt:10000});release();assert.equal(fs.existsSync(file),false);}finally{fs.rmSync(dir,{recursive:true,force:true});}});

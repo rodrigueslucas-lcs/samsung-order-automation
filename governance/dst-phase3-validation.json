@@ -89,7 +89,16 @@
     "sourceHashes": {
       "utils/authBrowserEndpoint.cjs": "1b3835e9f6103636495a91f605624271ac62735fe4dea04a320d7fb2f4937a1c",
       "governance/tests/authBrowserEndpoint.test.cjs": "94d7696e302eafb425b59c49843d653bc7269cb290e7fc60308cecf60450dc44"
-    }
+    },
+    "subsequentSourceRevisions": [
+      {
+        "file": "utils/authBrowserEndpoint.cjs",
+        "previousCommit": "903f3fba5cff9b5d351a58b00f726d49ef67a33e",
+        "previousSha256": "1b3835e9f6103636495a91f605624271ac62735fe4dea04a320d7fb2f4937a1c",
+        "currentSha256": "5c01d5337b89848831fcaf657ee32c7f451312fe5bb7432b5ed2760eda020111",
+        "reason": "Validated authentication lifecycle maintenance exports the existing exact-profile OS probe and adds sanitized controller ownership metadata. Preserve Phase3 historical probe evidence and hashes; current validation is recorded in docs/AUTH_LIFECYCLE_REVIEW_2026-12-02.md."
+      }
+    ]
   },
   "focusedValidation": {
     "passed": 29,

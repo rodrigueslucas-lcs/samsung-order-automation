@@ -4,7 +4,7 @@ const {parseArgs,main}=require('../../scripts/auth-epp-keepalive-once.cjs');
 const {buildEppTaskXml,buildTaskXml}=require('../../utils/authKeepAliveTask.cjs');
 const {firstPhaseReady}=require('../../scripts/auth-epp-keepalive-once.cjs');
 const {assertRuntimeEvidence}=require('../../scripts/auth-epp-keepalive-task.cjs');
-test('EPP task ceiling covers both bounded FIRST human waves and skips interval overlap',()=>{const xml=buildEppTaskXml({userSid:'S-1-5-21-123'});assert.match(xml,/<ExecutionTimeLimit>PT30M<\/ExecutionTimeLimit>/);assert.match(xml,/<MultipleInstancesPolicy>IgnoreNew<\/MultipleInstancesPolicy>/);assert.match(xml,/<Interval>PT15M<\/Interval>/);});
+test('EPP task ceiling covers both bounded FIRST human waves and skips interval overlap',()=>{const xml=buildEppTaskXml({userSid:'S-1-5-21-123'});assert.match(xml,/<ExecutionTimeLimit>PT45M<\/ExecutionTimeLimit>/);assert.match(xml,/<MultipleInstancesPolicy>IgnoreNew<\/MultipleInstancesPolicy>/);assert.match(xml,/<Interval>PT15M<\/Interval>/);});
 test('SECOND defaults only to MX/CO and cannot open before a proven FIRST phase',async()=>{
   assert.deepEqual(parseArgs(['--slot=second']).markets,['MX','CO']);
   let called=false;assert.equal(await main({argv:['--slot=second','--allow-refresh'],readFirst:()=>({}),cycle:()=>{called=true;},log(){}}),3);assert.equal(called,false);
@@ -53,3 +53,5 @@ test('SECOND rejects unfinished FIRST progress and stale per-identity proof',()=
  report.state='COMPLETE';assert.equal(firstPhaseReady(report,'S2',now),true);
  report.identities[0].observedAt=new Date(now-3600000).toISOString();assert.equal(firstPhaseReady(report,'S2',now),false);
 });
+
+test('EPP scheduler deadline contains verify waves, full recovery and publication margin',()=>{const {EPP_RECOVERY_TIMEOUT_MS}=require('../../utils/eppKeepAlive.cjs');const xml=buildEppTaskXml({userSid:'S-1-5-21-123'});const minutes=Number(xml.match(/<ExecutionTimeLimit>PT(\d+)M/)[1]);const readOnlyWaves=4*2*(60000*3+15000)/2;assert.ok(minutes*60000>readOnlyWaves+EPP_RECOVERY_TIMEOUT_MS+120000);});

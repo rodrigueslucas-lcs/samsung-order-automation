@@ -37,8 +37,9 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
   if (!activityResult.idle) { log('[auth:keepalive] BUSY: Samsung builds are running/queued; no auth operation was started.'); bestEffort(() => observation?.finish(null,'BUSY')); return 3; }
   const cycleStartedAt = now();
   let summary;
-  try { summary = await cycle({ environment: args.environment, markets: args.markets, publish: args.publish, retrySecurityBlocked:args.retrySecurityBlocked===true, env: runtimeEnv, onEvent:event=>bestEffort(()=>observation?.event(event)) }); }
+  try { summary = await cycle({ environment: args.environment, markets: args.markets, publish: args.publish, retrySecurityBlocked:args.retrySecurityBlocked===true, env: runtimeEnv, onEvent:event=>bestEffort(()=>observation?.event(event)) },{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers}); }
   catch (error) { bestEffort(() => observation?.finish(null,'FAILED')); throw error; }
+  log('[auth:keepalive] Owned verifier cleanup: '+JSON.stringify(summary.processCleanup||{}));
   if (save) {
     const output = path.resolve('test-results/auth-keepalive', `last-cycle-${args.environment.toLowerCase()}${args.markets.length === 4 ? '' : '-' + [...args.markets].sort().join('-')}.json`);
     bestEffort(() => saveSummary(output, { generatedAt: new Date().toISOString(), ...summary }));
