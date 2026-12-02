@@ -6,11 +6,15 @@ function classifyEppAccess({ url, rootUrl, body = "", corporateEmailVisible = fa
     return { status: "BLOCKED", reason: "OUTSIDE_EPP_STORE" };
   }
   if (codeVisible && codeRejected) return { status: 'BLOCKED', reason: 'VERIFICATION_CODE_REJECTED' };
+  // Programme verification forms can show the registered email alongside
+  // their access-code field. That email alone does not request activation.
+  if (codeVisible && /auth\/multistore|\/registration\/?$/i.test(current.pathname)) {
+    return { status: "CODE_REQUIRED", reason: "VERIFICATION_CODE_GATE" };
+  }
   if (corporateEmailVisible && /registration|auth\/multistore/i.test(current.pathname)) {
     return { status: "HUMAN_REQUIRED", reason: "CORPORATE_ACTIVATION_REQUIRED" };
   }
   if (/auth\/multistore|\/registration\/?$/i.test(current.pathname)) {
-    if (codeVisible) return { status: "CODE_REQUIRED", reason: "VERIFICATION_CODE_GATE" };
     if (/samsung\s*account|cuenta\s+samsung/i.test(body)) {
       return { status: "HUMAN_REQUIRED", reason: "EPP_IDENTITY_REQUIRED" };
     }

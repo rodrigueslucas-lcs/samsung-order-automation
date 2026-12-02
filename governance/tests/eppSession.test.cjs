@@ -6,6 +6,25 @@ const { getEppSessionPaths, getPrimaryEppCredentials, loadEppSession, installEpp
 const { isEppPage, assertEppAuthContinuation } = require("../../scripts/auth-refresh-epp.cjs");
 const {captureEppPageState}=require('../../utils/eppSession.cjs');
 
+test('existing EPP attempt with audited NONE can perform its first ID step; flow resume never overrides credential audit',async()=>{
+  const {completeEppAccountLogin}=require('../../scripts/auth-refresh-epp.cjs');
+  for(const [phase,resume] of [['NONE',false],['READY',true],['CHALLENGE',true]]){
+    let received;
+    await completeEppAccountLogin({}, {handoff:{emailPhase:phase,passwordAttempted:false},restrictedToExistingFlow:true,
+      resumeOnly:true,market:'pe',hostname:'stg2.shop.samsung.com'}, {complete:async(page,options)=>{received=options;}});
+    assert.equal(received.resumeOnly,resume);assert.equal(received.resumeEmailPhase,phase);
+    assert.equal(received.passwordAlreadySubmitted,false);
+    assert.equal(received.restrictedToExistingFlow,undefined);
+  }
+});
+
+test('EPP resumed attempt preserves password submission audit and rejects unknown outcome before action',async()=>{
+  const {completeEppAccountLogin}=require('../../scripts/auth-refresh-epp.cjs');let received;
+  await completeEppAccountLogin({}, {handoff:{emailPhase:'CHALLENGE',passwordAttempted:true},restrictedToExistingFlow:true,passwordAlreadySubmitted:false}, {complete:async(p,options)=>{received=options;}});
+  assert.equal(received.passwordAlreadySubmitted,true);assert.equal(received.resumeOnly,true);
+  await assert.rejects(completeEppAccountLogin({}, {handoff:{emailPhase:'NONE'},restrictedToExistingFlow:true}, {complete:async()=>assert.fail('unknown audit must not submit credentials')}),e=>e.eppReason==='HANDOFF_STATE_UNKNOWN');
+});
+
 test('EPP capture reads the current staging programme in place without visiting stored origins',async()=>{
   const config=getEppConfig('MX',{});
   const snapshot=await captureEppPageState({cookies:async()=>[],storageState:()=>{throw Error('must not navigate');}},{url:()=>config.rootUrl.href,evaluate:async()=>({localStorage:[{name:'synthetic',value:'fixture'}],sessionStorage:{synthetic:'fixture'}})},config);
@@ -88,3 +107,13 @@ test("resuming an owned EPP confirmation never requires navigating through Base 
   assert.equal(isEppPage(page(config.rootUrl.href, true), config), false);
 });
 test('terminal EPP authorization is distinct from security blocking and live challenge',()=>{assert.throws(()=>assertEppAuthContinuation({url:()=> 'https://account.samsung.com/iam/error/authorize'}),e=>e.code==='AUTH_PROVIDER_ERROR'&&e.exitCode===1);});
+
+ test('only an approved configured code gate can continue after programme proof denial', () => {
+  const {canContinueApprovedProgrammeGate: allowed}=require('../../scripts/auth-refresh-epp.cjs');
+  const config={accessMode:'verification-code',verificationCode:'synthetic-only'};
+  assert.equal(allowed(config,{eppReason:'CORPORATE_ACTIVATION_REQUIRED'}),true);
+  assert.equal(allowed(config,{eppReason:'ACCESS_GATE_VISIBLE'}),true);
+  assert.equal(allowed({...config,verificationCode:''},{eppReason:'CORPORATE_ACTIVATION_REQUIRED'}),false);
+  assert.equal(allowed({...config,accessMode:'existing-entitlement'},{eppReason:'CORPORATE_ACTIVATION_REQUIRED'}),false);
+  for(const eppReason of ['VERIFICATION_CODE_REJECTED','SAMSUNG_ACCOUNT_SECURITY_BLOCKED','PRODUCTION_NAVIGATION_BLOCKED','EPP_VERIFIER_CLEANUP_TIMEOUT'])assert.equal(allowed(config,{eppReason}),false);
+ });

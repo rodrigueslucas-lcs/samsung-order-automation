@@ -40,7 +40,7 @@ async function closeBlockedEppAuthBrowser(browser, { market, environment, rootUr
   if (root.origin !== origin || !new RegExp(`^/${market}/multistore/[a-z0-9_]+/[a-z0-9_]+/$`).test(root.pathname) || root.search || root.hash) {
     throw Error('Blocked EPP cleanup requires an exact staging programme root.');
   }
-  const terminal = new Set(['CORPORATE_ACTIVATION_REQUIRED', 'VERIFICATION_CODE_REJECTED', 'COMMERCE_CONTENT_NOT_RENDERED', 'EPP_COMMERCE_NOT_RENDERED']);
+  const terminal = new Set(['CORPORATE_ACTIVATION_REQUIRED', 'VERIFICATION_CODE_REJECTED', 'COMMERCE_CONTENT_NOT_RENDERED', 'EPP_COMMERCE_NOT_RENDERED', 'VERIFICATION_CODE_GATE', 'ACCESS_GATE_VISIBLE']);
   if (humanRequired || !terminal.has(reason) || recordedReason !== reason || !browser?.isConnected()) return false;
   const endedProgrammeOnly = () => {
     const pages = browser.contexts().flatMap(context => context.pages()).filter(page => !page.isClosed());
@@ -49,7 +49,7 @@ async function closeBlockedEppAuthBrowser(browser, { market, environment, rootUr
       const value = page.url();
       if (value === 'about:blank' || value === 'chrome-error://chromewebdata/' || value.startsWith('devtools://')) continue;
       let url; try { url = new URL(value); } catch { return false; }
-      if (url.origin !== origin || url.search || url.hash || ![root.pathname, root.pathname + 'registration', '/getcookie.html'].includes(url.pathname)) return false;
+      if (url.origin !== origin || url.search || url.hash || ![root.pathname, root.pathname + 'registration', root.pathname + 'multistore-register-success', '/getcookie.html'].includes(url.pathname)) return false;
       if (url.pathname.startsWith(root.pathname)) programmePage = true;
     }
     return programmePage;

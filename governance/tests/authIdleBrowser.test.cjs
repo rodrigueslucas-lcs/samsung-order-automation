@@ -64,3 +64,12 @@ for(const status of [1,79])test('Base refresh failure cleanup preserves human st
  const calls=[];await assert.rejects(refreshAuth({market:'cl',environment:'S2',env:{}},{acquireMarket:()=>()=>calls.push('market released'),acquire:()=>()=>calls.push('lock released'),securityGate:async()=>null,runChild:async()=>status,log:()=>{},captureBrowser:async()=>({closeIdle:async()=>{calls.push('closed idle');return true;},dispose:async()=>calls.push('disconnected')})}));
  assert.equal(calls.includes('closed idle'),status!==79);assert.equal(calls.at(-1),'market released');
 });
+
+for(const market of ['mx','pe','co','cl'])for(const reason of ['VERIFICATION_CODE_GATE','ACCESS_GATE_VISIBLE'])test('ended code gate closes only recorded owned programme '+market+' '+reason,async()=>{
+ const rootUrl=`https://stg2.shop.samsung.com/${market}/multistore/fixture_program/fixture_program/`;
+ const opts={market,environment:'S2',rootUrl,reason,recordedReason:reason};
+ for(const suffix of ['registration','multistore-register-success']){const f=fixture([rootUrl+suffix]);assert.equal(await closeBlockedEppAuthBrowser(f.browser,opts),true);}
+ const human=fixture([rootUrl+'registration']);assert.equal(await closeBlockedEppAuthBrowser(human.browser,{...opts,humanRequired:true}),false);
+ const unrecorded=fixture([rootUrl+'registration']);assert.equal(await closeBlockedEppAuthBrowser(unrecorded.browser,{...opts,recordedReason:undefined}),false);
+ const account=fixture([rootUrl+'registration','https://account.samsung.com/iam/blocked']);assert.equal(await closeBlockedEppAuthBrowser(account.browser,opts),false);
+});

@@ -14,6 +14,18 @@ const { writeJsonAtomically } = require("../utils/atomicJson");
 const { proveEppAccess: observe, findEppVerifiedContinue, eppAccountLoginAction, configuredEppAuthEntry } = require("../utils/eppAccessState.cjs");
 const { installEppNavigationGuard } = require('../utils/eppNavigationGuard.cjs');
 
+async function completeEppAccountLogin(page, {
+  handoff = {}, startedNewAccountFlow = false, restrictedToExistingFlow = false, ...options
+}, { complete = completeAccountLogin } = {}) {
+  if (restrictedToExistingFlow && typeof handoff.passwordAttempted !== 'boolean') {
+    throw Object.assign(new Error('Retained EPP credential outcome is unknown; no replay.'), { exitCode: 79, eppReason: 'HANDOFF_STATE_UNKNOWN' });
+  }
+  // Restricting the CLI to an existing Account attempt does not imply its ID
+  // was submitted. The audited phase owns which credential action is allowed.
+  return complete(page, { ...options, passwordAlreadySubmitted: handoff.passwordAttempted === true,
+    ...eppLoginResumeOptions(handoff, startedNewAccountFlow) });
+}
+
 function isEppPage(page, config) {
   try { const url = new URL(page.url()); return !page.isClosed() && url.origin === config.rootUrl.origin && url.pathname.startsWith(config.rootUrl.pathname); }
   catch { return false; }
@@ -49,6 +61,11 @@ async function recoverActivatedEppLanding(page,config){
   await prepareEppCookie(page,config);
   await page.goto(config.rootUrl.href,{waitUntil:'commit',timeout:60000});
   return true;
+}
+
+function canContinueApprovedProgrammeGate(config, error) {
+  return ['SERVER_AUTH_REJECTED', 'SERVER_IDENTITY_NOT_PROVEN'].includes(error.eppReason) ||
+    (['CORPORATE_ACTIVATION_REQUIRED', 'ACCESS_GATE_VISIBLE'].includes(error.eppReason) && config.accessMode === 'verification-code' && Boolean(config.verificationCode));
 }
 
 async function reuseNativeEppSession(config,{capture=require('../utils/authBrowserLifecycle.cjs').captureAuthBrowser,verify=verifyEppSnapshot,persist=persistVerifiedEppSession,credentials=getPrimaryEppCredentials}={}) {
@@ -107,7 +124,7 @@ async function refresh(market, environment) {
     try{
       if(await reuseNativeEppSession(config)){report('READY · current owned programme browser verified and captured; no login');return;}
     }catch(error){
-      if(!['SERVER_AUTH_REJECTED','SERVER_IDENTITY_NOT_PROVEN'].includes(error.eppReason))throw error;
+      if(!canContinueApprovedProgrammeGate(config,error))throw error;
       nativeInvalid=true;
     }
     if(fs.existsSync(files.metadata)&&!nativeInvalid){
@@ -115,7 +132,7 @@ async function refresh(market, environment) {
         const verified=await verifyEppSnapshot(config,require('../utils/eppSession.cjs').loadEppSession(config),{expectedEmail:credentials.email,timeout:20000});
         persistVerifiedEppSession(config,verified);report('READY · current programme session reused; no login window');return;
       }catch(error){
-        if(!['SERVER_AUTH_REJECTED','SERVER_IDENTITY_NOT_PROVEN'].includes(error.eppReason))throw error;
+        if(!canContinueApprovedProgrammeGate(config,error))throw error;
       }
     }
     report("START · isolated EPP profile; no Base Store state imported");
@@ -224,8 +241,8 @@ async function refresh(market, environment) {
         }
         if (new URL(page.url()).hostname === 'account.samsung.com') throw Object.assign(new Error('EPP SECOND needs human verification.'), {exitCode:79,eppReason:'EPP_SECOND_HUMAN_REQUIRED'});
       } else {
-      try { await completeAccountLogin(page, { market: config.market.toLowerCase(), hostname: config.rootUrl.hostname, credentials,
-        timeout: interactiveTimeout, passwordAlreadySubmitted: handoff.passwordAttempted === true, ...eppLoginResumeOptions(handoff, startedNewAccountFlow), ...(resumeOnly ? {resumeOnly:true} : {}),
+      try { await completeEppAccountLogin(page, { market: config.market.toLowerCase(), hostname: config.rootUrl.hostname, credentials,
+        timeout: interactiveTimeout, handoff, startedNewAccountFlow, restrictedToExistingFlow: resumeOnly,
         pause: async ms => { assertEppAuthContinuation(page,guard); await new Promise(resolve=>setTimeout(resolve,ms)); },
         log: message => {
           if (message.startsWith("AUTH_HANDOFF_AUDIT ")) {
@@ -247,6 +264,7 @@ async function refresh(market, environment) {
     const deadline = Date.now() + 60000;
     let state, codeSubmitted = false, confirmationAttempted = false;
     do {
+      if (codeSubmitted && await recoverActivatedEppLanding(page, config)) report('approved code completed activation; verifying canonical programme');
       await installEppOverlayDismissal(page,config);
       const gate = await observe(page, config);
       if (gate.reason === 'VERIFICATION_CODE_REJECTED') throw Object.assign(new Error('Configured EPP code rejected; no repeat submit.'), { exitCode: 78, eppReason: gate.reason });
@@ -261,6 +279,9 @@ async function refresh(market, environment) {
       state = await observe(page, config);
       if (state.status === "READY") break;
       if (state.reason === "CORPORATE_ACTIVATION_REQUIRED") {
+        report('Programme gate audit ' + JSON.stringify({ accessMode: config.accessMode,
+          corporateEmailVisible: await email.isVisible(), verificationCodeVisible: await code.isVisible(),
+          verificationCodeConfigured: Boolean(config.verificationCode) }));
         if(!config.programPolicy.legacy)throw Object.assign(new Error('Selected programme needs external entitlement; registration is not repeated.'),{exitCode:78,eppReason:'CORPORATE_ACTIVATION_REQUIRED'});
         if (process.env.EPP_AUTH_MAINTENANCE === '1') throw Object.assign(new Error('EPP maintenance cannot request corporate activation.'), {exitCode:78,eppReason:'CORPORATE_ACTIVATION_REQUIRED'});
         await email.fill(credentials.email);
@@ -276,6 +297,9 @@ async function refresh(market, environment) {
       }
       if (!codeSubmitted && config.verificationCode && await code.isVisible()) {
         codeSubmitted = true;
+        // The approved code gate also requires the configured member email.
+        // This is distinct from requesting an email-only corporate activation.
+        if (await email.isVisible()) await email.fill(credentials.email);
         await code.fill(config.verificationCode);
         const submit = page.getByRole("button", { name: /^Continuar$|^Continue$|^Validar$/i }).filter({ visible: true }).first();
         if (await submit.isVisible()) await submit.click();
@@ -312,7 +336,7 @@ async function refresh(market, environment) {
     // denial (78) must not strand the owned Chrome indefinitely.
     humanRequired = error.exitCode === 79;
     endedReason = error.eppReason;
-    if (error.exitCode === 78 || error.eppReason === 'CORPORATE_ACTIVATION_REQUIRED') {
+    if (error.exitCode === 78 || ['CORPORATE_ACTIVATION_REQUIRED', 'VERIFICATION_CODE_GATE', 'ACCESS_GATE_VISIBLE'].includes(error.eppReason)) {
       writeJsonAtomically(files.handoff, { ...readHandoff(files), blockedReason: error.eppReason, blockedAt: new Date().toISOString() });
     }
     throw error;
@@ -343,4 +367,4 @@ if (require.main === module) refresh(process.argv[2], process.argv[3] || "S2").c
   console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · browser preserved when intervention is needed; no raw provider error or credential printed.`);
   process.exitCode = error.exitCode || 1;
 });
-module.exports = { refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation };
+module.exports = { canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };

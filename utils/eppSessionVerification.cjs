@@ -6,7 +6,7 @@ const { openAuthProfile } = require("./authStorefrontReady.cjs");
 const { installEppNavigationGuard } = require('./eppNavigationGuard.cjs');
 const {installEppOverlayDismissal,dismissEppNotificationTutorial}=require('./eppStorefrontOverlays.cjs');
 
-async function terminateOwnedVerifier(server,timeout=15000){
+async function terminateOwnedVerifier(server,timeout=30000){
   const child=server.process?.();
   if(!child||typeof child.once!=='function'||typeof child.kill!=='function')return server.kill();
   const exited=()=>child.exitCode!=null||child.signalCode!=null;
@@ -48,7 +48,7 @@ async function prepareEppIdentityEntry(page,config){
   if(!recovered)await recoverEppParkingReturn(page,scoped);
 }
 
-async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60000, configureContext = async () => {}, overallTimeoutMs=Math.max(timeout*3+15000,45000), cleanupTimeoutMs=15000 } = {}) {
+async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60000, configureContext = async () => {}, overallTimeoutMs=Math.max(timeout*3+15000,45000), cleanupTimeoutMs=30000 } = {}) {
   if(![overallTimeoutMs,cleanupTimeoutMs].every(n=>Number.isFinite(n)&&n>0))throw new Error('Invalid EPP verification deadline.');
   // Own the verifier's process explicitly so a stalled CDP disconnect cannot
   // retain the market lease or be mistaken for rejected authentication.
@@ -139,6 +139,8 @@ async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60
     proof?.stop();
     // A stuck CDP cleanup must not keep the regional lease forever. These
     // handles belong to this isolated verifier, never the operator's browser.
+    // Windows renderer-family shutdown was measured above 18s on the real
+    // verifier; keep a bounded 30s budget instead of rejecting a valid exit.
     for(const [index,close] of [()=>guard?.dispose(),()=>terminateOwnedVerifier(server,cleanupTimeoutMs)].entries()){
       let deadline;
       try{await Promise.race([Promise.resolve().then(close),new Promise((_,reject)=>{

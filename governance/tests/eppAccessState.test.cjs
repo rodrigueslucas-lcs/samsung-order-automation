@@ -40,6 +40,16 @@ test("corporate activation is a human prerequisite", () => {
 test("verification code gate is distinct from Samsung password", () => {
   assert.equal(state({ url: rootUrl + "auth/multistore", codeVisible: true }).status, "CODE_REQUIRED");
 });
+
+test('programme code field takes precedence over its accompanying registered email, never proving access',()=>{
+  for(const path of ['auth/multistore','registration']){
+    assert.deepEqual(state({url:rootUrl+path,corporateEmailVisible:true,codeVisible:true,commerceVisible:true}),
+      {status:'CODE_REQUIRED',reason:'VERIFICATION_CODE_GATE'});
+    assert.equal(state({url:rootUrl+path,corporateEmailVisible:true,codeVisible:true,codeRejected:true}).reason,'VERIFICATION_CODE_REJECTED');
+    assert.equal(state({url:rootUrl+path,corporateEmailVisible:true}).reason,'CORPORATE_ACTIVATION_REQUIRED');
+  }
+  assert.equal(state({url:'https://stg2.shop.samsung.com/pe/',corporateEmailVisible:true,codeVisible:true}).reason,'OUTSIDE_EPP_STORE');
+});
 test("unknown gate remains blocked even with commerce underneath", () => {
   assert.equal(state({ url: rootUrl + "auth/multistore", commerceVisible: true }).status, "BLOCKED");
 });
