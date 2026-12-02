@@ -6,6 +6,7 @@ import business from '../../utils/eppBusinessAssertions.cjs';
 import { reachDelivery } from './dstQuickWins';
 import { eppContact } from './dstSummaryScenarios';
 import { acceptPeEppTerms } from '../eppPeCheckout';
+import { invalidPeAddress } from './dstQuickWinAssertions';
 
 function requiredAddress(value, billing = false) {
   const keys = ['department', 'province', 'district', 'street', 'number', ...(billing ? ['companyName', 'companyTaxNumber'] : [])];
@@ -15,11 +16,11 @@ function requiredAddress(value, billing = false) {
   return value;
 }
 
-export function peAddressFixtures(config, store) {
+export function peAddressFixtures(config, store, { distinct = false } = {}) {
   const shipping = requiredAddress(store === 'EPP' ? runtime.getEppRuntimeData(config)?.delivery : testData.address);
   // The existing PE billing fixture is shared, not a generated customer/address.
   const billing = requiredAddress(testData.billingAddress, true);
-  if (['department', 'province', 'district', 'street', 'number'].every(key => shipping[key] === billing[key])) {
+  if (distinct && ['department', 'province', 'district', 'street', 'number'].every(key => shipping[key] === billing[key])) {
     throw new Error('DST_DISTINCT_PE_BILLING_FIXTURE_REQUIRED: shipping and billing must differ.');
   }
   return { shipping, billing };
@@ -47,7 +48,9 @@ export async function keepPeAddressUnsaved(page) {
 
 export async function runPeAddressCase(page, cart, config, entry) {
   if (entry.market !== 'PE' || !['BASE_STORE', 'EPP'].includes(entry.store)) throw new Error('DST_PE_ADDRESS_SCOPE_NOT_REVIEWED');
-  const fixtures = entry.action === 'saved' ? null : peAddressFixtures(config, entry.store);
+  const fixtures = entry.action === 'saved' ? null : entry.action === 'invalid'
+    ? { shipping: requiredAddress(entry.store === 'EPP' ? runtime.getEppRuntimeData(config)?.delivery : testData.address) }
+    : peAddressFixtures(config, entry.store, { distinct: entry.action === 'billing' });
   if (entry.store === 'EPP') {
     await cart.proceedToAuthenticatedCheckout();
     await business.proveCheckout(page, config);
@@ -55,6 +58,11 @@ export async function runPeAddressCase(page, cart, config, entry) {
   } else await reachDelivery(page, cart, 'PE');
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
   const checkout = new CheckoutPage(page, entry.store === 'EPP' ? { storefront: config } : undefined);
+  if (entry.action === 'invalid') {
+    await checkout.selectNewAuthenticatedAddress();
+    await keepPeAddressUnsaved(page);
+    return invalidPeAddress(page, checkout, fixtures.shipping);
+  }
   if (entry.action === 'saved') {
     await checkout.selectSavedAddressAndValidate();
   } else {

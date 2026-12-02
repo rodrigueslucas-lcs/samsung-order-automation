@@ -11,6 +11,9 @@ import { runMxEppQuantity } from './dstQuantity';
 import { runPeAddressCase } from './dstPeAddresses';
 import { runClAddressCase } from './dstClAddresses';
 import { runServiceCase } from './dstServices';
+import { runCoAddressCase } from './dstCoAddresses';
+import { runRegisteredRewards } from './dstRewards';
+import { runMxAddressPrefix } from './dstMxAddresses';
 
 export async function cartUi(page, cart) {
   const target = new URL(cart.cartUrl);
@@ -66,6 +69,9 @@ export async function runDstStaticCase(browser, info, entry) {
     if (entry.kind === 'pe-address') return runPeAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'cl-address') return runClAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'services') return runServiceCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
+    if (entry.kind === 'co-address') return runCoAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
+    if (entry.kind === 'registered-rewards') return runRegisteredRewards(page, cart, config, entry, info);
+    if (entry.kind === 'mx-address') return runMxAddressPrefix(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'quantity') return runMxEppQuantity(page, cart, entry);
     if (entry.kind === 'cart-ui') return cartUi(page, cart);
     if (entry.kind === 'back-to-top') return business.proveTooltipAboveBackToTop(page);

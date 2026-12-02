@@ -1312,6 +1312,421 @@
       "remainingGap": "Native Trade-in model/capacity/valuation journey, applied message and summary implemented; missing dedicated delete icon and persisted service linkage.",
       "stepsSha256": "4bd0f0cf659f719ec344b867c7348a663c4e7e22552623a90178ce9e6343426d",
       "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+    },
+    {
+      "id": "SAM-24946",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/addresses.spec.js",
+      "kind": "co-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "co-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+      ],
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-24906",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/addresses.spec.js",
+      "kind": "co-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "co-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+      ],
+      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+    },
+    {
+      "id": "SAM-24947",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/addresses.spec.js",
+      "kind": "co-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "co-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+      ],
+      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa"
+    },
+    {
+      "id": "SAM-24901",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/co/dst/base-store/addresses.spec.js",
+      "kind": "co-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "co-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+      ],
+      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
+      "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-24943",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/addresses.spec.js",
+      "kind": "co-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "co-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+      ],
+      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
+      "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-24945",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/addresses.spec.js",
+      "kind": "co-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "co-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+      ],
+      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
+      "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-24974",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/registered-rewards.spec.js",
+      "kind": "registered-rewards",
+      "action": "rewards",
+      "title": "Verify rewards as a rewards user",
+      "block": "registered-rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Valid registered identity; MX existing postal fixture, CL pre-existing approved saved destination, CO existing native shipping/billing mass and delivery offer. Rewards panel/tooltip DOM confirmed in historical snapshots for each market; same shared component on Payment must be verified in new DST runtime. No point redemption/order/payment submission."
+      ],
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc"
+    },
+    {
+      "id": "SAM-24885",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/registered-rewards.spec.js",
+      "kind": "registered-rewards",
+      "action": "rewards",
+      "title": "Verify rewards as a rewards user",
+      "block": "registered-rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Valid registered identity; MX existing postal fixture, CL pre-existing approved saved destination, CO existing native shipping/billing mass and delivery offer. Rewards panel/tooltip DOM confirmed in historical snapshots for each market; same shared component on Payment must be verified in new DST runtime. No point redemption/order/payment submission."
+      ],
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc"
+    },
+    {
+      "id": "SAM-24794",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/cl/dst/base-store/registered-rewards.spec.js",
+      "kind": "registered-rewards",
+      "action": "rewards",
+      "title": "Verify rewards as a rewards user",
+      "block": "registered-rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Valid registered identity; MX existing postal fixture, CL pre-existing approved saved destination, CO existing native shipping/billing mass and delivery offer. Rewards panel/tooltip DOM confirmed in historical snapshots for each market; same shared component on Payment must be verified in new DST runtime. No point redemption/order/payment submission."
+      ],
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc"
+    },
+    {
+      "id": "SAM-24992",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/mx/dst/base-store/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "Saved mode plus checkout summary implemented; selected saved-row and Payment causal proof missing.",
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+    },
+    {
+      "id": "SAM-25036",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "Saved mode plus checkout summary implemented; selected saved-row and Payment causal proof missing.",
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+    },
+    {
+      "id": "SAM-24994",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/mx/dst/base-store/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-25038",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "new",
+      "title": "Able to checkout with a New address",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+    },
+    {
+      "id": "SAM-24996",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+    },
+    {
+      "id": "SAM-25039",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "billing",
+      "title": "Different billing and shipping",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+      "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa"
+    },
+    {
+      "id": "SAM-24993",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/mx/dst/base-store/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "8a34f0869ec58cc021cb50b2c5a4d093556cf02f8a9c3576ccfa6b54d89a7111",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-25037",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "save",
+      "title": "Save option for reg user",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+    },
+    {
+      "id": "SAM-24991",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "spec": "tests/markets/mx/dst/base-store/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-25035",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/addresses.spec.js",
+      "kind": "mx-address",
+      "action": "edit",
+      "title": "Add/Edit saved/new address on checkout page",
+      "block": "mx-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "PARTIAL",
+      "dependencies": [
+        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+      ],
+      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "stepsSha256": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+    },
+    {
+      "id": "SAM-25135",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
+      "kind": "pe-address",
+      "action": "invalid",
+      "title": "Validate Invalid address details on checkout page",
+      "block": "pe-address-negative",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": [
+        "Existing approved PE programme contact/delivery fixture. Reuses strict PE native validity + associated rendered field-error assertion; no Billing/profile persistence/payment."
+      ],
+      "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+      "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
     }
   ]
 }
