@@ -96,14 +96,23 @@ test('a menu timeout preserves conclusive anonymous programme proof but never in
  }
 });
 
-test('verifier cleanup terminates only its exact owned process and waits for its exit',async()=>{
+test('verifier cleanup uses its launcher-owned family and waits for actual exit, not CDP or temp cleanup',async()=>{
  const {EventEmitter}=require('node:events'),{terminateOwnedVerifier}=require('../../utils/eppSessionVerification.cjs');
  const child=new EventEmitter();child.exitCode=null;child.signalCode=null;const calls=[];
- child.kill=signal=>{calls.push(signal);queueMicrotask(()=>{child.signalCode=signal;child.emit('exit');});return true;};
- await terminateOwnedVerifier({process:()=>child,kill:()=>assert.fail('must not invoke the hanging high-level close')},50);
- assert.deepEqual(calls,['SIGKILL']);assert.equal(child.listenerCount('exit'),0);
+ child.kill=()=>assert.fail('direct child kill bypasses owned renderer cleanup');
+ await terminateOwnedVerifier({process:()=>child,kill:()=>{calls.push('launcher-owned-family');queueMicrotask(()=>{child.signalCode='SIGKILL';child.emit('exit');});return new Promise(()=>{});}},50);
+ assert.deepEqual(calls,['launcher-owned-family']);assert.equal(child.listenerCount('exit'),0);
  await terminateOwnedVerifier({process:()=>child,kill:()=>assert.fail('already exited')},50);
- assert.deepEqual(calls,['SIGKILL']);
+ assert.deepEqual(calls,['launcher-owned-family']);
+});
+
+test('launcher completion without proven browser exit cannot produce cleanup success',async()=>{
+ const {EventEmitter}=require('node:events'),{terminateOwnedVerifier}=require('../../utils/eppSessionVerification.cjs');
+ const child=new EventEmitter();child.exitCode=null;child.signalCode=null;child.kill=()=>assert.fail('no unowned PID fallback');
+ await assert.rejects(terminateOwnedVerifier({process:()=>child,kill:async()=>{}},20),e=>e.eppReason==='EPP_VERIFIER_CLEANUP_TIMEOUT');
+ assert.equal(child.listenerCount('exit'),0);
+ await assert.rejects(terminateOwnedVerifier({process:()=>child,kill:async()=>{throw Error('synthetic launcher failure');}},20),e=>e.eppReason==='EPP_VERIFIER_CLEANUP_TIMEOUT');
+ assert.equal(child.listenerCount('exit'),0);
 });
 
 test('corporate gate with definitive anonymous identity permits identity recovery, not corporate activation replay',async()=>{

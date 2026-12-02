@@ -6,7 +6,7 @@ const { openAuthProfile } = require("./authStorefrontReady.cjs");
 const { installEppNavigationGuard } = require('./eppNavigationGuard.cjs');
 const {installEppOverlayDismissal,dismissEppNotificationTutorial}=require('./eppStorefrontOverlays.cjs');
 
-async function terminateOwnedVerifier(server,timeout=5000){
+async function terminateOwnedVerifier(server,timeout=15000){
   const child=server.process?.();
   if(!child||typeof child.once!=='function'||typeof child.kill!=='function')return server.kill();
   const exited=()=>child.exitCode!=null||child.signalCode!=null;
@@ -15,10 +15,15 @@ async function terminateOwnedVerifier(server,timeout=5000){
   try{await new Promise((resolve,reject)=>{
     onExit=resolve;child.once('exit',onExit);
     timer=setTimeout(()=>reject(Object.assign(new Error('Owned verifier process did not exit.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'})),timeout);
-    // This is the exact isolated headless process created by launchServer,
-    // never a native profile, PID scan, process tree or operator browser.
-    if(!child.kill('SIGKILL')&&!exited())reject(Object.assign(new Error('Owned verifier could not be stopped.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'}));
-    else if(exited())resolve();
+    // BrowserServer owns this isolated launch and its renderer processes.
+    // Direct child.kill bypasses Playwright's Windows process-family cleanup.
+    // Use the launcher handle, never PID discovery or an operator profile.
+    // Exit is the completion proof: unrelated temporary-directory cleanup must
+    // not keep the market lease after the owned browser process has exited.
+    Promise.resolve().then(()=>server.kill()).then(()=>{if(exited())resolve();},()=>{
+      if(exited())resolve();
+      else reject(Object.assign(new Error('Owned verifier could not be stopped.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'}));
+    });
   });}finally{clearTimeout(timer);child.removeListener('exit',onExit);}
 }
 
@@ -134,7 +139,7 @@ async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60
     proof?.stop();
     // A stuck CDP cleanup must not keep the regional lease forever. These
     // handles belong to this isolated verifier, never the operator's browser.
-    for(const [index,close] of [()=>guard?.dispose(),()=>terminateOwnedVerifier(server,Math.min(cleanupTimeoutMs,5000))].entries()){
+    for(const [index,close] of [()=>guard?.dispose(),()=>terminateOwnedVerifier(server,cleanupTimeoutMs)].entries()){
       let deadline;
       try{await Promise.race([Promise.resolve().then(close),new Promise((_,reject)=>{
         deadline=setTimeout(()=>reject(Object.assign(new Error('EPP verifier cleanup exceeded its deadline.'),{eppReason:'EPP_VERIFIER_CLEANUP_TIMEOUT'})),cleanupTimeoutMs);
