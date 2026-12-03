@@ -89,7 +89,7 @@ test('mobile sticky still rejects an ordinary delivery CTA and accepts a real fi
 
 test('mobile quick win uses mobile UA, touch and mobile context rather than only resizing Desktop Chrome', async () => {
   const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
-  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function assertDstCommerceAvailable')).replace('export function', 'function') + '\ndstContextOptions;', { devices: require('@playwright/test').devices });
+  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function validateDstRegisteredIdentity')).replace('export function', 'function') + '\ndstContextOptions;', { devices: require('@playwright/test').devices });
   const context = await browser.newContext(options({ mobile: true }));
   try {
     const page = await context.newPage();
@@ -121,8 +121,35 @@ test('DST registered initialization preserves the QST storage and session-recove
   const wrapper = flow.slice(flow.indexOf('export async function withDstRegistered'), flow.indexOf('async function fillAndAssert'));
   assert.match(wrapper, /storageState: auth\.requireAuthState\(\)/);
   assert.match(wrapper, /applyAuthSessionStorage\(context, \{ guardFuturePages: false \}\)/);
-  assert.match(wrapper, /await auth\.validateAuthenticatedSession\(page\)/);
+  assert.match(wrapper, /await validateDstRegisteredIdentity\(page, auth, options\)/);
+  const identity = flow.slice(flow.indexOf('export async function validateDstRegisteredIdentity'), flow.indexOf('export async function assertDstCommerceAvailable'));
+  assert.match(identity, /await auth\.validateAuthenticatedSession\(page\)/);
   assert.doesNotMatch(wrapper, /installPersistedBrowserState|validateCurrentPageAuthenticated|page\.goto/);
+});
+
+test('mobile DST proves the native profile at bootstrap and restores mobile UI, UA and touch before business actions', async () => {
+  const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
+  const validate = vm.runInNewContext(flow.slice(flow.indexOf('export async function validateDstRegisteredIdentity'), flow.indexOf('export async function assertDstCommerceAvailable')).replace('export async function', 'async function') + '\nvalidateDstRegisteredIdentity;');
+  const context = await browser.newContext({ ...require('@playwright/test').devices['Pixel 5'], viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.setContent('<meta name="viewport" content="width=device-width"><style>@media(max-width:700px){button{display:none}}</style><button>My Profile</button><p>Cerrar sesión</p>');
+    const profile = page.getByRole('button', { name: 'My Profile', exact: true });
+    await expect(profile).toBeHidden();
+    let proved = false;
+    await validate(page, { validateAuthenticatedSession: async () => {
+      await expect(profile).toBeVisible();
+      await expect(page.getByText('Cerrar sesión', { exact: true })).toBeVisible();
+      proved = true;
+    } }, { mobile: true });
+    assert.equal(proved, true);
+    assert.deepEqual(page.viewportSize(), { width: 390, height: 844 });
+    await expect(profile).toBeHidden();
+    assert.match(await page.evaluate(() => navigator.userAgent), /Android.*Mobile/);
+    assert.ok(await page.evaluate(() => navigator.maxTouchPoints > 0));
+    await assert.rejects(validate(page, { validateAuthenticatedSession: async () => { throw Error('identity not proven'); } }, { mobile: true }), /identity not proven/);
+    assert.deepEqual(page.viewportSize(), { width: 390, height: 844 });
+  } finally { await context.close(); }
 });
 
 test('CL saved contact reopens only its native Edit and validates the actual form', async () => {

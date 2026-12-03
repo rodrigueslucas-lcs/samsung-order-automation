@@ -34,6 +34,17 @@ export function dstContextOptions({ mobile = false } = {}) {
     : { viewport: { width: 1440, height: 1000 } };
 }
 
+export async function validateDstRegisteredIdentity(page, auth, { mobile = false } = {}) {
+  if (!mobile) return auth.validateAuthenticatedSession(page);
+  // The existing identity contract uses the desktop profile/logout menu.
+  // Keep the mobile UA/touch/context, exposing that menu only for bootstrap;
+  // all scenario actions and sticky assertions run at the original viewport.
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  try { return await auth.validateAuthenticatedSession(page); }
+  finally { await page.setViewportSize(viewport); }
+}
+
 export async function assertDstCommerceAvailable(config, { request = fetch } = {}) {
   const storefront = new URL(config.baseUrl);
   const market = storefront.pathname.split('/').filter(Boolean)[0];
@@ -83,7 +94,7 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
     await auth.applyAuthSessionStorage(context, { guardFuturePages: false });
     const page = await context.newPage();
     if (market === 'CO') await coReminder.installCoNotificationReminder(page);
-    await auth.validateAuthenticatedSession(page);
+    await validateDstRegisteredIdentity(page, auth, options);
     await page.keyboard.press('Escape');
     await page.mouse.move(0, 0);
     observer = observeCart(page, market, config.environment);
