@@ -10,6 +10,17 @@ import coTransition from '../co/deliveryTransition.cjs';
 import reminder from '../co/notificationReminder.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
+export async function selectMxRewardsShipping(page) {
+  const delivery = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+  const fresh = delivery.locator('input[name="addressOptionShipping"][value="NEW_ADDRESS"]');
+  await expect(fresh).toHaveCount(1, { timeout: 30000 });
+  const label = fresh.locator('xpath=ancestor::mat-radio-button[1]').getByText(/Nueva direcci[oó]n|New address/i);
+  await expect(label).toBeVisible({ timeout: 30000 });
+  if (!(await fresh.isChecked())) await label.click();
+  await expect(fresh).toBeChecked();
+  await expect(delivery.getByRole('textbox', { name: /postal|c[oó]digo postal/i })).toBeVisible({ timeout: 30000 });
+}
+
 export async function runRegisteredRewards(page, cart, config, entry, info) {
   if (entry.store !== 'BASE_STORE' || !['MX', 'CO', 'CL'].includes(entry.market)) throw new Error('DST_REGISTERED_REWARDS_SCOPE_NOT_REVIEWED');
   const stages = [];
@@ -23,8 +34,7 @@ export async function runRegisteredRewards(page, cart, config, entry, info) {
   await prove('checkout');
   if (entry.market === 'MX') {
     const checkout = new MxCheckoutPage(page);
-    const fresh = page.getByRole('radio', { name: /Nueva direcci[oó]n|New address/i }).filter({ visible: true }).first();
-    if (await fresh.count()) { await fresh.check({ force: true }); await expect(fresh).toBeChecked(); }
+    await selectMxRewardsShipping(page);
     await checkout.fillDelivery({ postalCode: '01000', street: 'Avenida Revolucion', exteriorNumber: '1000' }, { registered: true });
     await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: '01000' });
   } else if (entry.market === 'CL') {
