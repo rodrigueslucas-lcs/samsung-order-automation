@@ -8,10 +8,13 @@ import reminder from '../co/notificationReminder.cjs';
 // Existing CO QST mass and native field mappings, with DST readback assertions.
 export async function selectCoAddressMode(page, delivery, kind) {
   const input = delivery.locator(`input[name="addressOption${kind}"][value="NEW_ADDRESS"]`);
-  await expect(input).toBeVisible();
+  await expect(input).toHaveCount(1);
+  const label = input.locator('xpath=ancestor::mat-radio-button[1]').getByText(/Nueva direcci[oó]n/i);
+  // Material can hide the input while its associated native label is visible.
+  await expect(label).toBeVisible({ timeout: 30000 });
   if (!(await input.isChecked())) {
     await reminder.dismissCoNotificationReminder(page);
-    await input.locator('xpath=ancestor::mat-radio-button[1]').getByText(/Nueva direcci[oó]n/i).click();
+    await label.click();
   }
   await expect(input).toBeChecked();
 }
@@ -25,8 +28,8 @@ async function selectCoField(page, delivery, name, value) {
 }
 
 export async function enterCoShippingBilling(page, delivery) {
-  await readiness.waitForCoShippingForm(delivery);
   await selectCoAddressMode(page, delivery, 'Shipping');
+  await readiness.waitForCoShippingForm(delivery);
   for (const [name, value] of [['regionIso', 'Bogota, D.C.'], ['town', 'BOGOTA, D.C.'], ['line2_a', 'Carrera'], ['line1', 'Oficina']]) await selectCoField(page, delivery, name, value);
   for (const [name, value] of [['line2_b', '7'], ['line2_c', '113-43'], ['line2_d', 'Usaquen'], ['apartment', '607']]) {
     const input = delivery.locator(`input[name="${name}"]`);

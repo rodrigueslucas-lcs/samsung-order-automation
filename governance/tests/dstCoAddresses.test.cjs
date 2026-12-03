@@ -4,7 +4,7 @@ function fixture({store='EPP',action='new',overwrite=false,saves=2,missingContac
  const node=key=>{if(fields.has(key))return fields.get(key);const n={key,value:'',checked:/saveInAddressBook|sameAsShipping/.test(key),first(){return this;},nth(i){return node(key+'-'+i);},getByText(){return this;},locator(){return this;},async click(){this.checked=true;selected=this;calls.push(key+'-click');},async fill(v){this.value=overwrite?'WRONG':v;calls.push(key+'-fill');},async isChecked(){return this.checked;},async uncheck(){this.checked=false;calls.push('unchecked');},async isEnabled(){return true;}};fields.set(key,n);return n;};
  const delivery={locator:node};
  const page={url:()=> 'https://stg2.shop.samsung.com/co/checkout/one?step=CHECKOUT_STEP_DELIVERY',locator:()=>delivery,getByRole(role,opts){assert.equal(role,'option');return{async click(){selected.value=opts.name;calls.push('native-option');}};}};
- function expect(v){return{async toBeVisible(){},async toBeChecked(){assert.equal(v.checked,true);},async toHaveCount(n){assert.equal(saves,n);},async toHaveURL(re){assert.match(page.url(),re);},async toContainText(text){assert.equal(v.value,text);},async toHaveValue(value){if(value instanceof RegExp||Object.prototype.toString.call(value)==='[object RegExp]')assert.match(v.value,value);else assert.equal(v.value,value);},not:{async toBeChecked(){assert.equal(v.checked,false);}}};}
+ function expect(v){return{async toBeVisible(){},async toBeChecked(){assert.equal(v.checked,true);},async toHaveCount(n){assert.equal(v.key?.includes('saveInAddressBook')?saves:1,n);},async toHaveURL(re){assert.match(page.url(),re);},async toContainText(text){assert.equal(v.value,text);},async toHaveValue(value){if(value instanceof RegExp||Object.prototype.toString.call(value)==='[object RegExp]')assert.match(v.value,value);else assert.equal(v.value,value);},not:{async toBeChecked(){assert.equal(v.checked,false);}}};}
  const source=fs.readFileSync('flows/smb/dstCoAddresses.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
  const api=vm.runInNewContext(source+'\n({runCoAddressCase});',{expect,reachDelivery:async()=>calls.push('base-delivery'),business:{proveCheckout:async()=>calls.push('programme-proof'),completeContact:async()=>{throw Error('not in Contact');}},runtime:{getEppContact:()=>missingContact?null:{firstName:'SYNTHETIC'}},readiness:{waitForCoShippingForm:async()=>calls.push('native-form')},reminder:{dismissCoNotificationReminder:async()=>{}}});
  return{calls,fields,run:()=>api.runCoAddressCase(page,{proceedToAuthenticatedCheckout:async()=>calls.push('checkout')},{market:'CO'},{market:'CO',store,action})};
@@ -13,3 +13,19 @@ test('CO EPP new proves native Shipping and Billing, all fields read back and bo
 test('field readback mismatch or missing Save controls fails, never partial-as-PASS',async()=>{for(const opts of [{overwrite:true},{saves:1}]){const f=fixture(opts);await assert.rejects(f.run());}});
 test('CO billing/save/edit partials stop after proven fields and explicitly report remaining official clauses',async()=>{for(const store of ['BASE_STORE','EPP'])for(const action of ['billing','save','edit']){const f=fixture({store,action});await assert.rejects(f.run(),/DST_OFFICIAL_GAP/);assert.ok(f.calls.includes('input[name="line1"]-fill'));}});
 test('missing programme contact cannot start checkout',async()=>{const f=fixture({missingContact:true});await assert.rejects(f.run(),/CONTACT_REQUIRED/);assert.deepEqual(f.calls,[]);});
+
+test('native hidden Material radios are selected through their visible scoped label',async()=>{
+ const {chromium,expect}=require('@playwright/test');const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage();
+  await page.setContent('<section id="delivery">'+['Shipping','Billing'].map(kind=>`<mat-radio-button><input id="${kind}" type="radio" name="addressOption${kind}" value="NEW_ADDRESS" style="display:none"><label for="${kind}">Nueva dirección</label></mat-radio-button>`).join('')+'</section><mat-radio-button><input type="radio" name="outside"><label>Nueva dirección</label></mat-radio-button>');
+  const source=fs.readFileSync('flows/smb/dstCoAddresses.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+  const select=vm.runInNewContext(source+'\nselectCoAddressMode;',{expect:expect.configure({timeout:300}),reminder:{dismissCoNotificationReminder:async()=>{}}});
+  for(const kind of ['Shipping','Billing']){
+   const input=page.locator(`#${kind}`);await expect(input).not.toBeVisible();
+   await select(page,page.locator('#delivery'),kind);await expect(input).toBeChecked();
+  }
+  await expect(page.locator('input[name="outside"]')).not.toBeChecked();
+  await assert.rejects(select(page,page.locator('#delivery'),'Unrelated'),/count|elements/i);
+ }finally{await browser.close();}
+});

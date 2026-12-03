@@ -1,10 +1,10 @@
 const installed = new WeakSet();
-function reminder(page) {
+function reminder(page, { mobile = false } = {}) {
   return page.locator('[role="dialog"][aria-modal="true"][class*="ins-preview-wrapper"]')
-    .filter({ has: page.locator('.ins-web-opt-in-reminder-body') });
+    .filter({ has: page.locator(mobile ? '.ins-mobile-opt-in-reminder-body' : '.ins-web-opt-in-reminder-body') });
 }
-async function dismissCoNotificationReminder(page) {
-  const dialog = reminder(page);
+async function dismissCoNotificationReminder(page, options = {}) {
+  const dialog = reminder(page, options);
   if (!await dialog.isVisible().catch(() => false)) return;
   const button = dialog.getByText(/¡Listo!/i).last();
   const overlay = page.locator('#ins-frameless-overlay[close-on-click="true"]');
@@ -21,9 +21,9 @@ async function dismissCoNotificationReminder(page) {
     await dialog.waitFor({ state: 'hidden', timeout: 5000 });
   }
 }
-async function installCoNotificationReminder(page) {
+async function installCoNotificationReminder(page, options = {}) {
   if (installed.has(page)) return;
-  await page.addLocatorHandler(reminder(page), () => dismissCoNotificationReminder(page));
+  await page.addLocatorHandler(reminder(page, options), () => dismissCoNotificationReminder(page, options));
   installed.add(page);
 }
 module.exports = { installCoNotificationReminder, dismissCoNotificationReminder };

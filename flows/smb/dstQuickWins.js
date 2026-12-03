@@ -93,7 +93,7 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
   try {
     await auth.applyAuthSessionStorage(context, { guardFuturePages: false });
     const page = await context.newPage();
-    if (market === 'CO') await coReminder.installCoNotificationReminder(page);
+    if (market === 'CO') await coReminder.installCoNotificationReminder(page, { mobile: options.mobile === true });
     await validateDstRegisteredIdentity(page, auth, options);
     await page.keyboard.press('Escape');
     await page.mouse.move(0, 0);
@@ -128,7 +128,10 @@ export async function contact(page, market) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/, { timeout: 30000 });
   const field = name => page.getByRole('textbox', { name, exact: true }).filter({ visible: true });
   const email = field('email');
-  await expect(email).toBeVisible();
+  // CO's dynamic Contact schema can arrive after the route already changes.
+  // The captured response completed only 200 ms before the old 5 s deadline.
+  // Wait for the actual native field; do not reload, skip Contact or renew auth.
+  await expect(email).toBeVisible({ timeout: market === 'CO' ? 30000 : 5000 });
   await expect(email, 'Registered email must already be populated').toHaveValue(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   if (market === 'PE') {
     await expect(field('firstName'), 'Registered first name is prefilled').not.toHaveValue('');

@@ -163,3 +163,24 @@ test('CL saved contact reopens only its native Edit and validates the actual for
     assert.equal(await page.evaluate(() => window.wrongEdit), undefined);
   }, true);
 });
+
+test('CO Contact waits for delayed native schema and still proves every field before Delivery', async () => {
+  const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
+  const contact = vm.runInNewContext(flow.slice(flow.indexOf('async function fillAndAssert'), flow.indexOf('export async function reachDelivery')).replace('export async function contact', 'async function contact') + '\ncontact;', { expect });
+  const fields = ['firstName', 'lastName', 'phone', 'vatNumber', 'companyEmail', 'companyName', 'companyId', 'companyPhone'];
+  const html = `<meta charset="utf-8"><form hidden onsubmit="return false"><input aria-label="email" value="synthetic@example.invalid">${fields.map(name => `<input aria-label="${name}">`).join('')}
+    <mat-select name="identificationType" onclick="document.querySelector('[role=option]').hidden=false">Documento</mat-select>
+    <span role="option" hidden onclick="document.querySelector('mat-select').textContent='Pasaporte';this.hidden=true">Pasaporte</span>
+    <input type="checkbox" aria-label="Persona Natural"><input type="checkbox" name="purchaseCompany">
+    <button type="button" onclick="history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY')">Continuar con el método de envío</button></form>`;
+  await fixture('co', html, async page => {
+    await page.evaluate(() => {
+      history.replaceState({}, '', '?step=CHECKOUT_STEP_CONTACT_INFO');
+      setTimeout(() => document.querySelector('form').hidden = false, 700);
+    });
+    await contact(page, 'CO');
+    assert.match(page.url(), /CHECKOUT_STEP_DELIVERY/);
+    for (const name of fields) await expect(page.getByRole('textbox', { name, exact: true })).not.toHaveValue('');
+    await expect(page.locator('input[name="purchaseCompany"]')).toBeChecked();
+  }, true);
+});
