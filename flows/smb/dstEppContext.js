@@ -5,13 +5,27 @@ import serverProof from '../../utils/eppServerProof.cjs';
 import navigation from '../../utils/eppNavigationGuard.cjs';
 import pilot from '../../utils/dstPilot.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
+import runtime from '../../utils/eppRuntimeData.cjs';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { observeCart } from './dstQuickWinAssertions';
 
 // DST uses the same programme identity, entitlement and navigation guards as
 // QST. Loading these modules during discovery never loads a session/browser.
+export function dstEppConfiguration(market, env = process.env, readData = runtime.getEppRuntimeData) {
+  const config = eppConfig.getEppConfig(market, env);
+  const product = readData(config)?.product;
+  if (!product || env[`${config.market}_EPP_QST_PDP_URL`] || env[`${config.market}_EPP_QST_SKU`]) return config;
+  if (typeof product.pdpUrl !== 'string' || typeof product.sku !== 'string' || !product.sku.trim()) {
+    throw new Error('DST_EPP_PRODUCT_FIXTURE_INCOMPLETE: approved product fields required; contents suppressed.');
+  }
+  // Same approved product source as the QST runner; never import Base Store
+  // sessions, infer a SKU or override an explicitly selected product.
+  return eppConfig.getEppConfig(market, { ...env, [`${config.market}_EPP_PROGRAM`]: config.program,
+    [`${config.market}_EPP_QST_PDP_URL`]: product.pdpUrl, [`${config.market}_EPP_QST_SKU`]: product.sku });
+}
+
 export async function withDstEpp(browser, info, market, id, run) {
-  const config = eppConfig.getEppConfig(market);
+  const config = dstEppConfiguration(market);
   const lease = sessionStore.acquireEppLease(config);
   let context, guard, proof, readback;
   const forbidden = [];

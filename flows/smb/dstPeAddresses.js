@@ -46,6 +46,21 @@ export async function keepPeAddressUnsaved(page) {
   return save;
 }
 
+export async function selectPeNewBillingAddress(page) {
+  const billing = page.locator('app-billing-address-v2');
+  await billing.getByRole('checkbox', { name: 'Deseo factura', exact: true }).check();
+  // Existing identities can default to a saved billing address. Its location
+  // fields appear only after this native, billing-scoped mode selection.
+  const fresh = billing.getByRole('radio', { name: 'Nueva dirección', exact: true });
+  if (await fresh.isVisible()) {
+    // Material's native radio input is covered by its touch target. Use the
+    // visible label, as the existing shipping PO does, then prove selection.
+    await billing.locator('span').getByText('Nueva dirección', { exact: true }).click();
+    await expect(fresh).toBeChecked();
+  }
+  await expect(billing.getByRole('combobox', { name: 'Departamento', exact: true })).toBeVisible();
+}
+
 export async function runPeAddressCase(page, cart, config, entry) {
   if (entry.market !== 'PE' || !['BASE_STORE', 'EPP'].includes(entry.store)) throw new Error('DST_PE_ADDRESS_SCOPE_NOT_REVIEWED');
   const fixtures = entry.action === 'saved' ? null : entry.action === 'invalid'
@@ -72,6 +87,7 @@ export async function runPeAddressCase(page, cart, config, entry) {
     await checkout.fillAddress(shipping);
     await checkout.validateAddressValues(shipping);
     // Invoice PO owns native selection; DST additionally proves identity fields.
+    await selectPeNewBillingAddress(page);
     await checkout.validateDifferentBillingAddress(billing);
     await assertPeBilling(page, billing);
     await checkout.validateAddressValues(shipping); // Billing must not overwrite Shipping.
