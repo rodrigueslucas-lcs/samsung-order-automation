@@ -25,6 +25,12 @@ async function installPilotSafety(page, testInfo, id, environment) {
   await page.context().route('**/*', guard);
   // BC already owns a page route; current-page guard must precede it too.
   await page.route('**/*', guard);
+  // A borrowed CDP context outlives this pilot. Callers can remove only their
+  // own guard without touching routes belonging to other lanes/executions.
+  return async () => {
+    try { await page.unroute('**/*', guard); }
+    finally { await page.context().unroute('**/*', guard); }
+  };
 }
 
 module.exports = { installPilotSafety, pilotScreenshotOptions };

@@ -243,3 +243,13 @@ test('PE pilot identity check only installs existing state and verifies the curr
   await verify(page, { setupUrl: { href: 'https://stg2.shop.samsung.com/getcookie.html' }, baseUrl: { href: 'https://stg2.shop.samsung.com/pe/' } });
   assert.deepEqual(actions, ['install', 'https://stg2.shop.samsung.com/getcookie.html', 'https://stg2.shop.samsung.com/pe/', 'verify-current']);
 });
+
+test('pilot cleanup removes its exact route handlers and retains other lanes handlers',async()=>{
+ const {installPilotSafety}=require('../../flows/smb/dstPilotSafety');
+ const other=()=>{},pageHandlers=new Set([other]),contextHandlers=new Set([other]);
+ const context={route:async(_,h)=>contextHandlers.add(h),unroute:async(_,h)=>contextHandlers.delete(h)};
+ const page={screenshot:async()=>Buffer.alloc(0),route:async(_,h)=>pageHandlers.add(h),unroute:async(_,h)=>pageHandlers.delete(h),context:()=>context};
+ const dispose=await installPilotSafety(page,{annotations:[],outputPath:(...parts)=>path.join('/isolated',...parts)},'SAM-24969','S2');
+ assert.equal(pageHandlers.size,2);assert.equal(contextHandlers.size,2);await dispose();
+ assert.deepEqual([...pageHandlers],[other]);assert.deepEqual([...contextHandlers],[other]);
+});

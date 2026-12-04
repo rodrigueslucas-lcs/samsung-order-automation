@@ -6,7 +6,7 @@ const PREQA_ORIGIN = "https://p6-pre-qa2.samsung.com";
 const SHOP_ORIGIN = "https://stg2.shop.samsung.com";
 const COMMERCE_HOSTS = new Set(['s2-api-cdn.ecom-stg.samsung.com', 's2-smb-api-cdn.ecom-stg.samsung.com']);
 
-export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pdpBuyingTool = false }) {
+export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pdpBuyingTool = false, startTrace, preparePage }) {
   if (typeof pdpBuyingTool !== 'boolean' || pdpBuyingTool && market !== 'mx') throw new Error('Classic BC PDP mode requires MX.');
   if (!/^[a-z]{2}$/.test(market) || !/^[a-z0-9-]+$/i.test(sku)) throw new Error("Invalid BC market or model code.");
   const plp = new URL(plpPath, PREQA_ORIGIN);
@@ -15,10 +15,12 @@ export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pd
   }
   const browser = await chromium.connectOverCDP(process.env.PREQA2_CDP_URL || "http://127.0.0.1:9223");
   let page;
+  let finishTrace, disposePage, businessError;
   try {
     const context = browser.contexts()[0];
     if (!context) throw new Error("Keep the authenticated PreQA bootstrap browser open.");
     page = await context.newPage();
+    finishTrace = await startTrace?.(context, testInfo);
     await page.bringToFront();
     await page.route("**/tokocommercewebservices/**", route => {
       const request = route.request();
@@ -27,6 +29,9 @@ export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pd
       }
       return route.continue();
     });
+    // Page routes run newest first: the DST financial guard must wrap the
+    // existing BC host rule, rather than being bypassed by its continue().
+    disposePage = await preparePage?.(page);
     const cartUrl = `${SHOP_ORIGIN}/${market}/cart`;
     const main = page.getByRole("main");
     const quantity = () => main.locator('cx-cart-item-v2')
@@ -114,14 +119,29 @@ export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pd
       ...(pdpBuyingTool ? { variantSelection: pdp.evidence } : {}),
       pdpPath, commerceOrigin: new URL(mutation.url()).origin, commerceEnvironment: "S2",
       skuQuantityBefore: before, skuQuantityAfter: before + 1, addToCartStatus: mutation.status() };
+  } catch (error) {
+    businessError = error;
+    throw error;
   } finally {
-    if (page) {
-      const finalUrl = new URL(page.url());
-      if ([PREQA_ORIGIN, SHOP_ORIGIN].includes(finalUrl.origin) && finalUrl.pathname.startsWith(`/${market}/`)) {
-        await page.screenshot({ fullPage: false }).then(body => testInfo.attach("preqa-bc-screenshot", { body, contentType: "image/png" })).catch(() => {});
+    try {
+      if (page) {
+        const finalUrl = new URL(page.url());
+        if ([PREQA_ORIGIN, SHOP_ORIGIN].includes(finalUrl.origin) && finalUrl.pathname.startsWith(`/${market}/`)) {
+          await page.screenshot({ fullPage: false }).then(body => testInfo.attach("preqa-bc-screenshot", { body, contentType: "image/png" })).catch(() => {});
+        }
       }
-      await page.close().catch(() => {});
+      try { await finishTrace?.(); }
+      catch (traceError) {
+        if (businessError) throw new AggregateError([businessError, traceError],
+          `${businessError.message}; DST_CDP_TRACE_ARCHIVE_FAILED: ${traceError.message}`);
+        throw traceError;
+      }
+    } finally {
+      try { if (typeof disposePage === 'function') await disposePage(); }
+      finally {
+        try { await page?.close().catch(() => {}); }
+        finally { await browser.close(); }
+      }
     }
-    await browser.close();
   }
 }

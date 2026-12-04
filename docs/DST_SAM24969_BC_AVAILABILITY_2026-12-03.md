@@ -1,5 +1,7 @@
 # SAM-24969 MX S2 — BC buying-page availability
 
+> Historical Fold6 diagnosis. The operator subsequently approved the existing QST A06 fixture for DST; see `DST_SAM24969_A06_FIXTURE_2026-12-03.md` for the active implementation and validation status.
+
 ## Reviewed result
 
 **BLOCKED: the configured BC Galaxy Z Fold6 buying page was unavailable (HTTP 404).** The original Playwright **FAIL remains unchanged**, including its timeout at `flows/mx/bcAddToCart.js:193`. This is a prerequisite classification, not a skip, PASS, stock-out diagnosis or timeout waiver.

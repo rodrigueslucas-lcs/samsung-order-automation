@@ -142,6 +142,13 @@
       "previousSha256": "1168dbc0a18d0cfa04639e1d4139f08daef61becfe3f4f51dd8501a5391aabb7",
       "currentSha256": "a1cb2aaaa58b4c60b6d06cf088f14e3f3d4b6ac5d7dd5eb8f14650fb1d4b5415",
       "reason": "Jenkins MX26 proved persistent BC target quantity5 at native max5; reserve one exact-SKU slot before Add, preserve native mutation success, +1 increment and reload persistence. Historical DST colour FAIL, trace proof and all pilot results remain unchanged."
+    },
+    {
+      "file": "tests/markets/mx/dst/base-store/bc-add.spec.js",
+      "previousSha256": "9b4aa30f424c7e6d25ecfcba1be136bef8ab3badc3f4f4e28183891e1982c7a0",
+      "currentSha256": "4e6e8d7b389675dcbfb4e50d9eefed4197b1db00d6556ed2fea624f9d7e6e1a6",
+      "previousCommit": "39cb933cb8a073a588f045d6ba97f230d7aee2ca",
+      "reason": "Operator-approved existing QST A06 fixture replaces native Fold6 buy HTTP404; reuse strict classic price/colour/variant and causal Add persistence, preserving original run and mandatory real CDP trace. No historical PASS imported."
     }
   ]
 }
