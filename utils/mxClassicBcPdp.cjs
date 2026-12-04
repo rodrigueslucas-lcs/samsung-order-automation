@@ -1,4 +1,10 @@
 const {expect}=require('@playwright/test');
+function classicBcAddControl(page,sku){
+ if(!/^SM-[A-Z0-9]+$/.test(sku))throw Error('MX_BC_CLASSIC_MODEL_INVALID');
+ // The hydrated classic CTA can omit this legacy attribute. Explicit false,
+ // pending or disabled states remain ineligible; identity never falls back.
+ return page.locator(`a[an-ac="addToCart"][data-modelcode="${sku}"]:is([canaddtocart="true"],:not([canaddtocart])):not([disabled]):not([aria-disabled="true"]):not(.disabled):not(.is-disabled):not(.cta--disabled)`).filter({visible:true}).first();
+}
 async function prepareMxClassicBcPdp(page,sku){
  const url=new URL(page.url());
  if(url.origin!=='https://p6-pre-qa2.samsung.com'||!/^SM-[A-Z0-9]+$/.test(sku)||!url.pathname.startsWith('/mx/smartphones/')||!url.pathname.endsWith('-'+sku.toLowerCase()+'/buy/'))throw Error('MX_BC_CLASSIC_PDP_SCOPE_INVALID');
@@ -13,8 +19,8 @@ async function prepareMxClassicBcPdp(page,sku){
  const trade=page.locator(`input[name="pd-trade-in"][data-modelcode="${sku}"]`);let optedOut=false;
  for(const input of await trade.all()){const label=await labelFor(input);if((await label.innerText()).trim()==='NO'){await label.click();await expect(input).toBeChecked();optedOut=true;break;}}
  if(await trade.count()&&!optedOut)throw Error('MX_BC_TRADE_IN_OPT_OUT_UNAVAILABLE');
- const add=page.locator(`a[an-ac="addToCart"][data-modelcode="${sku}"][canaddtocart="true"]`).filter({visible:true}).first();
- await expect(add).toBeVisible({timeout:30000});await expect(add).toHaveAttribute('data-modelprice',String(price));await expect(color).toBeChecked();await expect(memory).toBeChecked();
+ const add=classicBcAddControl(page,sku);
+ await expect(add).toBeVisible({timeout:30000});await expect(add).toBeEnabled();await expect(add).toHaveAttribute('data-modelprice',String(price));await expect(color).toBeChecked();await expect(memory).toBeChecked();
  return{add,evidence:{colorText,storageText,price,modelCode:sku}};
 }
-module.exports={prepareMxClassicBcPdp};
+module.exports={prepareMxClassicBcPdp,classicBcAddControl};
