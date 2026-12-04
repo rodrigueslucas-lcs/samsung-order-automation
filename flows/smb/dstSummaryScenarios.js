@@ -63,8 +63,11 @@ export async function runSummaryCase(page, cart, config, entry, readback) {
   if (entry.kind === 'sticky') {
     await stickyAtScrollPositions(page, cart.continueButton, 'Cart checkout');
     await reachDelivery(page, cart, entry.market);
-    const name = entry.market === 'CO' ? /Continuar con el pago/i : /Continuar al pago/i;
-    await stickyAtScrollPositions(page, page.getByRole('button', { name }).filter({ visible: true }).first(), 'Checkout payment navigation');
+    // MX's existing Delivery PO resolves the native, uniquely visible
+    // "Continuar" control; the other markets retain their reviewed labels.
+    const name = entry.market === 'MX' ? /^Continuar$/i : entry.market === 'CO' ? /Continuar con el pago/i : /Continuar al pago/i;
+    const scope = entry.market === 'MX' ? page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]') : page;
+    await stickyAtScrollPositions(page, scope.getByRole('button', { name }).filter({ visible: true }).first(), 'Checkout payment navigation');
     return; // Never click the Payment CTA or submit an order.
   }
   await cart.proceedToAuthenticatedCheckout();

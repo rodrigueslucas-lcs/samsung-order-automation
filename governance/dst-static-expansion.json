@@ -1727,6 +1727,22 @@
       ],
       "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
       "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
+    },
+    {
+      "id": "SAM-25016",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "spec": "tests/markets/mx/dst/base-store/mobile-sticky.spec.js",
+      "kind": "sticky",
+      "title": "Mobile Sticky checkout",
+      "block": "mx-mobile-sticky",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "sourcePriority": "Critical",
+      "stepsSha256": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
+      "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
     }
   ]
 }

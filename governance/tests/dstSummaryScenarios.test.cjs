@@ -34,6 +34,14 @@ test('mobile contract proves both stages without clicking the payment CTA',async
  await helpers.runSummaryCase({getByRole:()=>control},{continueButton:control},{},{kind:'sticky',market:'CO'},{});
  assert.deepEqual(calls,['Cart checkout','delivery','Checkout payment navigation']);
 });
+test('MX mobile requires strict sticky checks on Cart and the native Delivery Continue, without clicking Payment',async()=>{
+ const calls=[];
+ const control={filter(){return this;},first(){return this;},click(){assert.fail('No Payment navigation in sticky case');}};
+ const page={locator(selector){assert.equal(selector,'[data-activestepname="CHECKOUT_STEP_DELIVERY"]');calls.push('native-MX-delivery');return{getByRole(role,{name}){assert.equal(role,'button');assert.ok(name.test('Continuar'));assert.ok(!name.test('Continuar al pago'));return control;}};}};
+ const helpers=api({stickyAtScrollPositions:async(p,c,label)=>{assert.equal(c,control);calls.push(label);},reachDelivery:async()=>calls.push('delivery')});
+ await helpers.runSummaryCase(page,{continueButton:control},{},{kind:'sticky',market:'MX'},{});
+ assert.deepEqual(calls,['Cart checkout','delivery','native-MX-delivery','Checkout payment navigation']);
+});
 function contactFixture({market='PE',data,emptyName=false}={}){
  let url='https://stg2.shop.samsung.com/'+market.toLowerCase()+'/multistore/synthetic/synthetic/checkout/one?step=CHECKOUT_STEP_CONTACT_INFO';
  const values={firstName:emptyName?'':'Identity First',lastName:'Identity Last',email:'identity@fixture.example',phone:'',vatNumber:''};const calls=[];
