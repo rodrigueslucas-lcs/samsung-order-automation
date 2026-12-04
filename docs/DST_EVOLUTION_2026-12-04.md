@@ -18,4 +18,12 @@ The official detailed source explicitly requires sticky checkout on Cart and Che
 
 Validation: 27 focused summary/static-contract tests PASS, single-SAM discovery PASS, architecture/official/business-step gates PASS. This is not a storefront PASS.
 
+## Block 2 — existing Quick Wins runnable through the official command
+
+Eleven existing canonical Quick Wins specs were missing from the standard DST runner registry. Prior execution used local drivers; the missing binding prevented selecting those same cases with `npm run dst:<market>`. Explicit reviewed entries now select their existing DST specs, market, Base Store and detailed-source priority. No QST fallback or business-assertion change was introduced.
+
+Bound IDs: MX SAM-24973/24989/24990; PE SAM-25082/25083/25092/25108; CO SAM-24899/24900; CL SAM-24793/24810. Their actual historical results and static classifications are unchanged. Binding metadata NOT_VERIFIED is not a replacement for the local runtime history.
+
+Validation: **15 binding/static-contract tests PASS**, plus actual discovery of all **11** cases in their five market/priority groups. Payment/order flags remain zero even when the parent environment supplies opt-in values; wrong store/priority selection is rejected. This block improves executable coverage, not the number of fully implemented business cases.
+
 Subsequent functional blocks and final consolidated counts are recorded below after validation. Original MX WIP, internal exports and session/runtime artifacts remain excluded from publication.
