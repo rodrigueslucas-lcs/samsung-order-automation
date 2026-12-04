@@ -48,6 +48,7 @@ export async function addConfiguredProductToPeCart(page, config, { addButtonName
 export async function reachPeGuestDelivery(page, config, options = {}) {
   const testInfo = test.info();
   const cart = await addConfiguredProductToPeCart(page, config);
+  await options.observeStage?.('cart', page);
   if (options.requireQuantityOne) {
     await test.step("Verify controlled PE order cart contains quantity one", () => cart.validateQuantityLowerBoundary());
   }
@@ -68,6 +69,7 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
       checkout.fillCustomerData(testData.customer)
     );
   });
+  await options.observeStage?.('checkout', page);
   return { cart, checkout };
 }
 
@@ -92,6 +94,7 @@ export async function reachPeGuestPayment(page, config, options = {}) {
   });
   const payment = new PaymentPage(page);
   await payment.validatePaymentPage({ expectedPaymentMode: options.expectedPaymentMode });
+  await options.observeStage?.('payment', page);
   return { cart, checkout, payment };
 }
 

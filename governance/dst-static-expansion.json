@@ -1930,6 +1930,38 @@
       "sourcePriority": "High",
       "stepsSha256": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
       "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
+    },
+    {
+      "id": "SAM-24975",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "spec": "tests/markets/mx/dst/base-store/guest-rewards.spec.js",
+      "kind": "guest-rewards",
+      "title": "Verify rewards text as a Guest User",
+      "block": "guest-rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "sourcePriority": "Critical",
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
+    },
+    {
+      "id": "SAM-25066",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/pe/dst/base-store/guest-rewards.spec.js",
+      "kind": "guest-rewards",
+      "title": "Verify rewards text as a Guest User",
+      "block": "guest-rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "sourcePriority": "High",
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
     }
   ]
 }

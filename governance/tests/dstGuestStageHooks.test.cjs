@@ -1,0 +1,16 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
+function fixture(market,failAt){
+ const calls=[];const step=async(title,run)=>run();const cart={proceedToCheckout:async()=>calls.push('checkout-entry')};
+ class Checkout {async fillAddress(){calls.push('address');}async fillDelivery(){calls.push('address');}async selectShippingMethod(){calls.push('shipping');}async acceptTerms(){calls.push('terms');}async continueToPayment(){calls.push('payment-ui');}async fillCustomerData(){calls.push('contact');}async validateCheckoutSummary(){calls.push('summary');}}
+ const sandbox={test:{step,info:()=>({})},testData:{customer:{},address:{}},captureBusinessExchange:async(p,i,title,run)=>run(),addConfiguredProductToPeCart:async()=>{calls.push('add');return cart;},GuestLoginPage:class{async checkoutAsGuest(){calls.push('guest');}},CheckoutPage:Checkout,PaymentPage:class{async validatePaymentPage(){calls.push('payment-proof');}},ensureMxBootstrapReady:async()=>calls.push('bootstrap'),configuredProduct:()=>({addConfiguredPdpToCart:async()=>calls.push('add')}),configuredCart:()=>cart,startMxGuestCheckout:async()=>{calls.push('guest');return new Checkout();},fillGuestContactWithRecovery:async()=>calls.push('contact'),continueMxDeliveryToPaymentWithRecovery:async()=>calls.push('payment-ui')};
+ const file=market==='MX'?'tests/markets/mx/dst/base-store/mxFlows.js':'flows/pe/storefrontCheckout.js';const text=fs.readFileSync(file,'utf8');const prefix=market==='MX'?'Mx':'Pe';
+ const source=text.slice(text.indexOf(`export async function reach${prefix}GuestDelivery`),text.indexOf(`export async function reach${prefix}RegisteredDelivery`)).replace(/export /g,'');
+ const run=vm.runInNewContext(source+`\nreach${prefix}GuestPayment;`,sandbox);
+ const observeStage=async stage=>{calls.push('proof-'+stage);if(stage===failAt)throw Error('required proof failed');};
+ return{calls,run:hooks=>market==='MX'?run({}, {},'synthetic@example.com',hooks?{observeStage}:{}):run({}, {},hooks?{observeStage}:{})};
+}
+for(const market of ['MX','PE']){
+ test(`${market} existing guest journey has unchanged default actions without DST hooks`,async()=>{const f=fixture(market);await f.run(false);assert.ok(f.calls.includes('add'));assert.ok(f.calls.includes('payment-ui'));assert.equal(f.calls.some(c=>c.startsWith('proof-')),false);});
+ test(`${market} stage proof hooks await the actual Cart, Checkout and Payment in order`,async()=>{const f=fixture(market);await f.run(true);assert.deepEqual(f.calls.filter(x=>x.startsWith('proof-')),['proof-cart','proof-checkout','proof-payment']);assert.ok(f.calls.indexOf('proof-cart')<f.calls.indexOf('guest'));assert.ok(f.calls.indexOf('proof-checkout')<f.calls.indexOf('address'));assert.ok(f.calls.indexOf('proof-payment')>f.calls.indexOf('payment-ui'));});
+ for(const stage of ['cart','checkout','payment'])test(`${market} missing ${stage} proof aborts the same journey without a retry`,async()=>{const f=fixture(market,stage);await assert.rejects(f.run(true),/required proof failed/);assert.equal(f.calls.filter(x=>x==='add').length,1);if(stage==='cart')assert.equal(f.calls.includes('guest'),false);if(stage!=='payment')assert.equal(f.calls.includes('payment-ui'),false);});
+}

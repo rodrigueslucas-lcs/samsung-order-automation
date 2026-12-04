@@ -155,7 +155,7 @@ export async function continueMxDeliveryToPaymentWithRecovery(page, checkout, { 
   await checkout.validatePaymentPage({ postalCode });
 }
 
-export async function reachMxGuestDelivery(page, config, email) {
+export async function reachMxGuestDelivery(page, config, email, options = {}) {
   await test.step("Open MX storefront and add the controlled product to cart", async () => {
     await ensureMxBootstrapReady(page, config);
     const product = configuredProduct(page, config);
@@ -165,6 +165,7 @@ export async function reachMxGuestDelivery(page, config, email) {
   });
 
   const cart = configuredCart(page, config);
+  await options.observeStage?.('cart', page);
   const checkout = await test.step("Open guest checkout and reach Contact Information", async () => {
     return startMxGuestCheckout(page, cart, email);
   });
@@ -174,11 +175,12 @@ export async function reachMxGuestDelivery(page, config, email) {
     await checkout.validateCheckoutSummary(config.sku);
   });
 
+  await options.observeStage?.('checkout', page);
   return { checkout, cart };
 }
 
-export async function reachMxGuestPayment(page, config, email) {
-  const { checkout } = await reachMxGuestDelivery(page, config, email);
+export async function reachMxGuestPayment(page, config, email, options = {}) {
+  const { checkout } = await reachMxGuestDelivery(page, config, email, options);
   const address = await test.step("Fill the guest delivery address", async () => checkout.fillDelivery({
     postalCode: "01000",
     street: "Avenida Revolucion",
@@ -187,6 +189,7 @@ export async function reachMxGuestPayment(page, config, email) {
   await test.step("Continue from Delivery and wait for a stable Payment UI", async () => {
     await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: "01000" });
   });
+  await options.observeStage?.('payment', page);
   return { checkout, address };
 }
 

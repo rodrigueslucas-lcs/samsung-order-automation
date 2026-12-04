@@ -1,0 +1,78 @@
+import { expect } from '@playwright/test';
+import mxConfig from '../../utils/mxConfig';
+import peConfig from '../../config/markets/pe';
+import { reachMxGuestPayment } from '../../tests/markets/mx/dst/base-store/mxFlows';
+import { reachPeGuestPayment } from '../pe/storefrontCheckout';
+import { assertDstCommerceAvailable } from './dstQuickWins';
+import assertions from './dstCartAssertions';
+import pilot from '../../utils/dstPilot.cjs';
+import screenshotSafety from './dstPilotSafety';
+import evidence from '../../reporting/evidence/evidenceContext';
+
+const targets = {
+  MX: { id: 'SAM-24975', config: mxConfig.getMxConfig },
+  PE: { id: 'SAM-25066', config: peConfig.getPeQstConfig },
+};
+
+export async function verifyDstGuestIdentity(page, config, market) {
+  const origin = new URL(config.baseUrl).origin;
+  const api = new Set([`https://${config.environment.toLowerCase()}-api-cdn.ecom-stg.samsung.com`, `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com`]);
+  const setup = config.bootstrapUrl || config.setupUrl;
+  await page.goto(setup.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await expect(page.getByText(/You can access pages now/i)).toBeVisible({ timeout: 30000 });
+  const [response] = await Promise.all([
+    page.waitForResponse(r => {
+      const url = new URL(r.url());
+      return r.request().method() === 'GET' && api.has(url.origin) && url.pathname === `/tokocommercewebservices/v2/${market.toLowerCase()}/users/current`;
+    }, { timeout: 30000 }),
+    page.goto(config.baseUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 }),
+  ]);
+  if (response.status() !== 200 || (await response.json()).uid !== 'anonymous') throw new Error('DST_GUEST_IDENTITY_NOT_PROVEN');
+  await expect(page).toHaveURL(url => url.origin === origin && url.pathname.startsWith(`/${market.toLowerCase()}/`));
+}
+
+export async function runGuestRewardsJourney(page, config, market, info) {
+  const stages = [];
+  const observeStage = async stage => {
+    if (stage !== ['cart', 'checkout', 'payment'][stages.length]) throw new Error('DST_GUEST_REWARDS_STAGE_ORDER_INVALID');
+    const proof = await assertions.validateRewardsText(page, stage);
+    stages.push(stage);
+    evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'BASE_STORE', zephyrId: targets[market].id, identity: 'guest', ...proof });
+  };
+  if (market === 'MX') await reachMxGuestPayment(page, config, 'mx.dst.rewards@example.com', { observeStage });
+  else if (market === 'PE') await reachPeGuestPayment(page, config, { observeStage });
+  else throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+  expect(stages.join(',')).toBe('cart,checkout,payment');
+}
+
+export async function withDstGuestRewards(browser, info, market, id) {
+  const selected = targets[market];
+  if (!selected || selected.id !== id) throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  const config = selected.config();
+  if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
+  await assertDstCommerceAvailable(config);
+  // No stored identity, refresh, session export or borrowed account/cart.
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, viewport: { width: 1440, height: 1000 } });
+  const prohibited = [];
+  try {
+    await context.route('**/*', async route => {
+      const request = route.request(), url = new URL(request.url());
+      const write = !['GET', 'HEAD', 'OPTIONS'].includes(request.method());
+      if (pilot.isFinancialSubmission(request.method(), request.url()) ||
+          write && /cronjobs?|backoffice|\/users\/[^/]+\/addresses(?:\/|$)/i.test(url.pathname) ||
+          request.isNavigationRequest() && url.hostname === 'account.samsung.com') {
+        prohibited.push('financial-profile-admin-or-login'); return route.abort('blockedbyclient');
+      }
+      return route.fallback();
+    });
+    const page = await context.newPage();
+    const screenshot = page.screenshot.bind(page);
+    page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
+    await verifyDstGuestIdentity(page, config, market);
+    await runGuestRewardsJourney(page, config, market, info);
+    expect(prohibited, 'Guest Rewards cannot submit orders/payments, persist profile data or log in').toEqual([]);
+  } finally {
+    await context.close();
+  }
+}
