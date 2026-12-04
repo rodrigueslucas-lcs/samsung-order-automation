@@ -1,5 +1,21 @@
 const { getPreqa2Config, normalizePreqa2Market } = require('./preqa2Config');
-const { bootstrapPreqa2Market } = require('./preqa2Bootstrap');
+const { bootstrapPreqa2Market, isWmcLoginGate } = require('./preqa2Bootstrap');
+
+async function probeMarketLane(context, market) {
+  const config = getPreqa2Config({ PREQA2_MARKET: market });
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(config.storefrontUrl.toString(), { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const text = await page.locator('body').innerText();
+    const status = response?.status() ?? null;
+    const gate = isWmcLoginGate(page.url(), text);
+    const healthy = status === 200 && isMarketRoute(page.url(), market) && !gate &&
+      text.trim().length > 0 && !/SAP Commerce Cloud.*Maintenance|Page Under Maintenance/i.test(text);
+    return { healthy, status, gate };
+  } finally {
+    await page.close();
+  }
+}
 
 function normalizeMarketList(value = 'mx') {
   const markets = String(value || 'mx')
@@ -87,5 +103,6 @@ module.exports = {
   openMarketLane,
   openMarketLanes,
   pageLaneName,
+  probeMarketLane,
   tagMarketLane,
 };

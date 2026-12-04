@@ -4,6 +4,7 @@ const {
   isMarketRoute,
   laneName,
   normalizeMarketList,
+  probeMarketLane,
 } = require('../../utils/preqa2MarketLanes.cjs');
 
 test('normalizes and deduplicates requested PreQA2 market lanes', () => {
@@ -27,4 +28,22 @@ test('matches only the requested market route on the approved PreQA2 host', () =
 test('rejects unsupported market identities before a lane can be created', () => {
   assert.throws(() => laneName('us'), /must be one of/);
   assert.throws(() => normalizeMarketList('mx,us'), /must be one of/);
+});
+
+function probeFixture({ status=200, url='https://p6-pre-qa2.samsung.com/mx/', body='Samsung MX catalog', failure=false }={}) {
+  const events=[];
+  const page={goto:async target=>{events.push(target);if(failure)throw Error('synthetic navigation failure');return{status:()=>status};},url:()=>url,locator:()=>({innerText:async()=>body}),close:async()=>events.push('owned-page-closed')};
+  return {context:{newPage:async()=>page},events};
+}
+test('health requires a fresh successful approved-market navigation and closes only its owned page',async()=>{
+  const f=probeFixture();assert.deepEqual(await probeMarketLane(f.context,'mx'),{healthy:true,status:200,gate:false});
+  assert.deepEqual(f.events,['https://p6-pre-qa2.samsung.com/mx/','owned-page-closed']);
+});
+test('cached lane cannot mask current WMC gate, maintenance, blank document or wrong market',async()=>{
+  for(const options of [{url:'https://p6-pre-qa2.samsung.com/apps/samsung/login/content/login.html'}, {status:503}, {body:''}, {body:'SAP Commerce Cloud Maintenance'}, {url:'https://p6-pre-qa2.samsung.com/co/'}, {body:'Please login through WMC'}]){
+    const f=probeFixture(options);assert.equal((await probeMarketLane(f.context,'mx')).healthy,false);assert.equal(f.events.at(-1),'owned-page-closed');
+  }
+});
+test('failed health navigation still closes the owned page and never renews authentication',async()=>{
+  const f=probeFixture({failure:true});await assert.rejects(probeMarketLane(f.context,'mx'),/synthetic navigation failure/);assert.deepEqual(f.events,['https://p6-pre-qa2.samsung.com/mx/','owned-page-closed']);
 });

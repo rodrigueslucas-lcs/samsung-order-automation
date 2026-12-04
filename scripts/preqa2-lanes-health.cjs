@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const { normalizeMarketList, laneName, pageLaneName, isMarketRoute } = require('../utils/preqa2MarketLanes.cjs');
+const { normalizeMarketList, laneName, pageLaneName, isMarketRoute, probeMarketLane } = require('../utils/preqa2MarketLanes.cjs');
 const { safePageIdentity } = require('../utils/wmcSessionState');
 
 const endpoint = process.env.PREQA2_CDP_URL || 'http://127.0.0.1:9223';
@@ -24,20 +24,26 @@ async function main() {
         }
       }
 
-      const healthy = Boolean(lanePage && isMarketRoute(lanePage.url(), market));
-      results.push({ market: market.toUpperCase(), lane: expectedLane, healthy, url: lanePage ? safePageIdentity(lanePage.url()) : 'missing' });
+      const present = Boolean(lanePage && isMarketRoute(lanePage.url(), market));
+      let probe = { healthy: false, status: null, gate: false };
+      let error = false;
+      if (present) {
+        try { probe = await probeMarketLane(context, market); }
+        catch { error = true; }
+      }
+      results.push({ market: market.toUpperCase(), lane: expectedLane, ...probe, error, url: lanePage ? safePageIdentity(lanePage.url()) : 'missing' });
     }
 
     for (const result of results) {
-      console.log(`[preqa2-health] ${result.healthy ? 'PASS' : 'FAIL'} · ${result.market} · ${result.lane} · ${result.url}`);
+      console.log(`[preqa2-health] ${result.healthy ? 'PASS' : 'FAIL'} · ${result.market} · ${result.lane} · ${result.url} · fresh GET ${result.status ?? 'unproven'}${result.gate ? ' · WMC gate' : ''}${result.error ? ' · navigation failed' : ''}`);
     }
 
     const failed = results.filter((result) => !result.healthy);
     if (failed.length) {
-      throw new Error(`${failed.length} PreQA2 market lane(s) are missing or on the wrong route: ${failed.map((item) => item.market).join(', ')}.`);
+      throw new Error(`${failed.length} PreQA2 market lane(s) missing or fresh access unproven: ${failed.map((item) => item.market).join(', ')}. No authentication renewal was attempted.`);
     }
 
-    console.log(`[preqa2-health] READY · ${results.length}/${results.length} market lanes healthy on one shared WMC/CDP context.`);
+    console.log(`[preqa2-health] READY · ${results.length}/${results.length} PreQA2 market lanes passed fresh navigation on the shared WMC/CDP context. S2 cart/API health is separate.`);
   } finally {
     await browser.close().catch(() => {});
   }
