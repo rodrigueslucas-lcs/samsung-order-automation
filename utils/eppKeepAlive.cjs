@@ -150,7 +150,21 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
       // With no retained browser, two definitive invalid checks authorize one
       // fresh recovery. An old handoff must not prevent recovery forever.
       if(confirmedInvalid&&checkpoint.human&&owned?.hasAccountHandoff&&!await owned.hasAccountHandoff()){checkpoint={...checkpoint,human:false};d.save(config,checkpoint);d.clearHandoff(config);}
-      const recovery=await d.refresh(config,runtimeEnv,{resumeOnly:activeHuman,onHuman:()=>{checkpoint={...checkpoint,human:true};d.save(config,checkpoint);onProgress({...base,status:'HUMAN_REQUIRED',reason:'EPP_HUMAN_PENDING'});}});
+      let recovery=await d.refresh(config,runtimeEnv,{resumeOnly:activeHuman,onHuman:()=>{checkpoint={...checkpoint,human:true};d.save(config,checkpoint);onProgress({...base,status:'HUMAN_REQUIRED',reason:'EPP_HUMAN_PENDING'});}});
+      if(recovery.status==='UNPROVEN'&&recovery.reason==='EPP_REFRESH_NOT_PROVEN'&&recovery.phase==='SAMSUNG_ACCOUNT') {
+        // A late provider denial can outlive an inconclusive child result.
+        // Inspect only the owned native attempt; an ordinary timeout or live
+        // CAPTCHA cannot be reclassified without the exact blocked-page proof.
+        await owned?.dispose();owned=null;
+        let denied;
+        try {
+          denied=await d.capture(config);
+          if(await denied?.closeSecurityBlocked?.(()=>{checkpoint={...checkpoint,human:false,blockedReason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',blockerObservedAt:new Date().toISOString()};d.save(config,checkpoint);})) {
+            base.browserClosed=true;d.clearHandoff(config);
+            recovery={...recovery,status:'BLOCKED',reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED'};
+          }
+        } finally {await denied?.dispose?.();}
+      }
       if(recovery.status!=='REFRESHED') {
         if(recovery.status!=='HUMAN_REQUIRED'){checkpoint={...checkpoint,human:false};d.save(config,checkpoint);}
         if(recovery.reason==='AUTHORIZATION_EXPIRED'){d.clearHandoff(config);d.save(config,{...checkpoint,human:false,blockedReason:null});}
@@ -160,7 +174,7 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
           d.save(config,checkpoint);
           await owned?.dispose();owned=null;
           await closeRecordedDenial(recovery.reason);
-          if(recovery.reason==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED') {
+          if(recovery.reason==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED'&&!base.browserClosed) {
             let denied;
             try {denied=await d.capture(config);if(await denied?.closeSecurityBlocked?.(()=>d.save(config,checkpoint)))d.clearHandoff(config);}
             finally {await denied?.dispose?.();}

@@ -257,3 +257,39 @@ test('EPP recovery watchdog permits human completion plus independent proofs and
 test('an ended persistent programme-code gate cannot trigger periodic duplicate Account recovery',async()=>{const f=fixture(['INVALID']);f.state={blockedReason:'VERIFICATION_CODE_GATE',human:false};const r=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(r.status,'BLOCKED');assert.equal(r.reason,'VERIFICATION_CODE_GATE');assert.ok(!f.calls.includes('refresh'));assert.ok(!f.calls.includes('resume'));assert.ok(!f.calls.includes('persist'));});
 
 test('an old MX programme-login page is not a live Samsung Account human challenge',()=>{const {readCheckpoint}=require('../../utils/eppKeepAlive.cjs');const config={...cfg,accessMode:'verification-code',verificationCode:'synthetic-only'};const io={existsSync:p=>!p.endsWith('keepalive.json'),readFileSync:()=>JSON.stringify({attemptState:'HUMAN_PENDING',endedStage:'EPP_ACCESS',passwordAttempted:false,emailPhase:'NONE'})};const state=readCheckpoint(config,{io});assert.equal(state.human,false);assert.equal(state.cleanupPending,true);});
+
+test('late exact provider denial after inconclusive Account recovery is recorded before closure and cannot repeat login',async()=>{
+ const f=fixture(['INVALID']);let visible=false,attempts=0;
+ f.d.capture=async()=>visible?{closeSecurityBlocked:async persist=>{await persist();assert.equal(f.state.blockedReason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');assert.ok(Number.isFinite(Date.parse(f.state.blockerObservedAt)));visible=false;return true;},dispose:async()=>{}}:null;
+ f.d.refresh=async()=>{attempts++;visible=true;return{status:'UNPROVEN',reason:'EPP_REFRESH_NOT_PROVEN',phase:'SAMSUNG_ACCOUNT'}};
+ const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);
+ assert.equal(result.status,'BLOCKED');assert.equal(result.reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');assert.equal(result.browserClosed,true);assert.equal(visible,false);assert.equal(f.state.human,false);assert.ok(f.calls.includes('clearHandoff'));assert.ok(!f.calls.includes('persist'));assert.equal(f.calls.at(-1),'release');
+ assert.equal((await maintainIdentity(cfg,{allowRefresh:true},f.d)).reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');assert.equal(attempts,1);
+});
+
+test('inconclusive Account recovery without exact native security proof preserves uncertainty and the live human window',async()=>{
+ const f=fixture(['INVALID']);let visible=false;
+ f.d.capture=async()=>visible?{closeSecurityBlocked:async()=>false,dispose:async()=>{}}:null;
+ f.d.refresh=async()=>{visible=true;return{status:'UNPROVEN',reason:'EPP_REFRESH_NOT_PROVEN',phase:'SAMSUNG_ACCOUNT'}};
+ const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);
+ assert.equal(result.status,'UNPROVEN');assert.equal(result.reason,'EPP_REFRESH_NOT_PROVEN');assert.equal(visible,true);assert.equal(f.state.blockedReason,undefined);assert.ok(!f.calls.includes('clearHandoff'));assert.equal(f.calls.at(-1),'release');
+});
+
+test('human-required recovery and other inconclusive stages never enter terminal denial cleanup',async()=>{
+ for(const recovery of [{status:'HUMAN_REQUIRED',reason:'CAPTCHA_REQUIRED',phase:'SAMSUNG_ACCOUNT'},{status:'UNPROVEN',reason:'EPP_REFRESH_NOT_PROVEN',phase:'EPP_ACCESS'},{status:'UNPROVEN',reason:'NETWORK_ERROR',phase:'SAMSUNG_ACCOUNT'}]){
+  const f=fixture(['INVALID']);let afterRefresh=false;
+  f.d.capture=async()=>{if(afterRefresh)assert.fail('a live or unrelated stage must not be recaptured for terminal cleanup');return null;};
+  f.d.refresh=async()=>{afterRefresh=true;return recovery;};
+  const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(result.status,recovery.status);assert.equal(result.reason,recovery.reason);assert.equal(f.calls.at(-1),'release');
+ }
+});
+
+test('late-denial audit failure cannot close the provider window and still releases its lease',async()=>{
+ const f=fixture(['INVALID']);let visible=false,disposed=0;
+ f.d.capture=async()=>visible?{closeSecurityBlocked:async persist=>{await persist();visible=false;return true;},dispose:async()=>{disposed++;}}:null;
+ f.d.refresh=async()=>{visible=true;return{status:'UNPROVEN',reason:'EPP_REFRESH_NOT_PROVEN',phase:'SAMSUNG_ACCOUNT'}};
+ f.d.save=(_cfg,state)=>{if(state.blockedReason)throw Error('AUDIT_WRITE_UNAVAILABLE')};
+ const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);
+ assert.equal(result.status,'UNPROVEN');assert.equal(result.reason,'EPP_MAINTENANCE_UNPROVEN');
+ assert.equal(visible,true);assert.equal(disposed,1);assert.equal(f.calls.at(-1),'release');assert.ok(!f.calls.includes('clearHandoff'));
+});
