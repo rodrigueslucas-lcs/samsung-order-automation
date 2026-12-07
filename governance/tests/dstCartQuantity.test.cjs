@@ -20,7 +20,7 @@ test('mixed source, gift and invalid quantities are rejected before any UI actio
 test('observed MX and CO native removal dialogs require their exact title and confirmation, without touching another dialog',async()=>{
  const {chromium,expect}=require('@playwright/test');const browser=await chromium.launch({headless:true});
  try{const page=await browser.newPage();const select=vm.runInNewContext(text+'\nnativeQuantityRemovalDialog;');
- for(const [title,confirm]of [['Eliminar producto del carrito','Sí'],['¿Eliminar producto del carrito?','Sí, eliminar']]){
+ for(const [title,confirm]of [['Eliminar producto del carrito','Sí'],['¿Eliminar produto del carrito?','Sí, eliminar']]){
   await page.setContent(`<section ${confirm==='Sí'?'role="dialog"':''}><h2>${title}</h2><button>No</button><button>${confirm}</button></section><section role="dialog"><h2>Unrelated operation</h2><button>Sí</button></section>`);
   const dialog=select(page);await expect(dialog).toHaveCount(1);await expect(dialog.getByRole('button',{name:/^S[ií](?:,\s*eliminar)?$/i})).toHaveCount(1);
  }

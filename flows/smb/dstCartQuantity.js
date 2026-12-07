@@ -8,8 +8,8 @@ export function controlledQuantity(model, sku) {
 }
 
 export function nativeQuantityRemovalDialog(page) {
-  const title = /^¿?Eliminar producto del carrito\??$/i;
-  const semantic = page.getByRole('dialog').or(page.getByRole('alertdialog')).filter({ hasText: /¿?Eliminar producto del carrito\??/i });
+  const title = /^¿?Eliminar (?:producto|produto) del carrito\??$/i;
+  const semantic = page.getByRole('dialog').or(page.getByRole('alertdialog')).filter({ hasText: /¿?Eliminar (?:producto|produto) del carrito\??/i });
   const native = page.getByText(title).filter({ visible: true })
     .locator("xpath=ancestor::*[.//button[normalize-space()='Sí' or normalize-space()='Si' or normalize-space()='Sí, eliminar' or normalize-space()='Si, eliminar']][1]");
   return semantic.or(native).filter({ visible: true });
