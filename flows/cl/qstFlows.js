@@ -103,10 +103,10 @@ async function resolveProduct(page, config) {
   return { pdpUrl, sku: decodeURIComponent(match[1]) };
 }
 
-async function waitForClPdpHydration(page, { sku, initialTimeout = 90000, retryTimeout = 75000 } = {}) {
+async function waitForClPdpHydration(page, { sku, addButtonName = /Agregar al (?:carro|carrito)|Add to cart|Add to basket/i, initialTimeout = 90000, retryTimeout = 75000 } = {}) {
   const addButton = page
     .getByRole("main")
-    .getByRole("button", { name: /Agregar al (?:carro|carrito)|Add to cart|Add to basket/i })
+    .getByRole("button", { name: addButtonName })
     .filter({ visible: true })
     .first();
 
@@ -127,7 +127,14 @@ async function waitForClPdpHydration(page, { sku, initialTimeout = 90000, retryT
   );
 }
 
-export async function addConfiguredProductToClCart(page, config) {
+export async function addConfiguredProductToClCart(page, config, { allowPreorder = false } = {}) {
+  if (typeof allowPreorder !== 'boolean') throw new Error('CL_PREORDER_POLICY_MUST_BE_EXPLICIT');
+  if (allowPreorder && (config.environment !== 'S2' || config.baseUrl.origin !== 'https://stg2.shop.samsung.com' ||
+      config.pdpUrl.origin !== config.baseUrl.origin || !config.pdpUrl.pathname.startsWith('/cl/p/'))) throw new Error('CL_PREORDER_SCOPE_NOT_APPROVED');
+  // The reviewed DST address case permits any product. The same configured
+  // S2 SKU exposes one enabled PREVENTA button; this is not a SKU fallback.
+  // Existing QST callers retain the normal-sale contract by default.
+  const addButtonName = allowPreorder ? /Agregar al (?:carro|carrito)|Add to cart|Add to basket|^PREVENTA$/i : /Agregar al (?:carro|carrito)|Add to cart|Add to basket/i;
   return test.step("Add the configured CL product to cart and wait for the cart mutation", async () => {
     const resolved = await resolveProduct(page, config);
     const testInfo = test.info();
@@ -161,7 +168,8 @@ export async function addConfiguredProductToClCart(page, config) {
     }, { timeout: 60000 }).catch(() => null);
     await product.addConfiguredPdpToCart({
       waitForCartMutation: true,
-      configureProduct: () => waitForClPdpHydration(page, { sku: resolved.sku }),
+      addButtonName,
+      configureProduct: () => waitForClPdpHydration(page, { sku: resolved.sku, addButtonName }),
     });
     const response = await addResponse;
     if (response) await attachNetworkEvidence(testInfo, "Add to Cart", { response });

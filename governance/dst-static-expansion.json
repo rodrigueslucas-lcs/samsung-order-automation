@@ -1019,7 +1019,9 @@
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
       "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
-      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788",
+      "allowClPreorder": true,
+      "fixturePolicy": "Exact existing approved S2 CL SKU; native PREVENTA allowed for official any-product checkout-address requirement. No order or payment."
     },
     {
       "id": "SAM-24855",
@@ -1962,6 +1964,51 @@
       "sourcePriority": "High",
       "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
       "expectedSha256": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
+    },
+    {
+      "id": "SAM-24995",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "spec": "tests/markets/mx/dst/base-store/guest-save.spec.js",
+      "kind": "guest-save-option",
+      "title": "Save option not visible",
+      "block": "canonical-p1-contracts",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "Critical",
+      "stepsSha256": "be29d6e7aa89ab4fa7cc349b4900645844cd45c5ac07e7dc10075349805cff4b",
+      "expectedSha256": "571c75f8beb4f8368d4d0ee0c179defbed96453e36a79bc8b73fd1a34ec529b4"
+    },
+    {
+      "id": "SAM-25088",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "spec": "tests/markets/pe/dst/base-store/guest-save.spec.js",
+      "kind": "guest-save-option",
+      "title": "Save option not visible",
+      "block": "canonical-p1-contracts",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "Critical",
+      "stepsSha256": "be29d6e7aa89ab4fa7cc349b4900645844cd45c5ac07e7dc10075349805cff4b",
+      "expectedSha256": "571c75f8beb4f8368d4d0ee0c179defbed96453e36a79bc8b73fd1a34ec529b4"
+    },
+    {
+      "id": "SAM-25034",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "spec": "tests/markets/mx/dst/epp/contact.spec.js",
+      "kind": "mx-epp-contact",
+      "title": "Step 1: Contact information",
+      "block": "canonical-p1-contracts",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "Critical",
+      "stepsSha256": "46a2e8c3c9914d487e5279c6a2e758134fcc7775f935e7f3b2ffac909a4f208e",
+      "expectedSha256": "ce5f8e0c685c136309d084eb59fa191d0c69070fac505bcc2e1806ad5ac002ba"
     }
   ]
 }

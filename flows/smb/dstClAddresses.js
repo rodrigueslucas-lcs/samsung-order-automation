@@ -15,15 +15,24 @@ export function clShippingFixture(config, store) {
   return value;
 }
 
-export async function selectClSavedDestination(shipping, commune) {
+export async function selectClSavedDestination(shipping, commune, { retainSelected = false } = {}) {
   const saved = shipping.getByRole('radio', { name: /^Mis direcciones$/i });
   await expect(saved).toBeVisible();
   if (!(await saved.isChecked())) await saved.locator('xpath=ancestor::mat-radio-button[1]').click();
   await expect(saved).toBeChecked();
   const pattern = new RegExp(commune.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-  const address = shipping.getByRole('radio', { name: pattern });
+  const matches = shipping.getByRole('radio', { name: pattern });
+  let address = matches;
   // Never pick an arbitrary address or create profile data to satisfy this TC.
-  await expect(address).toHaveCount(1);
+  if (retainSelected && await matches.count() > 1) {
+    const selected = [];
+    for (let index = 0; index < await matches.count(); index++) {
+      const candidate = matches.nth(index);
+      if (await candidate.isChecked()) selected.push(candidate);
+    }
+    if (selected.length !== 1) throw new Error('DST_CL_SAVED_DESTINATION_SELECTION_AMBIGUOUS');
+    [address] = selected;
+  } else await expect(address).toHaveCount(1);
   await expect(address).toBeVisible();
   if (!(await address.isChecked())) await address.locator('xpath=ancestor::mat-radio-button[1]').click();
   await expect(address).toBeChecked();
@@ -61,7 +70,7 @@ export async function runClAddressCase(page, cart, config, entry) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
   const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
   if (entry.action === 'saved') {
-    await selectClSavedDestination(shipping, address.commune);
+    await selectClSavedDestination(shipping, address.commune, { retainSelected: true });
     if (entry.store === 'EPP') await selectClEppReceipt(shipping);
     await continueClRegisteredDeliveryToPayment(page, { ...(entry.store === 'EPP' ? { storefront: config } : {}) });
     await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);

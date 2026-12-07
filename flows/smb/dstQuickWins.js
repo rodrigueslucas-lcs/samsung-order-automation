@@ -67,6 +67,7 @@ export async function assertDstCommerceAvailable(config, { request = fetch } = {
 }
 
 export async function withDstRegistered(browser, testInfo, market, id, run, options = {}) {
+  if (options.allowClPreorder !== undefined && (typeof options.allowClPreorder !== 'boolean' || options.allowClPreorder && market !== 'CL')) throw new Error('DST_PREORDER_SCOPE_NOT_REVIEWED');
   const selected = markets[market];
   const config = selected.config();
   const url = new URL(config.baseUrl);
@@ -102,7 +103,8 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
       suite: 'DST', market, store: 'BASE_STORE', environment: config.environment,
       zephyrId: id, definitionSource: 'docs/dst/dst-official-scope.csv',
     });
-    await run({ page, config, addCart: () => selected.add(page, config), readback: observer });
+    await run({ page, config, addCart: () => options.allowClPreorder === true && config.environment === 'S2'
+      ? selected.add(page, config, { allowPreorder: true }) : selected.add(page, config), readback: observer });
     expect(prohibited, 'No financial/BackOffice write attempted').toEqual([]);
   } finally {
     observer?.stop();

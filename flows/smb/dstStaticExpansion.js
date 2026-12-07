@@ -15,7 +15,29 @@ import { runCoAddressCase } from './dstCoAddresses';
 import { runRegisteredRewards } from './dstRewards';
 import { runMxAddressPrefix } from './dstMxAddresses';
 
-export async function cartUi(page, cart) {
+export async function cartInformationIcons(page, entry = {}) {
+  if (entry.market === 'CO' && entry.store === 'EPP') {
+    // Captured native CO programme layout: installment/delivery information
+    // uses decorative images beside explanatory text, not service tooltips.
+    const offers = page.getByRole('main').locator('.offers-wrapper');
+    await expect(offers.first(), 'Native CO programme information rows').toBeVisible();
+    let count = 0;
+    for (const offer of await offers.all()) {
+      const icon = offer.locator('img.offers-icon');
+      await expect(icon).toBeVisible();
+      await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0), { message: 'Information icon image must actually load' }).toBe(true);
+      expect((await offer.innerText()).trim()).toMatch(/compra|cuotas|env[ií]o|entrega|TyC/i);
+      count++;
+    }
+    expect(count, 'Rendered information icons remain mandatory').toBeGreaterThan(0);
+    return count;
+  }
+  const icons = page.getByRole('main').getByRole('img', { name: 'service-item-title-tooltip', exact: true });
+  await expect(icons.first(), 'Official cart information icons').toBeVisible();
+  return icons.count();
+}
+
+export async function cartUi(page, cart, entry) {
   const target = new URL(cart.cartUrl);
   await expect(page).toHaveURL(url => url.origin === target.origin && url.pathname === target.pathname);
   await cart.validateProductInCart();
@@ -29,13 +51,12 @@ export async function cartUi(page, cart) {
   const services = await presentation.inspectAvailableServices(page);
   await expect(cart.orderSummaryTitle, 'Official order summary').toBeVisible();
   await expect(cart.totalTitle, 'Official summary total').toBeVisible();
-  const icons = page.getByRole('main').getByRole('img', { name: 'service-item-title-tooltip', exact: true });
-  await expect(icons.first(), 'Official cart information icons').toBeVisible();
+  const infoIcons = await cartInformationIcons(page, entry);
   const footer = page.getByRole('contentinfo');
   await footer.scrollIntoViewIfNeeded();
   await expect(footer).toBeVisible();
   expect(await footer.getByRole('link').filter({ visible: true }).count(), 'Footer must contain rendered navigation').toBeGreaterThan(0);
-  return { services, infoIcons: await icons.count(), clauses: 7 };
+  return { services, infoIcons, clauses: 7 };
 }
 
 export const accountOptions = [
@@ -59,7 +80,8 @@ export async function accountMenu(page) {
 }
 
 export async function runDstStaticCase(browser, info, entry) {
-  if (!catalog.cases.some(item => ['id','market','store','kind'].every(key => item[key] === entry[key]))) throw new Error('DST_UNREGISTERED_STATIC_SCENARIO');
+  const reviewed = catalog.cases.find(item => ['id','market','store','kind'].every(key => item[key] === entry[key]));
+  if (!reviewed) throw new Error('DST_UNREGISTERED_STATIC_SCENARIO');
   const run = async ({ page, config, addCart, readback }) => {
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
@@ -73,12 +95,12 @@ export async function runDstStaticCase(browser, info, entry) {
     if (entry.kind === 'registered-rewards') return runRegisteredRewards(page, cart, config, entry, info);
     if (entry.kind === 'mx-address') return runMxAddressPrefix(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'quantity') return runMxEppQuantity(page, cart, entry);
-    if (entry.kind === 'cart-ui') return cartUi(page, cart);
+    if (entry.kind === 'cart-ui') return cartUi(page, cart, entry);
     if (entry.kind === 'back-to-top') return business.proveTooltipAboveBackToTop(page);
     if (['cart-summary','checkout-summary','checkout-cta','contact','promotion','sticky'].includes(entry.kind)) return runSummaryCase(page, cart, config, entry, readback);
     throw new Error(`DST_UNKNOWN_STATIC_SCENARIO: ${entry.kind}`);
   };
   return entry.store === 'EPP'
     ? withDstEpp(browser, info, entry.market, entry.id, run)
-    : withDstRegistered(browser, info, entry.market, entry.id, run, { mobile: entry.kind === 'sticky' });
+    : withDstRegistered(browser, info, entry.market, entry.id, run, { mobile: entry.kind === 'sticky', allowClPreorder: reviewed.allowClPreorder === true });
 }

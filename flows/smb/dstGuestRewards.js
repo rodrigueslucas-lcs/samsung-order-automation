@@ -47,8 +47,14 @@ export async function runGuestRewardsJourney(page, config, market, info) {
 }
 
 export async function withDstGuestRewards(browser, info, market, id) {
+  if (!targets[market] || targets[market].id !== id) throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  return withDstGuestScenario(browser, info, market, id, (page, config) => runGuestRewardsJourney(page, config, market, info));
+}
+
+export async function withDstGuestScenario(browser, info, market, id, run) {
   const selected = targets[market];
-  if (!selected || selected.id !== id) throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
+  if (!selected || ![selected.id, saveId].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   const config = selected.config();
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
   await assertDstCommerceAvailable(config);
@@ -70,7 +76,7 @@ export async function withDstGuestRewards(browser, info, market, id) {
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
     await verifyDstGuestIdentity(page, config, market);
-    await runGuestRewardsJourney(page, config, market, info);
+    await run(page, config);
     expect(prohibited, 'Guest Rewards cannot submit orders/payments, persist profile data or log in').toEqual([]);
   } finally {
     await context.close();
