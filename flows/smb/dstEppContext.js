@@ -24,7 +24,7 @@ export function dstEppConfiguration(market, env = process.env, readData = runtim
     [`${config.market}_EPP_QST_PDP_URL`]: product.pdpUrl, [`${config.market}_EPP_QST_SKU`]: product.sku });
 }
 
-export async function withDstEpp(browser, info, market, id, run) {
+export async function withDstEpp(browser, info, market, id, run, { preservePromotionalCart = false } = {}) {
   const config = dstEppConfiguration(market);
   const lease = sessionStore.acquireEppLease(config);
   let context, guard, proof, readback;
@@ -53,6 +53,7 @@ export async function withDstEpp(browser, info, market, id, run) {
     evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'EPP', environment: config.environment, zephyrId: id });
     await run({ page, config, readback, addCart: () => addConfiguredEppProduct(page, config, {
       currencyPattern: market === 'PE' ? /S\/\s*[\d,.]+/ : /\$\s*[\d,.]+/,
+      ...(preservePromotionalCart ? { normalizeQuantity: false } : {}),
     }) });
     expect(forbidden, 'DST never submits orders/payments or administrative writes').toEqual([]);
   } finally {

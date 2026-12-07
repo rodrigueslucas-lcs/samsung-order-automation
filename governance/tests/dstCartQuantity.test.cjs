@@ -1,0 +1,28 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
+const text=fs.readFileSync('flows/smb/dstCartQuantity.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+function fixture({market='CO',store='EPP',persist=true,removeStatus=200,deleted=true,uiEmpty=true,messages=true,initial=1}={}){
+ const calls=[];let read=0,uiQuantity=initial,removed=false;const entry=q=>({entryNumber:0,product:{code:'SOURCE'},quantity:q});
+ const model=()=>{const number=read++;return{entries:number===0?[entry(initial)]:number===1?[entry(persist?initial+1:initial)]:number===2?[entry(initial)]:deleted?[]:[entry(initial)]}};
+ function node(kind,count=1){return{kind,count,first(){return this},filter(){return this},or(){return this},locator(){return this},getByRole(role,options){if(kind==='main')return node('empty',uiEmpty?0:1);if(kind==='dialog')return node('confirm');if(role==='textbox')return node('quantity');return node(typeof options.name==='string'?options.name:'remove')},async click(){calls.push(kind);if(kind==='+')uiQuantity++;if(kind==='-')uiQuantity--;if(kind==='confirm')removed=true}};}
+ const page={getByRole:role=>node(role==='main'?'main':'dialog'),getByText:pattern=>node('message',1),waitForResponse:async predicate=>{calls.push('observe-native-delete');const response=(origin,path,method='DELETE')=>({request:()=>({method:()=>method}),url:()=>origin+path,ok:()=>removeStatus===200,finished:async()=>null});const site=store==='EPP'?'qa_program':market.toLowerCase();const path=`/tokocommercewebservices/v2/${site}/users/current/carts/current/entries/0`;assert.equal(predicate(response('https://foreign.example',path)),false);assert.equal(predicate(response('https://s2-smb-api-cdn.ecom-stg.samsung.com',path,'POST')),false);const r=response('https://s2-smb-api-cdn.ecom-stg.samsung.com',path);assert.equal(predicate(r),true);return r;}};
+ const expect=value=>({toBe:v=>assert.equal(value,v),toHaveLength:n=>assert.equal(value.length,n),toHaveCount:async n=>assert.equal(value.count,n),async toBeVisible(){if(value.kind==='message')assert.equal(messages,true)},async toBeEnabled(){},async toBeHidden(){assert.equal(removed,true)}});
+ const api=vm.runInNewContext(text+'\n({controlledQuantity,runCompleteQuantity});',{expect,URL,presentation:{findCartItemBySku:async()=>node('item')},refreshCommercialCart:async()=>model()});
+ return{calls,api,run:()=>api.runCompleteQuantity(page,{sku:'SOURCE',waitForQuantityValue:async(n,wanted)=>assert.equal(uiQuantity,Number(wanted))},{environment:'S2',program:'qa_program'},{market,store,quantityMessages:market==='PE'&&store==='BASE_STORE'})};
+}
+for(const [market,store]of [['CO','BASE_STORE'],['PE','BASE_STORE'],['CL','BASE_STORE'],['PE','EPP'],['CO','EPP'],['CL','EPP']])test(`${market} ${store} native + and - persist, delete has one UI confirmation and accepted native response`,async()=>{const f=fixture({market,store});await f.run();assert.deepEqual(f.calls,['+','-','remove','observe-native-delete','confirm']);});
+test('optimistic quantity, native rejection and residual backend or UI rows cannot pass or replay delete',async()=>{
+ for(const options of [{persist:false},{removeStatus:403},{deleted:false},{uiEmpty:false}]){const f=fixture(options);await assert.rejects(f.run());assert.ok(f.calls.filter(x=>x==='confirm').length<=1);if(options.persist===false)assert.ok(!f.calls.includes('remove'));}
+});
+test('PE explicit success messages are mandatory and reaching a controlled quantity limit never mutates',async()=>{const f=fixture({market:'PE',store:'BASE_STORE',messages:false});await assert.rejects(f.run());assert.ok(!f.calls.includes('remove'));const atLimit=fixture({initial:10});await assert.rejects(atLimit.run(),/CAPACITY_REQUIRED/);assert.deepEqual(atLimit.calls,[]);});
+test('mixed source, gift and invalid quantities are rejected before any UI action',()=>{const f=fixture();for(const entries of [[],[{product:{code:'OTHER'},quantity:1}],[{product:{code:'SOURCE'},quantity:0}],[{product:{code:'SOURCE'},quantity:1,giveAway:true}],[{product:{code:'SOURCE'},quantity:1},{product:{code:'OTHER'},quantity:1}]])assert.throws(()=>f.api.controlledQuantity({entries},'SOURCE'),/CLEAN_SINGLE_PRODUCT_REQUIRED/);});
+
+
+test('observed MX and CO native removal dialogs require their exact title and confirmation, without touching another dialog',async()=>{
+ const {chromium,expect}=require('@playwright/test');const browser=await chromium.launch({headless:true});
+ try{const page=await browser.newPage();const select=vm.runInNewContext(text+'\nnativeQuantityRemovalDialog;');
+ for(const [title,confirm]of [['Eliminar producto del carrito','Sí'],['¿Eliminar producto del carrito?','Sí, eliminar']]){
+  await page.setContent(`<section ${confirm==='Sí'?'role="dialog"':''}><h2>${title}</h2><button>No</button><button>${confirm}</button></section><section role="dialog"><h2>Unrelated operation</h2><button>Sí</button></section>`);
+  const dialog=select(page);await expect(dialog).toHaveCount(1);await expect(dialog.getByRole('button',{name:/^S[ií](?:,\s*eliminar)?$/i})).toHaveCount(1);
+ }
+ }finally{await browser.close();}
+});

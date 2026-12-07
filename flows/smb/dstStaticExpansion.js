@@ -14,6 +14,9 @@ import { runServiceCase } from './dstServices';
 import { runCoAddressCase } from './dstCoAddresses';
 import { runRegisteredRewards } from './dstRewards';
 import { runMxAddressPrefix } from './dstMxAddresses';
+import { runCartPromotionCase } from './dstCartPromotions';
+import { withDstGuestCart } from './dstGuestCart';
+import { runCompleteQuantity } from './dstCartQuantity';
 
 export async function cartInformationIcons(page, entry = {}) {
   if (entry.market === 'CO' && entry.store === 'EPP') {
@@ -88,6 +91,8 @@ export async function runDstStaticCase(browser, info, entry) {
     if (entry.kind === 'account-menu') return accountMenu(page);
     if (['facets','pdp-add'].includes(entry.kind)) return runCatalogCase(page, config, entry);
     const cart = await addCart();
+    if (entry.kind === 'complete-quantity') return runCompleteQuantity(page, cart, config, reviewed);
+    if (entry.kind === 'cart-promotion') return runCartPromotionCase(page, cart, config, reviewed);
     if (entry.kind === 'pe-address') return runPeAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'cl-address') return runClAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
     if (entry.kind === 'services') return runServiceCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));
@@ -100,7 +105,8 @@ export async function runDstStaticCase(browser, info, entry) {
     if (['cart-summary','checkout-summary','checkout-cta','contact','promotion','sticky'].includes(entry.kind)) return runSummaryCase(page, cart, config, entry, readback);
     throw new Error(`DST_UNKNOWN_STATIC_SCENARIO: ${entry.kind}`);
   };
+  if (reviewed.guestCart === true) return withDstGuestCart(browser, info, entry.market, entry.id, run);
   return entry.store === 'EPP'
-    ? withDstEpp(browser, info, entry.market, entry.id, run)
+    ? withDstEpp(browser, info, entry.market, entry.id, run, { preservePromotionalCart: reviewed.kind === 'cart-promotion' && reviewed.action === 'bogo' })
     : withDstRegistered(browser, info, entry.market, entry.id, run, { mobile: entry.kind === 'sticky', allowClPreorder: reviewed.allowClPreorder === true });
 }

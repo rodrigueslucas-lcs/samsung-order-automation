@@ -1,0 +1,25 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
+const {shoppingFeedUrl,shoppingFeedProof}=require('../../utils/dstShoppingFeed.cjs');
+test('feed URL needs explicitly approved current-market staging operation; no guessed route or credential URL',()=>{
+ for(const market of ['MX','PE','CO','CL'])assert.match(shoppingFeedUrl(market,'S2',{[`DST_${market}_GOOGLE_FEED_URL`]:`https://stg2.shop.samsung.com/${market.toLowerCase()}/googleShoppingFeed.xml`}),/googleShoppingFeed/);
+ assert.throws(()=>shoppingFeedUrl('MX','S2',{}),/APPROVED_GOOGLE_FEED_URL_REQUIRED/);
+ for(const value of ['https://www.samsung.com/mx/googleShoppingFeed.xml','https://stg2.shop.samsung.com/co/googleShoppingFeed.xml','https://stg2.shop.samsung.com/mx/something.xml','https://user:secret@stg2.shop.samsung.com/mx/googleShoppingFeed.xml','https://stg2.shop.samsung.com/mx/googleShoppingFeed.xml?token=synthetic'])assert.throws(()=>shoppingFeedUrl('MX','S2',{DST_MX_GOOGLE_FEED_URL:value}),/SCOPE_NOT_APPROVED/);
+});
+const rss=(items)=>`<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>${items}</channel></rss>`;
+const item=(image='https://images.example.test/item.png',description='Synthetic product description')=>`<item><g:image_link>${image}</g:image_link><description>${description}</description></item>`;
+test('native XML parser verifies every product, namespace, usable image link and nonempty description',async()=>{
+ const {chromium}=require('@playwright/test');const browser=await chromium.launch({headless:true});
+ try{const page=await browser.newPage();const valid=await page.evaluate(shoppingFeedProof,rss(item()+item('http://images.example.test/two.png')));assert.deepEqual(valid,{products:2,imageLinks:2,descriptions:2});
+  for(const xml of ['<html><body>Maintenance</body></html>','<rss><channel></rss>',rss(''),rss(item().replace('g:image_link','wrong:image_link')),rss(item('javascript:alert(1)')),rss(item('https://images.example.test/x',' ')),rss(item()+item('https://images.example.test/x','')),`<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///ignored">]>${rss(item())}`])await assert.rejects(page.evaluate(shoppingFeedProof,xml));
+ }finally{await browser.close();}
+});
+test('feed requests do not redirect/login and owned API/browser resources close even on rejected content',async()=>{
+ const source=fs.readFileSync('flows/smb/dstShoppingFeed.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+ for(const mode of ['ok','redirect','server','parser']){
+  const calls=[];const req={get:async(u,options)=>{assert.equal(options.maxRedirects,0);calls.push('get');return{status:()=>mode==='redirect'?302:mode==='server'?503:200,text:async()=>'<rss/>'}},dispose:async()=>calls.push('api-close')};
+  const run=vm.runInNewContext(source+'\nrunShoppingFeed;',{feed:{shoppingFeedUrl:()=> 'https://stg2.shop.samsung.com/mx/googleShoppingFeed.xml',shoppingFeedProof:()=>{}},process:{env:{DST_ENVIRONMENT:'S2'}},expect:value=>({toBe:expected=>assert.equal(value,expected)}),evidence:{recordBusinessEvidence:()=>calls.push('evidence')}});
+  const browser={newContext:async options=>{assert.deepEqual(JSON.parse(JSON.stringify(options.storageState)),{cookies:[],origins:[]});calls.push('empty-context');return{newPage:async()=>({evaluate:async()=>{if(mode==='parser')throw Error('invalid XML');return{products:1}}}),close:async()=>calls.push('browser-close')}}};
+  if(mode==='ok')await run({newContext:async()=>req},browser,{},'MX','SAM-24961');else await assert.rejects(run({newContext:async()=>req},browser,{},'MX','SAM-24961'));
+  assert.equal(calls.at(-1),'api-close');if(['ok','parser'].includes(mode))assert.ok(calls.includes('browser-close'));if(mode!=='ok')assert.ok(!calls.includes('evidence'));
+ }
+});

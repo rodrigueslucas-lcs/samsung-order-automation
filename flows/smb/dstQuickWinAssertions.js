@@ -3,7 +3,7 @@ import presentation from './cartPresentation';
 
 // DST-only additions. Selectors below reuse the native roles/labels in the
 // existing CartPage, CheckoutPage and market checkout flows.
-export function observeCart(page, market, environment, { site = market.toLowerCase(), rootUrl = null } = {}) {
+export function observeCart(page, market, environment, { site = market.toLowerCase(), rootUrl = null, includeEntries = false } = {}) {
   if (site !== market.toLowerCase()) {
     const root = new URL(rootUrl);
     const host = { S1: 'stg.shop.samsung.com', S2: 'stg2.shop.samsung.com' }[environment];
@@ -16,11 +16,25 @@ export function observeCart(page, market, environment, { site = market.toLowerCa
   const listener = response => {
     const url = new URL(response.url());
     if (response.request().method() !== 'GET' || url.origin !== origin || url.pathname !== pathname) return;
-    latest = response.json().then(cart => {
+    const payload = includeEntries ? (async () => {
+      if (response.status() !== 200) throw new Error('DST_CART_READBACK_INVALID');
+      try { return await response.json(); }
+      catch (error) {
+        // Chromium can evict this exact successful GET's debugger body during
+        // cart document replacement. Read the same native request once; never
+        // recover HTTP errors, malformed JSON, another route or any mutation.
+        if (!/Network\.getResponseBody[^\n]*No resource with given identifier found/.test(String(error?.message))) throw error;
+        const recovered = await page.context().request.fetch(response.request(), { method: 'GET', maxRedirects: 0, timeout: 30000, failOnStatusCode: false });
+        if (recovered.status() !== 200) throw new Error('DST_CART_READBACK_INVALID');
+        return recovered.json();
+      }
+    })() : response.json();
+    latest = payload.then(cart => {
       if (!response.ok() || !Array.isArray(cart.entries)) throw new Error('DST_CART_READBACK_INVALID');
       // Retain only the pricing contract; never attach the customer/cart DTO.
       return {
         subTotal: cart.subTotal, totalPrice: cart.totalPrice, totalTax: cart.totalTax,
+        ...(includeEntries ? { entries: cart.entries.map(entry => ({ entryNumber: entry.entryNumber, product: { code: entry.product?.code }, quantity: entry.quantity, giveAway: entry.giveAway, basePrice: entry.basePrice, totalPrice: entry.totalPrice })) } : {}),
         totalDiscounts: cart.totalDiscounts,
         vouchers: (cart.appliedVouchers || []).map(v => v.voucherCode || v.code),
         // The captured PE DTO exposes promotion.firedMessages, including an

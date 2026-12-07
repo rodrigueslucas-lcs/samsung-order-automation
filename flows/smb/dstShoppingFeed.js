@@ -1,0 +1,25 @@
+import { expect } from '@playwright/test';
+import feed from '../../utils/dstShoppingFeed.cjs';
+import evidence from '../../reporting/evidence/evidenceContext';
+
+export async function runShoppingFeed(requestFactory, browser, info, market, id) {
+  const ids = { MX: 'SAM-24961', PE: 'SAM-25054', CO: 'SAM-24872', CL: 'SAM-24783' };
+  if (ids[market] !== id) throw new Error('DST_FEED_SCOPE_NOT_APPROVED');
+  const environment = process.env.DST_ENVIRONMENT || 'S2';
+  const url = feed.shoppingFeedUrl(market, environment);
+  const request = await requestFactory.newContext();
+  let context;
+  try {
+    const response = await request.get(url, { maxRedirects: 0, timeout: 30000 });
+    if (response.status() >= 500) throw new Error(`DST_FEED_SERVER_HTTP_${response.status()}`);
+    expect(response.status(), 'Approved feed must respond directly, without login redirects').toBe(200);
+    const xml = await response.text();
+    if (xml.length > 32 * 1024 * 1024) throw new Error('DST_FEED_SIZE_LIMIT_REQUIRES_REVIEW');
+    context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+    const page = await context.newPage();
+    const proof = await page.evaluate(feed.shoppingFeedProof, xml);
+    evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'BASE_STORE', environment, zephyrId: id, ...proof });
+  } finally {
+    try { await context?.close(); } finally { await request.dispose(); }
+  }
+}

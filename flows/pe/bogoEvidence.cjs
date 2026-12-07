@@ -1,4 +1,5 @@
-function validatePeBogoCart(cart, sourceSku, expectedGiftSkus = null) {
+function validateBogoCart(cart, sourceSku, expectedGiftSkus = null, currency = 'PEN') {
+  if (!['PEN', 'MXN', 'COP', 'CLP'].includes(currency)) throw new Error('BOGO currency scope is not reviewed.');
   const entries = cart.entries || [];
   const paid = entries.filter(entry => Number(entry.totalPrice?.value) > 0);
   const gifts = entries.filter(entry => entry.giveAway === true);
@@ -9,15 +10,19 @@ function validatePeBogoCart(cart, sourceSku, expectedGiftSkus = null) {
         expectedGiftSkus.some(sku => gifts.filter(entry => entry.product?.code === sku).length !== 1))) ||
       gifts.some(entry => !entry.product?.code || entry.quantity !== source.quantity ||
         entry.basePrice?.value !== 0 || entry.totalPrice?.value !== 0) ||
-      cart.totalPrice?.currencyIso !== 'PEN' || !Number.isFinite(cart.totalPrice?.value) ||
+      cart.totalPrice?.currencyIso !== currency || !Number.isFinite(cart.totalPrice?.value) ||
       cart.totalPrice.value !== source.totalPrice.value) {
-    throw new Error('PE BOGO was not proven: require one paid source SKU, matching promotional gift quantities, zero-priced gifts and an unchanged PEN total.');
+    throw new Error(`${currency === 'PEN' ? 'PE ' : ''}BOGO was not proven: require one paid source SKU, matching promotional gift quantities, zero-priced gifts and an unchanged ${currency} total.`);
   }
   return {
     sourceSku, sourceQuantity: source.quantity, sourceTotal: source.totalPrice.value,
     gifts: gifts.map(entry => ({ sku: entry.product.code, quantity: entry.quantity, total: 0 })),
-    cartTotal: cart.totalPrice.value, currency: 'PEN',
+    cartTotal: cart.totalPrice.value, currency,
   };
 }
 
-module.exports = { validatePeBogoCart };
+function validatePeBogoCart(cart, sourceSku, expectedGiftSkus = null) {
+  return validateBogoCart(cart, sourceSku, expectedGiftSkus, 'PEN');
+}
+
+module.exports = { validatePeBogoCart, validateBogoCart };

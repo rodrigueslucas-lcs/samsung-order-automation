@@ -54,7 +54,8 @@ export async function withDstGuestRewards(browser, info, market, id) {
 export async function withDstGuestScenario(browser, info, market, id, run) {
   const selected = targets[market];
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
-  if (!selected || ![selected.id, saveId].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  const cartIds = { MX: ['SAM-24976','SAM-24977'], PE: ['SAM-25067','SAM-25078'] }[market] || [];
+  if (!selected || ![selected.id, saveId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   const config = selected.config();
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
   await assertDstCommerceAvailable(config);
