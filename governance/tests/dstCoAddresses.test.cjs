@@ -20,12 +20,23 @@ test('native hidden Material radios are selected through their visible scoped la
   const page=await browser.newPage();
   await page.setContent('<section id="delivery">'+['Shipping','Billing'].map(kind=>`<mat-radio-button><input id="${kind}" type="radio" name="addressOption${kind}" value="NEW_ADDRESS" style="display:none"><label for="${kind}">Nueva dirección</label></mat-radio-button>`).join('')+'</section><mat-radio-button><input type="radio" name="outside"><label>Nueva dirección</label></mat-radio-button>');
   const source=fs.readFileSync('flows/smb/dstCoAddresses.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
-  const select=vm.runInNewContext(source+'\nselectCoAddressMode;',{expect:expect.configure({timeout:300}),reminder:{dismissCoNotificationReminder:async()=>{}}});
+  const select=vm.runInNewContext(source+'\nselectCoAddressMode;',{expect:input=>{const check=expect.configure({timeout:300})(input);return{toHaveCount:n=>check.toHaveCount(n),toBeVisible:()=>check.toBeVisible({timeout:300}),toBeChecked:()=>check.toBeChecked()};},reminder:{dismissCoNotificationReminder:async()=>{}}});
   for(const kind of ['Shipping','Billing']){
    const input=page.locator(`#${kind}`);await expect(input).not.toBeVisible();
    await select(page,page.locator('#delivery'),kind);await expect(input).toBeChecked();
   }
   await expect(page.locator('input[name="outside"]')).not.toBeChecked();
-  await assert.rejects(select(page,page.locator('#delivery'),'Unrelated'),/count|elements/i);
+  await assert.rejects(select(page,page.locator('#delivery'),'Unrelated'),/count|elements|visible/i);
+ }finally{await browser.close();}
+});
+
+test('native address mode waits for delayed schema rendering before its shorter uniqueness assertion',async()=>{
+ const {chromium,expect}=require('@playwright/test');const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage();await page.setContent('<section id="delivery"></section>');
+  await page.evaluate(()=>setTimeout(()=>{document.querySelector('#delivery').innerHTML='<mat-radio-button><input id="late" type="radio" name="addressOptionShipping" value="NEW_ADDRESS" style="display:none"><label for="late">Nueva dirección</label></mat-radio-button>';},750));
+  const source=fs.readFileSync('flows/smb/dstCoAddresses.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+  const select=vm.runInNewContext(source+'\nselectCoAddressMode;',{expect:expect.configure({timeout:50}),reminder:{dismissCoNotificationReminder:async()=>{}}});
+  await select(page,page.locator('#delivery'),'Shipping');await expect(page.locator('#late')).toBeChecked();
  }finally{await browser.close();}
 });

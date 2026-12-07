@@ -8,10 +8,12 @@ import reminder from '../co/notificationReminder.cjs';
 // Existing CO QST mass and native field mappings, with DST readback assertions.
 export async function selectCoAddressMode(page, delivery, kind) {
   const input = delivery.locator(`input[name="addressOption${kind}"][value="NEW_ADDRESS"]`);
-  await expect(input).toHaveCount(1);
   const label = input.locator('xpath=ancestor::mat-radio-button[1]').getByText(/Nueva direcci[oó]n/i);
   // Material can hide the input while its associated native label is visible.
+  // Delivery navigation can precede the native dynamic-form response. Use the
+  // existing label readiness wait before asserting its input is unique.
   await expect(label).toBeVisible({ timeout: 30000 });
+  await expect(input).toHaveCount(1);
   if (!(await input.isChecked())) {
     await reminder.dismissCoNotificationReminder(page);
     await label.click();

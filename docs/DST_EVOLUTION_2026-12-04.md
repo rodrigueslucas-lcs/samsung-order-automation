@@ -150,3 +150,13 @@ DST_ENVIRONMENT=S2 BROWSER_MODE=headed npm run dst:co -- --store EPP --priority 
 ```
 
 Approved cases need no redundant rerun. Next work is the evidence-based CO programme Delivery contract, causal MX EPP rendering/timeout diagnosis, approved MX/CO programme PLPs and CL stock replacement from an authorised fixture catalogue. PE corporate activation and CO Company fixture remain external dependencies. Remaining canonical P1 bindings must be reconciled with their official requirements before runtime; direct QST fallback is prohibited.
+
+## CO readiness follow-up and publication
+
+The retained SAM-24946 trace proves that native Shipping/Billing/Options schema reads were still pending when the early 5-second input-count assertion failed. The helper already had a 30-second wait for the visible native label, but it ran after that assertion. The follow-up moves that existing visibility wait before uniqueness. No selector, business assertion or timeout value changes; Shipping/Billing readbacks and unchecked Save controls remain required.
+
+**Six focused regressions PASS**, including a real local HTML fixture whose native address mode appears asynchronously after the shorter count deadline, hidden Material input selection and rejection of unrelated modes. This is an offline technical proof, not a storefront PASS. On 7 December the read-only runtime diagnostic could not acquire the existing CO EPP owner for five minutes; no browser/business scenario started in that waiting attempt, no forced unlock, no takeover or authentication renewal. SAM-24946 therefore retains its original FAIL until a real targeted rerun is possible.
+
+This evolution round executed **28 distinct SAMs**, with latest reviewed outcomes **14 PASS, 4 FAIL, 10 BLOCKED**. Repeated attempts after new evidence and their original failures remain in the artifact indices; readiness/discovery/diagnostic work is not counted as a business TC.
+
+Publication: `7decb4f`, `eea1340`, `c0b41a1` and `ab4ce9f` were pushed to origin on the requested branch. The small CO readiness follow-up is published separately; use the Git history for its immutable SHA. No corporate remote access, credentials, sessions, official CSV exports, internal matrix or original MX WIP is included.
