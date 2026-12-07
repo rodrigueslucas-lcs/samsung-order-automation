@@ -72,7 +72,8 @@ export async function completeClRegisteredContact(page,customer={}) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i,{timeout:60000});
 }
 
-export async function continueClRegisteredDeliveryToPayment(page,{addressReady=false,diagnose=false,storefront=null}={}) {
+export async function continueClRegisteredDeliveryToPayment(page,{addressReady=false,diagnose=false,storefront=null,receipt='BOLETA'}={}) {
+  if (!['BOLETA','FACTURA'].includes(receipt) || receipt === 'FACTURA' && !addressReady) throw new Error('CL_INVOICE_REQUIRES_READY_ADDRESS');
   const exchanges=[];
   const observe=response=>{const u=new URL(response.url());if(response.request().method()==='POST'&&/^s[12]-smb-api-cdn\.ecom-stg\.samsung\.com$/.test(u.hostname))exchanges.push({path:u.pathname.replace(/\/users\/[^/]+\//,'/users/[identity]/'),status:response.status()});};
   if(diagnose)page.on('response',observe);
@@ -102,13 +103,17 @@ export async function continueClRegisteredDeliveryToPayment(page,{addressReady=f
     const [response]=await Promise.all([saved,delivery.click()]);
     if(!response.ok()||await response.finished())throw new Error('CL delivery persistence failed; no payment submitted.');
   }else await delivery.click();
-  if(nativeClS2){
+  if(nativeClS2 && receipt==='BOLETA'){
     const receipt=shipping.getByRole('checkbox',{name:/^Boleta$/i});
     await expect(receipt).toBeVisible();
     if(!await receipt.isChecked())await receipt.check();
     await expect(receipt).toBeChecked();
     for(const name of ['companyId','companyName','commercializeTxt']){
       await expect(shipping.locator(`input[name="${name}"]:visible`)).toHaveCount(0);
+    }
+  }else if(nativeClS2){
+    for(const name of ['companyId','companyName','commercializeTxt']){
+      await expect(shipping.locator('app-billing-address-v2').locator(`input[name="${name}"]:visible`)).toHaveCount(1);
     }
   }
   // EPP exposes the same legal choice by its accessible label, while the

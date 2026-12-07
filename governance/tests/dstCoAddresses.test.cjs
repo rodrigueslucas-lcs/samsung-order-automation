@@ -40,3 +40,17 @@ test('native address mode waits for delayed schema rendering before its shorter 
   await select(page,page.locator('#delivery'),'Shipping');await expect(page.locator('#late')).toBeChecked();
  }finally{await browser.close();}
 });
+
+
+test('CO Contact reuses existing email readiness before generic proof; Delivery does not wait on collapsed Contact',async()=>{
+ const source=fs.readFileSync('flows/smb/dstCoAddresses.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
+ for(const step of ['CONTACT_INFO','DELIVERY']){
+  const calls=[];let ready=step==='DELIVERY';
+  const business={waitForEppContactEmail:async(page,config,...options)=>{assert.equal(config.market,'CO');assert.deepEqual(options,[]);calls.push('email-ready');await new Promise(resolve=>setTimeout(resolve,20));ready=true;},proveCheckout:async()=>{assert.equal(ready,true);calls.push('proof')}};
+  const prove=vm.runInNewContext(source+'\nproveCoDstCheckout;',{business});
+  await prove({url:()=>`https://stg2.shop.samsung.com/co/checkout/one?step=CHECKOUT_STEP_${step}`},{market:'CO'});
+  assert.deepEqual(calls,step==='CONTACT_INFO'?['email-ready','proof']:['proof']);
+ }
+ const prove=vm.runInNewContext(source+'\nproveCoDstCheckout;',{business:{waitForEppContactEmail:async()=>{throw Error('NATIVE_CONTACT_NOT_READY')},proveCheckout:async()=>assert.fail('readiness failure cannot be bypassed')}});
+ await assert.rejects(prove({url:()=>'?step=CHECKOUT_STEP_CONTACT_INFO'},{market:'CO'}),/NATIVE_CONTACT_NOT_READY/);
+});

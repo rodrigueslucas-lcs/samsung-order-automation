@@ -60,13 +60,21 @@ export async function enterCoShippingBilling(page, delivery) {
   await expect(delivery.locator('mat-select[name="town"]')).toContainText('BOGOTA, D.C.');
 }
 
+export async function proveCoDstCheckout(page, config) {
+  // The native dynamic Contact schema can still be pending after navigation.
+  // Reuse completeContact's existing field readiness before the generic proof;
+  // neither its timeout nor the shared QST assertion is changed.
+  if (/CHECKOUT_STEP_CONTACT_INFO/.test(page.url())) await business.waitForEppContactEmail(page, config);
+  await business.proveCheckout(page, config);
+}
+
 export async function runCoAddressCase(page, cart, config, entry) {
   if (entry.market !== 'CO' || !['BASE_STORE', 'EPP'].includes(entry.store)) throw new Error('DST_CO_ADDRESS_SCOPE_NOT_REVIEWED');
   if (entry.store === 'EPP') {
     const contact = runtime.getEppContact(config);
     if (!contact) throw new Error('DST_APPROVED_CO_PROGRAMME_CONTACT_REQUIRED');
     await cart.proceedToAuthenticatedCheckout();
-    await business.proveCheckout(page, config);
+    await proveCoDstCheckout(page, config);
     if (/CHECKOUT_STEP_CONTACT_INFO/.test(page.url())) await business.completeContact(page, config, contact);
   } else await reachDelivery(page, cart, 'CO');
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);

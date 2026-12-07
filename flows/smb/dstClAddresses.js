@@ -6,6 +6,7 @@ import business from '../../utils/eppBusinessAssertions.cjs';
 import { selectClCheckoutOption } from '../cl/qstFlows';
 import { continueClRegisteredDeliveryToPayment } from '../cl/paymentFlows';
 import { selectClEppReceipt } from '../eppClCheckout';
+import { enterClBilling } from './dstClBilling';
 
 export function clShippingFixture(config, store) {
   // Base values are the existing QST new-address fixture, not a new mass/SKU.
@@ -78,5 +79,17 @@ export async function runClAddressCase(page, cart, config, entry) {
     return;
   }
   await enterClShipping(page, shipping, address);
-  throw new Error(`DST_OFFICIAL_GAP: ${entry.action}: new Shipping field/readback and unchecked Save control proven; Billing entry, Hybris persistence or Payment-to-Edit contract required by this SAM remains unverified. No profile write or payment submitted.`);
+  const billing = await enterClBilling(page, shipping);
+  for (const [name, value] of [['line2',address.street],['line1',address.number]]) {
+    await expect(shipping.locator(`input[name="${name}"]:visible`).first()).toHaveValue(value);
+  }
+  if (entry.action === 'new') return;
+  if (entry.action === 'billing') {
+    if (address.street === billing.street && address.number === billing.number) throw new Error('DST_DISTINCT_CL_BILLING_FIXTURE_REQUIRED');
+    await continueClRegisteredDeliveryToPayment(page, { addressReady: true, receipt: 'FACTURA', ...(entry.store === 'EPP' ? { storefront: config } : {}) });
+    await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+    if (entry.store === 'EPP') business.assertStoreRoute(page.url(), config, /^checkout\//);
+    return;
+  }
+  throw new Error(`DST_OFFICIAL_GAP: ${entry.action}: new Shipping/Billing readbacks and unchecked Save controls proven; dual Hybris persistence or Payment-to-Edit contract remains unverified. No profile write or payment submitted.`);
 }

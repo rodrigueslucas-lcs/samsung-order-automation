@@ -17,6 +17,7 @@ import { runMxAddressPrefix } from './dstMxAddresses';
 import { runCartPromotionCase } from './dstCartPromotions';
 import { withDstGuestCart } from './dstGuestCart';
 import { runCompleteQuantity } from './dstCartQuantity';
+import { runInvalidAddressCase } from './dstAddressNegative';
 
 export async function cartInformationIcons(page, entry = {}) {
   if (entry.market === 'CO' && entry.store === 'EPP') {
@@ -91,6 +92,7 @@ export async function runDstStaticCase(browser, info, entry) {
     if (entry.kind === 'account-menu') return accountMenu(page);
     if (['facets','pdp-add'].includes(entry.kind)) return runCatalogCase(page, config, entry);
     const cart = await addCart();
+    if (entry.kind === 'invalid-address') return runInvalidAddressCase(page, cart, config, reviewed);
     if (entry.kind === 'complete-quantity') return runCompleteQuantity(page, cart, config, reviewed);
     if (entry.kind === 'cart-promotion') return runCartPromotionCase(page, cart, config, reviewed);
     if (entry.kind === 'pe-address') return runPeAddressCase(page, cart, config, catalog.cases.find(row => row.id === entry.id));

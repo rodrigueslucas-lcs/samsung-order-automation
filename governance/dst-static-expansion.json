@@ -1056,13 +1056,22 @@
       "block": "cl-address",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": null,
       "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
-      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7",
+      "previousRemainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "implementedClauses": [
+        "Native new Shipping and distinct invoice Billing using existing QST fixture",
+        "Full field readbacks and Shipping unchanged after Billing",
+        "Native Save controls remain unchecked",
+        "Different-address cases alone navigate causally to Payment with invoice retained"
+      ],
+      "allowClPreorder": true,
+      "fixturePolicy": "Same approved S2 CL SKU; native PREVENTA permitted for official any-product address requirement only. No order/payment."
     },
     {
       "id": "SAM-24857",
@@ -1077,13 +1086,20 @@
       "block": "cl-address",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": null,
       "stepsSha256": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
-      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+      "expectedSha256": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7",
+      "previousRemainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "implementedClauses": [
+        "Native new Shipping and distinct invoice Billing using existing QST fixture",
+        "Full field readbacks and Shipping unchanged after Billing",
+        "Native Save controls remain unchecked",
+        "Different-address cases alone navigate causally to Payment with invoice retained"
+      ]
     },
     {
       "id": "SAM-24816",
@@ -1098,13 +1114,22 @@
       "block": "cl-address",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": null,
       "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
-      "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+      "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06",
+      "previousRemainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "implementedClauses": [
+        "Native new Shipping and distinct invoice Billing using existing QST fixture",
+        "Full field readbacks and Shipping unchanged after Billing",
+        "Native Save controls remain unchecked",
+        "Different-address cases alone navigate causally to Payment with invoice retained"
+      ],
+      "allowClPreorder": true,
+      "fixturePolicy": "Same approved S2 CL SKU; native PREVENTA permitted for official any-product address requirement only. No order/payment."
     },
     {
       "id": "SAM-24858",
@@ -1119,13 +1144,20 @@
       "block": "cl-address",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": null,
       "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
-      "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa"
+      "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa",
+      "previousRemainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "implementedClauses": [
+        "Native new Shipping and distinct invoice Billing using existing QST fixture",
+        "Full field readbacks and Shipping unchanged after Billing",
+        "Native Save controls remain unchecked",
+        "Different-address cases alone navigate causally to Payment with invoice retained"
+      ]
     },
     {
       "id": "SAM-24813",
@@ -1144,7 +1176,7 @@
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
       "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
     },
@@ -1165,7 +1197,7 @@
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
       "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
     },
@@ -1186,7 +1218,7 @@
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "45358a6b36be4d7e24c9c861c944f7d24a795ebebf06255cd18d387098dbe022",
       "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
     },
@@ -1207,7 +1239,7 @@
       "dependencies": [
         "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
       ],
-      "remainingGap": "New Shipping selection, region/commune/street/number readback and unchecked Save control implemented. Missing official Billing form mapping/readback; Save/Edit cases also need native Hybris persistence or Payment-to-Edit contract.",
+      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "28a65b033534bd0a3c76e1453c1f1fd042e428159e6a34dde2f26a012a5a60d0",
       "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
     },
@@ -2398,6 +2430,68 @@
       "sourcePriority": "High",
       "stepsSha256": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
       "expectedSha256": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841"
+    },
+    {
+      "id": "SAM-25042",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/epp/invalid-address.spec.js",
+      "kind": "invalid-address",
+      "title": "Invalid native address field and associated error",
+      "block": "accelerated-invalid-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+      "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
+    },
+    {
+      "id": "SAM-24950",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/epp/invalid-address.spec.js",
+      "kind": "invalid-address",
+      "title": "Invalid native address field and associated error",
+      "block": "accelerated-invalid-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+      "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
+    },
+    {
+      "id": "SAM-24820",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/invalid-address.spec.js",
+      "kind": "invalid-address",
+      "title": "Invalid native address field and associated error",
+      "block": "accelerated-invalid-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+      "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58",
+      "allowClPreorder": true,
+      "fixturePolicy": "Same approved S2 CL SKU; official any-product negative address case permits native PREVENTA cart Add only; no order/payment."
+    },
+    {
+      "id": "SAM-24860",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/epp/invalid-address.spec.js",
+      "kind": "invalid-address",
+      "title": "Invalid native address field and associated error",
+      "block": "accelerated-invalid-address",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+      "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
     }
   ]
 }
