@@ -18,6 +18,8 @@ import { runCartPromotionCase } from './dstCartPromotions';
 import { withDstGuestCart } from './dstGuestCart';
 import { runCompleteQuantity } from './dstCartQuantity';
 import { runInvalidAddressCase } from './dstAddressNegative';
+import addressContracts from '../../utils/dstAddressContracts.cjs';
+import { runDstAddressJourney } from './dstAddressJourney';
 
 export async function cartInformationIcons(page, entry = {}) {
   if (entry.market === 'CO' && entry.store === 'EPP') {
@@ -89,6 +91,11 @@ export async function runDstStaticCase(browser, info, entry) {
   const run = async ({ page, config, addCart, readback }) => {
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
+    if (reviewed.kind === 'address-roundtrip') {
+      const reads = addressContracts.watchAddressReads(page, config, reviewed);
+      try { return await runDstAddressJourney(page, config, reviewed, reads, addCart); }
+      finally { reads.stop(); }
+    }
     if (entry.kind === 'account-menu') return accountMenu(page);
     if (['facets','pdp-add'].includes(entry.kind)) return runCatalogCase(page, config, entry);
     const cart = await addCart();

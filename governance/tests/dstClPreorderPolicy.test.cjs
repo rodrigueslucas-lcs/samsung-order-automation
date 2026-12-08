@@ -21,5 +21,5 @@ test('unsupported environment/host or implicit preorder flag cannot start a prod
  for(const edit of [cfg=>cfg.environment='S1',cfg=>cfg.baseUrl=new URL('https://www.samsung.com/cl/'),cfg=>cfg.pdpUrl=new URL('https://stg2.shop.samsung.com/co/p/SM-QATEST')]){const f=productFixture();edit(f.cfg);await assert.rejects(f.add({allowPreorder:true}),/SCOPE_NOT_APPROVED/);assert.deepEqual(f.calls,[]);}
 });
 test('DST opt-in comes only from the reviewed CL registry row, not an arbitrary scenario object',()=>{
- const rows=require('../dst-static-expansion.json').cases.filter(r=>r.allowClPreorder);assert.deepEqual(rows.map(r=>r.id).sort(),['SAM-24792','SAM-24794','SAM-24809','SAM-24812','SAM-24814','SAM-24816','SAM-24820','SAM-24835']);assert.ok(rows.every(r=>r.market==='CL'&&r.store==='BASE_STORE'));
+ const rows=require('../dst-static-expansion.json').cases.filter(r=>r.allowClPreorder);assert.deepEqual(rows.map(r=>r.id).sort(),['SAM-24792','SAM-24794','SAM-24809','SAM-24812','SAM-24814','SAM-24816','SAM-24819','SAM-24820','SAM-24835']);assert.ok(rows.every(r=>r.market==='CL'&&r.store==='BASE_STORE'));
 });

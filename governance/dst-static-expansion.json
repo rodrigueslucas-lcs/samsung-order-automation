@@ -1543,17 +1543,17 @@
       "priority": "P1",
       "sourcePriority": "Critical",
       "spec": "tests/markets/mx/dst/base-store/addresses.spec.js",
-      "kind": "mx-address",
+      "kind": "address-roundtrip",
       "action": "saved",
       "title": "Select saved address",
-      "block": "mx-address",
+      "block": "shared-address-roundtrip",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
       ],
-      "remainingGap": "Saved mode plus checkout summary implemented; selected saved-row and Payment causal proof missing.",
       "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
       "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
     },
@@ -1564,17 +1564,17 @@
       "priority": "P2",
       "sourcePriority": "High",
       "spec": "tests/markets/mx/dst/epp/addresses.spec.js",
-      "kind": "mx-address",
+      "kind": "address-roundtrip",
       "action": "saved",
       "title": "Select saved address",
-      "block": "mx-address",
+      "block": "shared-address-roundtrip",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
       ],
-      "remainingGap": "Saved mode plus checkout summary implemented; selected saved-row and Payment causal proof missing.",
       "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
       "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
     },
@@ -2536,6 +2536,196 @@
       "dependencies": [
         "DST_CO_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant. No guessed URL or SKU."
       ]
+    },
+    {
+      "id": "SAM-25000",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "ede8514880f277ac54d734e1462d73a236af0c3aeb813358a1a90a57f1463a46",
+      "expectedSha256": "fe04fc354d4f10da05205c20a9e7c72330a67249c12429d5caa055c797c58090",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/mx/dst/base-store/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-25043",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "ede8514880f277ac54d734e1462d73a236af0c3aeb813358a1a90a57f1463a46",
+      "expectedSha256": "fe04fc354d4f10da05205c20a9e7c72330a67249c12429d5caa055c797c58090",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/mx/dst/epp/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-25093",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+      "expectedSha256": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/pe/dst/base-store/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-25136",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+      "expectedSha256": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/pe/dst/epp/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-24910",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+      "expectedSha256": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/co/dst/base-store/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-24951",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+      "expectedSha256": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/co/dst/epp/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-24819",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+      "expectedSha256": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/cl/dst/base-store/address-transitions.spec.js",
+      "allowClPreorder": true
+    },
+    {
+      "id": "SAM-24862",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "kind": "address-roundtrip",
+      "action": "switch",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+      "expectedSha256": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/cl/dst/epp/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-24944",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "kind": "address-roundtrip",
+      "action": "saved",
+      "title": "Select saved address",
+      "block": "shared-address-roundtrip",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+      "expectedSha256": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788",
+      "dependencies": [
+        "Existing native selected saved address must match one authenticated backend record; no arbitrary address selection.",
+        "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
+      ],
+      "spec": "tests/markets/co/dst/epp/address-transitions.spec.js"
     }
   ]
 }
