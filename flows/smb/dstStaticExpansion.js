@@ -20,6 +20,7 @@ import { runCompleteQuantity } from './dstCartQuantity';
 import { runInvalidAddressCase } from './dstAddressNegative';
 import addressContracts from '../../utils/dstAddressContracts.cjs';
 import { runDstAddressJourney } from './dstAddressJourney';
+import { runDstSaveAddresses } from './dstSaveAddresses';
 
 export async function cartInformationIcons(page, entry = {}) {
   if (entry.market === 'CO' && entry.store === 'EPP') {
@@ -88,12 +89,13 @@ export async function accountMenu(page) {
 export async function runDstStaticCase(browser, info, entry) {
   const reviewed = catalog.cases.find(item => ['id','market','store','kind'].every(key => item[key] === entry[key]));
   if (!reviewed) throw new Error('DST_UNREGISTERED_STATIC_SCENARIO');
+  if (reviewed.writesProfile === true) addressContracts.requireProfileWrite();
   const run = async ({ page, config, addCart, readback }) => {
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
-    if (reviewed.kind === 'address-roundtrip') {
+    if (['address-roundtrip','save-addresses'].includes(reviewed.kind)) {
       const reads = addressContracts.watchAddressReads(page, config, reviewed);
-      try { return await runDstAddressJourney(page, config, reviewed, reads, addCart); }
+      try { return await (reviewed.kind === 'save-addresses' ? runDstSaveAddresses : runDstAddressJourney)(page, config, reviewed, reads, addCart); }
       finally { reads.stop(); }
     }
     if (entry.kind === 'account-menu') return accountMenu(page);

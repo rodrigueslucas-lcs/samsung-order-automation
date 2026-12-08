@@ -17,3 +17,7 @@ Validation: focused address/native DOM/preorder-policy tests; all 11 targeted ca
 New components: `utils/dstAddressContracts.cjs`, `flows/smb/dstAddressJourney.js`; dispatcher, reviewed registry, focused regression tests, and eight canonical market/store transition specs. Three existing saved-address cases reuse their existing canonical specs.
 
 Future validation uses `DST_ENVIRONMENT=S2 BROWSER_MODE=headed npm run dst:<market> -- --store BASE_STORE|EPP --priority P1|P2 --ids <official IDs>`. Priority comes from each reviewed detailed export; source priority drift is preserved. Missing saved data, entitlement or a distinct approved destination blocks runtime without changing implementation counts.
+
+## Tracking clarification after operator alignment
+
+The earlier mixed P1+P2 count above is retained as historical context only. Expansion indicators now exclusively cover the 218 official P2 SAMs; see `DST_P2_ADDRESS_EXPANSION_2026-12-08.md`. No QST/P1 audit or QST source change was initiated.

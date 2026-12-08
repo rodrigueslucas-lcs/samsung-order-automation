@@ -31,16 +31,16 @@ async function selectCoField(page, delivery, name, value) {
   await expect(select).toContainText(value);
 }
 
-export async function enterCoShippingBilling(page, delivery, { billingNumber = '113-43' } = {}) {
+export async function enterCoShippingBilling(page, delivery, { billingNumber = '113-43', shippingNumber = '113-43' } = {}) {
   // Reuse the existing QST synthetic address-number contract, never a new city
   // or arbitrary street. The default stays unchanged for existing consumers.
-  if (!/^(?:113|114)-\d{1,4}$/.test(billingNumber)) throw new Error('DST_CO_APPROVED_BILLING_NUMBER_REQUIRED');
+  if (![billingNumber,shippingNumber].every(number => /^(?:113|114)-\d{1,4}$/.test(number))) throw new Error('DST_CO_APPROVED_BILLING_NUMBER_REQUIRED');
   await selectCoAddressMode(page, delivery, 'Shipping');
   await readiness.waitForCoShippingForm(delivery);
   for (const [name, value] of [['regionIso', 'Bogota, D.C.'], ['town', 'BOGOTA, D.C.'], ['line2_a', 'Carrera'], ['line1', 'Oficina']]) await selectCoField(page, delivery, name, value);
-  for (const [name, value] of [['line2_b', '7'], ['line2_c', '113-43'], ['line2_d', 'Usaquen'], ['apartment', '607']]) {
+  for (const [name, value] of [['line2_b', '7'], ['line2_c', shippingNumber], ['line2_d', 'Usaquen'], ['apartment', '607']]) {
     const input = delivery.locator(`input[name="${name}"]`);
-    await input.fill(value); await expect(input).toHaveValue(name === 'line2_c' ? /#?\s*113-43$/ : value);
+    await input.fill(value); await expect(input).toHaveValue(name === 'line2_c' ? new RegExp(`#?\\s*${shippingNumber}$`) : value);
   }
   const same = delivery.locator('input[name="sameAsShipping"]');
   await same.uncheck(); await expect(same).not.toBeChecked();
@@ -61,7 +61,7 @@ export async function enterCoShippingBilling(page, delivery, { billingNumber = '
     await expect(save).not.toBeChecked();
   }
   // Verify the billing form did not overwrite the distinct native shipping fields.
-  await expect(delivery.locator('input[name="line2_c"]')).toHaveValue(/#?\s*113-43$/);
+  await expect(delivery.locator('input[name="line2_c"]')).toHaveValue(new RegExp(`#?\\s*${shippingNumber}$`));
   await expect(delivery.locator('mat-select[name="town"]')).toContainText('BOGOTA, D.C.');
 }
 

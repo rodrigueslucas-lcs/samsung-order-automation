@@ -42,7 +42,7 @@ test('readback never treats HTTP errors, redirected payloads or duplicate IDs as
 test('saved checkout must persist the same address ID/street and an actual home delivery mode',()=>{
   const expected={id:'OWNED',line1:'QA STREET',line2:'123'};
   assert.equal(api.verifyCartDestination({deliveryAddress:{...expected},deliveryMode:{code:'standard'}},expected),true);
-  for(const changed of [{deliveryAddress:{...expected,id:'OTHER'}},{deliveryAddress:{...expected,line2:'999'}},{pickupStore:{name:'STORE'}},{deliveryMode:{code:'pickup',pickup:true}},{deliveryMode:null}]){
+  for(const changed of [{deliveryAddress:{...expected,id:'OTHER'}},{deliveryAddress:{...expected,line2:'999'}},{pickupStore:{name:'STORE'}},{deliveryMode:{code:'pickup',pickup:true}},{deliveryMode:{code:'co-pickup-9-11'}},{deliveryMode:null}]){
     assert.throws(()=>api.verifyCartDestination({deliveryAddress:expected,deliveryMode:{code:'standard'},...changed},expected),/NOT_PERSISTED|NOT_PROVEN/);
   }
 });
@@ -60,4 +60,10 @@ test('native one-line CO records retain strict street and ID proof without an in
   assert.equal(api.verifyCartDestination({deliveryAddress:{...expected},deliveryMode:{code:'standard'}},expected),true);
   assert.throws(()=>api.verifyCartDestination({deliveryAddress:{...expected,line1:'OTHER STREET'},deliveryMode:{code:'standard'}},expected),/NOT_PERSISTED/);
   assert.throws(()=>api.addressParts({id:'NO-STREET',line1:' '}),/STREET_READBACK_REQUIRED/);
+});
+test('native grouped PE delivery is accepted only when every selected group is Home and no pickup is present',()=>{
+ const expected={id:'OWNED',line1:'QA STREET',line2:'123'};
+ const cart={deliveryAddress:expected,pickupItemsQuantity:0,deliveryOrderGroups:[{deliveryMode:{code:'pe-NORMAL2-0to1KG'}}]};
+ assert.equal(api.verifyCartDestination(cart,expected),true);
+ for(const change of [{pickupItemsQuantity:1},{deliveryOrderGroups:[{deliveryMode:{code:'pe-NORMAL'}},{deliveryMode:{code:'pe-pickup'}}]},{deliveryOrderGroups:[{}]},{deliveryOrderGroups:{}},{deliveryMode:{code:'pickup'}}])assert.throws(()=>api.verifyCartDestination({...cart,...change},expected),/NOT_PROVEN/);
 });

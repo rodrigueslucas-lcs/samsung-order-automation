@@ -44,5 +44,16 @@ test('native selected-address proof scopes Shipping independently from Billing a
     assert.equal((await helpers.selectDstSavedAddress(page,{read:async()=>({addresses:[record]})})).id,'OWNED');
     await assert.rejects(helpers.selectDstSavedAddress(page,{read:async()=>({addresses:[record,{...record,id:'AMBIGUOUS'}]})}),/AMBIGUOUS/);
     await assert.rejects(helpers.selectDstSavedAddress(page,{read:async()=>({addresses:[{...record,line2:'999'}]})}),/AMBIGUOUS/);
+    await page.locator('input[name="nativeShipping"]').evaluate(input=>input.setAttribute('value','OWNED'));
+    assert.equal((await helpers.selectDstSavedAddress(page,{read:async()=>({addresses:[record,{...record,id:'SAME-STREET-OTHER-ID'}]})})).id,'OWNED');
+    await page.locator('input[name="nativeShipping"]').evaluate(input=>input.setAttribute('value','NOT-IN-THIS-ACCOUNT'));
+    await assert.rejects(helpers.selectDstSavedAddress(page,{read:async()=>({addresses:[record]})}),/ID_UNPROVEN/);
   }finally{await browser.close();}
+});
+test('Payment Edit uses the native Delivery action, never Billing or Cart Edit',async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:`<a class="actions__edit" onclick="window.wrong=true">Editar</a><section data-activestepname="CHECKOUT_STEP_DELIVERY"><div class="billing-item-actions"><a class="actions__edit" onclick="window.wrong=true">Editar</a></div><div class="delivery-item-actions"><a class="actions__edit" onclick="history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY')">Editar</a></div></section>`}));
+  await page.goto('https://stg2.shop.samsung.com/pe/checkout/one?step=CHECKOUT_STEP_PAYMENT');await helpers.editDstDelivery(page,{}, {market:'PE',store:'BASE_STORE'});assert.equal(await page.evaluate(()=>window.wrong),undefined);
+ }finally{await browser.close();}
 });

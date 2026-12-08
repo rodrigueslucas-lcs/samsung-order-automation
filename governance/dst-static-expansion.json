@@ -926,19 +926,20 @@
       "priority": "P1",
       "sourcePriority": "Critical",
       "spec": "tests/markets/pe/dst/base-store/addresses.spec.js",
-      "kind": "pe-address",
+      "kind": "save-addresses",
       "action": "save",
       "title": "Save option for reg user",
-      "block": "pe-address",
+      "block": "shared-owned-address-save",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+        "Explicit ALLOW_PROFILE_WRITE=1 required for future native address persistence; disabled by default and discovery. No financial submission.",
+        "Both Shipping and Billing must persist under distinct newly owned IDs; cleanup is restricted to those new IDs and protects all pre-existing address records."
       ],
-      "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Hybris shipping AND billing persistence/readback contract missing.",
       "stepsSha256": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
-      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625",
+      "writesProfile": true
     },
     {
       "id": "SAM-25130",
@@ -947,19 +948,20 @@
       "priority": "P2",
       "sourcePriority": "High",
       "spec": "tests/markets/pe/dst/epp/addresses.spec.js",
-      "kind": "pe-address",
+      "kind": "save-addresses",
       "action": "save",
       "title": "Save option for reg user",
-      "block": "pe-address",
+      "block": "shared-owned-address-save",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing approved PE shipping/billing fixtures; saved-address scenarios need a pre-existing saved address. No fixture provisioning."
+        "Explicit ALLOW_PROFILE_WRITE=1 required for future native address persistence; disabled by default and discovery. No financial submission.",
+        "Both Shipping and Billing must persist under distinct newly owned IDs; cleanup is restricted to those new IDs and protects all pre-existing address records."
       ],
-      "remainingGap": "Shipping/Billing field entry and Save control implemented. Native Hybris shipping AND billing persistence/readback contract missing.",
       "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
-      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625",
+      "writesProfile": true
     },
     {
       "id": "SAM-25084",
@@ -1168,19 +1170,21 @@
       "priority": "P1",
       "sourcePriority": "Critical",
       "spec": "tests/markets/cl/dst/base-store/addresses.spec.js",
-      "kind": "cl-address",
+      "kind": "save-addresses",
       "action": "save",
       "title": "Save option for reg user",
-      "block": "cl-address",
+      "block": "shared-owned-address-save",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+        "Explicit ALLOW_PROFILE_WRITE=1 required for future native address persistence; disabled by default and discovery. No financial submission.",
+        "Both Shipping and Billing must persist under distinct newly owned IDs; cleanup is restricted to those new IDs and protects all pre-existing address records."
       ],
-      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
-      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625",
+      "writesProfile": true,
+      "allowClPreorder": true
     },
     {
       "id": "SAM-24856",
@@ -1189,19 +1193,20 @@
       "priority": "P2",
       "sourcePriority": "High",
       "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
-      "kind": "cl-address",
+      "kind": "save-addresses",
       "action": "save",
       "title": "Save option for reg user",
-      "block": "cl-address",
+      "block": "shared-owned-address-save",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+        "Explicit ALLOW_PROFILE_WRITE=1 required for future native address persistence; disabled by default and discovery. No financial submission.",
+        "Both Shipping and Billing must persist under distinct newly owned IDs; cleanup is restricted to those new IDs and protects all pre-existing address records."
       ],
-      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
-      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625",
+      "writesProfile": true
     },
     {
       "id": "SAM-24811",
@@ -1460,19 +1465,20 @@
       "priority": "P2",
       "sourcePriority": "High",
       "spec": "tests/markets/co/dst/epp/addresses.spec.js",
-      "kind": "co-address",
+      "kind": "save-addresses",
       "action": "save",
       "title": "Save option for reg user",
-      "block": "co-address",
+      "block": "shared-owned-address-save",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+        "Explicit ALLOW_PROFILE_WRITE=1 required for future native address persistence; disabled by default and discovery. No financial submission.",
+        "Both Shipping and Billing must persist under distinct newly owned IDs; cleanup is restricted to those new IDs and protects all pre-existing address records."
       ],
-      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
       "stepsSha256": "985ec36f2a2de68fdd567db4716427f612dbac33b657677e0ef06202f79ed92e",
-      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      "expectedSha256": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625",
+      "writesProfile": true
     },
     {
       "id": "SAM-24974",

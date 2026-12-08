@@ -25,15 +25,23 @@ function watchAddressReads(page, config, entry) {
   page.on('request', listener);
   return {
     scope,
+    addressRequest() {
+      const request = requests.get('addresses');
+      if (!request) throw Error('DST_NATIVE_ADDRESS_REQUEST_REQUIRED');
+      return request;
+    },
     async read(key) {
       if (!Object.hasOwn(routes, key)) throw Error('DST_ADDRESS_READ_KIND_INVALID');
       await expect.poll(() => requests.has(key), { timeout: 30000, message: 'Native scoped address/cart GET required' }).toBe(true);
       const request = requests.get(key);
-      const response = await page.context().request.fetch(request, { method: 'GET', maxRedirects: 0, failOnStatusCode: false, timeout: 30000 });
+      let response;
+      try { response = await page.context().request.fetch(request, { method: 'GET', maxRedirects: 0, failOnStatusCode: false, timeout: 30000 }); }
+      catch { throw Error('DST_ADDRESS_NATIVE_READ_TRANSPORT_FAILED'); }
       if (response.status() !== 200) throw Error('DST_ADDRESS_NATIVE_READ_REJECTED');
       const target = new URL(response.url());
       if (target.origin + target.pathname !== routes[key]) throw Error('DST_ADDRESS_NATIVE_READ_REDIRECTED');
-      return response.json();
+      try { return await response.json(); }
+      catch { throw Error('DST_ADDRESS_NATIVE_READ_PAYLOAD_INVALID'); }
     },
     stop() { page.off('request', listener); },
   };
@@ -58,7 +66,15 @@ function sameAddress(left, right) {
 function verifyCartDestination(cart, expected) {
   const actual = cart?.deliveryAddress;
   if (!actual || !sameAddress(actual, expected) || expected.id && actual.id !== expected.id) throw Error('DST_CHECKOUT_DESTINATION_NOT_PERSISTED');
-  if (!cart.deliveryMode?.code || cart.pickupStore || cart.deliveryMode.pickup === true) throw Error('DST_HOME_DELIVERY_NOT_PROVEN');
+  // The observed PE DTO selects its shipping mode per deliveryOrderGroup;
+  // it has no legacy cart.deliveryMode. Every selected group must prove Home,
+  // and an available legacy value must not contradict those groups.
+  const groups = cart.deliveryOrderGroups;
+  if (groups !== undefined && !Array.isArray(groups)) throw Error('DST_HOME_DELIVERY_NOT_PROVEN');
+  const modes = groups?.length ? groups.map(group => group.deliveryMode) : [cart.deliveryMode];
+  if (groups?.length && cart.deliveryMode) modes.push(cart.deliveryMode);
+  if (cart.pickupStore || cart.pickupItemsQuantity !== undefined && cart.pickupItemsQuantity !== 0 ||
+      !modes.length || modes.some(mode => !mode?.code || mode.pickup === true || /pick.?up|collect|recoge|retiro|retirada/i.test(mode.code))) throw Error('DST_HOME_DELIVERY_NOT_PROVEN');
   return true;
 }
 function matchOwnedAddresses(before, after, signatures) {

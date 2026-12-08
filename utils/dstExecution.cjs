@@ -40,6 +40,8 @@ function executionPlan(argv, env = process.env) {
     return entry;
   });
   const artifact = path.resolve('test-results/dst', market.toLowerCase(), store.toLowerCase(), priority.toLowerCase(), `${Date.now()}-${process.pid}`);
+  const writeCases = cases.filter(entry => entry.writesProfile === true);
+  if (env.ALLOW_PROFILE_WRITE === '1' && writeCases.length && writeCases.length !== cases.length) throw new Error('DST_PROFILE_WRITE_SELECTION_MUST_BE_EXPLICIT: do not mix profile-write and read-only cases.');
   const childEnv = { ...env };
   for (const candidate of ['MX', 'PE', 'CO', 'CL']) {
     delete childEnv[`${candidate}_QST_ENVIRONMENT`];
@@ -48,7 +50,8 @@ function executionPlan(argv, env = process.env) {
   Object.assign(childEnv, {
     TEST_MARKET: market, TEST_SUITE: 'DST', TEST_STORE: store, DST_PRIORITY: priority,
     ENVIRONMENT: environment, [`${market}_QST_ENVIRONMENT`]: environment, BACKOFFICE_ENV: environment.toLowerCase(),
-    ALLOW_PAYMENT_SUBMIT: '0', ALLOW_ORDER_SUBMIT: '0', ALLOW_PROFILE_WRITE: '0',
+    ALLOW_PAYMENT_SUBMIT: '0', ALLOW_ORDER_SUBMIT: '0',
+    ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',
     ENABLE_ALLURE: '0', MX_QST_HEADLESS: env.BROWSER_MODE === 'headed' ? '0' : '1',
     PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(artifact, 'results.json'),
     PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(artifact, 'html'), SMB_EVIDENCE_DIR: path.join(artifact, 'evidence'),

@@ -55,7 +55,14 @@ export async function selectDstSavedAddress(page, reads) {
   await expect(selected).toHaveCount(1);
   const card = selected.locator('xpath=ancestor::mat-radio-button[1]');
   const text = contracts.normalized(await card.innerText());
-  const matches = contracts.addresses(await reads.read('addresses')).filter(row => typeof row.line1 === 'string' && contracts.normalized(row.line1) && contracts.addressParts(row).every(part => text.includes(part)));
+  const rows = contracts.addresses(await reads.read('addresses'));
+  // The observed PE native radio value is the authenticated address ID. Two
+  // saved records can legitimately share a street; never guess between them.
+  const value = await selected.getAttribute('value');
+  const hasNativeId = value && !['on','[object Object]'].includes(value);
+  const candidates = hasNativeId ? rows.filter(row => row.id === value) : rows;
+  if (hasNativeId && candidates.length !== 1) throw Error('DST_SELECTED_SAVED_ADDRESS_ID_UNPROVEN');
+  const matches = candidates.filter(row => typeof row.line1 === 'string' && contracts.normalized(row.line1) && contracts.addressParts(row).every(part => text.includes(part)));
   if (matches.length !== 1) throw Error('DST_SELECTED_SAVED_ADDRESS_AMBIGUOUS');
   await card.click(); // A real native selection, never a backend address write.
   await expect(selected).toBeChecked();
@@ -132,7 +139,7 @@ export async function enterDstUnsavedShipping(page, config, entry, fixture) {
 
 export async function editDstDelivery(page, config, entry) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
-  const edit = delivery(page).locator('a.actions__edit').filter({ hasText: /Editar|Edit/i, visible: true });
+  const edit = delivery(page).locator('.delivery-item-actions a.actions__edit').filter({ hasText: /Editar|Edit/i, visible: true });
   await expect(edit).toHaveCount(1);
   await edit.click();
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
