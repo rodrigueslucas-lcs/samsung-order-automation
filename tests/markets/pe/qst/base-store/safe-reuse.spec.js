@@ -1,3 +1,4 @@
+import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import { test, expect } from "@playwright/test";
 import HomePage from "../../../../../pages/HomePage";
 import GuestLoginPage from "../../../../../pages/GuestLoginPage";
@@ -102,6 +103,7 @@ test("SAM-25062 @qst @pe @base-store @safe @reuse - Cart page UI baseline", asyn
       currencyPattern: /S\/\s*[\d,.]+/,
     });
   });
+  await test.step('Prove all seven official Cart UI clauses',()=>cartUiAssertions.cartUi(page,cart,{market:'PE',store:'BASE_STORE'}));
   const summary = await test.step("Validate order summary", () => cart.validateOrderSummary());
   const services = await test.step("Inspect available cart services", () => inspectAvailableServices(page));
   await test.step("Validate cart footer", () => cart.validateCartFooter());
@@ -115,7 +117,7 @@ test("SAM-25062 @qst @pe @base-store @safe @reuse - Cart page UI baseline", asyn
   });
   testInfo.annotations.push({
     type: "qst-reuse-note",
-    description: "SKU, item price, thumbnail, order summary and footer are asserted. Info icons remain to be proven explicitly before Full coverage.",
+    description: "SKU, item price, thumbnail, order summary and footer are asserted. Native information icons and loaded thumbnail are now asserted by the shared seven-clause contract.",
   });
 });
 

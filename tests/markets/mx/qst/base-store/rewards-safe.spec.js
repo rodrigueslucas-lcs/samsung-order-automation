@@ -1,3 +1,4 @@
+import rewardsAssertions from "../../../../../flows/smb/dstCartAssertions.js";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import MxCheckoutPage from "../../../../../pages/MxCheckoutPage";
@@ -10,15 +11,8 @@ const { getMxQstEvidenceMetadata } = qstEvidenceMetadata;
 test.describe.configure({ timeout: 420000 });
 
 async function expectRewardsText(page, surface) {
-  const rewards = page
-    .getByText(/Samsung Rewards|\bRewards\b/i)
-    .filter({ visible: true });
-
-  await expect(rewards.first(), `${surface} should display Rewards text`).toBeVisible({
-    timeout: 30000,
-  });
-
-  return (await rewards.first().innerText()).replace(/\s+/g, " ").trim();
+  const proof = await rewardsAssertions.validateRewardsText(page, surface);
+  return proof.rewardsText;
 }
 
 async function validatePaymentPageWithRecovery(checkout, page, postalCode, testInfo) {
@@ -98,6 +92,6 @@ test("SAM-24975 @qst @mx @base-store @safe - Rewards text on cart checkout and p
 
   testInfo.annotations.push({
     type: "qst-observation",
-    description: `Rewards text observed on Cart (${cartRewards}), Checkout (${checkoutRewards}) and Payment (${paymentRewards}). Tooltip interaction remains a separate coverage assertion until a stable semantic control is proven live.`,
+    description: `Rewards text observed on Cart (${cartRewards}), Checkout (${checkoutRewards}) and Payment (${paymentRewards}). Rewards tooltip content was validated independently at all three stages.`,
   });
 });

@@ -175,10 +175,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -196,6 +194,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/cartUi.cjs#cartUi",
+        "validation": "All seven detailed source clauses; existing strict positive/negative DST contracts reused, runtime NOT_RUN"
       }
     },
     {
@@ -235,10 +237,8 @@
       "sourcePriority": "Critical",
       "title": "Verify rewards text as a Guest User",
       "spec": "tests/markets/mx/qst/base-store/rewards-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
@@ -256,6 +256,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/dstCartAssertions.js#validateRewardsText",
+        "validation": "Cart, Checkout and Payment native tooltip content; current runtime NOT_RUN"
       }
     },
     {
@@ -688,10 +692,8 @@
       "sourcePriority": "Critical",
       "title": "Verifiy Back to Top",
       "spec": "tests/markets/mx/qst/base-store/back-to-top-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
@@ -709,6 +711,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
+        "validation": "Strict actual DOM stacking/paint order; existing positive and negative contract tests; runtime NOT_RUN"
       }
     },
     {
@@ -1261,10 +1267,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -1282,6 +1286,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/cartUi.cjs#cartUi",
+        "validation": "All seven detailed source clauses; existing strict positive/negative DST contracts reused, runtime NOT_RUN"
       }
     },
     {
@@ -1323,10 +1331,8 @@
       "sourcePriority": "Critical",
       "title": "Verify rewards as a rewards user",
       "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
@@ -1344,6 +1350,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "Existing registered checkout flows and native Rewards tooltip assertion",
+        "validation": "Verified existing identity; ordered Cart/Checkout/Payment proofs; no financial submission; runtime NOT_RUN"
       }
     },
     {
@@ -1782,10 +1792,8 @@
       "sourcePriority": "Critical",
       "title": "Verifiy Back to Top",
       "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
@@ -1803,6 +1811,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
+        "validation": "Strict actual DOM stacking/paint order; existing positive and negative contract tests; runtime NOT_RUN"
       }
     },
     {
@@ -2324,10 +2336,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -2345,6 +2355,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/cartUi.cjs#cartUi",
+        "validation": "All seven detailed source clauses; existing strict positive/negative DST contracts reused, runtime NOT_RUN"
       }
     },
     {
@@ -2417,9 +2431,9 @@
       "sourcePriority": "Critical",
       "title": "Add SC+ from BC/PDP Page",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "NOT_IMPLEMENTED",
+      "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Operator-proven CO A34 Care+ mass available; replace placeholder with full service application, linkage, financial persistence and removal journey. PDP/BC-origin clause must remain explicit."
+        "Official Care+ application must originate on BC/PDP, not only Cart. Approved A34 service quote is observed in S2 Cart, but native BC catalog inspection has not located that approved SKU. Cart service persistence/removal runtime remains unverified."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -2810,10 +2824,8 @@
       "sourcePriority": "Critical",
       "title": "Verifiy Back to Top",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
@@ -2831,6 +2843,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
+        "validation": "Strict actual DOM stacking/paint order; existing positive and negative contract tests; runtime NOT_RUN"
       }
     },
     {
@@ -3321,10 +3337,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -3342,6 +3356,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/cartUi.cjs#cartUi",
+        "validation": "All seven detailed source clauses; existing strict positive/negative DST contracts reused, runtime NOT_RUN"
       }
     },
     {
@@ -3383,10 +3401,8 @@
       "sourcePriority": "Critical",
       "title": "Verify rewards as a rewards user",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
@@ -3404,6 +3420,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "Existing registered checkout flows and native Rewards tooltip assertion",
+        "validation": "Verified existing identity; ordered Cart/Checkout/Payment proofs; no financial submission; runtime NOT_RUN"
       }
     },
     {
@@ -3898,10 +3918,8 @@
       "sourcePriority": "Critical",
       "title": "Verifiy Back to Top",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
@@ -3919,6 +3937,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
+        "validation": "Strict actual DOM stacking/paint order; existing positive and negative contract tests; runtime NOT_RUN"
       }
     },
     {

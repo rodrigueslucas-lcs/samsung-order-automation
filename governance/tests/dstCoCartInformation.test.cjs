@@ -1,9 +1,9 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
 const {chromium,expect}=require('@playwright/test');
-const source=fs.readFileSync('flows/smb/dstStaticExpansion.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function|const)/g,'');
+const source=fs.readFileSync('flows/smb/cartUi.cjs','utf8');
 test('CO EPP uses loaded native information images plus explanatory text; missing/broken icons never pass',async()=>{
  const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();
- const prove=vm.runInNewContext(source+'\ncartInformationIcons;',{expect:expect.configure({timeout:300})});
+ const prove=vm.runInNewContext(source+'\ncartInformationIcons;',{require:id=>id==='@playwright/test'?{expect:expect.configure({timeout:300})}:require('../../flows/smb/cartPresentation'),module:{exports:{}}});
  const image='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="24" height="24"%3E%3Crect width="24" height="24"/%3E%3C/svg%3E';
  const row=(src,text)=>`<div class="offers-wrapper"><img class="offers-icon" alt="" src='${src}'><p>${text}</p></div>`;
  await page.setContent('<main>'+row(image,'Compra en cuotas: condiciones TyC')+row(image,'Envío y entrega: condiciones TyC')+'</main>');

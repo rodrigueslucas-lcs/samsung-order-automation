@@ -21,13 +21,13 @@ export async function selectMxRewardsShipping(page) {
   await expect(delivery.getByRole('textbox', { name: /postal|c[oó]digo postal/i })).toBeVisible({ timeout: 30000 });
 }
 
-export async function runRegisteredRewards(page, cart, config, entry, info) {
-  if (entry.store !== 'BASE_STORE' || !['MX', 'CO', 'CL'].includes(entry.market)) throw new Error('DST_REGISTERED_REWARDS_SCOPE_NOT_REVIEWED');
+export async function runRegisteredRewards(page, cart, config, entry, info, {suite = 'DST'} = {}) {
+  if (!['DST','QST'].includes(suite) || entry.store !== 'BASE_STORE' || !['MX', 'CO', 'CL'].includes(entry.market)) throw new Error('DST_REGISTERED_REWARDS_SCOPE_NOT_REVIEWED');
   const stages = [];
   const prove = async stage => {
     const proof = await assertions.validateRewardsText(page, stage);
     stages.push(stage);
-    evidence.recordBusinessEvidence(info, { suite: 'DST', market: entry.market, zephyrId: entry.id, ...proof });
+    evidence.recordBusinessEvidence(info, { suite, market: entry.market, zephyrId: entry.id, ...proof });
   };
   await prove('cart');
   const clSchema = entry.market === 'CL' ? page.waitForResponse(response => {

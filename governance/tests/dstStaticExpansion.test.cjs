@@ -59,7 +59,10 @@ function fixture({missing,loaded=true,services=false}={}) {
   const cart={cartUrl:page.url(),sku:'SYNTHETIC-SKU',currencyPattern:/\$/,orderSummaryTitle:node('summary'),totalTitle:node('total'),async validateProductInCart(){seen.push('sku');}};
   const presentation={async findCartItemBySku(p,sku){assert.equal(sku,cart.sku);return item;},async validateCartItemPresentation(){seen.push('price-thumbnail');},async inspectAvailableServices(){seen.push('services');return {visible:services,controlCount:services?1:0,textCount:services?1:0};}};
   const source=fs.readFileSync('flows/smb/dstStaticExpansion.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function|const)/g,'');
-  const api=vm.runInNewContext(source+'\n({cartUi,accountOptions,runDstStaticCase});',{expect:fakeExpect,presentation,URL,catalog});
+  const sharedModule={exports:{}};
+  vm.runInNewContext(fs.readFileSync('flows/smb/cartUi.cjs','utf8'),{require:id=>id==='@playwright/test'?{expect:fakeExpect}:presentation,module:sharedModule,URL});
+  const cartUiAssertions=sharedModule.exports;
+  const api=vm.runInNewContext(source+'\n({cartUi,accountOptions,runDstStaticCase});',{expect:fakeExpect,presentation,cartUiAssertions,URL,catalog});
   return {api,page,cart,seen};
 }
 

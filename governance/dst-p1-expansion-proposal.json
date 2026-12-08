@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 240,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -205,6 +205,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "IDENTITY_NAVIGATION",
@@ -271,7 +278,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 261,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -315,6 +322,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -381,7 +395,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 312,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -418,6 +432,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "IDENTITY_NAVIGATION",
@@ -485,7 +506,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 334,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -510,6 +531,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -574,7 +602,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 341,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -599,6 +627,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -663,7 +698,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 348,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -688,6 +723,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -752,7 +794,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 355,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -777,6 +819,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -843,7 +892,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 362,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -877,6 +926,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -942,7 +998,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 392,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -963,6 +1019,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -1027,7 +1090,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 393,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1062,6 +1125,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -1127,7 +1197,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 418,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1152,6 +1222,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "STOREFRONT",
@@ -1218,7 +1295,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 130,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1279,6 +1356,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -1344,7 +1428,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 433,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1369,6 +1453,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -1434,7 +1525,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 441,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -1468,6 +1559,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -1533,7 +1631,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 464,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1585,6 +1683,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -1651,7 +1756,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 538,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -1680,6 +1785,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -1746,7 +1858,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 557,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -1772,6 +1884,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "BACKOFFICE",
@@ -1838,7 +1957,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 571,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -1873,6 +1992,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -1939,7 +2065,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 622,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -1965,6 +2091,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -2030,7 +2163,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 658,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -2061,6 +2194,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -2126,7 +2266,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 630,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -2155,6 +2295,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -2220,7 +2367,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 646,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -2246,6 +2393,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -2311,7 +2465,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 601,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -2341,6 +2495,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -2407,7 +2568,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 686,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -2438,6 +2599,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -2503,7 +2671,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2524,6 +2692,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -2591,7 +2766,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2612,6 +2787,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -2678,7 +2860,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2699,6 +2881,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -2766,7 +2955,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 773,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2787,6 +2976,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -2854,7 +3050,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 754,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -2877,6 +3073,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -2943,7 +3146,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 707,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2980,6 +3183,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "BACKOFFICE",
@@ -3048,7 +3258,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 734,
-        "sourceSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+        "sourceSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3079,6 +3289,13 @@
           "flows/cl/careFlows.cjs",
           "flows/cl/paymentCart.cjs",
           "utils/authBrowserWindow.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f7f4f00c7088e7969712e42b03fbe0751175e393afe8142139cfaa2d61f53d2",
+            "currentSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "ORDER_LIFECYCLE",
@@ -3708,7 +3925,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 279,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3740,6 +3957,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "STOREFRONT",
@@ -3806,7 +4030,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -3839,6 +4063,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "IDENTITY_NAVIGATION",
@@ -3904,7 +4135,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 289,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -3939,6 +4170,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "IDENTITY_NAVIGATION",
@@ -4004,7 +4242,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 303,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4035,6 +4273,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "IDENTITY_NAVIGATION",
@@ -4100,7 +4345,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 304,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -4186,6 +4431,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "STOREFRONT",
@@ -4251,7 +4503,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 454,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4280,6 +4532,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -4344,7 +4603,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 463,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4373,6 +4632,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -4437,7 +4703,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 464,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4466,6 +4732,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -4530,7 +4803,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 465,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4559,6 +4832,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -4625,7 +4905,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 466,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4654,6 +4934,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -4718,7 +5005,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 467,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4747,6 +5034,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -4811,7 +5105,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 468,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4864,6 +5158,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "IDENTITY_NAVIGATION",
@@ -4930,7 +5231,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 521,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4959,6 +5260,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5024,7 +5332,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 522,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5053,6 +5361,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5118,7 +5433,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 523,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5147,6 +5462,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5212,7 +5534,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 524,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5253,6 +5575,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5319,7 +5648,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 562,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5352,6 +5681,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5417,7 +5753,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 574,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5455,6 +5791,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "BACKOFFICE",
@@ -5521,7 +5864,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 601,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5560,6 +5903,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5625,7 +5975,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 616,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5654,6 +6004,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5719,7 +6076,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 617,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5748,6 +6105,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5813,7 +6177,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 618,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5846,6 +6210,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -5911,7 +6282,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 635,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5940,6 +6311,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -6005,7 +6383,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 640,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6034,6 +6412,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -6101,7 +6486,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 729,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6130,6 +6515,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -6197,7 +6589,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 641,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6226,6 +6618,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -6292,7 +6691,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 642,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6356,6 +6755,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "STOREFRONT",
@@ -6421,7 +6827,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 727,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6450,6 +6856,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "BACKOFFICE",
@@ -6518,7 +6931,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 728,
-        "sourceSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6547,6 +6960,13 @@
           "flows/co/notificationReminder.cjs",
           "flows/co/shippingReadiness.cjs",
           "flows/co/deliveryTransition.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
+            "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -7540,7 +7960,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 26,
-        "sourceSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the controlled MX cart",
@@ -7560,6 +7980,13 @@
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js",
           "tests/markets/mx/dst/base-store/mxFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+            "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -7625,7 +8052,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 50,
-        "sourceSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare and validate the controlled single-SKU cart",
@@ -7644,6 +8071,13 @@
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js",
           "tests/markets/mx/dst/base-store/mxFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+            "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -7709,7 +8143,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/rewards-safe.spec.js",
         "line": 53,
-        "sourceSha256": "0b9883584aedd22fb6d61ef766948ef9402940f94af08348f95ce2e8b2ae562e",
+        "sourceSha256": "2ef7fa8e7f4b2d58120d3316df65217a9c79fbd87062b7655e48cb13adaf155d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the controlled cart and validate Rewards on Cart",
@@ -7733,6 +8167,13 @@
           "pages/MxCheckoutPage.js",
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "0b9883584aedd22fb6d61ef766948ef9402940f94af08348f95ce2e8b2ae562e",
+            "currentSha256": "2ef7fa8e7f4b2d58120d3316df65217a9c79fbd87062b7655e48cb13adaf155d",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -8181,7 +8622,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 68,
-        "sourceSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the controlled cart",
@@ -8199,6 +8640,13 @@
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js",
           "tests/markets/mx/dst/base-store/mxFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+            "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -8265,7 +8713,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 85,
-        "sourceSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest Delivery with the controlled cart",
@@ -8283,6 +8731,13 @@
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js",
           "tests/markets/mx/dst/base-store/mxFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
+            "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -9060,7 +9515,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/back-to-top-safe.spec.js",
         "line": 11,
-        "sourceSha256": "e8b4775c9eada701b8c1ac39b7812ccf4e11dcaade1032018803ed065127acd9",
+        "sourceSha256": "89af3245e2214c147f2476e455b840fb695c6c55281f0b6a55fd0074a7bd66b0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the MX cart in desktop layout",
@@ -9086,6 +9541,13 @@
           "utils/qstEvidenceMetadata.js",
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "e8b4775c9eada701b8c1ac39b7812ccf4e11dcaade1032018803ed065127acd9",
+            "currentSha256": "89af3245e2214c147f2476e455b840fb695c6c55281f0b6a55fd0074a7bd66b0",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -10609,7 +11071,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 72,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -10630,6 +11092,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -10693,7 +11162,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 90,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -10719,6 +11188,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -10782,7 +11258,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 122,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -10803,6 +11279,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -10868,7 +11351,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 67,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -10895,6 +11378,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -10965,7 +11455,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 84,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible Galaxy S25 BOGO product to cart",
@@ -11004,6 +11494,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11068,7 +11565,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 141,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -11093,6 +11590,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11157,7 +11661,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 155,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -11184,6 +11688,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11247,7 +11758,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 189,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -11279,6 +11790,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11342,7 +11860,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 42,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open PE storefront in desktop context",
@@ -11363,6 +11881,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "STOREFRONT",
@@ -11427,7 +11952,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 152,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -11452,6 +11977,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -11516,7 +12048,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 140,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -11538,6 +12070,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -11971,7 +12510,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 175,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -11989,6 +12528,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -12052,7 +12598,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 189,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -12075,6 +12621,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -12138,7 +12691,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 208,
-        "sourceSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -12164,6 +12717,13 @@
           "utils/qstPeEvidenceMetadata.js",
           "utils/testData.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
+            "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -12227,7 +12787,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 318,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -12254,6 +12814,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -12569,7 +13136,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 236,
-        "sourceSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare known PE test card and validate readiness",
@@ -12606,6 +13173,13 @@
           "flows/pe/safetyPaySandbox.cjs",
           "flows/pe/bogoEvidence.cjs",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
+            "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",

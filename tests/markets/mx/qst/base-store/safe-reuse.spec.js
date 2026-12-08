@@ -1,3 +1,4 @@
+import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import { test, expect } from "./mxQst.fixture";
@@ -40,6 +41,7 @@ test("SAM-24971 @qst @mx @base-store @safe - Cart page UI", async ({ page, mxCar
     expect(summary.total).toBeTruthy();
   });
 
+  await test.step('Prove all seven official Cart UI clauses',()=>cartUiAssertions.cartUi(page,cart,{market:'MX',store:'BASE_STORE'}));
   await test.step("Validate services, payment-method footer and cart footer", async () => {
     await validateMxExternalServicesPresentation(page);
     await expect(page.getByRole("heading", { name: "Tipos de pago disponibles", level: 2 })).toBeVisible({ timeout: 30000 });

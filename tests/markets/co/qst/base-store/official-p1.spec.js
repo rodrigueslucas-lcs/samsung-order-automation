@@ -1,3 +1,6 @@
+import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
+import careService from '../../../../../flows/smb/cartServices.cjs';
+import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import { test as base, expect, chromium } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
@@ -390,10 +393,19 @@ if(id==="SAM-24912"){
   return;
 }
 if(id==="SAM-24892"){
-  test.skip(true,"Official CO Care+ case is BLOCKED: the configured fridge and verified SM-S928BZTKLTC mobile expose no Samsung Care+ option. An eligible SKU is required before testing add-to-cart persistence.");
+  const approved=getCoQstConfig({...process.env,CO_QST_SKU:'SM-A346MLVELTC',CO_QST_PDP_URL:new URL('/co/p/SM-A346MLVELTC',cfg.baseUrl).href});
+  const careConfig={...approved,scPlusPlanSku:'P-GT-NCXCS0HV'};
+  const auth=getCoAuthState();await auth.installPersistedBrowserState(page.context(),page);await auth.validateAuthenticatedSession(page);
+  // Reuse the existing cart if the approved SKU is already present. The shared
+  // service contract preserves companion products and refuses ambiguous plans.
+  await page.goto(approved.cartUrl.href,{waitUntil:'domcontentloaded'});
+  if(!await page.getByRole('main').getByText(approved.sku,{exact:true}).filter({visible:true}).count())await cart(page,approved);
+  const proof=await test.step('Select the approved Care+ quote, accept terms, prove linked price, persistence and removal',()=>careService.runCoCareJourney(page,careConfig));
+  recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:id,serviceCartProof:proof,officialOriginProven:false});
+  throw Error('QST_OFFICIAL_GAP: CO Care+ cart journey proven, but the official BC/PDP service origin has not been implemented/proven. Cart-only evidence cannot pass SAM-24892.');
 }
 const c=await cart(page,cfg);
-if(id==="SAM-24882"){await c.validateCartPage();await validateCartItemPresentation(page,{sku:cfg.sku,currencyPattern:/\$\s*[\d.,]+/});await c.validateOrderSummary();await inspectAvailableServices(page);await c.validateCartFooter();return;}
+if(id==="SAM-24882"){await test.step("Prove all seven official CO Cart UI clauses",()=>cartUiAssertions.cartUi(page,c,{market:"CO",store:"BASE_STORE"}));await c.validateCartPage();await validateCartItemPresentation(page,{sku:cfg.sku,currencyPattern:/\$\s*[\d.,]+/});await c.validateOrderSummary();await inspectAvailableServices(page);await c.validateCartFooter();return;}
 if(id==="SAM-24883"){await c.validateQuantityCanChange();return;}
 if(id==="SAM-24886"){await expect(page.getByText(/Samsung Rewards|Rewards|puntos/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24893"){await expect(page.getByText(/Trade[- ]?up|Plan Canje|Renueva/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
@@ -444,6 +456,8 @@ if(id==="SAM-24911"){
   await expect(backToTop).toBeVisible({timeout:30000});
   const cartTop=page.getByText(/Tienes\s+\d+\s+Producto\(s\)\s+en\s+tu\s+carrito/i).first();
   await expect(cartTop).not.toBeInViewport();
+  await tooltipBusiness.proveTooltipAboveBackToTop(page);
+  await page.mouse.move(0,0);
   await backToTop.click();
   await expect(cartTop).toBeInViewport({timeout:30000});
   return;
@@ -463,7 +477,7 @@ test("SAM-24880 @qst @co @base-store - Add product from BC Page",async({},i)=>{
 test("SAM-24882 @qst @co @base-store - Cart page UI",async({page},i)=>runCanonicalCase("SAM-24882",page,i));
 test("SAM-24883 @qst @co @base-store - Increase decrease delete quantity",async({page},i)=>runCanonicalCase("SAM-24883",page,i));
 test("SAM-24886 @qst @co @base-store - Verify rewards text as Guest User",async({page},i)=>runCanonicalCase("SAM-24886",page,i));
-test("SAM-24892 @blocked @qst @co @base-store - Add SC+ from BC PDP Page",async({page},i)=>runCanonicalCase("SAM-24892",page,i));
+test("SAM-24892 @partial @qst @co @base-store - Add SC+ from BC PDP Page",async({page},i)=>runCanonicalCase("SAM-24892",page,i));
 test("SAM-24893 @qst @co @base-store - Verify trade-up cart page",async({page},i)=>runCanonicalCase("SAM-24893",page,i));
 test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user logs out",async({browser},i)=>{
   evidence(i,"SAM-24896");

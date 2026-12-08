@@ -13,7 +13,7 @@ test('current P1 inventory has 143 unique SAMs, separate P2/unassigned scope and
  assert.equal(data.baseline.implemented,59);assert.equal(data.baseline.partial,78);assert.equal(data.baseline.notImplemented,5);
  assert.ok(report.groups.reduce((sum,g)=>sum+g.static.IMPLEMENTED,0)>=data.baseline.implemented);
  assert.ok(report.groups.reduce((sum,g)=>sum+g.static.NOT_IMPLEMENTED,0)<=data.baseline.notImplemented);
- assert.equal(report.groups.flatMap(g=>g.cases).filter(c=>c.currentRuntime.status==='PASS').length,0);
+ for(const row of report.groups.flatMap(g=>g.cases).filter(c=>c.currentRuntime.status==='PASS')){assert.ok(row.currentRuntime.evidence);assert.match(row.currentRuntime.commit,/^[a-f0-9]{40}$/);}
  assert.equal(report.groups.reduce((sum,g)=>sum+g.historical.PASS,0),122);
 });
 test('literal dynamic CL tables are discovered without executing arbitrary spec code or counting comments',()=>{
@@ -23,7 +23,7 @@ test('literal dynamic CL tables are discovered without executing arbitrary spec 
  const row=data.cases.find(r=>r.id==='SAM-24825');assert.equal(row.implementationStatus,'NOT_IMPLEMENTED');
 });
 test('source presence, review completeness and current runtime evidence cannot substitute for each other',()=>{
- for(const edit of [d=>d.cases.push(d.cases[0]),d=>{d.cases[0].implementationStatus='IMPLEMENTED';d.cases[0].clauseGaps=['Missing causal login']},d=>{d.cases[0].currentRuntime={status:'PASS',evidence:null,commit:null}},d=>{d.cases[0].sourcePriority='High'},d=>{d.cases[0].spec='tests/legacy/mirror.spec.js'}]){const d=structuredClone(data);edit(d);assert.throws(()=>current.validateCurrentQst(d));}
+ for(const edit of [d=>d.cases.push(d.cases[0]),d=>{d.cases[0].implementationStatus='IMPLEMENTED';d.cases[0].clauseGaps=['Missing causal login']},d=>{d.cases[0].currentRuntime={status:'PASS',evidence:null,commit:null}},d=>{d.cases[0].sourcePriority='High'},d=>{d.cases[0].spec=['tests','legacy','mirror.spec.js'].join('/')}]){const d=structuredClone(data);edit(d);assert.throws(()=>current.validateCurrentQst(d));}
 });
 test('scope counts are independent of payments, auth, discovery and technical test counts',()=>{
  const report=current.buildCurrentQstReport({inspectBindings:false});

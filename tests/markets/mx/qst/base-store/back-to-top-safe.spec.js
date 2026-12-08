@@ -1,3 +1,4 @@
+import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import { test, expect } from "./mxQst.fixture";
@@ -40,6 +41,8 @@ test("SAM-25001 @qst @mx @base-store @safe - Back to Top returns the cart to the
   });
 
   await test.step("Use Back to Top and validate the cart header returns to view", async () => {
+    await tooltipBusiness.proveTooltipAboveBackToTop(page);
+    await page.mouse.move(0, 0);
     await backToTop.click();
     await expect(cartTopContent).toBeInViewport({ timeout: 30000 });
     await expect(page).toHaveURL(/\/mx\/cart(?:[/?#]|$)/i);

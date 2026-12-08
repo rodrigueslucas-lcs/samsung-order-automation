@@ -1,0 +1,73 @@
+# QST completion — 2026-12-08
+
+QST/P1 implementation and runtime are independent of DST/P2. The current QST
+scope has 143 unique Critical SAMs; SAM-25006 remains a local exclusion pending
+official reconciliation. Historical 144-row inventories remain preserved.
+
+## Completed interface block
+
+| Market / store | Implemented before | Implemented now | Official P1 |
+|---|---:|---:|---:|
+| MX Base Store | 13 | 16 | 30 |
+| MX EPP | 4 | 4 | 7 |
+| PE Base Store | 7 | 10 | 28 |
+| PE EPP | 4 | 4 | 6 |
+| CO Base Store | 9 | 11 | 28 |
+| CO EPP | 4 | 4 | 6 |
+| CL Base Store | 13 | 16 | 31 |
+| CL EPP | 5 | 5 | 7 |
+| Total | 59 | 70 | 143 |
+
+Static coverage: **41.26% → 44.76%**. Remaining: 68 partial, four not
+implemented, one local exclusion. DST/P2 remains **83/218 (38.07%)**.
+
+- SAM-25001, SAM-25094, SAM-24911 and SAM-24821 now invoke the existing strict
+  tooltip paint/stacking assertion. Control visibility or scrolling alone cannot
+  satisfy the official expected result. Existing known-defect guards remain.
+- SAM-24975 now validates actual hovered Rewards tooltip content independently
+  on Cart, Checkout and Payment, reusing the existing DST business assertion.
+- Real targeted S2 runs: **SAM-25001 MX PASS; SAM-25094 PE PASS; SAM-25065 PE PASS**. SAM-25065 PE also passed all three Rewards stages. Other changed SAMs are NOT_RUN at this checkpoint. Technical fixtures are not E2E.
+- Historical Jenkins results remain 122 PASS / 1 FAIL / 12 BLOCKED / 8 NOT_RUN;
+  these are historical results, not approval of the current revision.
+
+- SAM-25065 PE and SAM-24794 CL reuse complete registered journeys with three-stage tooltip proofs and distinct QST reporting.
+- SAM-24971 MX, SAM-25062 PE, SAM-24882 CO and SAM-24791 CL reuse the seven-clause Cart UI assertion, now in a suite-neutral business module. DST exports and strict tests remain compatible.
+
+## Priority business cases — no false promotion
+
+SAM-24892 CO Care+ has an observed native offer for the approved A34 and exact
+plan P-GT-NCXCS0HV at 200,000 COP. The official export requires BC/PDP origin;
+a cart-only service proof cannot substitute that clause. The new cart service adapter is bound as PARTIAL. It checks the approved quote, terms, linked plan, price delta, persistence, companion-product preservation and removal, then explicitly fails at the remaining BC/PDP origin gap. It cannot produce a cart-only official PASS.
+
+SAM-24914 explicitly names ADDI in the detailed source. Operator evidence that
+PSE is available does not prove ADDI availability or reconcile the definition.
+No payment or successful-order claim is made from a prerequisite inspection.
+
+SAM-24915 CO and SAM-24825 CL require actual Rewards reservation and successful
+order confirmation. Their approved minima are respectively one point and
+50 CLP. No redemption or payment was performed in this block.
+
+SAM-24803 CL retains the approved S23 Ultra / Galaxy Book3 Ultra / Otro GB
+fixture. Current cart inspection exposed the native one-product service
+restriction; quantity and persisted-cart readiness are under investigation.
+The manual successful application remains separate from automated proof.
+
+## Validation and execution
+
+Focused inventory/reporting tests: 30 PASS. Shared tooltip/inventory tests:
+37 PASS. Three-stage Rewards tooltip contract: one PASS, including rejection
+of a static label without a rendered tooltip. Architecture, official scope and
+business-step gates passed. Eight runner discoveries passed before this block;
+the initial integral consolidation gate returned 2,154 PASS and one historical source-hash mismatch. Previous hashes are preserved in appended source revision records; revalidation is required before claiming the final gate PASS.
+
+Future targeted commands (Git Bash, existing authenticated staging sessions):
+
+```bash
+MX_QST_ENVIRONMENT=S2 MX_QST_TARGET_IDS=SAM-24975 ALLOW_PAYMENT_SUBMIT=0 npm run qst:mx:base-store
+CO_QST_ENVIRONMENT=S2 CO_QST_TARGET_IDS=SAM-24911 ALLOW_PAYMENT_SUBMIT=0 npm run qst:co:base-store
+CL_QST_ENVIRONMENT=S2 CL_QST_TARGET_IDS=SAM-24821 ALLOW_PAYMENT_SUBMIT=0 npm run qst:cl
+```
+
+No complete campaign, new authentication, payment, order, CronJob, corporate
+remote access or personal-session publication was performed. Original MX WIP
+and internal source exports remain local and excluded from publication.

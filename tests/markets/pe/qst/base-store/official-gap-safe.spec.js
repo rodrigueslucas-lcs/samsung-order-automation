@@ -1,3 +1,7 @@
+import {verifyExistingPeIdentity} from '../../../../../flows/pe/existingIdentity';
+import {reachPeRegisteredPayment} from '../../../../../flows/pe/storefrontCheckout';
+import rewardsAssertions from '../../../../../flows/smb/dstCartAssertions';
+import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import { test, expect } from "@playwright/test";
 import peConfigModule from "../../../../../config/markets/pe";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext";
@@ -67,18 +71,14 @@ test.describe("PE QST - official safe gap reconciliation", () => {
   test("SAM-25065 @qst @pe @base-store @safe - Verify rewards as a rewards user baseline", async ({ page }, testInfo) => {
     evidence(testInfo, "SAM-25065");
     const cfg = config();
-    const cart = await test.step("Prepare PE cart with controlled product", () =>
-      addConfiguredProductToPeCart(page, cfg)
-    );
-    const rewards = page.getByText(/Samsung Rewards|Rewards|puntos/i).filter({ visible: true });
-    await test.step("Validate Rewards surface in cart", async () => {
-      await expect(rewards.first()).toBeVisible({ timeout: 30000 });
-    });
-    await test.step("Continue to checkout", () => cart.proceedToCheckout());
-    await test.step("Validate Rewards surface in checkout", async () => {
-      await expect(page.getByText(/Samsung Rewards|Rewards|puntos/i).filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
-    });
-    testInfo.annotations.push({ type: "qst-reuse-note", description: "Cart and checkout Rewards text are proven safely; payment-page Rewards text/tooltip still requires a rewards-capable authenticated runtime." });
+    await verifyExistingPeIdentity(page, cfg);
+    const stages = [];
+    await reachPeRegisteredPayment(page, cfg, {observeStage: async (stage, target) => {
+      const proof = await test.step(`Validate PE Rewards text and hovered tooltip on ${stage}`, () => rewardsAssertions.validateRewardsText(target, stage));
+      evidenceContext.recordBusinessEvidence(testInfo, {suite:'QST',market:'PE',zephyrId:'SAM-25065',...proof});
+      stages.push(stage);
+    }});
+    expect(stages).toEqual(['cart','checkout','payment']);
   });
 
   test("SAM-25068 @qst @pe @base-store @safe - Verify BOGO product on cart page", async ({ page }, testInfo) => {
@@ -331,6 +331,7 @@ test.describe("PE QST - official safe gap reconciliation", () => {
       .filter({ visible: true });
     await test.step("Validate Back to Top control", async () => {
       await expect(backToTop.first()).toBeVisible({ timeout: 30000 });
+      await tooltipBusiness.proveTooltipAboveBackToTop(page);
     });
   });
 });

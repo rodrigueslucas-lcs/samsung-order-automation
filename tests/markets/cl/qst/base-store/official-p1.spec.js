@@ -1,3 +1,6 @@
+import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
+import {runRegisteredRewards} from '../../../../../flows/smb/dstRewards';
+import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import { test as base, expect } from "@playwright/test";
 import fs from "node:fs";
 import HomePage from "../../../../../pages/HomePage";
@@ -341,6 +344,7 @@ test.describe("CL QST - Base Store Official P1", () => {
   test("SAM-24791 @qst @cl @base-store - Cart page UI", async ({ page }) => {
     await test.step("Validate CL cart page ui", async () => {
       const { cart: current } = await cart(page);
+      await cartUiAssertions.cartUi(page,current,{market:'CL',store:'BASE_STORE'});
       await current.validateCartPage();
     });
   });
@@ -352,11 +356,14 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   });
 
-  test("SAM-24794 @qst @cl @base-store - Verify rewards as a rewards user", async ({ page }) => {
-    await test.step("Validate CL verify rewards as a rewards user", async () => {
-      await cart(page);
-      await expect(page.getByText(/Samsung Rewards|Rewards|puntos/i).filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
-    });
+  test("SAM-24794 @qst @cl @base-store @registered - Verify rewards as a rewards user", async ({ browser }, testInfo) => {
+    const cfg = config();
+    const {context,page} = await authenticatedPage(browser,cfg);
+    try {
+      const current = await addConfiguredProductToClCart(page,cfg);
+      await test.step('Validate CL Rewards text and actual tooltip on Cart, Checkout and Payment', () =>
+        runRegisteredRewards(page,current,cfg,{id:'SAM-24794',market:'CL',store:'BASE_STORE'},testInfo,{suite:'QST'}));
+    } finally { await context.close(); }
   });
 
   test("SAM-24797 @qst @cl @base-store - Verify BOGO product on cart page", async ({ page }) => {
@@ -699,6 +706,8 @@ test.describe("CL QST - Base Store Official P1", () => {
       }
 
       await expect(control).toBeVisible({ timeout: 30000 });
+      await tooltipBusiness.proveTooltipAboveBackToTop(page);
+      await page.mouse.move(0, 0);
       await control.click();
       await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10000 }).toBeLessThan(200);
     });
