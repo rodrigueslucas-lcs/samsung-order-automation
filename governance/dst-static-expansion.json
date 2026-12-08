@@ -609,7 +609,8 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "stepsSha256": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
-      "expectedSha256": "030f32c441b0dcce273bbab359b361c3b883732d1105f90c7dc65b5bf38ecf58"
+      "expectedSha256": "030f32c441b0dcce273bbab359b361c3b883732d1105f90c7dc65b5bf38ecf58",
+      "allowClPreorder": true
     },
     {
       "id": "SAM-25032",
@@ -777,7 +778,8 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "stepsSha256": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
-      "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
+      "expectedSha256": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd",
+      "allowClPreorder": true
     },
     {
       "id": "SAM-25023",
@@ -1377,14 +1379,14 @@
       "kind": "co-address",
       "action": "billing",
       "title": "Different billing and shipping",
-      "block": "co-address",
+      "block": "180-co-distinct-billing",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+        "Existing CO QST synthetic Carrera 7 / Oficina 607 / Usaquen fixture and 114-{timestamp modulo 10000} billing number; distinct fields and collapsed Payment summaries required. No profile save or payment submit.",
+        "CO EPP runtime requires existing programme entitlement and explicit configured marketing permission if required by staging."
       ],
-      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
       "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
       "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
     },
@@ -1398,14 +1400,14 @@
       "kind": "co-address",
       "action": "billing",
       "title": "Different billing and shipping",
-      "block": "co-address",
+      "block": "180-co-distinct-billing",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing CO QST shipping/billing mass reused; programme contact from existing ignored EPP runtime data. No profile writes."
+        "Existing CO QST synthetic Carrera 7 / Oficina 607 / Usaquen fixture and 114-{timestamp modulo 10000} billing number; distinct fields and collapsed Payment summaries required. No profile save or payment submit.",
+        "CO EPP runtime requires existing programme entitlement and explicit configured marketing permission if required by staging."
       ],
-      "remainingGap": "New Shipping/Billing selectors and field readbacks, two unchecked Save controls implemented. Missing approved distinct billing fixture and Payment transition for billing; dual Hybris persistence for save; Payment-to-Edit updated readback for edit.",
       "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
       "expectedSha256": "f200e8de6fb5c6220ff68945a7e8e0658ce67ca33c0de3aae24405d8ad9c5dfa"
     },
@@ -1530,7 +1532,9 @@
         "Valid registered identity; MX existing postal fixture, CL pre-existing approved saved destination, CO existing native shipping/billing mass and delivery offer. Rewards panel/tooltip DOM confirmed in historical snapshots for each market; same shared component on Payment must be verified in new DST runtime. No point redemption/order/payment submission."
       ],
       "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
-      "expectedSha256": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc"
+      "expectedSha256": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc",
+      "allowClPreorder": true,
+      "fixturePolicy": "Same existing approved S2 CL SKU; official any-product cart/rewards contract permits native PREVENTA cart Add only. No order or payment."
     },
     {
       "id": "SAM-24992",
@@ -2381,7 +2385,9 @@
       "executionStatus": "NOT_VERIFIED",
       "sourcePriority": "High",
       "stepsSha256": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
-      "expectedSha256": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841"
+      "expectedSha256": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841",
+      "allowClPreorder": true,
+      "fixturePolicy": "Same existing approved S2 CL SKU; official any-product cart/rewards contract permits native PREVENTA cart Add only. No order or payment."
     },
     {
       "id": "SAM-25115",
@@ -2492,6 +2498,44 @@
       "sourcePriority": "High",
       "stepsSha256": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
       "expectedSha256": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
+    },
+    {
+      "id": "SAM-24970",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "PLP to PDP variant selection and add to cart",
+      "block": "180-catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84",
+      "dependencies": [
+        "DST_MX_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant. No guessed URL or SKU."
+      ]
+    },
+    {
+      "id": "SAM-24881",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/catalog.spec.js",
+      "kind": "pdp-add",
+      "title": "PLP to PDP variant selection and add to cart",
+      "block": "180-catalog",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "implementationStatus": "IMPLEMENTED",
+      "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84",
+      "dependencies": [
+        "DST_CO_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant. No guessed URL or SKU."
+      ]
     }
   ]
 }

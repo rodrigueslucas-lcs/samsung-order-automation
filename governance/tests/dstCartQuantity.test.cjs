@@ -1,15 +1,22 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
 const text=fs.readFileSync('flows/smb/dstCartQuantity.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
-function fixture({market='CO',store='EPP',persist=true,removeStatus=200,deleted=true,uiEmpty=true,messages=true,initial=1}={}){
- const calls=[];let read=0,uiQuantity=initial,removed=false;const entry=q=>({entryNumber:0,product:{code:'SOURCE'},quantity:q});
- const model=()=>{const number=read++;return{entries:number===0?[entry(initial)]:number===1?[entry(persist?initial+1:initial)]:number===2?[entry(initial)]:deleted?[]:[entry(initial)]}};
- function node(kind,count=1){return{kind,count,first(){return this},filter(){return this},or(){return this},locator(){return this},getByRole(role,options){if(kind==='main')return node('empty',uiEmpty?0:1);if(kind==='dialog')return node('confirm');if(role==='textbox')return node('quantity');return node(typeof options.name==='string'?options.name:'remove')},async click(){calls.push(kind);if(kind==='+')uiQuantity++;if(kind==='-')uiQuantity--;if(kind==='confirm')removed=true}};}
- const page={getByRole:role=>node(role==='main'?'main':'dialog'),getByText:pattern=>node('message',1),waitForResponse:async predicate=>{calls.push('observe-native-delete');const response=(origin,path,method='DELETE')=>({request:()=>({method:()=>method}),url:()=>origin+path,ok:()=>removeStatus===200,finished:async()=>null});const site=store==='EPP'?'qa_program':market.toLowerCase();const path=`/tokocommercewebservices/v2/${site}/users/current/carts/current/entries/0`;assert.equal(predicate(response('https://foreign.example',path)),false);assert.equal(predicate(response('https://s2-smb-api-cdn.ecom-stg.samsung.com',path,'POST')),false);const r=response('https://s2-smb-api-cdn.ecom-stg.samsung.com',path);assert.equal(predicate(r),true);return r;}};
- const expect=value=>({toBe:v=>assert.equal(value,v),toHaveLength:n=>assert.equal(value.length,n),toHaveCount:async n=>assert.equal(value.count,n),async toBeVisible(){if(value.kind==='message')assert.equal(messages,true)},async toBeEnabled(){},async toBeHidden(){assert.equal(removed,true)}});
+function fixture({market='CO',store='EPP',persist=true,removeStatus=200,deleted=true,uiEmpty=true,messages=true,initial=1,maximum='10',plusEnabled=true,quantityStatus=200,wrongQuantity=false}={}){
+ const calls=[];let read=0,uiQuantity=initial,removed=false,ackDone=false;const entry=q=>({entryNumber:0,product:{code:'SOURCE'},quantity:q});
+ const model=()=>{const number=read++;if(number===1||number===2){assert.equal(ackDone,true,'reload cannot precede native update acknowledgement');ackDone=false;}return{entries:number===0?[entry(initial)]:number===1?[entry(persist?initial+1:initial)]:number===2?[entry(initial)]:deleted?[]:[entry(initial)]}};
+ function node(kind,count=1){return{kind,count,first(){return this},filter(){return this},or(){return this},locator(){return this},getByRole(role,options){if(kind==='main')return node('empty',uiEmpty?0:1);if(kind==='dialog')return node('confirm');if(role==='textbox')return node('quantity');return node(typeof options.name==='string'?options.name:'remove')},async getAttribute(name){assert.equal(name,'max');return maximum;},async isEnabled(){return plusEnabled;},async click(){calls.push(kind);if(kind==='+')uiQuantity++;if(kind==='-')uiQuantity--;if(kind==='confirm')removed=true}};}
+ const page={getByRole:role=>node(role==='main'?'main':'dialog'),getByText:()=>node('message',1),waitForResponse:async predicate=>{
+  const update=!calls.includes('remove');calls.push(update?'observe-native-update':'observe-native-delete');
+  const wanted=read===1?initial+1:initial;
+  const response=(origin,path,method=update?'PATCH':'DELETE')=>({request:()=>({method:()=>method,postDataJSON:()=>({quantity:wanted+(wrongQuantity?1:0)})}),url:()=>origin+path,ok:()=>(update?quantityStatus:removeStatus)===200,finished:async()=>{if(update){ackDone=true;calls.push('ack-native-update')}return null}});
+  const site=store==='EPP'?'qa_program':market.toLowerCase();const path=`/tokocommercewebservices/v2/${site}/users/current/carts/current/entries/0`;
+  assert.equal(predicate(response('https://foreign.example',path)),false);assert.equal(predicate(response('https://s2-smb-api-cdn.ecom-stg.samsung.com',path,'POST')),false);
+  const r=response('https://s2-smb-api-cdn.ecom-stg.samsung.com',path);assert.equal(predicate(r),true);return r;
+ }};
+ const expect=value=>({toBe:v=>assert.equal(value,v),toHaveLength:n=>assert.equal(value.length,n),toHaveValue:async wanted=>assert.equal(String(uiQuantity),wanted),toHaveCount:async n=>assert.equal(value.count,n),async toBeVisible(){if(value.kind==='message')assert.equal(messages,true)},async toBeEnabled(){},async toBeHidden(){assert.equal(removed,true)}});
  const api=vm.runInNewContext(text+'\n({controlledQuantity,runCompleteQuantity});',{expect,URL,presentation:{findCartItemBySku:async()=>node('item')},refreshCommercialCart:async()=>model()});
  return{calls,api,run:()=>api.runCompleteQuantity(page,{sku:'SOURCE',waitForQuantityValue:async(n,wanted)=>assert.equal(uiQuantity,Number(wanted))},{environment:'S2',program:'qa_program'},{market,store,quantityMessages:market==='PE'&&store==='BASE_STORE'})};
 }
-for(const [market,store]of [['CO','BASE_STORE'],['PE','BASE_STORE'],['CL','BASE_STORE'],['PE','EPP'],['CO','EPP'],['CL','EPP']])test(`${market} ${store} native + and - persist, delete has one UI confirmation and accepted native response`,async()=>{const f=fixture({market,store});await f.run();assert.deepEqual(f.calls,['+','-','remove','observe-native-delete','confirm']);});
+for(const [market,store]of [['CO','BASE_STORE'],['PE','BASE_STORE'],['CL','BASE_STORE'],['PE','EPP'],['CO','EPP'],['CL','EPP']])test(`${market} ${store} native + and - persist, delete has one UI confirmation and accepted native response`,async()=>{const f=fixture({market,store});await f.run();assert.deepEqual(f.calls,['observe-native-update','+','ack-native-update','observe-native-update','-','ack-native-update','remove','observe-native-delete','confirm']);});
 test('optimistic quantity, native rejection and residual backend or UI rows cannot pass or replay delete',async()=>{
  for(const options of [{persist:false},{removeStatus:403},{deleted:false},{uiEmpty:false}]){const f=fixture(options);await assert.rejects(f.run());assert.ok(f.calls.filter(x=>x==='confirm').length<=1);if(options.persist===false)assert.ok(!f.calls.includes('remove'));}
 });
@@ -26,3 +33,9 @@ test('observed MX and CO native removal dialogs require their exact title and co
  }
  }finally{await browser.close();}
 });
+
+
+test('observed CO native maximum accepts quantity 35; real capacity and disabled plus still stop before mutation',async()=>{const f=fixture({market:'CO',store:'BASE_STORE',initial:35,maximum:'1000'});await f.run();assert.deepEqual(f.calls,['observe-native-update','+','ack-native-update','observe-native-update','-','ack-native-update','remove','observe-native-delete','confirm']);for(const options of [{initial:35,maximum:'35'},{maximum:null,plusEnabled:false},{maximum:'invalid'},{maximum:String(Number.MAX_SAFE_INTEGER+1)}]){const x=fixture(options);await assert.rejects(x.run(),/CAPACITY/);assert.deepEqual(x.calls,[]);}});
+
+
+test('quantity writes must acknowledge the exact requested value before any reload or removal',async()=>{for(const options of [{quantityStatus:403},{wrongQuantity:true}]){const f=fixture(options);await assert.rejects(f.run(),/NATIVE_UPDATE_REJECTED|NATIVE_REQUEST_MISMATCH/);assert.ok(!f.calls.includes('remove'));assert.equal(f.calls.filter(x=>x==='+').length,1);}});

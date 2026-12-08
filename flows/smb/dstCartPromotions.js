@@ -8,13 +8,24 @@ const currencies = { MX: 'MXN', PE: 'PEN', CO: 'COP', CL: 'CLP' };
 export async function refreshCommercialCart(page, cart, config, entry) {
   const target = new URL(cart.cartUrl);
   await expect(page).toHaveURL(url => url.origin === target.origin && url.pathname === target.pathname);
+  const currentRequests = new WeakSet();
+  let committed = false;
+  const navigation = frame => {
+    if (frame !== page.mainFrame()) return;
+    const url = new URL(frame.url());
+    committed = url.origin === target.origin && url.pathname === target.pathname;
+  };
+  const requested = request => { if (committed) currentRequests.add(request); };
   const observer = observeCart(page, entry.market, config.environment, {
     ...(entry.store === 'EPP' ? { site: config.program, rootUrl: config.rootUrl } : {}), includeEntries: true,
+    acceptRequest: request => currentRequests.has(request),
   });
+  page.on('framenavigated', navigation);
+  page.on('request', requested);
   try {
     await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
     return await observer.read();
-  } finally { observer.stop(); }
+  } finally { page.off('framenavigated', navigation); page.off('request', requested); observer.stop(); }
 }
 
 export async function runCartPromotionCase(page, cart, config, entry) {

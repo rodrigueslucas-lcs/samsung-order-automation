@@ -3,7 +3,7 @@ import presentation from './cartPresentation';
 import { refreshCommercialCart } from './dstCartPromotions';
 
 export function controlledQuantity(model, sku) {
-  if (!Array.isArray(model.entries) || model.entries.length !== 1 || model.entries[0].product.code !== sku || model.entries[0].giveAway === true || !Number.isInteger(model.entries[0].quantity) || model.entries[0].quantity < 1 || model.entries[0].quantity > 10) throw new Error('DST_QUANTITY_CLEAN_SINGLE_PRODUCT_REQUIRED');
+  if (!Array.isArray(model.entries) || model.entries.length !== 1 || model.entries[0].product.code !== sku || model.entries[0].giveAway === true || !Number.isSafeInteger(model.entries[0].quantity) || model.entries[0].quantity < 1) throw new Error('DST_QUANTITY_CLEAN_SINGLE_PRODUCT_REQUIRED');
   return model.entries[0].quantity;
 }
 
@@ -18,11 +18,29 @@ export function nativeQuantityRemovalDialog(page) {
 export async function runCompleteQuantity(page, cart, config, entry) {
   let model = await refreshCommercialCart(page, cart, config, entry);
   const initial = controlledQuantity(model, cart.sku);
-  if (initial === 10) throw new Error('DST_QUANTITY_INCREASE_CAPACITY_REQUIRED');
+  const source = await presentation.findCartItemBySku(page, cart.sku);
+  const nativeQuantity = source.getByRole('textbox', { name: 'Quantity', exact: true });
+  await expect(nativeQuantity).toHaveValue(String(initial));
+  const maximum = await nativeQuantity.getAttribute('max');
+  if (maximum !== null && maximum !== '' && (!/^\d+$/.test(maximum) || !Number.isSafeInteger(Number(maximum)) || Number(maximum) < 1)) throw new Error('DST_QUANTITY_NATIVE_CAPACITY_INVALID');
+  if (initial === Number.MAX_SAFE_INTEGER || maximum && initial >= Number(maximum) || !await source.getByRole('button', { name: '+', exact: true }).isEnabled()) throw new Error('DST_QUANTITY_INCREASE_CAPACITY_REQUIRED');
+  const site = entry.store === 'EPP' ? config.program : entry.market.toLowerCase();
+  const apiOrigin = `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com`;
   for (const [name, wanted] of [['+', initial + 1], ['-', initial]]) {
     const item = await presentation.findCartItemBySku(page, cart.sku);
     const quantity = item.getByRole('textbox', { name: 'Quantity', exact: true });
+    const entryNumber = model.entries[0].entryNumber;
+    if (!Number.isSafeInteger(entryNumber) || entryNumber < 0) throw new Error('DST_QUANTITY_NATIVE_ENTRY_REQUIRED');
+    const acknowledged = page.waitForResponse(response => {
+      const url = new URL(response.url());
+      return ['PATCH','PUT'].includes(response.request().method()) && url.origin === apiOrigin &&
+        url.pathname === `/tokocommercewebservices/v2/${site}/users/current/carts/current/entries/${entryNumber}`;
+    }, { timeout: 30000 });
+    acknowledged.catch(() => {});
     await item.getByRole('button', { name, exact: true }).click();
+    const response = await acknowledged;
+    if (response.request().postDataJSON()?.quantity !== wanted) throw new Error('DST_QUANTITY_NATIVE_REQUEST_MISMATCH');
+    if (!response.ok() || await response.finished()) throw new Error('DST_QUANTITY_NATIVE_UPDATE_REJECTED');
     await cart.waitForQuantityValue(quantity, String(wanted));
     if (entry.quantityMessages) await expect(page.getByText(/^Product quantity has been updated[.!]?$/i).filter({ visible: true }).first()).toBeVisible();
     model = await refreshCommercialCart(page, cart, config, entry);
@@ -38,7 +56,6 @@ export async function runCompleteQuantity(page, cart, config, entry) {
   await expect(confirm).toHaveCount(1); await expect(confirm).toBeEnabled();
   const entryNumber = model.entries[0].entryNumber;
   if (!Number.isInteger(entryNumber) || entryNumber < 0) throw new Error('DST_NATIVE_CART_ENTRY_NUMBER_REQUIRED');
-  const site = entry.store === 'EPP' ? config.program : entry.market.toLowerCase();
   const origin = `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com`;
   const mutation = page.waitForResponse(response => {
     const url = new URL(response.url());

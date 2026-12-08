@@ -46,7 +46,9 @@ async function validatePeDstSummary(page, cart) {
 
 async function validateRewardsText(page, stage) {
   const panel = page.locator('.summary-rewards-benefit').filter({ visible: true }).first();
-  const text = panel.getByText(/Gana.*puntos.*Samsung Rewards/i).first();
+  // Native CL cart copy is "Obtén … Puntos Samsung Rewards"; the other
+  // observed storefronts use "Gana …". Both still require points and programme.
+  const text = panel.getByText(/(?:Gana|Obt[eé]n).*puntos.*Samsung Rewards/i).first();
   await expect(text, `Rewards text on ${stage}`).toBeVisible({ timeout: 30000 });
   // Observed native structures differ: Cart uses delivery-info-tooltip;
   // Checkout uses order-summary-reward-tooltip inside the same Rewards panel.

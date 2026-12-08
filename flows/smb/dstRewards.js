@@ -30,7 +30,17 @@ export async function runRegisteredRewards(page, cart, config, entry, info) {
     evidence.recordBusinessEvidence(info, { suite: 'DST', market: entry.market, zephyrId: entry.id, ...proof });
   };
   await prove('cart');
+  const clSchema = entry.market === 'CL' ? page.waitForResponse(response => {
+    const url = new URL(response.url());
+    return response.request().method() === 'GET' && url.origin === `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com` &&
+      url.pathname === '/tokocommercewebservices/v2/cl/dynamicforms/CHECKOUT_BILLING_ADDRESS';
+  }) : null;
+  clSchema?.catch(() => {});
   await reachDelivery(page, cart, entry.market);
+  if (clSchema) {
+    const response = await clSchema;
+    if (!response.ok() || await response.finished()) throw new Error('DST_CL_CHECKOUT_SCHEMA_NOT_READY');
+  }
   await prove('checkout');
   if (entry.market === 'MX') {
     const checkout = new MxCheckoutPage(page);
@@ -39,7 +49,7 @@ export async function runRegisteredRewards(page, cart, config, entry, info) {
     await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: '01000' });
   } else if (entry.market === 'CL') {
     const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
-    await selectClSavedDestination(shipping, clShippingFixture(config, 'BASE_STORE').commune);
+    await selectClSavedDestination(shipping, clShippingFixture(config, 'BASE_STORE').commune, { retainSelected: true });
     await continueClRegisteredDeliveryToPayment(page);
   } else {
     const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');

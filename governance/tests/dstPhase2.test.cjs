@@ -126,15 +126,16 @@ test('Rewards validator requires actual hovered tooltip text independently on al
   const browser = await chromium.launch({headless:true,channel:'chrome'});
   try {
     const page = await browser.newPage();
-    for (const stage of ['cart','checkout','payment']) {
+    for (const stage of ['cart','checkout','payment']) for (const copy of ['Gana 33 puntos Samsung Rewards', 'Obtén 9.744 Puntos Samsung Rewards']) {
       await page.mouse.move(0, 0);
-      await page.setContent(`<div class="summary-rewards-benefit"><span>Gana 33 puntos Samsung Rewards</span>
+      await page.setContent(`<div class="summary-rewards-benefit"><span>${copy}</span>
         <span class="${stage === 'cart' ? 'delivery-info-tooltip' : 'order-summary-reward-tooltip'}">Tooltip</span></div><div role="tooltip" hidden></div>
         <script>(()=>{const icon=document.querySelector('.summary-rewards-benefit span:last-child'),tip=document.querySelector('[role=tooltip]');
         icon.onmouseenter=()=>{tip.textContent='Puedes inscribirte en Samsung Rewards y obtener tus puntos.';tip.hidden=false};
         icon.onmouseleave=()=>{tip.hidden=true}})()</script>`);
       const proof = await validateRewardsText(page, stage);
       assert.equal(proof.stage, stage);
+      assert.equal(proof.rewardsText, copy);
       assert.match(proof.tooltipText, /obtener tus puntos/);
     }
     // A visible Rewards label and static disclaimer alone must never pass.

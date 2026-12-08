@@ -103,8 +103,8 @@ export async function withDstRegistered(browser, testInfo, market, id, run, opti
       suite: 'DST', market, store: 'BASE_STORE', environment: config.environment,
       zephyrId: id, definitionSource: 'docs/dst/dst-official-scope.csv',
     });
-    await run({ page, config, addCart: () => options.allowClPreorder === true && config.environment === 'S2'
-      ? selected.add(page, config, { allowPreorder: true }) : selected.add(page, config), readback: observer });
+    await run({ page, config, addCart: () => prepareDstCart(page, () => options.allowClPreorder === true && config.environment === 'S2'
+      ? selected.add(page, config, { allowPreorder: true }) : selected.add(page, config), { market, mobile: options.mobile === true }), readback: observer });
     expect(prohibited, 'No financial/BackOffice write attempted').toEqual([]);
   } finally {
     observer?.stop();
@@ -179,5 +179,17 @@ export async function reachDelivery(page, cart, market) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_(CONTACT_INFO|DELIVERY)/, { timeout: 60000 });
   if (/CHECKOUT_STEP_CONTACT_INFO/.test(page.url())) await contact(page, market);
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/, { timeout: 60000 });
+}
+
+export async function prepareDstCart(page, add, { market, mobile = false } = {}) {
+  if (market !== 'CL' || !mobile) return add();
+  // CL's existing QST product preparation bootstraps a desktop-only profile
+  // control. Sticky's official action starts on Cart, so prepare that fixture
+  // at desktop width and restore the real mobile viewport before its proof.
+  // UA, touch and device context remain mobile throughout; QST is unchanged.
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  try { return await add(); }
+  finally { await page.setViewportSize(viewport); }
 }
 

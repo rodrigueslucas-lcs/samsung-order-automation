@@ -184,3 +184,20 @@ test('CO Contact waits for delayed native schema and still proves every field be
     await expect(page.locator('input[name="purchaseCompany"]')).toBeChecked();
   }, true);
 });
+
+
+test('CL mobile cart preparation restores viewport on success/failure and leaves other contexts unchanged',async()=>{
+ const flow=fs.readFileSync('flows/smb/dstQuickWins.js','utf8');
+ const prepare=vm.runInNewContext(flow.slice(flow.indexOf('export async function prepareDstCart')).replace('export async function','async function')+'\nprepareDstCart;');
+ const context=await browser.newContext({...require('@playwright/test').devices['Pixel 5'],viewport:{width:390,height:844}});
+ try{
+  const page=await context.newPage();await page.setContent('<meta name="viewport" content="width=device-width"><style>@media(max-width:700px){button{display:none}}</style><button>My Profile</button>');
+  const profile=page.getByRole('button',{name:'My Profile',exact:true});
+  for(const fails of [false,true]){
+   const work=()=>prepare(page,async()=>{await expect(profile).toBeVisible();assert.match(await page.evaluate(()=>navigator.userAgent),/Android.*Mobile/);assert.ok(await page.evaluate(()=>navigator.maxTouchPoints>0));if(fails)throw Error('fixture preparation failed');return 'native cart';},{market:'CL',mobile:true});
+   if(fails)await assert.rejects(work(),/preparation failed/);else assert.equal(await work(),'native cart');
+   assert.deepEqual(page.viewportSize(),{width:390,height:844});await expect(profile).toBeHidden();
+  }
+  for(const options of [{market:'PE',mobile:true},{market:'CL',mobile:false}])await prepare(page,async()=>{assert.deepEqual(page.viewportSize(),{width:390,height:844});},options);
+ }finally{await context.close();}
+});

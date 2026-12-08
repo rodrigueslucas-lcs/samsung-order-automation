@@ -4,6 +4,8 @@ import business from '../../utils/eppBusinessAssertions.cjs';
 import runtime from '../../utils/eppRuntimeData.cjs';
 import readiness from '../co/shippingReadiness.cjs';
 import reminder from '../co/notificationReminder.cjs';
+import transition from '../co/deliveryTransition.cjs';
+import eppCheckout from '../co/eppCheckout.cjs';
 
 // Existing CO QST mass and native field mappings, with DST readback assertions.
 export async function selectCoAddressMode(page, delivery, kind) {
@@ -29,7 +31,10 @@ async function selectCoField(page, delivery, name, value) {
   await expect(select).toContainText(value);
 }
 
-export async function enterCoShippingBilling(page, delivery) {
+export async function enterCoShippingBilling(page, delivery, { billingNumber = '113-43' } = {}) {
+  // Reuse the existing QST synthetic address-number contract, never a new city
+  // or arbitrary street. The default stays unchanged for existing consumers.
+  if (!/^(?:113|114)-\d{1,4}$/.test(billingNumber)) throw new Error('DST_CO_APPROVED_BILLING_NUMBER_REQUIRED');
   await selectCoAddressMode(page, delivery, 'Shipping');
   await readiness.waitForCoShippingForm(delivery);
   for (const [name, value] of [['regionIso', 'Bogota, D.C.'], ['town', 'BOGOTA, D.C.'], ['line2_a', 'Carrera'], ['line1', 'Oficina']]) await selectCoField(page, delivery, name, value);
@@ -45,7 +50,7 @@ export async function enterCoShippingBilling(page, delivery) {
   await selectCoField(page, delivery, 'departmentBilling', 'Bogota, D.C.');
   await selectCoField(page, delivery, 'municipalityBilling', 'BOGOTA, D.C.');
   const billing = delivery.locator('input[name="line1"]');
-  const street = 'Carrera 7 #113-43, Oficina 607, Usaquen';
+  const street = `Carrera 7 #${billingNumber}, Oficina 607, Usaquen`;
   await billing.fill(street); await expect(billing).toHaveValue(street);
   // Two independent Save controls must remain unchecked; no profile mutation.
   const saves = delivery.locator('input[name="saveInAddressBook"]:not([disabled])');
@@ -79,7 +84,40 @@ export async function runCoAddressCase(page, cart, config, entry) {
   } else await reachDelivery(page, cart, 'CO');
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
   const delivery = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
-  await enterCoShippingBilling(page, delivery);
+  const billingNumber = entry.action === 'billing' ? `114-${Date.now() % 10000}` : '113-43';
+  await enterCoShippingBilling(page, delivery, { billingNumber });
   if (entry.action === 'new') return;
+  if (entry.action === 'billing') {
+    if (entry.store === 'EPP') {
+      await eppCheckout.selectCoEppStandardDelivery(page, config);
+      // The existing combined EPP terms helper copies Shipping to Billing.
+      // This official distinct-address case must preserve both entered forms.
+      // Reuse its observed terms and explicit marketing permission contract.
+      const marketing = page.locator('input[name="marketingOptIn"]');
+      const requiredMarketing = await marketing.count() && await marketing.getAttribute('required') !== null && !await marketing.isChecked();
+      if (requiredMarketing && process.env.CO_EPP_ALLOW_PRIMARY_MARKETING !== '1') throw new Error('DST_CO_EPP_CONSENT_REQUIRED');
+      for (const name of ['termsAndCondition', 'privacyPolicy', 'termsAndConditionDeliveryInstallation']) {
+        const box = page.locator(`input[name="${name}"]`);
+        if (await box.count()) { if (!await box.isChecked()) await box.check(); await expect(box).toBeChecked(); }
+      }
+      if (requiredMarketing) { await marketing.check(); await expect(marketing).toBeChecked(); }
+      await expect(delivery.locator('input[name="sameAsShipping"]')).not.toBeChecked();
+      await expect(delivery.locator('input[name="line1"]')).toHaveValue(`Carrera 7 #${billingNumber}, Oficina 607, Usaquen`);
+      await page.getByRole('button', { name: 'Continuar con el pago', exact: true }).click();
+    } else {
+      for (const name of ['termsAndCondition', 'termsAndCondition2']) {
+        const box = delivery.locator(`input[name="${name}"]`);
+        await reminder.dismissCoNotificationReminder(page); await box.check(); await expect(box).toBeChecked();
+      }
+      await transition.advanceCoDeliveryToPayment(page, delivery, delivery.getByRole('button', { name: /Continuar con el pago/i }), {
+        click: async (target, control) => { await reminder.dismissCoNotificationReminder(target); await control.click(); },
+      });
+    }
+    await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+    if (entry.store === 'EPP') business.assertStoreRoute(page.url(), config, /^checkout\//);
+    await expect(page.locator('.address-details__delivery-address')).toContainText('113-43');
+    await expect(page.locator('.address-details__billing-address')).toContainText(billingNumber);
+    return; // Navigation only: no payment object or submitter is instantiated.
+  }
   throw new Error(`DST_OFFICIAL_GAP: ${entry.action}: new Shipping/Billing fields and Save controls proven; approved distinct billing fixture/Payment transition, dual Hybris persistence or Payment-to-Edit readback required by this SAM remain unverified. No profile write or payment submitted.`);
 }

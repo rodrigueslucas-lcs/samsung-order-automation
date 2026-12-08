@@ -3,7 +3,8 @@ import presentation from './cartPresentation';
 
 // DST-only additions. Selectors below reuse the native roles/labels in the
 // existing CartPage, CheckoutPage and market checkout flows.
-export function observeCart(page, market, environment, { site = market.toLowerCase(), rootUrl = null, includeEntries = false } = {}) {
+export function observeCart(page, market, environment, { site = market.toLowerCase(), rootUrl = null, includeEntries = false, acceptRequest = null } = {}) {
+  if (acceptRequest !== null && typeof acceptRequest !== 'function') throw new Error('DST_CART_REQUEST_FILTER_INVALID');
   if (site !== market.toLowerCase()) {
     const root = new URL(rootUrl);
     const host = { S1: 'stg.shop.samsung.com', S2: 'stg2.shop.samsung.com' }[environment];
@@ -16,6 +17,7 @@ export function observeCart(page, market, environment, { site = market.toLowerCa
   const listener = response => {
     const url = new URL(response.url());
     if (response.request().method() !== 'GET' || url.origin !== origin || url.pathname !== pathname) return;
+    if (acceptRequest && !acceptRequest(response.request())) return;
     const payload = includeEntries ? (async () => {
       if (response.status() !== 200) throw new Error('DST_CART_READBACK_INVALID');
       try { return await response.json(); }
