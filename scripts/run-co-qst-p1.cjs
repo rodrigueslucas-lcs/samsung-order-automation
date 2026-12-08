@@ -35,12 +35,12 @@ const playwrightReportDir = path.join(artifactDir, "playwright-report");
 
 const CO_BASE_P1_IDS = Object.freeze(
   Object.entries(reusePlan.cases)
-    .filter(([, value]) => value.store === "BS")
+    .filter(([id, value]) => value.store === "BS" && require('../utils/qstImplementationInventory.cjs').currentQstIds('CO','BASE_STORE').includes(id))
     .map(([id]) => id)
     .sort()
 );
-if (CO_BASE_P1_IDS.length !== 29) {
-  throw new Error(`CO Base Store P1 inventory drift: expected 29 official IDs, found ${CO_BASE_P1_IDS.length}.`);
+if (CO_BASE_P1_IDS.length !== 28) {
+  throw new Error(`CO Base Store P1 inventory drift: expected 28 current official IDs, found ${CO_BASE_P1_IDS.length}. Historical SAM-24806 belongs to CL.`);
 }
 const officialSet = new Set(CO_BASE_P1_IDS);
 const requestedTargetIds = String(process.env.CO_QST_TARGET_IDS || "")

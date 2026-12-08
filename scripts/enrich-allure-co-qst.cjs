@@ -11,7 +11,7 @@ const config = getCoQstConfig({ ...process.env, CO_QST_ENVIRONMENT: environment 
 const cases = Object.fromEntries(Object.entries(plan.cases).map(([id, entry]) => [id, { ...entry, store: entry.store === "BS" ? "BASE_STORE" : entry.store }]));
 
 const AUDITED_BASE_STORE_IDS = Object.freeze([
-  "SAM-24806", "SAM-24873", "SAM-24874", "SAM-24875", "SAM-24879",
+  "SAM-24873", "SAM-24874", "SAM-24875", "SAM-24879",
   "SAM-24880", "SAM-24882", "SAM-24883", "SAM-24886", "SAM-24892",
   "SAM-24893", "SAM-24896", "SAM-24898", "SAM-24899", "SAM-24900",
   "SAM-24901", "SAM-24902", "SAM-24903", "SAM-24904", "SAM-24905",
@@ -21,7 +21,6 @@ const AUDITED_BASE_STORE_IDS = Object.freeze([
 
 const D = (objective, expected, steps, extra = {}) => ({ objective, expected, steps, ...extra });
 const DETAILS = {
-  "SAM-24806": D("Validate the Colombia storefront desktop UI is rendered correctly without broken visual elements.", "Desktop UI renders correctly, key images are available and the storefront layout is usable.", ["Open the CO Base Store home page in desktop viewport", "Validate header, main content and footer are rendered", "Validate storefront images are present", "Confirm the page has no blocking visual distortion"], { feature: "Storefront UI" }),
   "SAM-24873": D("Validate a registered user is recognized from the CO home page.", "The authenticated account is active and the profile menu exposes the logout action.", ["Restore the registered CO session", "Open the CO Base Store home page", "Open My Profile", "Validate the authenticated logout control is available"], { feature: "Account & Profile", userType: "Registered" }),
   "SAM-24874": D("Validate the registered-user My Account menu in CO.", "The expected account options are visible for the authenticated user.", ["Restore the registered CO session", "Open My Profile", "Validate My Page / My Orders / Wishlist options", "Validate Logout is available"], { feature: "Account & Profile", userType: "Registered" }),
   "SAM-24875": D("Validate the CO global navigation menu and storefront navigation entry points.", "The GNB is displayed and exposes usable storefront navigation links.", ["Open the CO Base Store home page", "Validate the global header is visible", "Validate navigation links are rendered", "Confirm the GNB is interactive"], { feature: "Storefront UI" }),

@@ -18,10 +18,32 @@ function walkSpecFiles(root) {
 }
 
 function testTitles(source) {
+  // Lexically remove comments while preserving quoted URLs and template titles.
+  let cleaned = '', quote = null;
+  for (let index = 0; index < source.length; index++) {
+    const char = source[index];
+    if (quote) { cleaned += char; if (char === '\\') cleaned += source[++index] || ''; else if (char === quote) quote = null; continue; }
+    if ('\"\'`'.includes(char)) { quote = char; cleaned += char; continue; }
+    if (char === '/' && source[index + 1] === '/') { while (index < source.length && source[index] !== '\n') index++; cleaned += '\n'; continue; }
+    if (char === '/' && source[index + 1] === '*') { index += 2; while (index < source.length && !(source[index] === '*' && source[index + 1] === '/')) index++; index++; cleaned += ' '; continue; }
+    cleaned += char;
+  }
+  source = cleaned;
   const titles = [];
   const expression = /\btest(?:\.skip)?\s*\(\s*(["'`])([\s\S]*?)\1\s*,/g;
   let match;
   while ((match = expression.exec(source))) titles.push(match[2]);
+  // Expand only the reviewed literal [id,title,...] table pattern. Do not
+  // execute spec source or count SAMs appearing in comments/annotations.
+  const loops = /for\s*\(\s*const\s*\[\s*id\s*,\s*title[^\]]*\]\s+of\s+\[([\s\S]*?)\]\s*\)\s*\{\s*test\(\s*`\$\{id\}([\s\S]*?)`\s*,/g;
+  while ((match = loops.exec(source))) {
+    const rows = match[1].matchAll(/\[\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")/g);
+    for (const row of rows) {
+      const id = JSON.parse(row[1]), title = JSON.parse(row[2]);
+      if (!/^SAM-\d+$/.test(id)) throw Error('Dynamic QST table requires a literal official ID.');
+      titles.push(id + match[2].replace(/\$\{title\}/g, () => title));
+    }
+  }
   return titles;
 }
 

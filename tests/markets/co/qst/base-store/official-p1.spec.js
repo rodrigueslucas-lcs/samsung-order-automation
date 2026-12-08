@@ -276,7 +276,7 @@ async function coSelectSavedAddress(page,delivery,kind){
   return savedOptions;
 }
 test.describe("CO QST - Base Store official P1",()=>{test.describe.configure({timeout:420000});
-test("SAM-24806 @qst @co @base-store @safe - UI validation in desktop view",async({page},i)=>{evidence(i,"SAM-24806");const c=getCoQstConfig();await home(page,c);const h=new HomePage(page,{setupUrl:null,homeUrl:c.baseUrl.href,footerHeadingPattern:/Tienda|Shop|Samsung/i});const a=await h.validateHomepageAttributes();expect(a.headerVisible).toBe(true);expect(a.footerVisible).toBe(true);expect(await page.locator("img").count()).toBeGreaterThan(0);});
+test("CO historical desktop UI regression @qst @co @base-store @safe - Desktop view",async({page},i)=>{recordBusinessEvidence(i,{market:"CO",suite:"QST",official:false,historicalReference:"SAM-24806",feature:"Desktop UI regression"});const c=getCoQstConfig();await home(page,c);const h=new HomePage(page,{setupUrl:null,homeUrl:c.baseUrl.href,footerHeadingPattern:/Tienda|Shop|Samsung/i});const a=await h.validateHomepageAttributes();expect(a.headerVisible).toBe(true);expect(a.footerVisible).toBe(true);expect(await page.locator("img").count()).toBeGreaterThan(0);});
 test("SAM-24873 @qst @co @base-store @registered - Login Home page",async({browser},i)=>{
   evidence(i,"SAM-24873");
   const {context,page}=await authenticatedPage(browser,getCoQstConfig(),{desktopProfile:true});

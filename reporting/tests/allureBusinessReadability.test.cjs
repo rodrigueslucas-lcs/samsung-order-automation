@@ -63,10 +63,11 @@ test("every active official Base Store TC keeps an explicit business journey", (
   };
 
   assert.equal(inventories.MX.length, 29);
-  assert.equal(inventories.CO.length, 29);
+  assert.equal(inventories.CO.length, 28);
+  assert.equal(coPlan.historicalScope.baseStoreCount, 29);
   assert.equal(inventories.CL.length, 31);
   assert.equal(inventories.PE.length, 28);
-  assert.equal(Object.values(inventories).reduce((sum, ids) => sum + ids.length, 0), 117);
+  assert.equal(Object.values(inventories).reduce((sum, ids) => sum + ids.length, 0), 116);
   for (const market of ["MX", "CO", "CL", "PE"]) {
     assert.deepEqual(detailInventories[market], inventories[market], `${market} must keep business detail for every active official TC`);
   }

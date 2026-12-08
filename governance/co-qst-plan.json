@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "market": "CO",
-  "source": "Samsung SMB QST Master 144 / user-supplied PE_QST_34.csv",
-  "officialCount": 35,
-  "baseStoreCount": 29,
+  "source": "Current detailed Zephyr reconciliation: CO Base Store 28 + EPP 6; SAM-24806 historical owner corrected to CL",
+  "officialCount": 34,
+  "baseStoreCount": 28,
   "eppCount": 6,
   "cases": {
     "SAM-24806": {
@@ -11,7 +11,9 @@
       "store": "BS",
       "feature": "UI/Other",
       "reuse": "Shared Core",
-      "status": "IMPLEMENTATION_CANDIDATE"
+      "status": "IMPLEMENTATION_CANDIDATE",
+      "scopeStatus": "historical-only",
+      "currentOfficialMarket": "CL"
     },
     "SAM-24873": {
       "title": "Login Home page",
@@ -251,5 +253,12 @@
       "reuse": "Shared Skeleton + Market Payment Config",
       "status": "IMPLEMENTATION_CANDIDATE"
     }
+  },
+  "historicalScope": {
+    "officialCount": 35,
+    "baseStoreCount": 29,
+    "source": "Samsung SMB QST Master 144 / user-supplied PE_QST_34.csv",
+    "duplicateId": "SAM-24806",
+    "currentOwner": "CL"
   }
 }

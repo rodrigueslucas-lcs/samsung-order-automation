@@ -1,0 +1,4352 @@
+{
+  "schemaVersion": 1,
+  "basis": "Operator-approved QST completion mission 2026-12-08; reviewed detailed Zephyr definitions",
+  "officialP1Unique": 143,
+  "p2Total": 218,
+  "unassigned": [
+    {
+      "id": "SAM-25030",
+      "market": "MX",
+      "store": "EPP",
+      "sourcePriority": "Assign Priority"
+    }
+  ],
+  "historicalDuplicateOwnership": [
+    {
+      "id": "SAM-24806",
+      "historicalMarket": "CO",
+      "currentMarket": "CL",
+      "historyPreservedIn": "governance/smb-qst.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "SAM-24962",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Login Home page",
+      "spec": "tests/markets/mx/qst/base-store/authenticated-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "f9131ef5a510846465d3657140c450bc5c8e4e6ac816bd8cc6e19b3ea71bdd47",
+        "expected": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24963",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate the My account menu",
+      "spec": "tests/markets/mx/qst/base-store/authenticated-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "01d0ade97ceb2e43977e060f354bfcad3b24f278e6def32a1fd3f5b0f7a59b2d",
+        "expected": "bf58a2b03771fe3268ce29b4763a43cfa1d3cb6aaaba5455f0745e7aee8a3f51"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24964",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "GNB menu",
+      "spec": "tests/markets/mx/qst/base-store/official-p1-gaps.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "f24f4d7bbbc8880382cb1e364c50d5be0f581ab397f1cd80519d2985f34a2ad5",
+        "expected": "e86b11c8749391418775b7b77b5d3c4abf702dcd1646a8d8d083d3db5c3f17ee"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24968",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Facets/Filter on PLP",
+      "spec": "tests/markets/mx/qst/base-store/official-p1-gaps.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+        "expected": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24969",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add product from BC Page",
+      "spec": "tests/markets/mx/qst/base-store/bc-add-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "d7d91f6f82c1d7e312763fe6a81a19ff309a39e597a698069f3ce5898cc4755a",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24971",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24972",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Increase/decrease/delete the quantity",
+      "spec": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
+        "expected": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24975",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify rewards text as a Guest User",
+      "spec": "tests/markets/mx/qst/base-store/rewards-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+        "expected": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24981",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add SC+ from BC/PDP Page",
+      "spec": "tests/markets/mx/qst/base-store/safe-storefront.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Full native service origin/application/linkage/price/delete contract is incomplete; visible service or opened modal is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "f54dd98e9dd5d42f5fe4a2222acf9520e07565ec876fd7c7fbaa436a9bf12d00",
+        "expected": "769e6c2fd2d97fdb8ee08ce8474a116c45cc5ea026612560058e02a0c197de14"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24982",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify trade-up cart page",
+      "spec": "tests/markets/mx/qst/base-store/tradeup-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2cef097d16bef981885fd32afd24c2e1a455012d18d0e7077b1ff6f321058772",
+        "expected": "023b4653e3ff851727ac6a989f73729f4e9dc7bd461f8e9b42ab7fdb18fcb068"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24985",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add Extended Warranty from cart page",
+      "spec": "tests/markets/mx/qst/base-store/extended-warranty-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "58947e0b4b8a4014f1bea4d36f814274e486f946a41f9758b7afeceb18ffc760",
+        "expected": "35b6e921f94bf99e61f2771a4a38621a466384aab3e4a67ffe44ecc3fb8cfbd7"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24986",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart value when Reg user logs out",
+      "spec": "tests/markets/mx/qst/base-store/cart-isolation-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Independent carts exist; official logout, another-account login and second-account checkout details are not all proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+        "expected": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24988",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Checkout button on cart page",
+      "spec": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0bad190804df3b174787978deccd36b35d1dca5d296f358c8e78547d49a52b43",
+        "expected": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24989",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order Summary on checkout page",
+      "spec": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+        "expected": "3ee3b2506f7f3194e8646c074db90b57da8140454c84e89d42ec39de868f236c"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24990",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Step 1: Contact information",
+      "spec": "tests/markets/mx/qst/base-store/official-p1-gaps.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1a02bc1264a474207fad26b983ce0d433b8a39a04f112d0c5f78c75c23dc3f41",
+        "expected": "00381cedb4f642f7a81e6eaa203a2d7bde72eba8d5621e79949eb38546c398d9"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24991",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add/Edit saved/new address on checkout page",
+      "spec": "tests/markets/mx/qst/base-store/profile-address-destructive.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+        "expected": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24992",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Select saved address",
+      "spec": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Saved mode selection does not prove the intended persisted address and completion of the required checkout transition."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+        "expected": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24993",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option for reg user",
+      "spec": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "8a34f0869ec58cc021cb50b2c5a4d093556cf02f8a9c3576ccfa6b54d89a7111",
+        "expected": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24994",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to checkout with a New address",
+      "spec": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+        "expected": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24995",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option not visible",
+      "spec": "tests/markets/mx/qst/base-store/official-p1-gaps.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "be29d6e7aa89ab4fa7cc349b4900645844cd45c5ac07e7dc10075349805cff4b",
+        "expected": "571c75f8beb4f8368d4d0ee0c179defbed96453e36a79bc8b73fd1a34ec529b4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24999",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate Invalid address details on checkout page",
+      "spec": "tests/markets/mx/qst/base-store/address-negative-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+        "expected": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25000",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "spec": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ede8514880f277ac54d734e1462d73a236af0c3aeb813358a1a90a57f1463a46",
+        "expected": "fe04fc354d4f10da05205c20a9e7c72330a67249c12429d5caa055c797c58090"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25001",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verifiy Back to Top",
+      "spec": "tests/markets/mx/qst/base-store/back-to-top-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+        "expected": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25002",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit card with reg user",
+      "spec": "tests/markets/mx/qst/base-store/registered-order.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "4a8b1ba0ac429ad018c37dd55c732be76ee84eebbd400a3fda4ce6c8881783cd",
+        "expected": "d16d1938884090818887dbbb9c3d0c994425d55980f6f7820509ccb30c2474a5"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25004",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Paypal",
+      "spec": "tests/markets/mx/qst/base-store/payment-modes-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "62957b69d64f810ae4704bfc8ede2d01057e3a00fa1bda75d14b232465e5a5c7",
+        "expected": "3038cb70f80fde3bf9d12abe3e8967275b2c65f71727485103839e8bc930dd6f"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25005",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Pay in Cash",
+      "spec": "tests/markets/mx/qst/base-store/payment-modes-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7b82121156bd115bb11c621707bd96aef2c4c94f68ea8d0af6b223c0b3c681c7",
+        "expected": "897e4690b05f6e602b0156fc8f94d0932dd0d5a8b57900fd91856570e1930622"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25006",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Rewards",
+      "spec": "tests/markets/mx/qst/base-store/rewards-payment-registered-safe.spec.js",
+      "implementationStatus": "EXCLUDED_LOCAL",
+      "clauseGaps": [
+        "Local MX exclusion records copied CO PSE data; current export remains Critical. Official applicability reconciliation and an approved MX Rewards contract are pending; not official N/A."
+      ],
+      "applicability": "PENDING_SOURCE_RECONCILIATION",
+      "definitionHashes": {
+        "steps": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
+        "expected": "39d81a6e7ef81a3cfb6534fd688e5cd0ceffa9b18ac45f818a4dc034ba20c924"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25010",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Track Order",
+      "spec": "tests/markets/mx/qst/base-store/tracking-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+        "expected": "0e0a206638d30be84d00911bde37eebdae3bcacbe3d01384e5ef76128e8bcda4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25011",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Backoffice",
+      "spec": "tests/markets/mx/qst/base-store/backoffice.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "6fefdeee7e1490e3083b827fa971c72604b4c3238033e9aa4cbd4679b86836d1",
+        "expected": "c1982186e9058331818d0b200b357f53e96c803127e150ff8ebb2c3fda52551b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25016",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Mobile Sticky checkout",
+      "spec": "tests/markets/mx/qst/base-store/mobile-sticky.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official sticky behavior on both Cart and Checkout is not fully proved; visibility alone is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
+        "expected": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-MX",
+        "build": 28,
+        "commit": "e6248182ab4d1a32bfcc594994b7d3af96ed3c29",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25020",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Facets/Filter on PLP",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+        "expected": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25021",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to add to Cart from PDP",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25022",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25034",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Step 1: Contact information",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "46a2e8c3c9914d487e5279c6a2e758134fcc7775f935e7f3b2ffac909a4f208e",
+        "expected": "ce5f8e0c685c136309d084eb59fa191d0c69070fac505bcc2e1806ad5ac002ba"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25044",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verifiy Back to Top",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+        "expected": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25045",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit card with reg user",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "EPP new causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "4a8b1ba0ac429ad018c37dd55c732be76ee84eebbd400a3fda4ce6c8881783cd",
+        "expected": "d16d1938884090818887dbbb9c3d0c994425d55980f6f7820509ccb30c2474a5"
+      },
+      "historicalRuntime": {
+        "status": "FAIL",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25046",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Pay in Cash",
+      "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7b82121156bd115bb11c621707bd96aef2c4c94f68ea8d0af6b223c0b3c681c7",
+        "expected": "897e4690b05f6e602b0156fc8f94d0932dd0d5a8b57900fd91856570e1930622"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-EPP-MX",
+        "build": 12,
+        "commit": null,
+        "knownDefect": "RT-779284",
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25055",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Login Home page",
+      "spec": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "143ea9e520d080a9e0a54a3528a288789db5900ed1cad83264e0e0af8fe28d32",
+        "expected": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25056",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add/edit/delete addresses",
+      "spec": "tests/markets/pe/qst/base-store/profile-destructive.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "4fe24c1c2a397686b11d7a651e42e7634de7849ed196ed1ae94c7ed675786d46",
+        "expected": "cb50156822c42a0aba06f0fa48ce5e4a5d922f5912a3baae29575dd43a667981"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25057",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "My Orders page",
+      "spec": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Current/previous order sections and the official causal/order prerequisite are not fully covered by opening existing history."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
+        "expected": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25061",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to add to Cart from PDP",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25062",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "09014921b7451d387a99cd1b7426730c9aff9fbc23359759df643978038aa0c3"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25064",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order Summary on cart page",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+        "expected": "7ba30507b80bb972226b4f4117f253144826ad7d1a9824381979ad72a20e5fdc"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25065",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify rewards as a rewards user",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+        "expected": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25068",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify BOGO product on cart page",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "930ca616ebaa05f240800e2e35b02dbea430b7754b73fb2ee707e06102623773",
+        "expected": "5856970d585e3c0a1cd2cc9707d714acd02b25096161a891b5ea7f00754275c1"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25074",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "SC+ on cart page",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Full native service origin/application/linkage/price/delete contract is incomplete; visible service or opened modal is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+        "expected": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25075",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verfiy Trade-in on cart page",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "13df822485a0685b3f777bbe38e3fe02e44a494e9bedecb8e058d42d077f06cd",
+        "expected": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25076",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verfiy Trade-up on cart page",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1288ce3d48539d62797febadd9a83855ee305cf6dbfb0a294d0039c4e971afde",
+        "expected": "6df883842c35c775e6f79b994e008e8dd38a2e8f58ee6f768e587a73f7448e96"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25079",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "UI validation in desktop view",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Homepage header/footer smoke does not prove all official pages, loaded images, copyright and visual integrity."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "77fb4b45802ada73af65bff88de1db6f6a3b1f0182dec2a2ee9a346cbdfa7032",
+        "expected": "5a90bd0623ee6177d6a9ea70f3570674c4ac0747fe302bd30e51beb8cbd2e1d4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25080",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Login from Checkout page",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ab1aa38769ab391aa3fba837423350ee712491340d08d0555b7a600991446114",
+        "expected": "709348604207e97ee3f681c31b279715308f2140c5e027cb259fe2cbcfce3ed9"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25081",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Checkout button on cart page",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0bad190804df3b174787978deccd36b35d1dca5d296f358c8e78547d49a52b43",
+        "expected": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25084",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add/Edit saved/new address on checkout page",
+      "spec": "tests/markets/pe/qst/base-store/profile-destructive.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Save/new-address prefix exists; required saved-address Edit/update and resulting checkout persistence remain incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+        "expected": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25085",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Select saved address",
+      "spec": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Saved mode selection does not prove the intended persisted address and completion of the required checkout transition."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+        "expected": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25086",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option for reg user",
+      "spec": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
+        "expected": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25087",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to checkout with a New address",
+      "spec": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+        "expected": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25088",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option not visible",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "be29d6e7aa89ab4fa7cc349b4900645844cd45c5ac07e7dc10075349805cff4b",
+        "expected": "571c75f8beb4f8368d4d0ee0c179defbed96453e36a79bc8b73fd1a34ec529b4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25089",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Different billing and shipping",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Different forms are populated but required Payment navigation and final persisted address summaries are not proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+        "expected": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25090",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate home delivery",
+      "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+        "expected": "4b17181cb6312c28a01f5a2a351809fd61df2f7637c3b45689c762788d83c642"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25094",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verifiy Back to Top",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+        "expected": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25095",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit/debit card with reg user",
+      "spec": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
+        "expected": "d16d1938884090818887dbbb9c3d0c994425d55980f6f7820509ccb30c2474a5"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25096",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Cash Payment",
+      "spec": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "4447ad616f97dd86aa6a9aa71d6b4a8faafa293f6de145b8e5886694d086ce8d",
+        "expected": "b2e7bcfff0a5a4ce86baab581a7ef6335a89007b449b5d981633f8e8592e9745"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25097",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Internet Banking",
+      "spec": "tests/markets/pe/qst/base-store/payment-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "81042183f0196697dddc8050fea87a6ad2bc8a1a8b06a84cb9d27d9848ac6bbd",
+        "expected": "4efc98bad4ff3510ed8c60916a4dbd841a8d01fc8056769be0d71c78d68ade84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25099",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order confirmation screen",
+      "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+        "expected": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25103",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Backoffice",
+      "spec": "tests/markets/pe/qst/base-store/backoffice-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "6fefdeee7e1490e3083b827fa971c72604b4c3238033e9aa4cbd4679b86836d1",
+        "expected": "c1982186e9058331818d0b200b357f53e96c803127e150ff8ebb2c3fda52551b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25104",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order Process",
+      "spec": "tests/markets/pe/qst/base-store/backoffice-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Configured existing Shipping Requested order is read; causal new-order processing and required elapsed-time status transition remain missing."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+        "expected": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-PE",
+        "build": 14,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25109",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Epp Login",
+      "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ce5cd9f283248ab96e80e50e7a56776826e6786b7ba79e495439aada89d965c3",
+        "expected": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-PE",
+        "build": 3,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25113",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to add to Cart from PDP",
+      "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-PE",
+        "build": 3,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25114",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-EPP-PE",
+        "build": 3,
+        "commit": null,
+        "knownDefect": "SAM-25146",
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25125",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Checkout button on cart page",
+      "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+        "expected": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-PE",
+        "build": 3,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25138",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit card with reg user",
+      "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
+        "expected": "d16d1938884090818887dbbb9c3d0c994425d55980f6f7820509ccb30c2474a5"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-PE",
+        "build": 3,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-25140",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order confirmation screen",
+      "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+        "expected": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-PE",
+        "build": 3,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24873",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Login Home page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "e7ec392c4a7cde56afdd282f10bbabc3746ae55fbadac0f878eec02d97cf5331",
+        "expected": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24874",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate the My account menu",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "01d0ade97ceb2e43977e060f354bfcad3b24f278e6def32a1fd3f5b0f7a59b2d",
+        "expected": "bf58a2b03771fe3268ce29b4763a43cfa1d3cb6aaaba5455f0745e7aee8a3f51"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24875",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "GNB menu",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "GNB visibility is asserted without proving native navigation through GNB to BC."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "f24f4d7bbbc8880382cb1e364c50d5be0f581ab397f1cd80519d2985f34a2ad5",
+        "expected": "e86b11c8749391418775b7b77b5d3c4abf702dcd1646a8d8d083d3db5c3f17ee"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24879",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Facets/Filter on PLP",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+        "expected": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24880",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add product from BC Page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Current CO BC card Add proves cart persistence, but does not implement official native PDP price/colour/variant sequence."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "08fd2ba6809a8cf10bcda3e86b90a95b195d80dc61f547599943bd4a5e97fd8c",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24882",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24883",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Increase/decrease/delete the quantity",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Quantity increase/decrease exists; official delete and persisted empty-cart proof are missing."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
+        "expected": "c4c1f584b270f3cac0a4468c24fa358f6cc77187f0ed38775d0ecae8829b9841"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24886",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify rewards text as a Guest User",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+        "expected": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24892",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add SC+ from BC/PDP Page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "clauseGaps": [
+        "Operator-proven CO A34 Care+ mass available; replace placeholder with full service application, linkage, financial persistence and removal journey. PDP/BC-origin clause must remain explicit."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "eb7bf525af7f371b61db16f008d35be07a2df4db5c09ca42bf7e3f633b0c4b3d",
+        "expected": "769e6c2fd2d97fdb8ee08ce8474a116c45cc5ea026612560058e02a0c197de14"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24893",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify trade-up cart page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2cef097d16bef981885fd32afd24c2e1a455012d18d0e7077b1ff6f321058772",
+        "expected": "023b4653e3ff851727ac6a989f73729f4e9dc7bd461f8e9b42ab7fdb18fcb068"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24896",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart value when Reg user logs out",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Logout and empty cart are proved; login of another identity plus its checkout data remains incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+        "expected": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24898",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Checkout button on cart page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0bad190804df3b174787978deccd36b35d1dca5d296f358c8e78547d49a52b43",
+        "expected": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24899",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order Summary on checkout page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+        "expected": "3ee3b2506f7f3194e8646c074db90b57da8140454c84e89d42ec39de868f236c"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24900",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Step 1: Contact Details Section",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official CO contact requires Purchase (Company); current helper validates Persona Natural instead."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ab26bd592f4bdb4bd02e4d602a39cad27c80b0b21e334fc647689455f79ff0a1",
+        "expected": "d29759c365543a963dc827d04c3c8edb0005857ecb20bd441a368a290f93978e"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24901",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add/Edit saved/new address on checkout page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
+        "expected": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24902",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Select saved address",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+        "expected": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24903",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option for reg user",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Both Save controls are checked, but the second Billing record is not independently proved persisted."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "8a34f0869ec58cc021cb50b2c5a4d093556cf02f8a9c3576ccfa6b54d89a7111",
+        "expected": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24904",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to checkout with a New address",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+        "expected": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24905",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option not visible",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "be29d6e7aa89ab4fa7cc349b4900645844cd45c5ac07e7dc10075349805cff4b",
+        "expected": "571c75f8beb4f8368d4d0ee0c179defbed96453e36a79bc8b73fd1a34ec529b4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24909",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate Invalid address details on checkout page",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7711ea7e74bc0f967b225939c516e5861af1ee11f10638d68b05b03d1956b063",
+        "expected": "462fb3f4d251bfb6aa64c448a25cafa4d92b67875e4d34e19f90e23f776caa58"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24910",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+        "expected": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24911",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verifiy Back to Top",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+        "expected": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24912",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit card with reg user",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
+        "expected": "d16d1938884090818887dbbb9c3d0c994425d55980f6f7820509ccb30c2474a5"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24914",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using ADDI pay",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "clauseGaps": [
+        "PSE is manually available in S2; ADDI availability is not proven. Implement and reconcile official provider, causal order, BackOffice and correlated logging clauses; do not conflate PSE with ADDI."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "90fd800c98b214436d96c8c421ded90d4cd64d0c9c0fc69def7c51707460c7cc",
+        "expected": "3876af1cfe3f55bdac75a777f1c83042e92baa1158d14b1993c8f2ab51137bed"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24915",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Rewards",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "clauseGaps": [
+        "Operator-proven CO Rewards minimum 1 COP and eligible balance; implement guarded partial redemption, dynamic balance/remaining proof and complementary card order. No generic lack-of-balance blocker."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
+        "expected": "39d81a6e7ef81a3cfb6534fd688e5cd0ceffa9b18ac45f818a4dc034ba20c924"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24919",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Track Order",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+        "expected": "0e0a206638d30be84d00911bde37eebdae3bcacbe3d01384e5ef76128e8bcda4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24920",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Backoffice",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "BackOffice opens the first order/status but does not implement all required basic/advanced order and product searches."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "6fefdeee7e1490e3083b827fa971c72604b4c3238033e9aa4cbd4679b86836d1",
+        "expected": "c1982186e9058331818d0b200b357f53e96c803127e150ff8ebb2c3fda52551b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24925",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Mobile Sticky checkout",
+      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official sticky behavior on both Cart and Checkout is not fully proved; visibility alone is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
+        "expected": "85160ca095af63639dd07f79cdd379ae6528aef8bad57f4b9cab71379e684bdd"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CO",
+        "build": 20,
+        "commit": "c812a8757a5f9717e728c8627a773bc2fc5b5b92",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24929",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Facets/Filter on PLP",
+      "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
+        "expected": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-CO",
+        "build": 6,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24930",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to add to Cart from PDP",
+      "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-CO",
+        "build": 6,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24931",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "925d947fd83fd19f3aed89f56519e8ddeb26a304b01eac827019d17fbefaafb1"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-CO",
+        "build": 6,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24942",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Step 1: Contact Details Section",
+      "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official CO EPP contact requires Purchase (Company); current helper validates Persona Natural instead."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ab26bd592f4bdb4bd02e4d602a39cad27c80b0b21e334fc647689455f79ff0a1",
+        "expected": "d29759c365543a963dc827d04c3c8edb0005857ecb20bd441a368a290f93978e"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-CO",
+        "build": 6,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24952",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verifiy Back to Top",
+      "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+        "expected": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-EPP-CO",
+        "build": 6,
+        "commit": null,
+        "knownDefect": "RT-746043",
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24953",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit card with reg user",
+      "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
+        "expected": "d16d1938884090818887dbbb9c3d0c994425d55980f6f7820509ccb30c2474a5"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-EPP-CO",
+        "build": 6,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24784",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Login Home page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "6e5cf5dae5fbf0e9deb6b196c58b311be50afde79dd080844170c7ecc9bd35ce",
+        "expected": "fb06f64f8973c55b736d75b32b967713527bc72fa5218657db5405c6f807ecf0"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24785",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add/edit/delete addresses",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "4fe24c1c2a397686b11d7a651e42e7634de7849ed196ed1ae94c7ed675786d46",
+        "expected": "cb50156822c42a0aba06f0fa48ce5e4a5d922f5912a3baae29575dd43a667981"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24786",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "My Orders page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Current/previous order sections and the official causal/order prerequisite are not fully covered by opening existing history."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
+        "expected": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24790",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to add to Cart from PDP",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24791",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "09014921b7451d387a99cd1b7426730c9aff9fbc23359759df643978038aa0c3"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24793",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order Summary on cart page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+        "expected": "1d419963e4c62eda716664d5f644816c53a5a8e9183cdd0f6ec1e9a6217f56f9"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24794",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify rewards as a rewards user",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+        "expected": "579d57c0da22ca2e577e926412e02feb20e7d0b043da5a51d90efbc1345facbc"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24797",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verify BOGO product on cart page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "678a7e800a898b71cafd92a96fd1a67668a3f59dae1702c1403c2c4bcaf62c83",
+        "expected": "5856970d585e3c0a1cd2cc9707d714acd02b25096161a891b5ea7f00754275c1"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24803",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verfiy Recycle & Save (Trade-in ) on cart page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "clauseGaps": [
+        "Operator-proven CL Recicla y Ahorra mass available; replace placeholder with applied service, estimated reimbursement, summary, persistence and removal. Reimbursement is not an immediate discount."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "a46f25d4a401fcd58c7894faa2d1b64127ece06847f0c0b71e6db5a2b5b3621b",
+        "expected": "2930200f313713fba279c5f6a799069e228a3cd22e863194bbf92df97de0b8b9"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24804",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "SC+ on cart page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+        "expected": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24806",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "UI validation in desktop view",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Homepage header/footer smoke does not prove all official pages, loaded images, copyright and visual integrity."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
+        "expected": "df1389762620ff73fbc26da5d2e3886996c3f990468b4622afefdfc6caf7c28b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24807",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Login from Checkout page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "6a51f49c77b47c49bf5f5a92629fa407dcb55fd10e73e71ae8b59c9700660816",
+        "expected": "87da4d57875cf8b6dc30ae10f94214394cb896f2047f041ef49107647437a16f"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24808",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Checkout button on cart page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "0bad190804df3b174787978deccd36b35d1dca5d296f358c8e78547d49a52b43",
+        "expected": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24810",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Step 1 :Contact Details Section",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "7b4caf55859cb94a313abc86a20df20d7e02d0a261f7b175620ca2f81ae25bbf",
+        "expected": "d29759c365543a963dc827d04c3c8edb0005857ecb20bd441a368a290f93978e"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24811",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Add/Edit saved/new address on checkout page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Save/new-address prefix exists; required saved-address Edit/update and resulting checkout persistence remain incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "45358a6b36be4d7e24c9c861c944f7d24a795ebebf06255cd18d387098dbe022",
+        "expected": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24812",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Select saved address",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Saved mode selection does not prove the intended persisted address and completion of the required checkout transition."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
+        "expected": "2cb20ab6fbb4deb843395135da18553ef9477deab1e273dc24155edec2c79788"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24813",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option for reg user",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
+        "expected": "1461367361900c902bfbdeacc65f002bf67493c41786b8f647d96c15ee9ed625"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24814",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to checkout with a New address",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
+        "expected": "4fbd93037339ab409d14c8b17dee6af888dd7b0340f10ed64f3b956317953fb7"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24815",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Save option not visible",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "be29d6e7aa89ab4fa7cc349b4900645844cd45c5ac07e7dc10075349805cff4b",
+        "expected": "571c75f8beb4f8368d4d0ee0c179defbed96453e36a79bc8b73fd1a34ec529b4"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24816",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Different billing and shipping",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Different forms are populated but required Payment navigation and final persisted address summaries are not proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
+        "expected": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24817",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate home delivery",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+        "expected": "4b17181cb6312c28a01f5a2a351809fd61df2f7637c3b45689c762788d83c642"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24818",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+        "expected": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24819",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Validate switching between delivery modes or saved/new address",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
+        "expected": "454f72fcb764c36dff187fbd771cfa640e92c9d7061a0c5785db75d3d0640cac"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24821",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Verifiy Back to Top",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official tooltip overlay relationship and required interaction are not all proved by control visibility/scroll alone."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b6dcab6ababa4b89bc092e1060d29aafbaa2881f5bc082a3b0a426fd278a1535",
+        "expected": "524c0f8995fb2f04d41140fd8f389351d84a80b2c788574731fb08115470fb4c"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24822",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Credit / Debit card with reg user",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
+        "expected": "f02f019d3bc249c1cd87d0cea0fb776d5b7210b163eb11461281ce3cfa500829"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24823",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Direct Bank Transfer",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "c50f775e70cd4d196d08e3abc18a60d2844381376427643d50869fc4cd8ad334",
+        "expected": "e620fb82f7d9735d68832e7fa792be6b103e5108de3c07bce5efb158b1d04ed1"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": "RT-751761",
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24824",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Interest-free installments - Credit card / Debit Card",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b01052e4aee3e096f0d774ef90e6618a571e337df8399d69c3240e2a597c52ba",
+        "expected": "02004339fd1200c9307cd0288c1eeae19db3316a9eb771581a7a4da49ce4a0e2"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": "RT-751761",
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24825",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Rewards",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "NOT_IMPLEMENTED",
+      "clauseGaps": [
+        "CL UI minimum 50 CLP established; implement below-minimum rejection and guarded positive partial redemption with dynamic balance/remaining and complementary card proof."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
+        "expected": "39d81a6e7ef81a3cfb6534fd688e5cd0ceffa9b18ac45f818a4dc034ba20c924"
+      },
+      "historicalRuntime": {
+        "status": "BLOCKED",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24826",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order confirmation screen",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+        "expected": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24830",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Backoffice",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "6fefdeee7e1490e3083b827fa971c72604b4c3238033e9aa4cbd4679b86836d1",
+        "expected": "c1982186e9058331818d0b200b357f53e96c803127e150ff8ebb2c3fda52551b"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24831",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order Process",
+      "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Configured existing Shipping Requested order is read; causal new-order processing and required elapsed-time status transition remain missing."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+        "expected": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+      },
+      "historicalRuntime": {
+        "status": "PASS",
+        "job": "Samsung-SMB-CL",
+        "build": 17,
+        "commit": "14f35ca634ebf2b96a5868f6976e432f6a51fcf3",
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24836",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Epp Login",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "ce5cd9f283248ab96e80e50e7a56776826e6786b7ba79e495439aada89d965c3",
+        "expected": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24840",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Able to add to Cart from PDP",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
+        "expected": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24841",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Cart page UI",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
+      ],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
+        "expected": "09014921b7451d387a99cd1b7426730c9aff9fbc23359759df643978038aa0c3"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24851",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Checkout button on cart page",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+        "expected": "5303c54a82f020e513ddf6ef6fa8a578bf4eb7e32fd9d0c449a70aa5a11c8ef6"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24864",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using credit / Debit card with reg user",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
+        "expected": "f02f019d3bc249c1cd87d0cea0fb776d5b7210b163eb11461281ce3cfa500829"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24865",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Payment using Direct Bank Transfer",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "c50f775e70cd4d196d08e3abc18a60d2844381376427643d50869fc4cd8ad334",
+        "expected": "e620fb82f7d9735d68832e7fa792be6b103e5108de3c07bce5efb158b1d04ed1"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    },
+    {
+      "id": "SAM-24866",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P1",
+      "sourcePriority": "Critical",
+      "title": "Order confirmation screen",
+      "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
+      "applicability": "APPLICABLE",
+      "definitionHashes": {
+        "steps": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+        "expected": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541"
+      },
+      "historicalRuntime": {
+        "status": "NOT_RUN",
+        "job": "Samsung-SMB-EPP-CL",
+        "build": 7,
+        "commit": null,
+        "knownDefect": null,
+        "source": "Jenkins artifact read-only audit 2026-12-08"
+      },
+      "currentRuntime": {
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null
+      }
+    }
+  ],
+  "baseline": {
+    "date": "2026-12-08",
+    "implemented": 59,
+    "partial": 78,
+    "notImplemented": 5,
+    "excludedLocal": 1,
+    "historicalRuntime": {
+      "PASS": 122,
+      "FAIL": 1,
+      "BLOCKED": 12,
+      "NOT_RUN": 8
+    }
+  }
+}

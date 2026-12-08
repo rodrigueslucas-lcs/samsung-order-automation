@@ -41,7 +41,10 @@ test("regional official Base Store inventories and per-TC journeys are exhaustiv
   const cl = officialIds(clPlan.cases);
   const mx = officialIds(mxCoverage.cases);
 
-  assert.equal(co.length, 29);
+  assert.equal(co.length, 28);
+  assert.equal(coPlan.historicalScope.baseStoreCount, 29);
+  assert.equal(coPlan.cases["SAM-24806"].scopeStatus, "historical-only");
+  assert.equal(coPlan.cases["SAM-24806"].currentOfficialMarket, "CL");
   assert.equal(cl.length, 31);
   assert.equal(mx.length, 29);
   assert.deepEqual(auditedIds(coSource), co);

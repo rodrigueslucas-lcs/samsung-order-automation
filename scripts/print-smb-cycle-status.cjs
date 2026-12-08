@@ -1,4 +1,18 @@
 const { buildCycleReport } = require("../utils/officialSmbInventory");
+if (!process.argv.includes('--historical-template')) {
+  const report = require('../utils/qstImplementationInventory.cjs').buildCurrentQstReport();
+  if (process.argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+  else {
+    console.log('CURRENT QST/P1: 143 unique; DST expansion P2: 218; SAM-25030 unassigned.');
+    for (const g of report.groups) {
+      console.log(`${g.market} ${g.store}: official=${g.official} active=${g.active} IMPLEMENTED=${g.static.IMPLEMENTED} PARTIAL=${g.static.PARTIAL} NOT_IMPLEMENTED=${g.static.NOT_IMPLEMENTED} EXCLUDED_LOCAL=${g.static.EXCLUDED_LOCAL}`);
+      console.log('Historical Jenkins (older revisions): ' + JSON.stringify(g.historical));
+      console.log('Current revision runtime: ' + JSON.stringify(g.current));
+    }
+    console.log('No discovery/E2E/Jenkins build was executed. --historical-template preserves the previous 144-row template report.');
+  }
+  process.exit(0);
+}
 
 const report = buildCycleReport();
 if (process.argv.includes("--json")) {
