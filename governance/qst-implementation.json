@@ -541,17 +541,29 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/evidence/qst-completion/mx-saved-1796814522706/runtime-summary.json",
-        "commit": "166d135aa9db31e4791011b884f5d7f517cccd4e",
-        "verificationType": "TARGETED_E2E",
-        "summarySha256": "4f0c09e15b78230079da32f2b9d02c1593f1641c3d2dc0f2acf6e1c20b27aeec",
-        "cause": "Delivery to Payment transition did not complete; raw failure and trace retained. Cause not yet classified; no environment/auth diagnosis inferred."
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/mx-saved-1796816360506/runtime-summary.json",
+        "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "pages/MxCheckoutPage.js": "11cd25ae0699843b045320beb6f00bec469c1099b2bdd6c1045d8e7d7a563208",
+          "flows/smb/dstAddressJourney.js": "8552f833db4b609189d396511dd8f0db72befa21d05e1cd9dd956f008b6f32d9"
+        }
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
         "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Static contract only; current runtime NOT_RUN."
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/mx-saved-1796814522706/runtime-summary.json",
+          "commit": "166d135aa9db31e4791011b884f5d7f517cccd4e",
+          "verificationType": "TARGETED_E2E",
+          "summarySha256": "4f0c09e15b78230079da32f2b9d02c1593f1641c3d2dc0f2acf6e1c20b27aeec",
+          "cause": "Delivery to Payment transition did not complete; raw failure and trace retained. Cause not yet classified; no environment/auth diagnosis inferred."
+        }
+      ]
     },
     {
       "id": "SAM-24993",
@@ -2405,10 +2417,8 @@
       "sourcePriority": "Critical",
       "title": "Increase/decrease/delete the quantity",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Quantity increase/decrease exists; official delete and persisted empty-cart proof are missing."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "ee000d9e2ed6b609fd673724af1765304755c0f1122c2e4d387b7a2e010ad8cd",
@@ -2423,10 +2433,19 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/co-quantity-1796817131011/runtime-summary.json",
+        "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "tests/markets/co/qst/base-store/official-p1.spec.js": "969a8e266156d43d3b81e234e2446e941f45b79be24354ae2c037f9a1037dfd3"
+        }
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/dstCartQuantity.js#runCompleteQuantity",
+        "validation": "Exact official increase/decrease/delete contract: native request/ACK quantity, fresh same-SKU persisted quantities, unique native confirmation, DELETE ACK, empty backend and UI. Controlled single-product fixture required; Canonical QST targeted runtime PASS; no financial action."
+      },
+      "runtimeHistory": []
     },
     {
       "id": "SAM-24886",
@@ -3521,13 +3540,14 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/cl-recycle-1796816116193/runtime-summary.json",
+        "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+        "verificationType": "TARGETED_E2E"
       },
       "implementationEvidence": {
         "component": "flows/cl/recycleFlows.cjs#runClRecycleJourney",
-        "validation": "Approved S2 product and Notebook/model/capacity; operator-authorised synthetic QA serial; native service POST ACK, exact backend linkage/quantity/price composition, delete control, reload persistence and DELETE ACK/removal. Full shared adapter technical runtime PASS; official SAM runtime NOT_RUN."
+        "validation": "Approved S2 product and Notebook/model/capacity; operator-authorised synthetic QA serial; native service POST ACK, exact backend linkage/quantity/price composition, delete control, reload persistence and DELETE ACK/removal. Full shared adapter technical runtime PASS; official SAM targeted runtime PASS on S2, no order/payment."
       }
     },
     {
@@ -3732,14 +3752,27 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/evidence/qst-completion/cl-saved-1796816814250/runtime-summary.json",
+        "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "tests/markets/cl/qst/base-store/official-p1.spec.js": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73"
+        },
+        "cause": "Payment reached and backend destination verified; collapsed UI summary lacked required street/number. No assertion removed; cause classification pending."
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
         "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Static contract only; current runtime NOT_RUN."
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/cl-saved-1796816581697/runtime-summary.json",
+          "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+          "cause": "Address observer option never invoked; original TypeError preserved."
+        }
+      ]
     },
     {
       "id": "SAM-24813",
@@ -4424,10 +4457,11 @@
     }
   },
   "latestTechnicalValidation": {
-    "commit": "1d389f589cf5f73eaf6a2a80f044f2765ab1cc9b",
+    "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+    "workingTree": true,
     "gate": "npm run repo:refactor:gate",
     "governance": {
-      "pass": 2172,
+      "pass": 2190,
       "fail": 0,
       "skip": 0
     },
@@ -4440,6 +4474,11 @@
       "pass": 39,
       "fail": 0,
       "skip": 0
+    },
+    "additionalFocused": {
+      "address": 27,
+      "quantityInventory": 22,
+      "finalMetadataAndObserver": 12
     },
     "type": "STATIC_DISCOVERY_GOVERNANCE_REPORTING",
     "doesNotApproveFullSuiteRuntime": true

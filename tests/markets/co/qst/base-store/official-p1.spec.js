@@ -1,3 +1,4 @@
+import { runCompleteQuantity } from '../../../../../flows/smb/dstCartQuantity';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import {enterCoShippingBilling} from '../../../../../flows/smb/dstCoAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
@@ -408,7 +409,7 @@ if(id==="SAM-24892"){
 }
 const c=await cart(page,cfg);
 if(id==="SAM-24882"){await test.step("Prove all seven official CO Cart UI clauses",()=>cartUiAssertions.cartUi(page,c,{market:"CO",store:"BASE_STORE"}));await c.validateCartPage();await validateCartItemPresentation(page,{sku:cfg.sku,currencyPattern:/\$\s*[\d.,]+/});await c.validateOrderSummary();await inspectAvailableServices(page);await c.validateCartFooter();return;}
-if(id==="SAM-24883"){await c.validateQuantityCanChange();return;}
+if(id==="SAM-24883"){await test.step("Prove native quantity increase/decrease, acknowledged deletion and persisted empty cart",()=>runCompleteQuantity(page,c,cfg,{market:"CO",store:"BASE_STORE"}));return;}
 if(id==="SAM-24886"){await expect(page.getByText(/Samsung Rewards|Rewards|puntos/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24893"){await expect(page.getByText(/Trade[- ]?up|Plan Canje|Renueva/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24898"){await coGuestCheckout(page,c);return;}

@@ -25,3 +25,11 @@ test('disabled, missing, duplicated or text label targets never select another i
   }
  }finally{await browser.close();}
 });
+
+test('saved shipping still needs an explicit fiscal No before continuing',async()=>{
+ const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();
+ await page.setContent('<input id="yes" type="radio" name="invoice"><label for="yes">Sí</label><input id="no" type="radio" name="invoice"><label for="no">No</label>');
+ const checkout=Object.create(Checkout.prototype);checkout.page=page;await checkout.selectNoInvoice();
+ assert.equal(await page.locator('#no').isChecked(),true);assert.equal(await page.locator('#yes').isChecked(),false);
+ }finally{await browser.close();}
+});

@@ -93,6 +93,8 @@ test.describe("CL QST - Base Store Official P1", () => {
     const configured = config();
     const cfg = paymentProduct ? { ...configured, sku: configured.paymentSku, pdpUrl: configured.paymentPdpUrl } : configured;
     const { context, page } = await authenticatedPage(browser, cfg);
+    try {
+    if (observePage) await observePage(page, cfg);
     if (singleItem) {
       await page.setViewportSize({ width: 1920, height: 1080 });
       await getClAuthState().validateCurrentPageAuthenticated(page);
@@ -111,6 +113,10 @@ test.describe("CL QST - Base Store Official P1", () => {
     await page.getByText(/Direcci[oó]n de despacho/i).filter({ visible: true }).first()
       .waitFor({ state: "visible", timeout: 60000 });
     return { context, page };
+    } catch (error) {
+      await context.close().catch(() => {});
+      throw error;
+    }
   }
 
   async function clGuestDelivery(page) {

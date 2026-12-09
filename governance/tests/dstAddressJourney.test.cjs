@@ -66,8 +66,8 @@ for(const market of ['MX','PE','CL'])test(market+' saved QST completion binds na
  await assert.rejects(helpers.completeSavedAddressCheckout({}, {}, {market,store:'BASE_STORE'}, {},{...adapters,proveDstDestination:async()=>{throw Error('WRONG_DESTINATION')}}),/WRONG_DESTINATION/);
 });
 test('MX saved checkout forwards actual saved postal code and rejects missing code rather than borrow default fixture',async()=>{
- let actual;
+ let actual,invoiceSelected=false;
  const page={url:()=> 'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT'};
- const noUiExpect=()=>({toHaveURL:async()=>{}});const wired=vm.runInNewContext(source+'\n({continueDstPayment});',{expect:noUiExpect,contracts,URL,MxCheckoutPage:class{},continueMxDeliveryToPaymentWithRecovery:async(p,c,opts)=>{actual=opts}});await wired.continueDstPayment(page,{}, {market:'MX',store:'BASE_STORE'},{expectedDestination:{postalCode:'54321'}});assert.equal(actual.postalCode,'54321');
+ const noUiExpect=()=>({toHaveURL:async()=>{}});const wired=vm.runInNewContext(source+'\n({continueDstPayment});',{expect:noUiExpect,contracts,URL,MxCheckoutPage:class{async selectNoInvoice(){invoiceSelected=true}},continueMxDeliveryToPaymentWithRecovery:async(p,c,opts)=>{assert.equal(invoiceSelected,true);actual=opts}});await wired.continueDstPayment(page,{}, {market:'MX',store:'BASE_STORE'},{expectedDestination:{postalCode:'54321'}});assert.equal(actual.postalCode,'54321');
  actual=undefined;await assert.rejects(wired.continueDstPayment(page,{}, {market:'MX',store:'BASE_STORE'},{expectedDestination:{id:'NO_CODE'}}),/POSTAL_CODE_UNPROVEN/);assert.equal(actual,undefined);
 });

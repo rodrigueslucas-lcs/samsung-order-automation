@@ -98,6 +98,7 @@ export async function continueDstPayment(page, config, entry, { fresh = false, i
   if (entry.market === 'MX') {
     const checkout = new MxCheckoutPage(page, entry.store === 'EPP' ? { storefront: config } : undefined);
     if (expectedDestination && !/^\d{5}$/.test(String(expectedDestination.postalCode || ''))) throw Error('MX_SAVED_ADDRESS_POSTAL_CODE_UNPROVEN');
+    if (expectedDestination && !invoice) await checkout.selectNoInvoice();
     await continueMxDeliveryToPaymentWithRecovery(page, checkout, expectedDestination ? { postalCode: String(expectedDestination.postalCode) } : undefined);
   } else if (entry.market === 'PE') {
     const checkout = new CheckoutPage(page, entry.store === 'EPP' ? { storefront: config } : undefined);
