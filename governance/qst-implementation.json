@@ -75,9 +75,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json",
+        "commit": "31ae97fc2524867f7f9325406f40505b6f8d2757",
+        "verificationType": "TARGETED_E2E",
+        "preExistingProtectedWipPreserved": true
       }
     },
     {
@@ -483,9 +485,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json",
+        "commit": "31ae97fc2524867f7f9325406f40505b6f8d2757",
+        "verificationType": "TARGETED_E2E",
+        "preExistingProtectedWipPreserved": true
       }
     },
     {
@@ -651,9 +655,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json",
+        "commit": "31ae97fc2524867f7f9325406f40505b6f8d2757",
+        "verificationType": "TARGETED_E2E",
+        "preExistingProtectedWipPreserved": true
       }
     },
     {
