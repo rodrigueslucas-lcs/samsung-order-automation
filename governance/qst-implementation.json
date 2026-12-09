@@ -1645,13 +1645,15 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-saved-1796781448622/runtime-summary.json",
+        "commit": "1d389f589cf5f73eaf6a2a80f044f2765ab1cc9b",
+        "verificationType": "TARGETED_E2E",
+        "summarySha256": "db8016af1b40406a18bfadf5c37df0dc0abf3ac7f9e56fb4a7155dfceb8ca80d"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
-        "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Static contract only; current runtime NOT_RUN."
+        "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Targeted S2 runtime PASS on 1d389f589cf5f73eaf6a2a80f044f2765ab1cc9b."
       }
     },
     {
@@ -4403,10 +4405,10 @@
     }
   },
   "latestTechnicalValidation": {
-    "commit": "580382defadd43017641db0ac217115592cb3376",
+    "commit": "1d389f589cf5f73eaf6a2a80f044f2765ab1cc9b",
     "gate": "npm run repo:refactor:gate",
     "governance": {
-      "pass": 2163,
+      "pass": 2172,
       "fail": 0,
       "skip": 0
     },
