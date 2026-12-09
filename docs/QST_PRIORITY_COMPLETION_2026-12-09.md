@@ -1,16 +1,16 @@
 # QST priority continuation — 2026-12-09
 
-QST/P1: **59 → 83/143 implemented (41.26% → 58.04%)**. Current remainder: 59 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
+QST/P1: **59 → 86/143 implemented (41.26% → 60.14%)**. Current remainder: 56 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
 
 | Market | Store | Official | Implemented | Partial | Not implemented | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | MX | BASE_STORE | 30 | 17 | 12 | 0 | 7 | 0 | 0 | 23 |
 | MX | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
-| PE | BASE_STORE | 28 | 11 | 17 | 0 | 6 | 0 | 0 | 22 |
+| PE | BASE_STORE | 28 | 12 | 16 | 0 | 6 | 0 | 0 | 22 |
 | PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
-| CO | BASE_STORE | 28 | 15 | 13 | 0 | 4 | 0 | 0 | 24 |
+| CO | BASE_STORE | 28 | 16 | 12 | 0 | 4 | 0 | 0 | 24 |
 | CO | EPP | 6 | 6 | 0 | 0 | 1 | 1 | 0 | 4 |
-| CL | BASE_STORE | 31 | 18 | 13 | 0 | 1 | 1 | 0 | 29 |
+| CL | BASE_STORE | 31 | 19 | 12 | 0 | 1 | 1 | 0 | 29 |
 | CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
 
 Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 19 PASS, two FAIL, zero BLOCKED and 122 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
@@ -91,3 +91,13 @@ A single CO SAM-24931 rerun passed the bootstrap marker but failed before Cart: 
 Bootstrap failures now attach only method, staging origin, constant path, HTTP status, MIME and DOM booleans. No response bodies, headers, query values or credentials are attached; diagnostic failures preserve the original error. Six focused diagnostic and22 recovery/access regressions PASS, plus4 inventory tests and architecture/official-scope/business-step gates PASS.
 
 After operator CO SECOND approval, the dedicated browser returned to /co/login/authorize with a maintenance marker. Existing keep-alive finished and released its lease, but did not publish CO; that session is not claimed READY. No duplicate login was started. The approved Care+ A34 remains partial: the native Galaxy A catalog and finder both returned200, but that single response did not provide the exact approved SKU/BC route. This does not prove global unavailability or justify substituting a product.
+
+## Continuation: independent Shipping/Billing Save
+
+SAM-25086 PE, SAM-24903 CO and SAM-24813 CL are statically IMPLEMENTED / runtime NOT_RUN. Their exact official Save requirement now reuses the existing dual-address flow: select both native Save controls; submit distinct existing QA Shipping/Billing fixtures; read both cart destinations and independent new IDs in the authenticated Hybris address list; clean only exact test-owned records in finally. The runtime guard fails before journey preparation without explicit profile-write authorization. No profile records were created in this block. Existing observer hooks and a default-preserving CO observer hook provide reads before native checkout requests.
+
+26 focused address/ownership tests and10 inventory/source tests PASS. CO discovery28, PE28 and CL38 including its existing EPP7; no additional/duplicate SAM. Current implementation86/143 (60.14%),56 PARTIAL,0 NOT_IMPLEMENTED,1 EXCLUDED_LOCAL. Runtime remains19 PASS,2 FAIL,0 BLOCKED,122 NOT_RUN; P2 remains83/218.
+
+Operator PSE/COBRE manual result is recorded separately from automated ADDI SAM-24914: BANK FOR TESTING, Bre-B/terms completed, submitOrder601/payment generic error/Error procesando el pago. Manual FAIL does not become an automated SAM result or prove ADDI availability. No payment repeat or related ticket investigation.
+
+Financial authorization received for one CO Rewards1point order and one CL Rewards50CLP order, preserving the balance. No redemption/payment was attempted: currentConfig returned503 HTML with SAP Commerce Cloud Maintenance in both countries while public homepages returned200. This is an environment prerequisite, not evidence of expired credentials. Existing keep-alive was not altered. BackOffice password-change blocker remains resolved by the earlier real four-search PASS; no redundant rerun.

@@ -174,8 +174,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 240,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 256,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -231,6 +231,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -297,8 +302,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 261,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 277,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -368,6 +373,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -434,8 +444,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 312,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 328,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -498,6 +508,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -565,8 +580,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 334,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 350,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -617,6 +632,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -681,8 +701,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 341,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 357,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -733,6 +753,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -797,8 +822,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 348,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 365,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -849,6 +874,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -913,8 +943,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 355,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 372,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -965,6 +995,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1031,8 +1066,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 362,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 382,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1092,6 +1127,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1157,8 +1197,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 392,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 412,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1205,6 +1245,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1269,8 +1314,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 393,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 428,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1331,6 +1376,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1396,8 +1446,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 418,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 453,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1448,6 +1498,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1514,8 +1569,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 130,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 146,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1602,6 +1657,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1667,8 +1727,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 433,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 468,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1719,6 +1779,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1784,8 +1849,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 441,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 476,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -1845,6 +1910,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -1910,8 +1980,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 464,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 499,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1989,6 +2059,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2055,8 +2130,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 538,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 573,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2111,6 +2186,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2177,8 +2257,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 557,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 585,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2230,6 +2310,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2296,8 +2381,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 571,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 596,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2358,6 +2443,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2424,8 +2514,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 622,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 647,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2477,6 +2567,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2542,8 +2637,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 658,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 683,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -2600,6 +2695,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2665,8 +2765,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 630,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 655,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -2721,6 +2821,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2786,8 +2891,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 646,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 671,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -2839,6 +2944,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -2904,8 +3014,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 601,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 626,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -2961,6 +3071,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3027,8 +3142,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 686,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 711,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3085,6 +3200,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3151,7 +3271,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3198,6 +3318,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3266,7 +3391,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3313,6 +3438,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3380,7 +3510,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3427,6 +3557,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3494,8 +3629,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 773,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 797,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3542,6 +3677,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3609,8 +3749,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 754,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 781,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -3659,6 +3799,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3725,8 +3870,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 707,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 734,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3789,6 +3934,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -3857,8 +4007,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 734,
-        "sourceSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+        "line": 761,
+        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3915,6 +4065,11 @@
             "previousSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
             "currentSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "reason": "SAM-24812 runtime proved missing observer invocation; bind native address reads before navigation and close owned context on preparation failure. Official definitions and prior evidence retained."
+          },
+          {
+            "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
+            "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -4544,8 +4699,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 279,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 291,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4633,6 +4788,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -4699,8 +4859,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 289,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 292,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -4789,6 +4949,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -4854,8 +5019,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 298,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 301,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -4946,6 +5111,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -5155,8 +5325,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 313,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 316,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -5298,6 +5468,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -5363,8 +5538,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 474,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 477,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5449,6 +5624,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -5513,8 +5693,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 483,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 486,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5599,6 +5779,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -5663,8 +5848,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 484,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 487,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5749,6 +5934,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -5813,8 +6003,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 485,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 488,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5899,6 +6089,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -5965,8 +6160,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 486,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 489,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6051,6 +6246,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -6115,8 +6315,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 487,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 490,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6201,6 +6401,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -6265,8 +6470,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 488,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 491,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6375,6 +6580,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -6441,8 +6651,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 541,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 544,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6527,6 +6737,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -6592,8 +6807,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 542,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 545,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6678,6 +6893,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -6743,8 +6963,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 543,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 546,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6829,6 +7049,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -6894,8 +7119,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 544,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 547,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6992,6 +7217,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7058,8 +7288,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 582,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 585,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7148,6 +7378,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7213,8 +7448,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 594,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 597,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7308,6 +7543,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7374,8 +7614,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 621,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 609,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7470,6 +7710,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7535,8 +7780,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 636,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 624,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7621,6 +7866,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7686,8 +7936,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 637,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 625,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7772,6 +8022,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7837,8 +8092,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 638,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 626,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7927,6 +8182,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -7992,8 +8252,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 655,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 643,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8078,6 +8338,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -8143,8 +8408,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 660,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 648,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8229,6 +8494,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -8296,8 +8566,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 758,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 746,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8382,6 +8652,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -8449,8 +8724,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 661,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 649,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8535,6 +8810,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -8601,8 +8881,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 671,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 659,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8722,6 +9002,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -8787,8 +9072,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 756,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 744,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8873,6 +9158,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -8941,8 +9231,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 757,
-        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+        "line": 745,
+        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9027,6 +9317,11 @@
             "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
             "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          },
+          {
+            "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -14414,8 +14709,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-        "line": 33,
-        "sourceSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+        "line": 36,
+        "sourceSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -14452,6 +14747,11 @@
             "previousSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
             "currentSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+            "currentSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -14516,8 +14816,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-        "line": 84,
-        "sourceSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+        "line": 78,
+        "sourceSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -14546,6 +14846,11 @@
             "previousSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
             "currentSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+            "currentSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },
@@ -14611,8 +14916,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-        "line": 113,
-        "sourceSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+        "line": 91,
+        "sourceSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -14647,6 +14952,11 @@
             "previousSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
             "currentSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+            "currentSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+            "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
           }
         ]
       },

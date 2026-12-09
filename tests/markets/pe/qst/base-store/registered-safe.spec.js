@@ -1,3 +1,4 @@
+import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
 import { test, expect } from "@playwright/test";
@@ -74,33 +75,17 @@ test.describe("PE QST - registered checkout safe reuse", () => {
     }
   });
 
-  test("SAM-25086 @qst @pe @base-store @safe @registered @reuse - Save option for registered user", async ({ page }, testInfo) => {
-    test.setTimeout(300000);
-    recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata("SAM-25086"));
-
-    const auth = getPeAuthState();
-    await test.step("Validate authenticated PE storefront session", async () => {
-      await auth.validateAuthenticatedSession(page);
-      await page.keyboard.press("Escape");
-    });
-
-    const config = getPeQstConfig();
-    const { checkout } = await reachPeRegisteredDelivery(page, config);
-    await test.step("Select new-address mode", async () => {
-      await checkout.selectNewAuthenticatedAddress();
-    });
-
-    const saveAddress = page.getByRole("checkbox", {
-      name: /Guardar datos de env[ií]o en Mi cuenta/i,
-    });
-    await test.step("Validate Save address option is visible for registered user", async () => {
-      await expect(saveAddress).toBeVisible({ timeout: 30000 });
-    });
-
-    testInfo.annotations.push({
-      type: "qst-reuse-note",
-      description: "The registered-user Save address option is asserted as visible without checking it or persisting account data.",
-    });
+  test("SAM-25086 @qst @pe @base-store @registered @profile-write @reuse - Save option for registered user",async({page},testInfo)=>{
+    addressContracts.requireProfileWrite();
+    recordBusinessEvidence(testInfo,getPeQstEvidenceMetadata('SAM-25086'));
+    const config=getPeQstConfig();
+    const reads=addressContracts.watchAddressReads(page,config,{market:'PE',store:'BASE_STORE'});
+    try{
+      await test.step('Validate existing authenticated PE session',()=>getPeAuthState().validateAuthenticatedSession(page));
+      await reachPeRegisteredDelivery(page,config);
+      await test.step('Save independent Shipping and Billing records, prove both in Hybris and clean only owned records',()=>runDstSaveAddresses(page,config,{market:'PE',store:'BASE_STORE',id:'SAM-25086'},reads,async()=>null,{openDstDelivery:async()=>{await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+      recordBusinessEvidence(testInfo,{shippingAndBillingPersisted:true,ownedAddressCleanup:true,paymentSubmitted:false});
+    }finally{reads.stop();}
   });
 
   test("SAM-25087 @qst @pe @base-store @safe @registered @reuse - Checkout with a new address", async ({ page }, testInfo) => {

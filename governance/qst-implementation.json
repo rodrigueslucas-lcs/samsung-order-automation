@@ -1690,10 +1690,8 @@
       "sourcePriority": "Critical",
       "title": "Save option for reg user",
       "spec": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
@@ -1711,6 +1709,26 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
+          ],
+          "reason": "Before independent Shipping/Billing Save backend reuse"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/smb/dstSaveAddresses.js",
+        "assertions": [
+          "Both independent native Save controls selected",
+          "Distinct Shipping and Billing cart addresses read back",
+          "Both newly created address IDs present in authenticated Hybris addresses GET",
+          "Only test-owned records cleaned in finally"
+        ],
+        "execution": "NOT_RUN_PROFILE_WRITE_REQUIRES_SEPARATE_AUTHORIZATION"
       }
     },
     {
@@ -2524,7 +2542,7 @@
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Official Care+ application must originate on BC/PDP, not only Cart. Approved A34 service quote is observed in S2 Cart, but native BC catalog inspection has not located that approved SKU. Cart service persistence/removal runtime remains unverified."
+        "Official service application must originate on an eligible BC/PDP. Existing approved Cart application/price/linkage/persistence/removal evidence does not prove PDP origin; alternative approved fixture may be used only with native eligibility proof. Cart-only equivalence requires operator approval."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -2771,10 +2789,8 @@
       "sourcePriority": "Critical",
       "title": "Save option for reg user",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Both Save controls are checked, but the second Billing record is not independently proved persisted."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "8a34f0869ec58cc021cb50b2c5a4d093556cf02f8a9c3576ccfa6b54d89a7111",
@@ -2792,6 +2808,26 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Both Save controls are checked, but the second Billing record is not independently proved persisted."
+          ],
+          "reason": "Before independent Shipping/Billing Save backend reuse"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/smb/dstSaveAddresses.js",
+        "assertions": [
+          "Both independent native Save controls selected",
+          "Distinct Shipping and Billing cart addresses read back",
+          "Both newly created address IDs present in authenticated Hybris addresses GET",
+          "Only test-owned records cleaned in finally"
+        ],
+        "execution": "NOT_RUN_PROFILE_WRITE_REQUIRES_SEPARATE_AUTHORIZATION"
       }
     },
     {
@@ -3005,7 +3041,27 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
-      }
+      },
+      "manualEvidence": [
+        {
+          "source": "OPERATOR_REPORT_2026-12-09",
+          "method": "PSE/COBRE",
+          "bank": "BANK FOR TESTING",
+          "steps": [
+            "Bre-B key filled and confirmed",
+            "Terms accepted",
+            "Payment submitted"
+          ],
+          "status": "FAIL",
+          "submitOrderCode": 601,
+          "details": "payment generic error",
+          "message": "Error procesando el pago",
+          "dependentSteps": "BLOCKED",
+          "automationRuntimeUnchanged": true,
+          "officialAddiAvailability": "NOT_CONFIRMED",
+          "retryAuthorized": false
+        }
+      ]
     },
     {
       "id": "SAM-24915",
@@ -3882,10 +3938,8 @@
       "sourcePriority": "Critical",
       "title": "Save option for reg user",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "00ad050e702e969408f5927187f2f6de3d1f6a50e062aee634a5b9950b861cba",
@@ -3903,6 +3957,26 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Visible Save control does not prove independent Shipping and Billing persistence in Hybris."
+          ],
+          "reason": "Before independent Shipping/Billing Save backend reuse"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/smb/dstSaveAddresses.js",
+        "assertions": [
+          "Both independent native Save controls selected",
+          "Distinct Shipping and Billing cart addresses read back",
+          "Both newly created address IDs present in authenticated Hybris addresses GET",
+          "Only test-owned records cleaned in finally"
+        ],
+        "execution": "NOT_RUN_PROFILE_WRITE_REQUIRES_SEPARATE_AUTHORIZATION"
       }
     },
     {

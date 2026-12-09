@@ -1,3 +1,5 @@
+import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
+import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import companyContact from '../../../../../flows/smb/coCompanyContact.cjs';
 import { validateDstBackOfficeSearch } from '../../../../../flows/smb/dstBackOfficeSearch';
 import { runCompleteQuantity } from '../../../../../flows/smb/dstCartQuantity';
@@ -193,10 +195,11 @@ async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmai
   }
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i,{timeout:60000});
 }
-async function coRegisteredDelivery(browser,{isolated=false}={}){
+async function coRegisteredDelivery(browser,{isolated=false,observePage}={}){
   const cfg=getCoQstConfig();
   const {context,page}=await authenticatedPage(browser,cfg);
   try{
+    if(observePage)await observePage(page,cfg);
     const c=await addConfiguredProductToCoCart(page,{...cfg,setupUrl:null});
     await c.validateProductInCart();
     await page.getByRole("button",{name:/^Continuar con la compra$/i}).click();
@@ -591,33 +594,18 @@ test("SAM-24902 @qst @co @base-store @registered - Select saved address",async({
     await expect(page.getByText(/Bogot[aá]|Carrera|Calle/i).filter({visible:true}).first()).toBeVisible({timeout:30000});
   }finally{await context.close();}
 });
-test("SAM-24903 @qst @co @base-store @registered - Save option for reg user",async({browser},i)=>{
-  test.skip(process.env.ALLOW_PROFILE_WRITE!=="1","Saving CO profile addresses requires ALLOW_PROFILE_WRITE=1.");
+test("SAM-24903 @qst @co @base-store @registered @profile-write - Save option for reg user",async({browser},i)=>{
+  addressContracts.requireProfileWrite();
   evidence(i,"SAM-24903");
-  const {context,page,delivery}=await coRegisteredDelivery(browser);
+  const cfg=getCoQstConfig();let reads,context;
   try{
-    const secondaryNumber=`113-${Date.now()%10000}`;
-    await coFillNewShipping(page,delivery,secondaryNumber);
-    const shippingSave=delivery.locator('input[name="saveInAddressBook"]:not([disabled])').first();
-    await expect(shippingSave).toBeVisible();
-    await shippingSave.check();
-    await expect(shippingSave).toBeChecked();
-    await coFillNewBilling(page,delivery,secondaryNumber);
-    const billingSave=delivery.locator('input[name="saveInAddressBook"]:not([disabled])').last();
-    await expect(billingSave).toBeVisible();
-    await billingSave.check();
-    await expect(billingSave).toBeChecked();
-    await coContinueToPayment(page,delivery);
-    await expect(page.getByText(secondaryNumber,{exact:false}).filter({visible:true}).first()).toBeVisible({timeout:30000});
-    const editDelivery=page.locator('.delivery-item-actions a.actions__edit').first();
-    await expect(editDelivery).toBeVisible({timeout:30000});
-    await coClick(page,editDelivery);
-    await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i,{timeout:30000});
-    await expect(delivery.getByRole("radio",{name:new RegExp(secondaryNumber)}).first(),
-      "The newly saved shipping address must be available in the registered account's saved-address list.")
-      .toBeVisible({timeout:30000});
-  }finally{await context.close();}
+    const prepared=await coRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CO',store:'BASE_STORE'});}});
+    context=prepared.context;
+    await test.step('Save independent Shipping and Billing records, prove both in Hybris and clean only owned records',()=>runDstSaveAddresses(prepared.page,cfg,{market:'CO',store:'BASE_STORE',id:'SAM-24903'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+    recordBusinessEvidence(i,{market:'CO',suite:'QST',zephyrId:'SAM-24903',shippingAndBillingPersisted:true,ownedAddressCleanup:true,paymentSubmitted:false});
+  }finally{reads?.stop();await context?.close();}
 });
+
 test("SAM-24904 @qst @co @base-store @registered - Able to checkout with New address",async({browser},i)=>{
   evidence(i,"SAM-24904");
   const {context,page,delivery}=await coRegisteredDelivery(browser);

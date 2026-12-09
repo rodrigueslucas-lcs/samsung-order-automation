@@ -1,3 +1,4 @@
+import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
@@ -581,18 +582,15 @@ test.describe("CL QST - Base Store Official P1", () => {
     } finally {reads?.stop();await context?.close();}
   });
 
-  test("SAM-24813 @qst @cl @base-store @registered - Save option for reg user", async ({ browser }) => {
-    await test.step("Validate CL save option for reg user", async () => {
-      test.skip(!hasClAuthState(), "CL authenticated state is required.");
-      const { context, page } = await clRegisteredDelivery(browser);
-      try {
-        await selectClNewAddress(page);
-        await expect(page.getByRole("checkbox", { name: /Guardar direcci[oó]n para una pr[oó]xima compra/i }))
-          .toBeVisible({ timeout: 30000 });
-      } finally {
-        await context.close();
-      }
-    });
+  test("SAM-24813 @qst @cl @base-store @registered @profile-write - Save option for reg user",async({browser},info)=>{
+    addressContracts.requireProfileWrite();
+    const cfg=config();let reads,context;
+    try{
+      const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});
+      context=prepared.context;
+      await test.step('Save independent Shipping and Billing records, prove both in Hybris and clean only owned records',()=>runDstSaveAddresses(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24813'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24813',shippingAndBillingPersisted:true,ownedAddressCleanup:true,paymentSubmitted:false});
+    }finally{reads?.stop();await context?.close();}
   });
 
   test("SAM-24814 @qst @cl @base-store @registered - Able to checkout with a New address", async ({ browser }) => {
