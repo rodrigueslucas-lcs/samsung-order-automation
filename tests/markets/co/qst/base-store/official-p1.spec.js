@@ -740,5 +740,22 @@ test("SAM-24919 @destructive @qst @co @base-store - Track Order",async({page,con
 });
 test("SAM-24920 @qst @co @base-store - Backoffice",async({page},i)=>runCanonicalCase("SAM-24920",page,i));
 test("SAM-24925 @qst @co @base-store - Mobile Sticky checkout",async({page},i)=>runCanonicalCase("SAM-24925",page,i));
-test("SAM-24914 @blocked @qst @co @base-store @payment - Payment using ADDI pay",async({},i)=>{evidence(i,"SAM-24914");test.skip(true,"Official source is BLOCKED and documents a PSE/BO/Kibana callback workflow; no automated bypass or fabricated payment completion.");});
+test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser},i)=>{
+  evidence(i,"SAM-24914");
+  const {context,page,delivery}=await coRegisteredDelivery(browser);
+  try{
+    await test.step('Reach CO Payment with the existing registered checkout and delivery flow',()=>coContinueToPayment(page,delivery));
+    const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
+    const addi=payment.getByRole('button',{name:/\bADDI\b/i}).filter({visible:true});
+    const pse=payment.getByRole('button',{name:/Pagar con PSE/i}).filter({visible:true});
+    await test.step('Distinguish the official ADDI method from the separately available PSE method',async()=>{
+      await expect(payment).toBeVisible();
+      const proof={market:'CO',suite:'QST',zephyrId:'SAM-24914',addiOffered:await addi.count()===1,pseOffered:await pse.count()>0,paymentSubmitted:false};
+      recordBusinessEvidence(i,proof);
+      if(!proof.addiOffered)throw Error('CO_ADDI_REQUIRED_NOT_OFFERED: official source requires ADDI; PSE availability is separate evidence and cannot substitute that method. No payment submitted.');
+      await expect(addi).toBeEnabled();
+    });
+    throw Error('QST_OFFICIAL_GAP: ADDI availability proven; provider journey, causal order confirmation and correlated callback checks remain unimplemented. No payment submitted.');
+  }finally{await context.close();}
+});
 });

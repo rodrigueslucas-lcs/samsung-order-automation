@@ -191,9 +191,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/mx-complement-original-results.json",
+        "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+        "verificationType": "TARGETED_E2E",
+        "transcriptSha256": "31231e3540844d486c8f05fb35f8bdb3546ebc5918e2a3e6980fddaaccad60ec"
       },
       "implementationEvidence": {
         "component": "flows/smb/cartUi.cjs#cartUi",
@@ -253,9 +255,12 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/evidence/qst-completion/SAM-24975-original-fail",
+        "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+        "verificationType": "TARGETED_E2E",
+        "transcriptSha256": "31231e3540844d486c8f05fb35f8bdb3546ebc5918e2a3e6980fddaaccad60ec",
+        "cause": "Scheduled delivery label includes Tooltip text and its radio is bound by label.for; Payment and the final Rewards stage were not reached. Original trace retained."
       },
       "implementationEvidence": {
         "component": "flows/smb/dstCartAssertions.js#validateRewardsText",
@@ -708,9 +713,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/SAM-25001.json",
+        "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+        "verificationType": "TARGETED_E2E",
+        "transcriptSha256": "d9f47b37fc0236443543bc0ad342ae3987428c7138aafc3cde4b74da22fe8ba0"
       },
       "implementationEvidence": {
         "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
@@ -1347,9 +1354,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/SAM-25065.json",
+        "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+        "verificationType": "TARGETED_E2E",
+        "transcriptSha256": "5da27b40d7b272c3bf3beb955f261cad040261840c1a2bd59f50118593779b1e"
       },
       "implementationEvidence": {
         "component": "Existing registered checkout flows and native Rewards tooltip assertion",
@@ -1808,9 +1817,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/SAM-25094.json",
+        "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+        "verificationType": "TARGETED_E2E",
+        "transcriptSha256": "54021dd904fc240fb5f375cf17107c1bfce2d882b36205b17f15472dbc98ac21"
       },
       "implementationEvidence": {
         "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
@@ -2886,9 +2897,9 @@
       "sourcePriority": "Critical",
       "title": "Payment using ADDI pay",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "NOT_IMPLEMENTED",
+      "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "PSE is manually available in S2; ADDI availability is not proven. Implement and reconcile official provider, causal order, BackOffice and correlated logging clauses; do not conflate PSE with ADDI."
+        "Official ADDI provider journey and causal order confirmation remain unimplemented. PSE is inspected separately and cannot replace ADDI. No order/payment/callback proof exists for this scenario."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {

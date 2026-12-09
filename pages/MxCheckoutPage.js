@@ -248,7 +248,7 @@ export default class MxCheckoutPage extends BasePage {
 
   async selectDeliveryAndContinue() {
     if (new URL(this.page.url()).hostname === "stg2.shop.samsung.com") {
-      const scheduledDelivery = this.page.getByText(/^Entrega Programada$/i).filter({ visible: true }).first();
+      const scheduledDelivery = this.page.getByText(/^Entrega Programada(?:\s*Tooltip)?$/i).filter({ visible: true }).first();
       const scheduledLayout = await scheduledDelivery
         .waitFor({ state: "visible", timeout: 10000 })
         .then(() => true)
@@ -527,10 +527,24 @@ export default class MxCheckoutPage extends BasePage {
     }
   }
 
-  async selectS2ScheduledDeliveryAndContinue() {
-    const selectOption = async (textPattern, description) => {
+  async selectBoundDeliveryOption(textPattern, description) {
       const text = this.page.getByText(textPattern).filter({ visible: true }).first();
       await text.waitFor({ state: "visible", timeout: 60000 });
+      const nativeLabel = text.locator('xpath=ancestor::label[1]');
+      if (await nativeLabel.count() === 1) {
+        const id = await nativeLabel.getAttribute('for');
+        if (id) {
+          const control = this.page.locator(`input[id=${JSON.stringify(id)}]`);
+          if (await control.count() !== 1 || !['radio','checkbox'].includes(await control.getAttribute('type'))) {
+            throw new Error(`MX S2 ${description} has no unique bound choice control.`);
+          }
+          if (await control.isDisabled()) throw new Error(`MX S2 ${description} is disabled.`);
+          await nativeLabel.scrollIntoViewIfNeeded();
+          await nativeLabel.click();
+          await this.page.waitForFunction(controlId => document.getElementById(controlId)?.checked === true, id, {timeout:30000});
+          return;
+        }
+      }
       const container = text.locator(
         "xpath=ancestor::label[1] | xpath=ancestor::*[@role='radio'][1] | xpath=ancestor::*[self::div or self::li][.//input][1]"
       );
@@ -539,9 +553,11 @@ export default class MxCheckoutPage extends BasePage {
       await container.locator('input:checked, [aria-checked="true"]').first()
         .waitFor({ state: "attached", timeout: 30000 })
         .catch(() => { throw new Error(`MX S2 ${description} did not remain selected.`); });
-    };
+  }
 
-    await selectOption(/^Entrega Programada$/i, "scheduled delivery");
+  async selectS2ScheduledDeliveryAndContinue() {
+    const selectOption = (pattern, description) => this.selectBoundDeliveryOption(pattern, description);
+    await selectOption(/^Entrega Programada(?:\s*Tooltip)?$/i, "scheduled delivery");
     await selectOption(/^One Stop Service$/i, "One Stop Service");
 
     const scheduleHeading = this.page.getByText(/Elige una fecha y hora para agendar tu servicio/i);

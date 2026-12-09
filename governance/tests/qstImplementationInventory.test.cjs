@@ -29,5 +29,6 @@ test('scope counts are independent of payments, auth, discovery and technical te
  const report=current.buildCurrentQstReport({inspectBindings:false});
  assert.equal(report.groups.flatMap(g=>g.cases).filter(r=>r.represented!==null).length,0);
  assert.ok(report.groups.flatMap(g=>g.cases).every(r=>r.discoveryStatus==='NOT_CHECKED_BY_THIS_STATIC_COMMAND'));
- assert.equal(report.groups.reduce((sum,g)=>sum+g.current.NOT_RUN,0),143);
+ assert.equal(report.groups.reduce((sum,g)=>sum+Object.values(g.current).reduce((a,b)=>a+b,0),0),143);
+ assert.equal(report.groups.reduce((sum,g)=>sum+g.current.NOT_RUN,0),data.cases.filter(r=>r.currentRuntime.status==='NOT_RUN').length);
 });

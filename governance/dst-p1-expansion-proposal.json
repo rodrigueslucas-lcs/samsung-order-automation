@@ -3925,7 +3925,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 279,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3963,6 +3963,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4030,7 +4040,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -4069,6 +4079,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4135,7 +4155,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 289,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -4176,6 +4196,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4242,7 +4272,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 303,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4279,6 +4309,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4345,7 +4385,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 304,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -4437,6 +4477,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4503,7 +4553,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 454,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4538,6 +4588,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4603,7 +4663,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 463,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4638,6 +4698,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4703,7 +4773,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 464,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4738,6 +4808,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4803,7 +4883,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 465,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4838,6 +4918,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -4905,7 +4995,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 466,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4940,6 +5030,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5005,7 +5105,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 467,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5040,6 +5140,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5105,7 +5215,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 468,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5164,6 +5274,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5231,7 +5351,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 521,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5266,6 +5386,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5332,7 +5462,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 522,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5367,6 +5497,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5433,7 +5573,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 523,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5468,6 +5608,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5534,7 +5684,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 524,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5581,6 +5731,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5648,7 +5808,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 562,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5687,6 +5847,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5753,7 +5923,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 574,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5797,6 +5967,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5864,7 +6044,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 601,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5909,6 +6089,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -5975,7 +6165,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 616,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6010,6 +6200,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6076,7 +6276,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 617,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6111,6 +6311,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6177,7 +6387,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 618,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6216,6 +6426,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6282,7 +6502,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 635,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6317,6 +6537,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6383,7 +6613,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 640,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6418,6 +6648,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6486,7 +6726,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 729,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6521,6 +6761,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6589,7 +6839,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 641,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6624,6 +6874,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6691,7 +6951,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 642,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6761,6 +7021,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6827,7 +7097,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 727,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6862,6 +7132,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },
@@ -6931,7 +7211,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 728,
-        "sourceSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+        "sourceSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6966,6 +7246,16 @@
             "previousSha256": "f4f6cc3fc1fc4b62ce8f781188182cac8a6e247a4dc2439332f339441919a2ee",
             "currentSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "5cd6d759a932999874ddda23679354eb7789789ab1a52cf3744cf07d28034af5",
+            "currentSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "reason": "Replace incorrect generic PSE/BO/Kibana blocker with actual registered checkout and separate ADDI/PSE prerequisite evidence. Still PARTIAL; no financial completion claimed."
+          },
+          {
+            "previousSha256": "439f7280c343afd11d318220eeb4a4b55a1b1192154975be2fff057167ae0447",
+            "currentSha256": "c970ce1bd9be7d21fccd45d2bfa12863d12edb3f6981bdbe099c3faebe5c3326",
+            "reason": "Correct UTF-8 source digest after CO ADDI prerequisite implementation. Earlier revision records retained; no official fields or runtime results altered."
           }
         ]
       },

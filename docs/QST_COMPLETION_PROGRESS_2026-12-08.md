@@ -18,7 +18,7 @@ official reconciliation. Historical 144-row inventories remain preserved.
 | CL EPP | 5 | 5 | 7 |
 | Total | 59 | 70 | 143 |
 
-Static coverage: **41.26% → 44.76%**. Remaining: 68 partial, four not
+Static coverage: **41.26% → 48.95%**. Remaining: 69 partial, three not
 implemented, one local exclusion. DST/P2 remains **83/218 (38.07%)**.
 
 - SAM-25001, SAM-25094, SAM-24911 and SAM-24821 now invoke the existing strict
@@ -39,9 +39,11 @@ SAM-24892 CO Care+ has an observed native offer for the approved A34 and exact
 plan P-GT-NCXCS0HV at 200,000 COP. The official export requires BC/PDP origin;
 a cart-only service proof cannot substitute that clause. The new cart service adapter is bound as PARTIAL. It checks the approved quote, terms, linked plan, price delta, persistence, companion-product preservation and removal, then explicitly fails at the remaining BC/PDP origin gap. It cannot produce a cart-only official PASS.
 
-SAM-24914 explicitly names ADDI in the detailed source. Operator evidence that
-PSE is available does not prove ADDI availability or reconcile the definition.
-No payment or successful-order claim is made from a prerequisite inspection.
+SAM-24914 explicitly names ADDI in the detailed source. Its former generic
+PSE/BackOffice/Kibana skip is replaced by a PARTIAL registered-checkout journey
+that inspects ADDI and PSE separately and cannot pass without the missing
+provider/order clauses. Operator PSE evidence does not prove ADDI availability.
+No payment or successful-order claim is made from prerequisite inspection.
 
 SAM-24915 CO and SAM-24825 CL require actual Rewards reservation and successful
 order confirmation. Their approved minima are respectively one point and
@@ -71,3 +73,12 @@ CL_QST_ENVIRONMENT=S2 CL_QST_TARGET_IDS=SAM-24821 ALLOW_PAYMENT_SUBMIT=0 npm run
 No complete campaign, new authentication, payment, order, CronJob, corporate
 remote access or personal-session publication was performed. Original MX WIP
 and internal source exports remain local and excluded from publication.
+
+Additional runtime: SAM-24971 MX PASS; SAM-24975 MX FAIL before Payment.
+Consolidated new runtime: 4 PASS / 1 FAIL / 0 BLOCKED / 138 NOT_RUN.
+The original failure trace is preserved locally. It shows a scheduled delivery
+label containing nested Tooltip text and an external label.for radio.
+The PO now accepts that exact native label suffix and proves the linked choice
+is unique, enabled and checked. Existing Standard ETA requirements and
+all timeouts remain unchanged. Its 23 focused regression tests passed; the
+failed SAM requires a new real run before its status can change.
