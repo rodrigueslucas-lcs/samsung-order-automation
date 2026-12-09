@@ -16,20 +16,8 @@ async function main() {
     if (!page) throw Error('KIBANA_PAGE_UNAVAILABLE');
     if (action === 'bootstrap') {
       await page.bringToFront();
-      if (new URL(page.url()).hostname === 'accounts.sap.com' && config.user) {
-        const username = page.locator('input[name="j_username"]');
-        const password = page.locator('input[name="j_password"]');
-        if (await username.isVisible() && !await password.isVisible()) {
-          await username.fill(config.user); await page.getByRole('button', { name: 'Continue', exact: true }).click();
-          await Promise.race([password.waitFor({ state: 'visible', timeout: 30000 }), page.waitForURL(u => u.hostname !== 'accounts.sap.com', { timeout: 30000 })]).catch(() => {});
-        }
-        if (new URL(page.url()).hostname === 'accounts.sap.com' && await password.isVisible()) {
-          await password.fill(require('../utils/kibanaCredentials.cjs').loadKibanaPassword());
-          await page.getByRole('button', { name: 'Continue', exact: true }).click();
-          await page.waitForURL(u => u.hostname !== 'accounts.sap.com', { timeout: 60000 });
-        }
-      }
-      await session.selectTotp(page);
+      await session.prepareLoginToTotp(page, config);
+
       if (new URL(page.url()).origin === config.origin) {
         if (new URL(page.url()).pathname === '/_opendistro/_security/saml/acs') {
           let failure; try { failure = JSON.parse(await page.locator('body').innerText()); } catch {}

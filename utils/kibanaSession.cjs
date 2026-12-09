@@ -7,6 +7,7 @@ const crypto = require('node:crypto');
 const { launchConfiguration } = require('./preqa2Browser.cjs');
 
 const ENDPOINT = 'http://127.0.0.1:9224';
+const TOTP_CHOICE = /^(?:Autenticação de dois fatores TOTP|TOTP Two-Factor Authentication)$/;
 function configuration(env = process.env) {
   let local = {};
   if (!env.KIBANA_URL) {
@@ -95,9 +96,52 @@ async function inspect(page, config) {
 }
 async function selectTotp(page) {
   if (new URL(page.url()).hostname !== 'ycloud.accounts.ondemand.com') return false;
-  const choice = page.getByText(/^(?:Autenticação de dois fatores TOTP|TOTP Two-Factor Authentication)$/);
+  const choice = page.getByText(TOTP_CHOICE);
   if (!await choice.isVisible().catch(() => false)) return false;
   await choice.click(); return true; // Never read code inputs or submit MFA.
+}
+async function prepareLoginToTotp(page, config, { loadPassword = () => require('./kibanaCredentials.cjs').loadKibanaPassword() } = {}) {
+  if (['about:blank','chrome://newtab/'].includes(page.url())) {
+    await page.goto(config.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  }
+  let current = new URL(page.url());
+  if (current.origin === config.origin) return; // Preserve an existing app/SSO callback.
+  if (!['accounts.sap.com','ycloud.accounts.ondemand.com'].includes(current.hostname)) throw Error('KIBANA_LOGIN_ORIGIN_UNAPPROVED');
+  if (current.hostname === 'accounts.sap.com') {
+    const username = page.locator('input[name="j_username"]');
+    const password = page.locator('input[name="j_password"]');
+    await page.locator('input[name="j_username"], input[name="j_password"]').filter({ visible: true }).first().waitFor({ state: 'visible', timeout: 30000 });
+    if (await username.isVisible()) {
+      if (!config.user) throw Error('KIBANA_USER_REQUIRED');
+      // SAP can render both fields at once. Fill email even when Password is
+      // already visible; otherwise the previous bootstrap submitted a blank user.
+      await username.fill(config.user);
+      if (!await password.isVisible()) {
+        await page.getByRole('button', { name: /^(?:Continue|Continuar)$/ }).click();
+        await Promise.race([
+          password.waitFor({ state: 'visible', timeout: 30000 }),
+          page.waitForURL(u => u.hostname !== 'accounts.sap.com', { timeout: 30000 }),
+        ]);
+      }
+    }
+    if (new URL(page.url()).hostname === 'accounts.sap.com' && await password.isVisible()) {
+      await password.fill(await loadPassword());
+      await page.getByRole('button', { name: /^(?:Continue|Continuar)$/ }).click();
+      await page.waitForURL(u => u.hostname !== 'accounts.sap.com', { timeout: 60000 });
+    }
+  }
+  current = new URL(page.url());
+  if (current.origin === config.origin) return;
+  if (current.hostname !== 'ycloud.accounts.ondemand.com') throw Error('KIBANA_LOGIN_ORIGIN_UNAPPROVED');
+  const choice = page.getByText(TOTP_CHOICE);
+  const code = page.getByLabel(/^(?:Código|Code)(?:\s*\*)?$/i);
+  await Promise.race([
+    choice.waitFor({ state: 'visible', timeout: 30000 }),
+    code.waitFor({ state: 'visible', timeout: 30000 }),
+  ]);
+  await selectTotp(page);
+  await code.waitFor({ state: 'visible', timeout: 30000 });
+  // The operator supplies and submits the code. Never inspect its value.
 }
 async function confirmGlobalTenant(page, config) {
   if (new URL(page.url()).origin !== config.origin) return false;
@@ -109,4 +153,4 @@ async function confirmGlobalTenant(page, config) {
   await heading.waitFor({ state: 'hidden', timeout: 30000 });
   return true;
 }
-module.exports = { configuration, claimOperation, isListening, verifyOwnership, connect, inspect, selectTotp, confirmGlobalTenant, ENDPOINT };
+module.exports = { configuration, claimOperation, isListening, verifyOwnership, connect, inspect, selectTotp, prepareLoginToTotp, confirmGlobalTenant, ENDPOINT };
