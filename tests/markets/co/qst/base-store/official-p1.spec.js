@@ -1,3 +1,5 @@
+import {runCoGuestRewards} from '../../../../../flows/co/guestRewards';
+import pilotSafety from '../../../../../utils/dstPilot.cjs';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {runDstAddressJourney} from '../../../../../flows/smb/dstAddressJourney';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
@@ -418,7 +420,7 @@ if(id==="SAM-24892"){
 const c=await cart(page,cfg);
 if(id==="SAM-24882"){await test.step("Prove all seven official CO Cart UI clauses",()=>cartUiAssertions.cartUi(page,c,{market:"CO",store:"BASE_STORE"}));await c.validateCartPage();await validateCartItemPresentation(page,{sku:cfg.sku,currencyPattern:/\$\s*[\d.,]+/});await c.validateOrderSummary();await inspectAvailableServices(page);await c.validateCartFooter();return;}
 if(id==="SAM-24883"){await test.step("Prove native quantity increase/decrease, acknowledged deletion and persisted empty cart",()=>runCompleteQuantity(page,c,cfg,{market:"CO",store:"BASE_STORE"}));return;}
-if(id==="SAM-24886"){await expect(page.getByText(/Samsung Rewards|Rewards|puntos/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
+
 if(id==="SAM-24893"){await expect(page.getByText(/Trade[- ]?up|Plan Canje|Renueva/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24898"){await coGuestCheckout(page,c);return;}
 if(id==="SAM-24899"){await coGuestCheckout(page,c);await expect(page.getByText(/Resumen|Order Summary|Ver pedido/i).filter({visible:true}).first()).toBeVisible({timeout:60000});await expect(page.getByText(/Total/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
@@ -487,7 +489,18 @@ test("SAM-24880 @qst @co @base-store - Add product from BC Page",async({},i)=>{
 
 test("SAM-24882 @qst @co @base-store - Cart page UI",async({page},i)=>runCanonicalCase("SAM-24882",page,i));
 test("SAM-24883 @qst @co @base-store - Increase decrease delete quantity",async({page},i)=>runCanonicalCase("SAM-24883",page,i));
-test("SAM-24886 @qst @co @base-store - Verify rewards text as Guest User",async({page},i)=>runCanonicalCase("SAM-24886",page,i));
+test("SAM-24886 @qst @co @base-store @guest - Verify rewards text as Guest User",async({browser},info)=>{
+  const cfg=getCoQstConfig(),context=await browser.newContext({storageState:{cookies:[],origins:[]},viewport:{width:1920,height:1080}});const prohibited=[];
+  try{
+    await context.route('**/*',route=>{const r=route.request(),u=new URL(r.url());if(pilotSafety.isFinancialSubmission(r.method(),r.url())||!['GET','HEAD','OPTIONS'].includes(r.method())&&/cronjobs?|backoffice|\/users\/[^/]+\/addresses(?:\/|$)/i.test(u.pathname)||r.isNavigationRequest()&&u.hostname==='account.samsung.com'){prohibited.push('financial-profile-admin-login');return route.abort('blockedbyclient');}return route.fallback();});
+    const page=await context.newPage();await coNotificationReminder.installCoNotificationReminder(page);
+    const proof=await runCoGuestRewards(page,cfg,info,{
+      addCart:()=>cart(page,cfg),checkout:current=>coGuestCheckout(page,current),contact:()=>fillCoGuestContact(page,{recoverStalledTransition:true}),
+      delivery:async()=>{const delivery=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');await coFillNewShipping(page,delivery);const same=delivery.locator('input[name="sameAsShipping"]');await expect(same).toHaveCount(1);if(!await same.isChecked())await same.check();await expect(same).toBeChecked();await coContinueToPayment(page,delivery);},
+    });
+    expect(prohibited).toEqual([]);recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:'SAM-24886',...proof});
+  }finally{await context.close();}
+});
 test("SAM-24892 @partial @qst @co @base-store - Add SC+ from BC PDP Page",async({page},i)=>runCanonicalCase("SAM-24892",page,i));
 test("SAM-24893 @qst @co @base-store - Verify trade-up cart page",async({page},i)=>runCanonicalCase("SAM-24893",page,i));
 test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user logs out",async({browser},i)=>{

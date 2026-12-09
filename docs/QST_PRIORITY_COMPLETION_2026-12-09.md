@@ -1,6 +1,6 @@
 # QST priority continuation — 2026-12-09
 
-QST/P1: **59 → 93/143 implemented (41.26% → 65.03%)**. Current remainder: 49 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
+QST/P1: **59 → 94/143 implemented (41.26% → 65.73%)**. Current remainder: 48 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
 
 | Market | Store | Official | Implemented | Partial | Not implemented | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -8,7 +8,7 @@ QST/P1: **59 → 93/143 implemented (41.26% → 65.03%)**. Current remainder: 49
 | MX | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
 | PE | BASE_STORE | 28 | 14 | 14 | 0 | 8 | 0 | 0 | 20 |
 | PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
-| CO | BASE_STORE | 28 | 18 | 10 | 0 | 4 | 0 | 0 | 24 |
+| CO | BASE_STORE | 28 | 19 | 9 | 0 | 4 | 0 | 0 | 24 |
 | CO | EPP | 6 | 6 | 0 | 0 | 1 | 1 | 0 | 4 |
 | CL | BASE_STORE | 31 | 22 | 9 | 0 | 1 | 1 | 0 | 29 |
 | CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
@@ -136,3 +136,7 @@ The direct CO Contact helper now installs the existing idempotent notification-r
 The two canonical Rewards cases check for an unresolved or already consumed local attempt before changing Cart. A narrow S2-only journal supports exactly CO SAM-24915/1point and CL SAM-24825/50CLP; both existing payment and Rewards opt-ins are required before it can be created. Redemption proof requires the exact approved debit and a positive remaining balance/payment amount; submission and own-order observation/confirmation are separate durable states. Errors never clear the record or authorise a retry. Only the four numeric proof fields are persisted, never arbitrary caller data, credentials or card fields.
 
 Four journal safety tests plus ten inventory/source contracts PASS; CO discovery28 and CL38 including EPP7. The journal's financial methods are not yet a completed Rewards business journey: both SAMs remain PARTIAL / official runtime NOT_RUN, and zero actual attempt records/redemptions/payments/orders were created. Financial CI shared-authority qualification also remains pending; a local workspace journal alone does not prove cross-workspace uniqueness. Current published coverage remains93/143,21PASS/2FAIL/120NOT_RUN; DST/P2 remains83/218. The one-order-per-SAM authorization is retained for continuation, without another permission request.
+
+## CO guest Rewards completion
+
+SAM-24886 is statically IMPLEMENTED: fresh empty guest context, native anonymous identity before its Cart, actual Rewards text and meaningful membership/points tooltip at Cart/Checkout/Payment, existing guest Contact/address/Payment navigation, and explicit denial of financial/profile/admin/login actions. Reuses existing identity verifier, tooltip assertion and market business actions; no duplicated journey or new selector.21 focused tooltip/orchestration contracts, CO28 discovery and business-step gate PASS. Initial runtime preflight AUTH_BUSY from an existing market owner; no actual TC execution or forced takeover. Current coverage94/143(65.73%),48PARTIAL,1localexclusion; current runtime21PASS/2FAIL/120NOT_RUN, P2unchanged83/218.

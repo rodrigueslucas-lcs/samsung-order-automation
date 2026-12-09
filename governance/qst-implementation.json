@@ -2561,10 +2561,8 @@
       "sourcePriority": "Critical",
       "title": "Verify rewards text as a Guest User",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
@@ -2582,6 +2580,27 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Rewards text and actual tooltip content must be proved on Cart, Checkout and Payment with the required account context."
+          ],
+          "reason": "Before complete guest Rewards text/tooltip across all three official stages"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/co/guestRewards.js",
+        "assertions": [
+          "Empty guest browser context and anonymous native identity before Cart",
+          "Cart Rewards copy and actual membership/points tooltip",
+          "Guest Contact and Checkout Rewards copy/tooltip",
+          "Approved Shipping and Payment navigation with final Rewards copy/tooltip",
+          "Financial, profile, admin and login routes prohibited"
+        ],
+        "execution": "NOT_RUN_AUTH_BUSY_EXISTING_OWNER_NOT_INTERRUPTED"
       }
     },
     {

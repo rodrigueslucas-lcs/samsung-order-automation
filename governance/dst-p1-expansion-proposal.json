@@ -5164,8 +5164,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 293,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 295,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5273,6 +5273,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -5339,8 +5344,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 294,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 296,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -5449,6 +5454,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -5514,8 +5524,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 303,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 305,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -5626,6 +5636,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -5835,8 +5850,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 318,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 320,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -5998,6 +6013,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -6063,8 +6083,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 479,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 481,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6169,6 +6189,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -6233,8 +6258,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 488,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 490,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6339,6 +6364,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -6403,8 +6433,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 489,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 491,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6509,6 +6539,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -6573,8 +6608,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 490,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 492,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6679,6 +6714,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -6745,8 +6785,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 491,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 504,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6851,6 +6891,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -6915,8 +6960,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 492,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 505,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7021,6 +7066,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -7085,8 +7135,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 493,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 506,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7215,6 +7265,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -7281,8 +7336,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 546,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 559,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7387,6 +7442,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -7452,8 +7512,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 547,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 560,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7558,6 +7618,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -7623,8 +7688,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 548,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 561,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7729,6 +7794,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -7794,8 +7864,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 549,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 562,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7912,6 +7982,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -7978,8 +8053,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 587,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 600,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8088,6 +8163,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -8153,8 +8233,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 599,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 612,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8268,6 +8348,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -8334,8 +8419,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 611,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 624,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8450,6 +8535,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -8515,8 +8605,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 626,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 639,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8621,6 +8711,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -8686,8 +8781,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 627,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 640,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8792,6 +8887,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -8857,8 +8957,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 628,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 641,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8967,6 +9067,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -9032,8 +9137,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 637,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 650,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9138,6 +9243,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -9203,8 +9313,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 642,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 655,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9309,6 +9419,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -9376,8 +9491,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 741,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 754,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9482,6 +9597,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -9549,8 +9669,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 643,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 656,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9655,6 +9775,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -9721,8 +9846,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 654,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 667,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9862,6 +9987,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -9927,8 +10057,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 739,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 752,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10033,6 +10163,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
@@ -10101,8 +10236,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 740,
-        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+        "line": 753,
+        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10207,6 +10342,11 @@
             "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
           }
         ]
       },
