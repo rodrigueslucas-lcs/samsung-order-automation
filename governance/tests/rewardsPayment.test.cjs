@@ -12,3 +12,17 @@ for(const market of ['CO','CL'])test(market+' prepares the approved minimum, dis
  await page.locator('#rewards-input-field').evaluate(n=>n.onblur=()=>n.value='1000');await assert.rejects(rewards.prepareRewardsPayment(page,market));assert.equal(await page.evaluate(()=>window.financial),undefined);
  }finally{await browser.close();}
 });
+
+for(const ambiguous of [false,true])test('CL informational component cannot substitute for the unique native redemption form; ambiguous='+ambiguous,async()=>{
+ const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();
+ const form='<app-payment-mode-rewards><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>';
+ await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"><app-payment-mode-rewards><p>Samsung Rewards totales ($ )</p></app-payment-mode-rewards>'+form+(ambiguous?form:'')+'</section>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+ if(ambiguous){await assert.rejects(rewards.prepareRewardsPayment(page,'CL'));assert.deepEqual(await page.locator('input').evaluateAll(ns=>ns.map(n=>n.value)),['','']);}
+ else{const proof=await rewards.prepareRewardsPayment(page,'CL');assert.equal(proof.amount,50);assert.equal(proof.rewardsSubmitted,false);assert.equal(await page.locator('#rewards-input-field').inputValue(),'50');}
+ assert.equal(await page.evaluate(()=>window.financial),undefined);
+ }finally{await browser.close();}
+});
+
+test('Payment URL alone is insufficient: await the native controls before choosing the Rewards form',async()=>{
+ const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"></section><script>setTimeout(()=>{document.querySelector("section").innerHTML=\'<app-payment-mode-rewards><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>\'},200)</script>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');assert.equal((await rewards.prepareRewardsPayment(page,'CL')).amount,50);assert.equal(await page.evaluate(()=>window.financial),undefined);}finally{await browser.close();}
+});

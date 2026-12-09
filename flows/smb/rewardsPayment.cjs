@@ -8,13 +8,18 @@ function rewardsPaymentScope(page,market){
 async function prepareRewardsPayment(page,market){
  const scope=rewardsPaymentScope(page,market);
  const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
- const rewards=payment.locator('app-payment-mode-rewards');
+ const visibleInput=page.locator('#rewards-input-field').filter({visible:true});
+ const rewards=payment.locator('app-payment-mode-rewards').filter({has:visibleInput});
  const input=rewards.locator('#rewards-input-field');
- if(!await input.isVisible()){
-  const toggle=payment.getByRole('button',{name:/^Samsung Rewards/i}).filter({visible:true});
+ const toggle=payment.getByRole('button',{name:/^Samsung Rewards/i}).filter({visible:true});
+ // Payment route changes before the native paymentmodes GET finishes.
+ await expect.poll(async()=>await payment.locator('#rewards-input-field').filter({visible:true}).count()>0||await toggle.count()>0,{timeout:30000,message:'Native Rewards payment controls must render before form selection'}).toBe(true);
+ if(!await payment.locator('#rewards-input-field').filter({visible:true}).count()){
   await expect(toggle).toHaveCount(1);await toggle.click();
  }
- await expect(rewards).toBeVisible({timeout:30000});await expect(input).toBeVisible({timeout:30000});await expect(input).toHaveCount(1);
+ // CL renders an informational Rewards component beside the actual form.
+ // Bind only the component owning the visible native input, never an arbitrary first.
+ await expect(rewards).toHaveCount(1,{timeout:30000});await expect(rewards).toBeVisible({timeout:30000});await expect(input).toHaveCount(1);await expect(input).toBeVisible({timeout:30000});
  const maximum=rewards.locator('mat-checkbox.useRewards input[type="checkbox"]');
  if(await maximum.count()>1)throw Error('REWARDS_MAXIMUM_CONTROL_AMBIGUOUS');
  if(await maximum.count()&&await maximum.isChecked()){await maximum.uncheck();await expect(maximum).not.toBeChecked();}
