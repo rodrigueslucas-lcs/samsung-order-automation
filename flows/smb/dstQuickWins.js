@@ -119,6 +119,7 @@ async function fillAndAssert(field, value) {
 }
 
 export async function contact(page, market) {
+  if (market === 'CO') await coReminder.installCoNotificationReminder(page);
   if (market === 'CL' && /CHECKOUT_STEP_DELIVERY/.test(page.url())) {
     // Captured CL registered checkout resumes Delivery with saved Contact.
     // Reopen through that step's native Edit, never the unrelated cart Edit.
