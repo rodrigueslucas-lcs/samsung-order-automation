@@ -9,11 +9,11 @@ QST/P1: **59 → 82/143 implemented (41.26% → 57.34%)**. Current remainder: 60
 | PE | BASE_STORE | 28 | 11 | 17 | 0 | 6 | 0 | 0 | 22 |
 | PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
 | CO | BASE_STORE | 28 | 14 | 14 | 0 | 2 | 0 | 1 | 25 |
-| CO | EPP | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| CO | EPP | 6 | 6 | 0 | 0 | 1 | 1 | 0 | 4 |
 | CL | BASE_STORE | 31 | 18 | 13 | 0 | 1 | 1 | 0 | 29 |
 | CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
 
-Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 13 PASS, one FAIL, one BLOCKED and 128 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
+Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 14 PASS, two FAIL, one BLOCKED and 126 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
 
 ## Priority cases
 
@@ -68,6 +68,8 @@ Focused checks: 19 BackOffice/safety/pilot tests, 10 inventory/source tests, CO 
 
 ## CO company-contact completion
 
-SAM-24900 Base Store and SAM-24942 EPP now explicitly select Purchase Company and prove the existing company email/name/ID/phone fields, native validity and contact/document values. Existing synthetic QA company data is reused; no new company identity, selector or profile persistence is invented. The new mode is opt-in for those two official cases, preserving other markets and callers. Base Store SAM-24900 passed canonical S2 runtime; EPP functional verification remains separate.
+SAM-24900 Base Store and SAM-24942 EPP now explicitly select Purchase Company and prove the existing company email/name/ID/phone fields, native validity and contact/document values. Existing synthetic QA company data is reused; no new company identity, selector or profile persistence is invented. The new mode is opt-in for those two official cases, preserving other markets and callers. Base Store SAM-24900 passed canonical S2 runtime; EPP SAM-24942 also passed canonical S2 runtime (2.7 minutes); no authentication renewal.
 
 45 company/EPP business/transition tests and 12 inventory/source/footer contracts PASS; CO Base discovery28 and EPP discovery6, architecture/official scope/business-step gates PASS. PE SAM-25081 and SAM-25088 both passed targeted S2 execution (2.8 minutes total), without profile writes, orders or payments.
+
+CO EPP SAM-24931 remains raw FAIL: the bootstrap GET /getcookie.html did not expose its access marker before Cart execution. The same run then passed SAM-24942. No response/status/DOM proof supports classifying that failure as an environment outage, expired session or the known footer defect. Evidence: test-results/epp/co/s2/2026-12-09T16-01-45-823Z-59568/results.json.

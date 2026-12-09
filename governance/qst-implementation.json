@@ -3199,9 +3199,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/epp/co/s2/2026-12-09T16-01-45-823Z-59568/results.json",
+        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "flows/eppStorefront.js": "79b4782d107fdd1547a57bc89158c4dacaadb635e6edd0d22f78bf1d34c0fd73",
+          "utils/eppBusinessAssertions.cjs": "1ef8cc736faa69d2f76db57b7c6fec794f2c32daf48028a64807d27f32bbafbe",
+          "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39",
+          "tests/markets/co/qst/epp/official-safe.spec.js": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df"
+        },
+        "cause": "Bootstrap GET /getcookie.html did not expose its access marker; the following Contact case succeeded. No HTTP/status/DOM evidence proves an environment, identity or footer cause. No automatic retry or auth renewal."
       },
       "implementationEvidence": {
         "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
@@ -3232,9 +3240,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/epp/co/s2/2026-12-09T16-01-45-823Z-59568/results.json",
+        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "flows/eppStorefront.js": "79b4782d107fdd1547a57bc89158c4dacaadb635e6edd0d22f78bf1d34c0fd73",
+          "utils/eppBusinessAssertions.cjs": "1ef8cc736faa69d2f76db57b7c6fec794f2c32daf48028a64807d27f32bbafbe",
+          "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39",
+          "tests/markets/co/qst/epp/official-safe.spec.js": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df"
+        }
       },
       "implementationEvidence": {
         "component": "flows/smb/coCompanyContact.cjs#fillCoCompanyContact",
