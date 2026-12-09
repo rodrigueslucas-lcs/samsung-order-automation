@@ -1,3 +1,6 @@
+import clRecycle from '../../../../../flows/cl/recycleFlows.cjs';
+import cartServices from '../../../../../flows/smb/cartServices.cjs';
+import evidenceContext from '../../../../../reporting/evidence/evidenceContext';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import {runRegisteredRewards} from '../../../../../flows/smb/dstRewards';
 import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
@@ -396,7 +399,23 @@ test.describe("CL QST - Base Store Official P1", () => {
       expect(await giftLabels.count(), "CL BOGO cart should expose at least one promotional gift indicator.").toBeGreaterThanOrEqual(1);
     });
   });
-  test("SAM-24803 @blocked @qst @cl @base-store - Verify Recycle & Save Trade-in on cart page", async () => blocked("eligible CL Trade-in PDP SKU/test data is required."));
+  test("SAM-24803 @partial @qst @cl @base-store - Verify Recycle & Save Trade-in on cart page", async ({browser},info) => {
+    const cfg=getClQstConfig({...process.env,CL_QST_SKU:clRecycle.APPROVED_SKU});
+    clRecycle.assertRecycleScope(cfg);
+    const context=await browser.newContext({storageState:getClAuthState().requireAuthState()});
+    try {
+      await getClAuthState().applyAuthSessionStorage(context);
+      const page=await context.newPage();
+      await test.step('Prepare the approved CL S23 Ultra cart with exactly one unit',async()=>{
+        const before=await cartServices.readServiceCart(page,cfg);
+        if(!before.entries?.some(e=>!e.isServiceEntry&&e.product?.code===cfg.sku))await addConfiguredProductToClCart(page,cfg);
+        await clPaymentCart.normalizeClPaymentQuantity(page,new CartPage(page,{sku:cfg.sku,cartUrl:cfg.cartUrl.href,productNamePattern:null}));
+      });
+      const proof=await test.step('Select approved Notebook, Samsung, Galaxy Book 3 Ultra and Otro GB; prove required serial and terms',()=>clRecycle.prepareClRecycleConfirmation(page,cfg));
+      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24803',...proof});
+      throw Error('QST_OFFICIAL_GAP: native CL Recycle confirmation reached; approved 8-15 character test serial, service application, persistence and deletion remain unproven. No serial invented or service applied.');
+    } finally {await context.close();}
+  });
   test("SAM-24804 @qst @cl @base-store - SC+ on cart page", async ({ page }, testInfo) => {
     const cfg = config();
     test.skip(!cfg.scPlusSku || !cfg.scPlusPlanSku, "An eligible CL Samsung Care+ PDP SKU and plan are required for this environment.");

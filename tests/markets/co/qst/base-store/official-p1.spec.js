@@ -1,3 +1,4 @@
+import {enterCoShippingBilling} from '../../../../../flows/smb/dstCoAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import careService from '../../../../../flows/smb/cartServices.cjs';
 import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
@@ -744,6 +745,7 @@ test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay"
   evidence(i,"SAM-24914");
   const {context,page,delivery}=await coRegisteredDelivery(browser);
   try{
+    await test.step('Complete the existing approved shipping and billing forms without saving profile data',()=>enterCoShippingBilling(page,delivery));
     await test.step('Reach CO Payment with the existing registered checkout and delivery flow',()=>coContinueToPayment(page,delivery));
     const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
     const addi=payment.getByRole('button',{name:/\bADDI\b/i}).filter({visible:true});

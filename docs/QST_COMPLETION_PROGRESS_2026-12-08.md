@@ -18,7 +18,7 @@ official reconciliation. Historical 144-row inventories remain preserved.
 | CL EPP | 5 | 5 | 7 |
 | Total | 59 | 70 | 143 |
 
-Static coverage: **41.26% → 48.95%**. Remaining: 69 partial, three not
+Static coverage: **41.26% → 48.95%**. Remaining: 70 partial, two not
 implemented, one local exclusion. DST/P2 remains **83/218 (38.07%)**.
 
 - SAM-25001, SAM-25094, SAM-24911 and SAM-24821 now invoke the existing strict
@@ -88,3 +88,11 @@ corrected SAM passed a new real S2 run on 580382d, including all three Rewards t
 The approved CO A34 / P-GT-NCXCS0HV cart leg passed a real targeted technical run: native quote 200,000 COP, quantity one, linked plan, cart price delta, separate reload persistence and confirmed native removal. The original companion product and quantities were preserved; the initial cart total was restored. This technical run is not an official SAM-24892 PASS because BC/PDP origin remains unproven.
 
 Source readiness now awaits authenticated native cart data before deciding whether to add the approved SKU. Removal uses the observed service-specific button and confirmation dialog, preserving unrelated product controls. Sixteen focused Care/inventory/proposal tests passed. No payment, order or Rewards redemption was performed.
+
+## Recycle and provider prerequisite continuation
+
+SAM-24803 moved from NOT_IMPLEMENTED to PARTIAL. The shared CL flow passed a real S2 technical run through the approved Notebook/Samsung/Galaxy Book 3 Ultra 16 inch/Otro GB selection and confirmation. Native filter GETs are correlated by exact market, SKU, provider and selection step. The confirmation requires an approved test serial of 8–15 characters; none was supplied. Terms remain unchecked and Add remains disabled. Application, refund summary, persistence and removal cannot be claimed. No arbitrary serial or fixed refund was introduced.
+
+A separate real CO technical inspection reached Payment using existing unsaved Shipping/Billing forms. PSE was offered; ADDI was absent from the visible native payment buttons. This is session/time-specific prerequisite evidence, not proof of a product defect or a successful payment SAM. The QST ADDI prerequisite now fills the same approved forms and waits for native methods before inspection. Rewards redemption was not performed.
+
+Focused Recycle/Care/CO-address/inventory/proposal validation: 30 PASS, zero FAIL or skips. Current official implementation remains 70/143; full official runtime remains five PASS and 138 NOT_RUN. Partial technical probes are not added to that PASS count.

@@ -3484,9 +3484,9 @@
       "sourcePriority": "Critical",
       "title": "Verfiy Recycle & Save (Trade-in ) on cart page",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "NOT_IMPLEMENTED",
+      "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Operator-proven CL Recicla y Ahorra mass available; replace placeholder with applied service, estimated reimbursement, summary, persistence and removal. Reimbursement is not an immediate discount."
+        "Approved 8-15 character test serial is required at the native confirmation. Service application, estimated reimbursement, cart persistence and removal remain unproven. Reimbursement is not an immediate discount."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -3505,6 +3505,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/cl/recycleFlows.cjs#prepareClRecycleConfirmation",
+        "validation": "Real S2 technical run proves approved SKU quantity one, Notebook/Samsung/Galaxy Book 3 Ultra 16 inch/Otro GB and mandatory serial/terms gate. Not a complete official SAM execution."
       }
     },
     {
