@@ -2944,9 +2944,9 @@
       "sourcePriority": "Critical",
       "title": "Payment using Rewards",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "NOT_IMPLEMENTED",
+      "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Operator-proven CO Rewards minimum 1 COP and eligible balance; implement guarded partial redemption, dynamic balance/remaining proof and complementary card order. No generic lack-of-balance blocker."
+        "Native minimum Rewards form is prepared without submission; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -2965,6 +2965,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
+        "validation": "Observed native component and input contract; exact minimum, maximum-balance opt-out, native form/terms/action readiness. No financial click, order or runtime PASS inferred."
       }
     },
     {
@@ -3490,10 +3494,8 @@
       "sourcePriority": "Critical",
       "title": "Verfiy Recycle & Save (Trade-in ) on cart page",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Approved 8-15 character test serial is required at the native confirmation. Service application, estimated reimbursement, cart persistence and removal remain unproven. Reimbursement is not an immediate discount."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "a46f25d4a401fcd58c7894faa2d1b64127ece06847f0c0b71e6db5a2b5b3621b",
@@ -3513,8 +3515,8 @@
         "commit": null
       },
       "implementationEvidence": {
-        "component": "flows/cl/recycleFlows.cjs#prepareClRecycleConfirmation",
-        "validation": "Real S2 technical run proves approved SKU quantity one, Notebook/Samsung/Galaxy Book 3 Ultra 16 inch/Otro GB and mandatory serial/terms gate. Not a complete official SAM execution."
+        "component": "flows/cl/recycleFlows.cjs#runClRecycleJourney",
+        "validation": "Approved S2 product and Notebook/model/capacity; operator-authorised synthetic QA serial; native service POST ACK, exact backend linkage/quantity/price composition, delete control, reload persistence and DELETE ACK/removal. Full shared adapter technical runtime PASS; official SAM runtime NOT_RUN."
       }
     },
     {
@@ -4071,9 +4073,9 @@
       "sourcePriority": "Critical",
       "title": "Payment using Rewards",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "NOT_IMPLEMENTED",
+      "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "CL UI minimum 50 CLP established; implement below-minimum rejection and guarded positive partial redemption with dynamic balance/remaining and complementary card proof."
+        "Native minimum Rewards form is prepared without submission; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -4092,6 +4094,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
+        "validation": "Observed native component and input contract; exact minimum, maximum-balance opt-out, native form/terms/action readiness. No financial click, order or runtime PASS inferred."
       }
     },
     {

@@ -1,3 +1,4 @@
+import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import {enterCoShippingBilling} from '../../../../../flows/smb/dstCoAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import careService from '../../../../../flows/smb/cartServices.cjs';
@@ -188,7 +189,7 @@ async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmai
   }
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i,{timeout:60000});
 }
-async function coRegisteredDelivery(browser){
+async function coRegisteredDelivery(browser,{isolated=false}={}){
   const cfg=getCoQstConfig();
   const {context,page}=await authenticatedPage(browser,cfg);
   try{
@@ -653,7 +654,16 @@ test("SAM-24911 @blocked @qst @co @base-store - Verify Back to Top",async({page}
   await runCanonicalCase("SAM-24911",page,i);
 });
 test("SAM-24912 @destructive @qst @co @base-store @registered - Payment using credit card with reg user",async({page},i)=>runCanonicalCase("SAM-24912",page,i));
-test("SAM-24915 @blocked @qst @co @base-store - Payment using Rewards",async({page},i)=>runCanonicalCase("SAM-24915",page,i));
+test("SAM-24915 @partial @qst @co @base-store @registered @payment - Payment using Rewards",async({browser},i)=>{
+  evidence(i,'SAM-24915');
+  const {context,page,delivery}=await coRegisteredDelivery(browser,{isolated:true});
+  try{
+    await test.step('Enter approved unsaved delivery details and reach CO Payment',async()=>{await enterCoShippingBilling(page,delivery);await coContinueToPayment(page,delivery);});
+    const proof=await test.step('Prepare exactly one Rewards point without submitting the financial action',()=>rewardsPayment.prepareRewardsPayment(page,'CO'));
+    recordBusinessEvidence(i,{market:'CO',suite:'QST',zephyrId:'SAM-24915',...proof});
+    throw Error('QST_OFFICIAL_GAP: one-point Rewards form prepared; authorised redemption, complementary Mercado Pago card payment and causal successful order confirmation remain unimplemented. No financial action clicked.');
+  }finally{await context.close();}
+});
 test("SAM-24919 @destructive @qst @co @base-store - Track Order",async({page,context},i)=>{
   test.setTimeout(900000);
   evidence(i,"SAM-24919");

@@ -35,3 +35,23 @@ test('Native notebook wizard reaches serial gate without applying a service or i
   assert.equal(proof.serialRequired,true);assert.equal(proof.serviceApplied,false);assert.equal(proof.model,recycle.APPROVED_MODEL);assert.equal(await page.evaluate(()=>window.wrong),undefined);assert.equal('refund' in proof,false);
  }finally{await browser.close();}
 });
+
+function recycleCarts(){
+ const before={entries:[{entryNumber:0,product:{code:cfg.sku},quantity:1,totalPrice:{currencyIso:'CLP',value:14990},selectedAddedServices:[]}],totalPrice:{currencyIso:'CLP',value:14990},hasTradeIn:false,externalServiceEntries:[]};
+ const after=structuredClone(before);after.hasTradeIn=true;after.entries[0].selectedAddedServices=[{serviceType:'TRADE_IN',serviceProduct:{code:'T-DEFAULT-TRADEIN'},quantity:1}];after.externalServiceEntries=[{serviceType:'TRADE_IN',provider:'PRODUCT-CL',serviceProduct:{code:'T-DEFAULT-TRADEIN'},quantity:1,orderEntry:{entryNumber:0,product:{code:cfg.sku}},discountAmount:{currencyIso:'CLP',value:0},cashback:[]}];return{before,after};
+}
+test('Applied Recycle proves exact backend service linkage, quantity and price without inventing a refund',()=>{
+ const{before,after}=recycleCarts();const proof=recycle.recycleEvidence(before,after);assert.equal(proof.discount,0);assert.equal(proof.total,14990);assert.equal('refund' in proof,false);
+ for(const edit of [a=>a.entries[0].quantity=2,a=>a.hasTradeIn=false,a=>a.externalServiceEntries[0].orderEntry.product.code='OTHER',a=>a.externalServiceEntries[0].quantity=2,a=>a.externalServiceEntries[0].provider='OTHER',a=>a.totalPrice.value=1]){const bad=structuredClone(after);edit(bad);assert.throws(()=>recycle.recycleEvidence(before,bad));}
+});
+test('Full Recycle applies once, persists exact linked service and removes only its own service',async()=>{
+ const browser=await chromium.launch({headless:true});try{let serverApplied=false;const page=await browser.newPage();await page.route('https://s2-smb-api-cdn.ecom-stg.samsung.com/**',async r=>{const method=r.request().method();if(['POST','DELETE'].includes(method)){await new Promise(resolve=>setTimeout(resolve,75));serverApplied=method==='POST';}await r.fulfill({json:{},headers:{'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,DELETE,OPTIONS'}})});const{before,after}=recycleCarts();
+ const read=async()=>structuredClone(serverApplied?after:before);
+ const prepare=async()=>{
+ await page.setContent('<main><button id="unrelated">Remove product</button><div class="service-item__trade-in"><span>Galaxy Book 3 Ultra 16&quot; | Otro GB</span><button id="remove" hidden>Eliminar Recicla y Ahorra</button></div></main><section id="quote" role="dialog"><input placeholder="Número de Serie"><input type="checkbox"><button id="add" disabled>Agregar</button></section><section id="confirmation" role="dialog" hidden><p><span> Estas a punto eliminar </span><span>Recicla y Ahorra</span><span>  el servicio adicional</span></p><button id="yes">Si</button></section>');
+ await page.evaluate(()=>{const q=s=>document.querySelector(s);q('#unrelated').onclick=()=>window.wrong=true;q('input[type=checkbox]').onchange=()=>q('#add').disabled=false;q('#add').onclick=async()=>{window.adds=(window.adds||0)+1;q('#quote').hidden=true;q('#remove').hidden=false;await fetch('https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/fixture/entries/0/services',{method:'POST'});window.applied=true;q('#quote').hidden=true;q('#remove').hidden=false};q('#remove').onclick=()=>q('#confirmation').hidden=false;q('#yes').onclick=async()=>{await fetch('https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/fixture/entries/0/services',{method:'DELETE'});window.applied=false;window.deletes=(window.deletes||0)+1;q('#remove').hidden=true;q('#confirmation').hidden=true}});return {model:recycle.APPROVED_MODEL};
+ };
+
+ const proof=await recycle.runClRecycleJourney(page,cfg,{read,prepare});assert.equal(proof.serviceApplied,true);assert.equal(proof.persisted,true);assert.equal(proof.removed,true);assert.equal(await page.evaluate(()=>window.adds),1);assert.equal(await page.evaluate(()=>window.deletes),1);assert.equal(await page.evaluate(()=>window.wrong),undefined);
+ }finally{await browser.close();}
+});

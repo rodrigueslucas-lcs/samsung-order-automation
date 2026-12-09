@@ -1,3 +1,4 @@
+import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
 import clRecycle from '../../../../../flows/cl/recycleFlows.cjs';
@@ -19,7 +20,7 @@ import backofficeCredentialsModule from "../../../../../utils/backofficeAdminCre
 import clSamsungCredentials from "../../../../../utils/clSamsungCredentials";
 import clAuthLoginReturn from "../../../../../utils/clAuthLoginReturn.cjs";
 import { addConfiguredProductToClCart, bootstrapClStorefront, selectClCheckoutOption } from "../../../../../flows/cl/qstFlows";
-import { executeClPaymentOrder, completeClRegisteredContact as completeClContact } from "../../../../../flows/cl/paymentFlows";
+import { executeClPaymentOrder, continueClRegisteredDeliveryToPayment, completeClRegisteredContact as completeClContact } from "../../../../../flows/cl/paymentFlows";
 import clCareFlows from "../../../../../flows/cl/careFlows.cjs";
 import clPaymentCart from "../../../../../flows/cl/paymentCart.cjs";
 import authBrowserWindow from "../../../../../utils/authBrowserWindow.cjs";
@@ -401,7 +402,7 @@ test.describe("CL QST - Base Store Official P1", () => {
       expect(await giftLabels.count(), "CL BOGO cart should expose at least one promotional gift indicator.").toBeGreaterThanOrEqual(1);
     });
   });
-  test("SAM-24803 @partial @qst @cl @base-store - Verify Recycle & Save Trade-in on cart page", async ({browser},info) => {
+  test("SAM-24803 @qst @cl @base-store - Verify Recycle & Save Trade-in on cart page", async ({browser},info) => {
     const cfg=getClQstConfig({...process.env,CL_QST_SKU:clRecycle.APPROVED_SKU});
     clRecycle.assertRecycleScope(cfg);
     const context=await browser.newContext({storageState:getClAuthState().requireAuthState()});
@@ -413,9 +414,8 @@ test.describe("CL QST - Base Store Official P1", () => {
         if(!before.entries?.some(e=>!e.isServiceEntry&&e.product?.code===cfg.sku))await addConfiguredProductToClCart(page,cfg);
         await clPaymentCart.normalizeClPaymentQuantity(page,new CartPage(page,{sku:cfg.sku,cartUrl:cfg.cartUrl.href,productNamePattern:null}));
       });
-      const proof=await test.step('Select approved Notebook, Samsung, Galaxy Book 3 Ultra and Otro GB; prove required serial and terms',()=>clRecycle.prepareClRecycleConfirmation(page,cfg));
+      const proof=await test.step('Apply approved Recicla y Ahorra, prove linked service and price, reload persistence and confirmed removal',()=>clRecycle.runClRecycleJourney(page,cfg,{serial:process.env.CL_QST_RECYCLE_SERIAL||'QATESTCL0001'}));
       evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24803',...proof});
-      throw Error('QST_OFFICIAL_GAP: native CL Recycle confirmation reached; approved 8-15 character test serial, service application, persistence and deletion remain unproven. No serial invented or service applied.');
     } finally {await context.close();}
   });
   test("SAM-24804 @qst @cl @base-store - SC+ on cart page", async ({ page }, testInfo) => {
@@ -790,9 +790,14 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   }
 
-  for (const [id, title, reason] of [
-    ["SAM-24825", "Payment using Rewards", "Missing Rewards test data: a verified eligible points balance and redemption fixture are required before payment validation."],
-  ]) {
-    test(`${id} @blocked @qst @cl @base-store - ${title}`, async () => blocked(reason));
-  }
+  test('SAM-24825 @partial @qst @cl @base-store @registered @payment - Payment using Rewards',async({browser},info)=>{
+    const {context,page}=await clRegisteredDelivery(browser,{singleItem:true});
+    try{
+      await test.step('Reach CL Payment through the existing registered delivery flow',()=>continueClRegisteredDeliveryToPayment(page));
+      const proof=await test.step('Prepare exactly fifty CLP in Rewards without submitting the financial action',()=>rewardsPayment.prepareRewardsPayment(page,'CL'));
+      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24825',...proof});
+      throw Error('QST_OFFICIAL_GAP: fifty-CLP Rewards form prepared; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented. No financial action clicked.');
+    }finally{await context.close();}
+  });
+
 });

@@ -52,4 +52,51 @@ async function prepareClRecycleConfirmation(page,config,{read=cartServices.readS
  await expect(dialog.getByRole('button',{name:'Agregar',exact:true})).toBeDisabled();
  return {sku:APPROVED_SKU,category:'NOTEBOOK',brand:'Samsung',model:APPROVED_MODEL,capacity:'Otro GB',serialRequired:true,serviceApplied:false};
 }
-module.exports={APPROVED_SKU,APPROVED_MODEL,assertRecycleScope,filterResponse,prepareClRecycleConfirmation};
+function recycleEvidence(before,after){
+ const source=after.entries?.filter(e=>!e.isServiceEntry&&e.product?.code===APPROVED_SKU);
+ const previous=before.entries?.filter(e=>!e.isServiceEntry&&e.product?.code===APPROVED_SKU);
+ if(previous?.length!==1||previous[0].quantity!==1||previous[0].selectedAddedServices?.length||source?.length!==1||source[0].quantity!==1)throw Error('CL_RECYCLE_SOURCE_IDENTITY_UNPROVEN');
+ const services=source[0].selectedAddedServices||[];
+ const external=(after.externalServiceEntries||[]).filter(s=>s.serviceType==='TRADE_IN'&&s.provider==='PRODUCT-CL');
+ if(services.length!==1||services[0].serviceType!=='TRADE_IN'||services[0].serviceProduct?.code!=='T-DEFAULT-TRADEIN'||services[0].quantity!==1||external.length!==1||external[0].quantity!==1||external[0].serviceProduct?.code!=='T-DEFAULT-TRADEIN'||external[0].orderEntry?.entryNumber!==source[0].entryNumber||external[0].orderEntry?.product?.code!==APPROVED_SKU||after.hasTradeIn!==true)throw Error('CL_RECYCLE_LINKED_SERVICE_UNPROVEN');
+ const companions=cart=>cart.entries.filter(e=>!e.isServiceEntry&&e.product?.code!==APPROVED_SKU).map(e=>({sku:e.product?.code,quantity:e.quantity,total:e.totalPrice,services:e.selectedAddedServices||[]}));
+ if(JSON.stringify(companions(before))!==JSON.stringify(companions(after)))throw Error('CL_RECYCLE_COMPANION_CHANGED');
+ const discount=external[0].discountAmount;
+ if(discount?.currencyIso!=='CLP'||!Number.isFinite(discount.value)||discount.value<0||before.totalPrice?.currencyIso!=='CLP'||after.totalPrice?.currencyIso!=='CLP'||!Number.isFinite(before.totalPrice.value)||!Number.isFinite(after.totalPrice.value)||Math.abs(before.totalPrice.value-discount.value-after.totalPrice.value)>0.01)throw Error('CL_RECYCLE_PRICE_COMPOSITION_UNPROVEN');
+ return {sku:APPROVED_SKU,serviceType:'TRADE_IN',quantity:1,discount:discount.value,total:after.totalPrice.value,currency:'CLP'};
+}
+async function removeClRecycle(page){
+ const remove=page.getByRole('main').getByRole('button',{name:'Eliminar Recicla y Ahorra',exact:true});
+ await expect(remove).toHaveCount(1);await expect(remove).toBeVisible();await remove.click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog).toContainText(/Estas a punto eliminar\s+Recicla y Ahorra\s+el servicio adicional/);
+ const pending=page.waitForResponse(r=>r.request().method()==='DELETE'&&new URL(r.url()).origin==='https://s2-smb-api-cdn.ecom-stg.samsung.com'&&/^\/tokocommercewebservices\/v2\/cl\/users\/current\/carts\/[^/]+\/entries\/\d+\/services$/.test(new URL(r.url()).pathname),{timeout:30000});pending.catch(()=>{});await dialog.getByRole('button',{name:'Si',exact:true}).click();const ack=await pending;if(!ack.ok()||await ack.finished())throw Error('CL_RECYCLE_REMOVAL_UNCONFIRMED_NO_RETRY');await expect(dialog).toBeHidden();
+}
+async function runClRecycleJourney(page,config,{serial='QATESTCL0001',read=cartServices.readServiceCart,prepare=prepareClRecycleConfirmation}={}){
+ assertRecycleScope(config);
+ // Operator authorised a format-valid synthetic QA serial. This is not proof
+ // of physical device eligibility or a guaranteed reimbursement.
+ if(typeof serial!=='string'||!/^[A-Za-z0-9]{8,15}$/.test(serial))throw Error('CL_RECYCLE_TEST_SERIAL_FORMAT_INVALID');
+ const before=await read(page,config);
+ const preparation=await prepare(page,config,{read});
+ const dialog=page.getByRole('dialog');
+ await dialog.getByPlaceholder('Número de Serie',{exact:true}).fill(serial);
+ await dialog.getByRole('checkbox').check();await expect(dialog.getByRole('checkbox')).toBeChecked();
+ const add=dialog.getByRole('button',{name:'Agregar',exact:true});await expect(add).toBeEnabled();
+ const pending=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).origin==='https://s2-smb-api-cdn.ecom-stg.samsung.com'&&/^\/tokocommercewebservices\/v2\/cl\/users\/current\/carts\/[^/]+\/entries\/\d+\/services$/.test(new URL(r.url()).pathname),{timeout:30000});pending.catch(()=>{});await add.click();const ack=await pending;if(!ack.ok()||await ack.finished())throw Error('CL_RECYCLE_APPLICATION_UNCONFIRMED_NO_RETRY');await expect(dialog).toBeHidden({timeout:30000});
+ // Never repeat Add after an ambiguous response. A fresh native cart read
+ // must prove the new exact linked service, and a separate reload persistence.
+ const proof=recycleEvidence(before,await read(page,config));
+ const service=page.getByRole('main').locator('.service-item__trade-in');
+ await expect(service).toContainText(APPROVED_MODEL);await expect(service).toContainText('Otro GB');
+ const remove=page.getByRole('main').getByRole('button',{name:'Eliminar Recicla y Ahorra',exact:true});
+ await expect(remove).toBeVisible();
+ recycleEvidence(before,await read(page,config));await expect(remove).toBeVisible();
+ await removeClRecycle(page);
+ const after=await read(page,config);
+ const products=cart=>cart.entries.filter(e=>!e.isServiceEntry).map(e=>({sku:e.product?.code,quantity:e.quantity,total:e.totalPrice,services:e.selectedAddedServices||[]}));
+ if(after.hasTradeIn!==false||after.externalServiceEntries?.some(s=>s.serviceType==='TRADE_IN')||JSON.stringify(products(before))!==JSON.stringify(products(after))||after.totalPrice?.currencyIso!=='CLP'||after.totalPrice.value!==before.totalPrice.value)throw Error('CL_RECYCLE_REMOVAL_NOT_PERSISTED');
+ await expect(remove).toHaveCount(0);
+ return {...preparation,...proof,serviceApplied:true,persisted:true,deleteControlProven:true,removed:true,restoredCartTotal:after.totalPrice.value,serialStrategy:'SYNTHETIC_QA_FORMAT',physicalDeviceEligibilityProven:false};
+}
+module.exports={APPROVED_SKU,APPROVED_MODEL,assertRecycleScope,filterResponse,prepareClRecycleConfirmation,recycleEvidence,removeClRecycle,runClRecycleJourney};

@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 240,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -221,6 +221,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -288,7 +293,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 261,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -348,6 +353,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -415,7 +425,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 312,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -468,6 +478,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -536,7 +551,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 334,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -577,6 +592,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -642,7 +662,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 341,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -683,6 +703,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -748,7 +773,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 348,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -789,6 +814,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -854,7 +884,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 355,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -895,6 +925,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -962,7 +997,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 362,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1012,6 +1047,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1078,7 +1118,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 392,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1115,6 +1155,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1180,7 +1225,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 393,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1231,6 +1276,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1297,7 +1347,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 418,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1338,6 +1388,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1405,7 +1460,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 130,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1482,6 +1537,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1548,7 +1608,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 433,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1589,6 +1649,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1655,7 +1720,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 441,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -1705,6 +1770,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1771,7 +1841,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 464,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1839,6 +1909,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -1906,7 +1981,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 538,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -1951,6 +2026,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2018,7 +2098,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 557,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2060,6 +2140,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2127,7 +2212,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 571,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2178,6 +2263,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2245,7 +2335,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 622,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2287,6 +2377,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2353,7 +2448,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 658,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -2400,6 +2495,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2466,7 +2566,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 630,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -2511,6 +2611,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2577,7 +2682,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 646,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -2619,6 +2724,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2685,7 +2795,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 601,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -2731,6 +2841,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2798,7 +2913,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 686,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -2845,6 +2960,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -2911,7 +3031,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2948,6 +3068,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -3016,7 +3141,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3053,6 +3178,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -3120,7 +3250,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3157,6 +3287,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -3225,7 +3360,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 773,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3262,6 +3397,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -3330,7 +3470,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 754,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -3369,6 +3509,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -3436,7 +3581,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 707,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3489,6 +3634,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -3558,7 +3708,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 734,
-        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+        "sourceSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3605,6 +3755,11 @@
             "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
             "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          },
+          {
+            "previousSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "currentSha256": "30fc77069b02821453e9bcb62cfd808e56f262a0b5a0f325e7a30bb555fb3db7",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -4235,7 +4390,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 279,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4293,6 +4448,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -4360,7 +4520,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -4419,6 +4579,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -4485,7 +4650,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 289,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -4546,6 +4711,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -4612,7 +4782,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 303,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4669,6 +4839,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -4735,7 +4910,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 304,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -4847,6 +5022,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -4913,7 +5093,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 454,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4968,6 +5148,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5033,7 +5218,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 463,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5088,6 +5273,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5153,7 +5343,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 464,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5208,6 +5398,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5273,7 +5468,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 465,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5328,6 +5523,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5395,7 +5595,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 466,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5450,6 +5650,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5515,7 +5720,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 467,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5570,6 +5775,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5635,7 +5845,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 468,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5714,6 +5924,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5781,7 +5996,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 521,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5836,6 +6051,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -5902,7 +6122,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 522,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5957,6 +6177,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6023,7 +6248,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 523,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6078,6 +6303,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6144,7 +6374,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 524,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6211,6 +6441,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6278,7 +6513,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 562,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6337,6 +6572,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6403,7 +6643,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 574,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6467,6 +6707,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6534,7 +6779,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 601,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6599,6 +6844,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6665,7 +6915,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 616,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6720,6 +6970,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6786,7 +7041,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 617,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6841,6 +7096,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -6907,7 +7167,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 618,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6966,6 +7226,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7032,7 +7297,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 635,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7087,6 +7352,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7153,7 +7423,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 640,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7208,6 +7478,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7276,7 +7551,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 729,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7331,6 +7606,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7399,7 +7679,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 641,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7454,6 +7734,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7521,7 +7806,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 642,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7611,6 +7896,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7677,7 +7967,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 727,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7732,6 +8022,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
@@ -7801,7 +8096,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 728,
-        "sourceSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+        "sourceSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7856,6 +8151,11 @@
             "previousSha256": "d17992c85b6584c596297d87c6ba20b30f351f27adfbca47f070faf7253fb1b4",
             "currentSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
             "reason": "CO ADDI prerequisite now completes approved unsaved delivery forms and waits for native Payment methods before provider inventory. No submission or full implementation claim."
+          },
+          {
+            "previousSha256": "55ab0cdcd9a4397ce969d0ad2ea1ef4fa07bb8cd532f67ad4cc52bf69da182d7",
+            "currentSha256": "39516659e42d01d9c12a7b00719a44a0a66177a16b9a2a1f0a60a154f9dcd268",
+            "reason": "CL approved Recycle service journey completed with acknowledged writes and persisted removal; CO/CL Rewards safe minimum prefix replaces placeholders, remains PARTIAL without financial/order proof. Historical revisions preserved."
           }
         ]
       },
