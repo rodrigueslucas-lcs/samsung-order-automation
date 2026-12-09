@@ -44,10 +44,10 @@ test.describe("CO QST - Official EPP", () => {
       const current = cfg();
       requireProductConfig(current);
       const customer = require('../../../../../utils/eppRuntimeData.cjs').getEppContact(current);
-      test.skip(!customer, 'BLOCKED: EPP contact QA data is missing.');
+      if(!customer)throw Error('EPP_CONTACT_QA_DATA_REQUIRED');
       const cart = await addConfiguredEppProduct(page, current, { currencyPattern: /\$\s*[\d.,]+/ });
       await cart.proceedToAuthenticatedCheckout();
-      await validateEppContact(page, current, customer);
+      await validateEppContact(page, current, customer, {purchaseCompany:true});
     });
   });
 

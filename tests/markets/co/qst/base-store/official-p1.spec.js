@@ -1,3 +1,4 @@
+import companyContact from '../../../../../flows/smb/coCompanyContact.cjs';
 import { validateDstBackOfficeSearch } from '../../../../../flows/smb/dstBackOfficeSearch';
 import { runCompleteQuantity } from '../../../../../flows/smb/dstCartQuantity';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
@@ -131,7 +132,7 @@ async function coGuestCheckout(page,cartPage,guestEmail=`co-qst-${Date.now()}@ma
     await expect(page).toHaveURL(/\/co\/checkout\/one(?:\?|$)/i,{timeout:30000});
   }
 }
-async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmail}={}){
+async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmail,purchaseCompany=false}={}){
   await coNotificationReminder.installCoNotificationReminder(page);
   const firstName=page.getByRole("textbox",{name:"firstName",exact:true});
   await expect(firstName).toBeVisible({timeout:60000});
@@ -159,18 +160,22 @@ async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmai
   await coClick(page,page.getByRole("option").filter({hasText:/Pasaporte/i}).first());
   await page.getByRole("textbox",{name:"vatNumber",exact:true}).fill("AB1234567");
   const naturalPerson=page.getByRole("checkbox",{name:"Persona Natural",exact:true});
-  const purchaseCompany=page.locator('input[name="purchaseCompany"]');
-  if(await naturalPerson.isVisible().catch(()=>false)){
+  const purchaseCompanyControl=page.locator('input[name="purchaseCompany"]');
+  if(purchaseCompany){
+    await companyContact.fillCoCompanyContact(page);
+    for(const [name,value] of [["firstName","Cliente"],["lastName","Prueba"],["phone","3001234567"],["vatNumber","AB1234567"]]) await expect(page.locator(`input[name="${name}"]`)).toHaveValue(value);
+    await expect(page.locator('input[name="email"]')).toHaveValue(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  }else if(await naturalPerson.isVisible().catch(()=>false)){
     await naturalPerson.check();
-    await purchaseCompany.check();
+    await purchaseCompanyControl.check();
     await page.getByRole("textbox",{name:"companyEmail",exact:true}).fill("co-qst-company@mailinator.com");
     await page.getByRole("textbox",{name:"companyName",exact:true}).fill("QA Automation");
     await page.getByRole("textbox",{name:"companyId",exact:true}).fill("9001234567");
     await page.getByRole("textbox",{name:"companyPhone",exact:true}).fill("3001234567");
   }else{
-    await expect(purchaseCompany).toBeVisible();
-    await purchaseCompany.uncheck();
-    await expect(purchaseCompany).not.toBeChecked();
+    await expect(purchaseCompanyControl).toBeVisible();
+    await purchaseCompanyControl.uncheck();
+    await expect(purchaseCompanyControl).not.toBeChecked();
   }
   const next=page.getByRole("button",{name:/Continuar con el m[eé]todo de env[ií]o/i});
   await expect(next).toBeEnabled();
@@ -181,7 +186,7 @@ async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmai
       console.log(`[co-qst] Contact Info remained pending after submit; reloading checkout once (${page.url()}).`);
       await page.reload({waitUntil:"domcontentloaded",timeout:60000});
       if(/CHECKOUT_STEP_CONTACT_INFO/i.test(page.url())){
-        await fillCoGuestContact(page,{guestEmail});
+        await fillCoGuestContact(page,{guestEmail,purchaseCompany});
         return;
       }
     }
@@ -412,7 +417,7 @@ if(id==="SAM-24886"){await expect(page.getByText(/Samsung Rewards|Rewards|puntos
 if(id==="SAM-24893"){await expect(page.getByText(/Trade[- ]?up|Plan Canje|Renueva/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24898"){await coGuestCheckout(page,c);return;}
 if(id==="SAM-24899"){await coGuestCheckout(page,c);await expect(page.getByText(/Resumen|Order Summary|Ver pedido/i).filter({visible:true}).first()).toBeVisible({timeout:60000});await expect(page.getByText(/Total/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
-if(id==="SAM-24900"){await coGuestCheckout(page,c);await fillCoGuestContact(page);return;}
+if(id==="SAM-24900"){await coGuestCheckout(page,c);await fillCoGuestContact(page,{purchaseCompany:true});return;}
 if(id==="SAM-24905"){
   await coGuestCheckout(page,c);
   await fillCoGuestContact(page);

@@ -155,8 +155,8 @@ export async function validateEppCheckout(page, cfg) {
   await business.proveCheckout(page, cfg);
 }
 
-export async function validateEppContact(page, cfg, customer) {
-  await business.completeContact(page, cfg, customer);
+export async function validateEppContact(page, cfg, customer, options) {
+  await business.completeContact(page, cfg, customer, options);
 }
 
 async function businessScreenshot(page, name) {

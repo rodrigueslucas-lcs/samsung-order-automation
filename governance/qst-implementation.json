@@ -1604,9 +1604,10 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-checkout-ui-1796818483490/runtime-summary.json",
+        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "verificationType": "TARGETED_E2E"
       }
     },
     {
@@ -1761,9 +1762,10 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-checkout-ui-1796818483490/runtime-summary.json",
+        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "verificationType": "TARGETED_E2E"
       }
     },
     {
@@ -2639,10 +2641,8 @@
       "sourcePriority": "Critical",
       "title": "Step 1: Contact Details Section",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official CO contact requires Purchase (Company); current helper validates Persona Natural instead."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "ab26bd592f4bdb4bd02e4d602a39cad27c80b0b21e334fc647689455f79ff0a1",
@@ -2657,9 +2657,18 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/co-contact-bo-1796818307763/runtime-summary.json",
+        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "tests/markets/co/qst/base-store/official-p1.spec.js": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+          "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39"
+        }
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/coCompanyContact.cjs#fillCoCompanyContact",
+        "validation": "Official personal/email/document readback and explicit Purchase Company selection with all four existing company fields, native validity, enabled Continue and actual Delivery transition. Optional company mode is confined to the official CO contact cases; other callers keep their defaults. Runtime results remain separate."
       }
     },
     {
@@ -3052,14 +3061,30 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/evidence/qst-completion/co-contact-bo-1796818307763/runtime-summary.json",
+        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "tests/markets/co/qst/base-store/official-p1.spec.js": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+          "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39"
+        },
+        "rawPlaywrightStatus": "FAIL",
+        "blocker": "BACKOFFICE_PASSWORD_CHANGE_REQUIRED",
+        "cause": "Observed Password Change Page requires administrative credential regularization; no password was changed and no repeated login is authorized by this result."
       },
       "implementationEvidence": {
         "component": "flows/smb/dstBackOfficeSearch.js#validateDstBackOfficeSearch",
         "validation": "Exact official Basic/Advanced search for an existing market order and configured product; reuses proven read-only journey with QST-specific evidence and unchanged DST default. No order creation, CronJob or admin write."
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/co-contact-bo-1796818307763/runtime-summary.json",
+          "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+          "cause": "Raw Playwright failure: authenticated perspective was not reached; redirected to passwordChange.jsp."
+        }
+      ]
     },
     {
       "id": "SAM-24925",
@@ -3191,10 +3216,8 @@
       "sourcePriority": "Critical",
       "title": "Step 1: Contact Details Section",
       "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official CO EPP contact requires Purchase (Company); current helper validates Persona Natural instead."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "ab26bd592f4bdb4bd02e4d602a39cad27c80b0b21e334fc647689455f79ff0a1",
@@ -3212,6 +3235,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/coCompanyContact.cjs#fillCoCompanyContact",
+        "validation": "Official personal/email/document readback and explicit Purchase Company selection with all four existing company fields, native validity, enabled Continue and actual Delivery transition. Optional company mode is confined to the official CO contact cases; other callers keep their defaults. Runtime results remain separate."
       }
     },
     {

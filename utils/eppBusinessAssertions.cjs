@@ -1,3 +1,4 @@
+const companyContact = require('../flows/smb/coCompanyContact.cjs');
 const { expect } = require('@playwright/test');
 const { continueMxContactToDelivery } = require('./mxContactTransition.cjs');
 
@@ -196,7 +197,8 @@ async function waitForEppContactEmail(page,config,{timeout=30000}={}){
   return email;
 }
 
-async function completeContact(page, config, customer) {
+async function completeContact(page, config, customer, { purchaseCompany = false } = {}) {
+  if (purchaseCompany && config.market !== 'CO') throw new Error('CO_COMPANY_CONTACT_SCOPE_INVALID');
   assertStoreRoute(page.url(), config, /^checkout\//);
   const field = name => page.locator(`input[name="${name}"], input[formcontrolname="${name}"]`).filter({ visible: true }).first();
   const email = await waitForEppContactEmail(page,config);
@@ -217,6 +219,11 @@ async function completeContact(page, config, customer) {
     await field('vatNumber').fill(customer.documentNumber);
     const naturalPerson=page.getByRole('checkbox',{name:'Persona Natural',exact:true});
     if(await naturalPerson.isVisible())await naturalPerson.check();
+    if(purchaseCompany){
+      await expect(field('vatNumber')).toHaveValue(customer.documentNumber);
+      await expect(email).toHaveValue(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+      await companyContact.fillCoCompanyContact(page);
+    }
   }
   const groups = page.getByRole('radiogroup').filter({ visible: true });
   for (let i = 0; i < await groups.count(); i++) {
