@@ -94,10 +94,11 @@ export async function continueCoDstPayment(page, config, entry, { preserveBillin
   }
 }
 
-export async function continueDstPayment(page, config, entry, { fresh = false, invoice = false } = {}) {
+export async function continueDstPayment(page, config, entry, { fresh = false, invoice = false, expectedDestination } = {}) {
   if (entry.market === 'MX') {
     const checkout = new MxCheckoutPage(page, entry.store === 'EPP' ? { storefront: config } : undefined);
-    await continueMxDeliveryToPaymentWithRecovery(page, checkout);
+    if (expectedDestination && !/^\d{5}$/.test(String(expectedDestination.postalCode || ''))) throw Error('MX_SAVED_ADDRESS_POSTAL_CODE_UNPROVEN');
+    await continueMxDeliveryToPaymentWithRecovery(page, checkout, expectedDestination ? { postalCode: String(expectedDestination.postalCode) } : undefined);
   } else if (entry.market === 'PE') {
     const checkout = new CheckoutPage(page, entry.store === 'EPP' ? { storefront: config } : undefined);
     await checkout.selectShippingMethod();
@@ -153,6 +154,16 @@ export async function proveDstDestination(page, reads, expected) {
   const text = contracts.normalized(await summary.innerText());
   if (!contracts.addressParts(expected).every(part => text.includes(part))) throw Error('DST_COLLAPSED_ADDRESS_SUMMARY_MISMATCH');
   return cart.deliveryAddress;
+}
+
+// Suite-neutral completion from an already prepared Delivery page. No cart
+// preparation, profile write, payment submission or reporting ownership here.
+export async function completeSavedAddressCheckout(page, config, entry, reads, adapters = {}) {
+  const ops = { selectDstSavedAddress, continueDstPayment, proveDstDestination, ...adapters };
+  const saved = await ops.selectDstSavedAddress(page, reads);
+  await ops.continueDstPayment(page, config, entry, { expectedDestination: saved });
+  await ops.proveDstDestination(page, reads, saved);
+  return { savedAddressSelected: true, nativeIdentityProven: true, persistedDestinationProven: true, checkoutTransitionProven: true, profileWritePerformed: false, paymentSubmitted: false };
 }
 
 export async function runDstAddressJourney(page, config, entry, reads, addCart, adapters = {}) {

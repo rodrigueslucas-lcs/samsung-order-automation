@@ -1,3 +1,5 @@
+import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
+import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
 import { test, expect } from "@playwright/test";
 import peAuthStateModule from "../../../../../utils/peAuthState";
 import peConfigModule from "../../../../../config/markets/pe";
@@ -43,6 +45,7 @@ test.describe("PE QST - registered checkout safe reuse", () => {
     const config = getPeQstConfig();
     const profile = new ProfilePage(page, { origin: config.baseUrl.origin, market: "pe", addressApiUrl: config.addressApiUrl.href });
     let provisionedAddress;
+    const reads=addressContracts.watchAddressReads(page,config,{market:'PE',store:'BASE_STORE'});
     try {
       // Optional guarded QA fixture; the default safe lane remains read-only.
       if (process.env.ALLOW_PROFILE_WRITE === "1") {
@@ -57,19 +60,9 @@ test.describe("PE QST - registered checkout safe reuse", () => {
           });
         }
       }
-      const { checkout } = await reachPeRegisteredDelivery(page, config);
-      const savedAddressMode = page.getByRole("radio", {
-        name: "Dirección guardada",
-        exact: true,
-      });
-      test.skip(
-        !(await savedAddressMode.waitFor({ state: "visible", timeout: 30000 }).then(() => true, () => false)),
-        "No saved address is available in the authenticated PE account; enable guarded QA provisioning with ALLOW_PROFILE_WRITE=1."
-      );
-
-      await test.step("Select and validate saved delivery address", async () => {
-        await checkout.selectSavedAddressAndValidate();
-      });
+      await reachPeRegisteredDelivery(page, config);
+      const proof=await test.step('Select the native saved address, complete checkout transition and prove persisted destination',()=>completeSavedAddressCheckout(page,config,{market:'PE',store:'BASE_STORE'},reads));
+      recordBusinessEvidence(testInfo,proof);
       testInfo.annotations.push({
         type: "qst-reuse-note",
         description: provisionedAddress

@@ -1,3 +1,5 @@
+import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
+import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import MxCheckoutPage from "../../../../../pages/MxCheckoutPage";
@@ -45,24 +47,12 @@ async function reachRegisteredDeliveryForSavedAddress(page, mxConfig) {
 test("SAM-24992 @qst @mx @base-store @safe @registered - Select saved address", async ({ page, mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24992"));
 
-  let checkout;
-  await test.step("Reach registered Delivery and load address modes", async () => {
-    ({ checkout } = await reachRegisteredDeliveryForSavedAddress(page, mxConfig));
-  });
-
-  await test.step("Select the existing saved address", async () => {
-    const savedAddress = page.getByRole("radio", { name: /Direcci[oó]n guardada|Saved address/i }).filter({ visible: true });
-    const savedAddressAvailable = await savedAddress.count() > 0;
-    test.skip(!savedAddressAvailable, "Saved-address test data is unavailable in the fully rendered MX Delivery form; this TC does not create profile data.");
-    await selectAddressMode(page, /Direcci[oó]n guardada|Saved address/i);
-    await expect(savedAddress.first()).toBeChecked({ timeout: 30000 });
-  });
-
-  await test.step("Validate checkout summary remains healthy with the saved address", async () => {
-    await checkout.validateCheckoutSummary(mxConfig.sku);
-  });
-
-  recordBusinessEvidence(testInfo, { savedAddressSelected: true, persistedDataCreated: false });
+  const reads=addressContracts.watchAddressReads(page,mxConfig,{market:'MX',store:'BASE_STORE'});
+  try {
+    await test.step('Reach registered Delivery and load address modes',()=>reachRegisteredDeliveryForSavedAddress(page,mxConfig));
+    const proof=await test.step('Select the native saved address, complete checkout transition and prove persisted destination',()=>completeSavedAddressCheckout(page,mxConfig,{market:'MX',store:'BASE_STORE'},reads));
+    recordBusinessEvidence(testInfo,proof);
+  } finally {reads.stop();}
 });
 
 test("SAM-24993 @qst @mx @base-store @safe @registered - Save shipping and billing address option is available", async ({ page, mxConfig }, testInfo) => {

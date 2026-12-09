@@ -8,17 +8,17 @@ official reconciliation. Historical 144-row inventories remain preserved.
 
 | Market / store | Implemented before | Implemented now | Official P1 |
 |---|---:|---:|---:|
-| MX Base Store | 13 | 16 | 30 |
+| MX Base Store | 13 | 17 | 30 |
 | MX EPP | 4 | 4 | 7 |
-| PE Base Store | 7 | 10 | 28 |
+| PE Base Store | 7 | 11 | 28 |
 | PE EPP | 4 | 4 | 6 |
 | CO Base Store | 9 | 11 | 28 |
 | CO EPP | 4 | 4 | 6 |
-| CL Base Store | 13 | 16 | 31 |
+| CL Base Store | 13 | 17 | 31 |
 | CL EPP | 5 | 5 | 7 |
-| Total | 59 | 70 | 143 |
+| Total | 59 | 73 | 143 |
 
-Static coverage: **41.26% → 48.95%**. Remaining: 70 partial, two not
+Static coverage: **41.26% → 51.05%**. Remaining: 67 partial, two not
 implemented, one local exclusion. DST/P2 remains **83/218 (38.07%)**.
 
 - SAM-25001, SAM-25094, SAM-24911 and SAM-24821 now invoke the existing strict
@@ -96,3 +96,9 @@ SAM-24803 moved from NOT_IMPLEMENTED to PARTIAL. The shared CL flow passed a rea
 A separate real CO technical inspection reached Payment using existing unsaved Shipping/Billing forms. PSE was offered; ADDI was absent from the visible native payment buttons. This is session/time-specific prerequisite evidence, not proof of a product defect or a successful payment SAM. The QST ADDI prerequisite now fills the same approved forms and waits for native methods before inspection. Rewards redemption was not performed.
 
 Focused Recycle/Care/CO-address/inventory/proposal validation: 30 PASS, zero FAIL or skips. Current official implementation remains 70/143; full official runtime remains five PASS and 138 NOT_RUN. Partial technical probes are not added to that PASS count.
+
+## Saved-address completion
+
+SAM-24992 MX, SAM-25085 PE and SAM-24812 CL now select an existing saved Shipping address, match its native identity and full address text against authenticated persisted records, navigate to Payment through existing market transitions, and verify both backend destination and collapsed delivery summary. No profile or financial write is introduced. MX validates the actual saved postal code instead of borrowing the default new-address fixture.
+
+The existing business helper is reused without changing DST default behavior; QST preparation and reporting remain market-owned. Missing or ambiguous saved data fails explicitly. Four new contracts plus twelve existing address regression tests passed; combined address/inventory/proposal validation passed 26 tests. New runtime results remain NOT_RUN until targeted execution. Current static coverage is 73/143 (51.05%); DST/P2 remains 83/218.

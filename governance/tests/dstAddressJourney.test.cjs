@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const contracts=require('../../utils/dstAddressContracts.cjs');
 const {chromium,expect}=require('@playwright/test');
 const source=fs.readFileSync('flows/smb/dstAddressJourney.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
-const helpers=vm.runInNewContext(source+'\n({runDstAddressJourney,selectDstSavedAddress,editDstDelivery,fixtureParts,hasFixture});',{contracts,expect,URL});
+const helpers=vm.runInNewContext(source+'\n({runDstAddressJourney,selectDstSavedAddress,editDstDelivery,fixtureParts,hasFixture,completeSavedAddressCheckout});',{contracts,expect,URL});
 function model({market='PE',store='BASE_STORE',action='switch',badInitial=false,staleEdit=false,badNext=false,sameFixture=false}={}){
   const calls=[],saved={id:'SAVED',line1:'QA OLD STREET',line2:'123'},next={id:'NEW',line1:'QA NEW STREET',line2:'124'};
   let state='cart',current=saved;
@@ -56,4 +56,18 @@ test('Payment Edit uses the native Delivery action, never Billing or Cart Edit',
   const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:`<a class="actions__edit" onclick="window.wrong=true">Editar</a><section data-activestepname="CHECKOUT_STEP_DELIVERY"><div class="billing-item-actions"><a class="actions__edit" onclick="window.wrong=true">Editar</a></div><div class="delivery-item-actions"><a class="actions__edit" onclick="history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY')">Editar</a></div></section>`}));
   await page.goto('https://stg2.shop.samsung.com/pe/checkout/one?step=CHECKOUT_STEP_PAYMENT');await helpers.editDstDelivery(page,{}, {market:'PE',store:'BASE_STORE'});assert.equal(await page.evaluate(()=>window.wrong),undefined);
  }finally{await browser.close();}
+});
+
+for(const market of ['MX','PE','CL'])test(market+' saved QST completion binds native identity to checkout and persisted destination without financial actions',async()=>{
+ const saved={id:'OWNED',line1:'QA STREET',postalCode:'12345'},calls=[];
+ const adapters={selectDstSavedAddress:async()=>{calls.push('saved');return saved},continueDstPayment:async(p,c,e,o)=>{assert.equal(o.expectedDestination,saved);calls.push('checkout')},proveDstDestination:async(p,r,e)=>{assert.equal(e,saved);calls.push('persisted')}};
+ const proof=await helpers.completeSavedAddressCheckout({}, {}, {market,store:'BASE_STORE'}, {},adapters);
+ assert.deepEqual(calls,['saved','checkout','persisted']);assert.equal(proof.paymentSubmitted,false);assert.equal(proof.profileWritePerformed,false);
+ await assert.rejects(helpers.completeSavedAddressCheckout({}, {}, {market,store:'BASE_STORE'}, {},{...adapters,proveDstDestination:async()=>{throw Error('WRONG_DESTINATION')}}),/WRONG_DESTINATION/);
+});
+test('MX saved checkout forwards actual saved postal code and rejects missing code rather than borrow default fixture',async()=>{
+ let actual;
+ const page={url:()=> 'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT'};
+ const noUiExpect=()=>({toHaveURL:async()=>{}});const wired=vm.runInNewContext(source+'\n({continueDstPayment});',{expect:noUiExpect,contracts,URL,MxCheckoutPage:class{},continueMxDeliveryToPaymentWithRecovery:async(p,c,opts)=>{actual=opts}});await wired.continueDstPayment(page,{}, {market:'MX',store:'BASE_STORE'},{expectedDestination:{postalCode:'54321'}});assert.equal(actual.postalCode,'54321');
+ actual=undefined;await assert.rejects(wired.continueDstPayment(page,{}, {market:'MX',store:'BASE_STORE'},{expectedDestination:{id:'NO_CODE'}}),/POSTAL_CODE_UNPROVEN/);assert.equal(actual,undefined);
 });

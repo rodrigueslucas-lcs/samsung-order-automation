@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 240,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -216,6 +216,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -283,7 +288,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 261,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -338,6 +343,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -405,7 +415,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 312,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -453,6 +463,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -521,7 +536,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 334,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -557,6 +572,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -622,7 +642,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 341,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -658,6 +678,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -723,7 +748,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 348,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -759,6 +784,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -824,7 +854,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 355,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -860,6 +890,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -927,7 +962,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 362,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -972,6 +1007,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1038,7 +1078,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 392,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1070,6 +1110,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1135,7 +1180,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 393,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1181,6 +1226,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1247,7 +1297,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 418,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1283,6 +1333,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1350,7 +1405,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 130,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1422,6 +1477,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1488,7 +1548,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 433,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1524,6 +1584,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1590,7 +1655,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 441,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -1635,6 +1700,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1701,7 +1771,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 464,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1764,6 +1834,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1831,7 +1906,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 538,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -1871,6 +1946,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -1938,7 +2018,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 557,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -1975,6 +2055,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2042,7 +2127,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 571,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2088,6 +2173,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2155,7 +2245,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 622,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2192,6 +2282,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2258,7 +2353,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 658,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -2300,6 +2395,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2366,7 +2466,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 630,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -2406,6 +2506,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2472,7 +2577,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 646,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -2509,6 +2614,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2575,7 +2685,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 601,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -2616,6 +2726,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2683,7 +2798,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 686,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -2725,6 +2840,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2791,7 +2911,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2823,6 +2943,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2891,7 +3016,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -2923,6 +3048,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -2990,7 +3120,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3022,6 +3152,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -3090,7 +3225,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 773,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3122,6 +3257,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -3190,7 +3330,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 754,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -3224,6 +3364,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -3291,7 +3436,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 707,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3339,6 +3484,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -3408,7 +3558,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 734,
-        "sourceSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+        "sourceSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3450,6 +3600,11 @@
             "previousSha256": "a690c75f37e0e4fb63469f4b76bedc15aba9605e061877869906656d844aeb94",
             "currentSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
             "reason": "CL native Recycle confirmation implemented from observed approved fixture; mandatory serial/application clauses remain partial. Historical source revisions preserved."
+          },
+          {
+            "previousSha256": "cfce8ae409a4125c902cc45c7bf4a40e7d4b4b54a0243d6bef3fe470251077ad",
+            "currentSha256": "2f41217d28a7b0dd7a9925409e2247239af76c719edb434eb3f551bced8dd6fc",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
           }
         ]
       },
@@ -9726,7 +9881,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 45,
-        "sourceSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery and load address modes",
@@ -9746,6 +9901,13 @@
           "pages/MxCheckoutPage.js",
           "tests/markets/mx/dst/base-store/mx.auth.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+            "currentSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -9811,7 +9973,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 68,
-        "sourceSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery and open New address mode",
@@ -9830,6 +9992,13 @@
           "pages/MxCheckoutPage.js",
           "tests/markets/mx/dst/base-store/mx.auth.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+            "currentSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "BACKOFFICE",
@@ -9895,7 +10064,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 98,
-        "sourceSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery with Add-to-Cart diagnostics enabled",
@@ -9929,6 +10098,13 @@
           "pages/MxCheckoutPage.js",
           "tests/markets/mx/dst/base-store/mx.auth.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+            "currentSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -10166,7 +10342,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 161,
-        "sourceSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery with saved/new address modes",
@@ -10185,6 +10361,13 @@
           "pages/MxCheckoutPage.js",
           "tests/markets/mx/dst/base-store/mx.auth.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "937984f1b789e15b0456334d8e457fb00f9377e963fa245b97aa54ad938e6f64",
+            "currentSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -12970,7 +13153,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
         "line": 33,
-        "sourceSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
+        "sourceSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -13001,6 +13184,13 @@
           "utils/testData.js",
           "pages/ProfilePage.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
+            "currentSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -13065,7 +13255,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
         "line": 84,
-        "sourceSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
+        "sourceSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -13088,6 +13278,13 @@
           "utils/testData.js",
           "pages/ProfilePage.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
+            "currentSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "BACKOFFICE",
@@ -13153,7 +13350,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
         "line": 113,
-        "sourceSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
+        "sourceSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -13182,6 +13379,13 @@
           "utils/testData.js",
           "pages/ProfilePage.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "e6edfbef8ad0933aa4bec02d6326f529383df278222c1b6a89f0370780ee7eed",
+            "currentSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
+            "reason": "Saved-address QST now reuses native identity selection, checkout transition and persisted destination proof. Existing source revisions and official definitions preserved; no runtime PASS inferred."
+          }
         ]
       },
       "family": "CHECKOUT",

@@ -1,3 +1,5 @@
+import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
+import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
 import clRecycle from '../../../../../flows/cl/recycleFlows.cjs';
 import cartServices from '../../../../../flows/smb/cartServices.cjs';
 import evidenceContext from '../../../../../reporting/evidence/evidenceContext';
@@ -86,7 +88,7 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   }
 
-  async function clRegisteredDelivery(browser, { singleItem = false, paymentProduct = false } = {}) {
+  async function clRegisteredDelivery(browser, { singleItem = false, paymentProduct = false, observePage } = {}) {
     const configured = config();
     const cfg = paymentProduct ? { ...configured, sku: configured.paymentSku, pdpUrl: configured.paymentPdpUrl } : configured;
     const { context, page } = await authenticatedPage(browser, cfg);
@@ -561,23 +563,16 @@ test.describe("CL QST - Base Store Official P1", () => {
     }
   });
 
-  test("SAM-24812 @qst @cl @base-store @registered - Select saved address", async ({ browser }) => {
-    await test.step("Validate CL select saved address", async () => {
-      test.skip(!hasClAuthState(), "CL authenticated state is required.");
-      const { context, page } = await clRegisteredDelivery(browser);
-      try {
-        const savedMode = page.getByRole("radio", { name: /Mis direcciones/i });
-        await expect(savedMode).toBeVisible({ timeout: 30000 });
-        await savedMode.locator("xpath=ancestor::mat-radio-button[1]").click();
-        await expect(savedMode).toBeChecked();
-        const savedAddresses = page.locator('input[name="addressOptionShipping"][value="SAVED_ADDRESS"]')
-          .locator('xpath=ancestor::*[contains(@class,"delivery") or contains(@class,"address")][1]');
-        await expect(savedAddresses).toBeVisible();
-        await expect(page.getByText(/Direcci[oó]n de despacho/i).filter({ visible: true }).first()).toBeVisible();
-      } finally {
-        await context.close();
-      }
-    });
+  test("SAM-24812 @qst @cl @base-store @registered - Select saved address", async ({ browser },info) => {
+    let reads;
+    let context;
+    try {
+      const cfg=config();
+      const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});
+      context=prepared.context;
+      const proof=await test.step('Select the native saved address, complete checkout transition and prove persisted destination',()=>completeSavedAddressCheckout(prepared.page,cfg,{market:'CL',store:'BASE_STORE'},reads));
+      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24812',...proof});
+    } finally {reads?.stop();await context?.close();}
   });
 
   test("SAM-24813 @qst @cl @base-store @registered - Save option for reg user", async ({ browser }) => {

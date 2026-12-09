@@ -525,10 +525,8 @@
       "sourcePriority": "Critical",
       "title": "Select saved address",
       "spec": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Saved mode selection does not prove the intended persisted address and completion of the required checkout transition."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
@@ -546,6 +544,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
+        "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Static contract only; current runtime NOT_RUN."
       }
     },
     {
@@ -1627,10 +1629,8 @@
       "sourcePriority": "Critical",
       "title": "Select saved address",
       "spec": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Saved mode selection does not prove the intended persisted address and completion of the required checkout transition."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
@@ -1648,6 +1648,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
+        "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Static contract only; current runtime NOT_RUN."
       }
     },
     {
@@ -3697,10 +3701,8 @@
       "sourcePriority": "Critical",
       "title": "Select saved address",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Saved mode selection does not prove the intended persisted address and completion of the required checkout transition."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "14f077d5e761102ae12895018b061f82b5374ace3c985554ca7c9c691de36ce1",
@@ -3718,6 +3720,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
+        "validation": "Native Shipping list selection matched to unique authenticated persisted identity; existing market checkout transition and exact cart destination/collapsed summary readback. Static contract only; current runtime NOT_RUN."
       }
     },
     {
