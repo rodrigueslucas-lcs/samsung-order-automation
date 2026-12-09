@@ -50,14 +50,31 @@ export async function openEppStore(page, cfg, {identityProof=null}={}) {
   finally{pendingProduct.stop();}
 }
 
+export async function bootstrapEppAccess(page,cfg,{attach=proof=>test.info().attach('EPP bootstrap GET diagnostics',{body:JSON.stringify(proof),contentType:'application/json'})}={}){
+  const target=new URL('/getcookie.html',cfg.rootUrl);
+  if(!['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(target.origin)||target.username||target.password)throw Error('EPP_BOOTSTRAP_TARGET_INVALID');
+  let response;
+  try{
+    response=await page.goto(target.href,{waitUntil:'commit',timeout:30000});
+    await expect(page.getByText(/You can access pages now/i).first()).toBeVisible({timeout:15000});
+  }catch(error){
+    try{
+    const current=new URL(page.url());
+    const state=await page.evaluate(()=>({readyState:document.readyState,bodyPresent:!!document.body?.textContent?.trim(),maintenanceMarker:/SAP Commerce Cloud.*Maintenance|Page Under Maintenance/i.test(document.body?.innerText||'')})).catch(()=>({documentInspection:'UNAVAILABLE'}));
+    const proof={method:'GET',requestedOrigin:target.origin,requestedPath:target.pathname,responseStatus:response?.status()??null,responseMime:(response?.headers()['content-type']||'').split(';')[0],finalOrigin:current.origin,finalPath:current.origin===target.origin&&current.pathname===target.pathname?target.pathname:'[redirected]',...state};
+    await Promise.resolve().then(()=>attach(proof)).catch(()=>{});
+    }catch{}
+    throw error;
+  }
+}
+
 async function openEppStoreContent(page,cfg,{identityProof},pendingProduct){
   await eppOverlays.installEppOverlayDismissal(page,cfg);
   const entry = new URL(cfg.entryUrl);
   if (entry.origin !== cfg.rootUrl.origin || !entry.pathname.startsWith(cfg.rootUrl.pathname) || entry.username || entry.password) {
     throw new Error("EPP entry must remain inside the configured staging multistore.");
   }
-  await page.goto(new URL("/getcookie.html", cfg.rootUrl).href, { waitUntil: "commit", timeout: 30000 });
-  await expect(page.getByText(/You can access pages now/i).first()).toBeVisible({ timeout: 15000 });
+  await bootstrapEppAccess(page,cfg);
   await page.goto(cfg.entryUrl.href, { waitUntil: "commit", timeout: 60000 });
 
   const inspect=async()=>{

@@ -3242,21 +3242,35 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "evidence": "test-results/epp/co/s2/2026-12-09T16-01-45-823Z-59568/results.json",
-        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+        "evidence": "test-results/epp/co/s2/2026-12-09T17-14-47-566Z-49624/results.json",
+        "commit": "9f488857cd103dd74a7ce18f7ae5ae1ab6961512",
         "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
         "sourceDigests": {
-          "flows/eppStorefront.js": "79b4782d107fdd1547a57bc89158c4dacaadb635e6edd0d22f78bf1d34c0fd73",
-          "utils/eppBusinessAssertions.cjs": "1ef8cc736faa69d2f76db57b7c6fec794f2c32daf48028a64807d27f32bbafbe",
-          "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39",
+          "flows/eppStorefront.js": "5148a507a32e7a342150fd70a7ad3128c6cfd2cc0158062a7765813a58caccd1",
           "tests/markets/co/qst/epp/official-safe.spec.js": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df"
         },
-        "cause": "Bootstrap GET /getcookie.html did not expose its access marker; the following Contact case succeeded. No HTTP/status/DOM evidence proves an environment, identity or footer cause. No automatic retry or auth renewal."
+        "cause": "Bootstrap access marker passed. Native EPP page remained an empty header/main/footer shell; EPP_COMMERCE_RENDER_FAILED before Cart. Screenshot/DOM preserved; product reads requested/completed/failed/pending all zero. No proof yet of expired authentication, entitlement failure or product/environment root cause. No further retry or authentication renewal."
       },
       "implementationEvidence": {
         "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
         "validation": "Exact seven official clauses: SKU name, price, loaded thumbnail, conditional services, order summary, native information icons and rendered footer navigation. Existing checkout checks and narrow known-footer-defect semantics preserved. Current runtime NOT_RUN."
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/epp/co/s2/2026-12-09T16-01-45-823Z-59568/results.json",
+          "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+          "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+          "sourceDigests": {
+            "flows/eppStorefront.js": "79b4782d107fdd1547a57bc89158c4dacaadb635e6edd0d22f78bf1d34c0fd73",
+            "utils/eppBusinessAssertions.cjs": "1ef8cc736faa69d2f76db57b7c6fec794f2c32daf48028a64807d27f32bbafbe",
+            "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39",
+            "tests/markets/co/qst/epp/official-safe.spec.js": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df"
+          },
+          "cause": "Bootstrap GET /getcookie.html did not expose its access marker; the following Contact case succeeded. No HTTP/status/DOM evidence proves an environment, identity or footer cause. No automatic retry or auth renewal.",
+          "phase": "Previous bootstrap marker failure; preserved before single diagnostic rerun"
+        }
+      ]
     },
     {
       "id": "SAM-24942",

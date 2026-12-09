@@ -83,3 +83,11 @@ SAM-24875 is IMPLEMENTED / PASS: native CO GNB v5 category hover, unique visible
 Canonical runtime PASS in16.2s; evidence test-results/evidence/qst-completion/co-gnb-1796835149631/runtime-summary.json. Three original failed attempts (menu handling, sort text, duplicate trace start) and the separate zero-discovery configuration error remain in local raw evidence; neither is hidden or counted as an extra SAM. Discovery remains28 in2 canonical files. Four native/lifecycle/ownership regressions plus10 inventory/source contracts PASS.
 
 SAM-24920 passed after the operator credential update: test-results/evidence/qst-completion/co-backoffice-1796833839410/runtime-summary.json. The protected local S2 file and existing shared Jenkins secret were updated without logging/versioning the credential. No Jenkins campaign was triggered.
+
+## EPP bootstrap diagnostics and latest CO verification
+
+A single CO SAM-24931 rerun passed the bootstrap marker but failed before Cart: EPP_COMMERCE_RENDER_FAILED, with native header/main/footer shell only and zero observed product requests. Evidence: test-results/epp/co/s2/2026-12-09T17-14-47-566Z-49624/results.json. Original bootstrap FAIL remains in runtimeHistory and raw evidence. Current totals remain83/143 implemented;19 PASS,2 FAIL,122 NOT_RUN. No assertion, timeout, retry or authentication policy was relaxed.
+
+Bootstrap failures now attach only method, staging origin, constant path, HTTP status, MIME and DOM booleans. No response bodies, headers, query values or credentials are attached; diagnostic failures preserve the original error. Six focused diagnostic and22 recovery/access regressions PASS, plus4 inventory tests and architecture/official-scope/business-step gates PASS.
+
+After operator CO SECOND approval, the dedicated browser returned to /co/login/authorize with a maintenance marker. Existing keep-alive finished and released its lease, but did not publish CO; that session is not claimed READY. No duplicate login was started. The approved Care+ A34 remains partial: the native Galaxy A catalog and finder both returned200, but that single response did not provide the exact approved SKU/BC route. This does not prove global unavailability or justify substituting a product.
