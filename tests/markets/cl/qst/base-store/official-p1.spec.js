@@ -1,7 +1,9 @@
+import {clShippingFixture,enterClShipping} from '../../../../../flows/smb/dstClAddresses';
+import {enterClBilling} from '../../../../../flows/smb/dstClBilling';
 import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
-import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
+import {completeSavedAddressCheckout,runDstAddressJourney} from '../../../../../flows/smb/dstAddressJourney';
 import clRecycle from '../../../../../flows/cl/recycleFlows.cjs';
 import cartServices from '../../../../../flows/smb/cartServices.cjs';
 import evidenceContext from '../../../../../reporting/evidence/evidenceContext';
@@ -593,55 +595,28 @@ test.describe("CL QST - Base Store Official P1", () => {
     }finally{reads?.stop();await context?.close();}
   });
 
-  test("SAM-24814 @qst @cl @base-store @registered - Able to checkout with a New address", async ({ browser }) => {
-    await test.step("Validate CL able to checkout with a new address", async () => {
-      test.skip(!hasClAuthState(), "CL authenticated state is required.");
-      const { context, page } = await clRegisteredDelivery(browser);
-      try {
-        await selectClNewAddress(page);
-        const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
-        await selectClCheckoutOption(page, shipping.locator('mat-select[name="regionIso"]:visible').first(), /Metropolitana/i);
-        await selectClCheckoutOption(page, shipping.locator('mat-select[name="town"]:visible').first(), config().checkoutCommune);
-        await shipping.locator('input[name="line2"]:visible').first().fill("QA AUTOMATION CHECKOUT");
-        await shipping.locator('input[name="line1"]:visible').first().fill("123");
-        const save = shipping.locator('input[name="saveInAddressBook"]:visible').first();
-        if (await save.isChecked()) await save.uncheck({ force: true });
-        await expect(save).not.toBeChecked();
-        const deliveryOption = shipping.locator('input[name="group0delivery_mode_option"]:visible').first();
-        if (await deliveryOption.count()) {
-          await deliveryOption.locator('xpath=ancestor::mat-radio-button[1]').click();
-          await expect(deliveryOption).toBeChecked();
-        }
-        const terms = shipping.locator('input[name="termsAndCondition"]:visible');
-        if (!(await terms.isChecked())) await terms.check({ force: true });
-        await expect(terms).toBeChecked();
-        await page.getByRole("button", { name: /Continuar al pago/i }).click();
-        await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/i, { timeout: 60000 });
-      } finally {
-        await context.close();
-      }
-    });
+  test("SAM-24814 @qst @cl @base-store @registered - Able to checkout with a New address",async({browser})=>{
+    const cfg=config(),{context,page}=await clRegisteredDelivery(browser);
+    try{
+      await test.step('Enter independent new Shipping and Billing and preserve both native readbacks',async()=>{
+        const shipping=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+        const fixture=clShippingFixture(cfg,'BASE_STORE');
+        await enterClShipping(page,shipping,fixture);
+        await enterClBilling(page,shipping);
+        await expect(shipping.locator('input[name="line2"]:visible').first()).toHaveValue(fixture.street);
+        await expect(shipping.locator('input[name="line1"]:visible').first()).toHaveValue(fixture.number);
+      });
+      await test.step('Retain the existing checkout continuation with both address forms ready',()=>continueClRegisteredDeliveryToPayment(page,{addressReady:true,receipt:'FACTURA'}));
+    }finally{await context.close();}
   });
 
-  test("SAM-24819 @qst @cl @base-store @registered - Validate switching between delivery modes or saved/new address", async ({ browser }) => {
-    await test.step("Validate CL validate switching between delivery modes or saved/new address", async () => {
-      test.skip(!hasClAuthState(), "CL authenticated state is required.");
-      const { context, page } = await clRegisteredDelivery(browser);
-      try {
-        const saved = page.getByRole("radio", { name: /Mis direcciones/i });
-        const fresh = page.getByRole("radio", { name: /A[nñ]adir nueva direcci[oó]n/i });
-        await saved.locator("xpath=ancestor::mat-radio-button[1]").click();
-        await expect(saved).toBeChecked();
-        await fresh.locator("xpath=ancestor::mat-radio-button[1]").click();
-        await expect(fresh).toBeChecked();
-        await expect(page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] input[name="line2"]:visible').first()).toBeVisible();
-        await saved.locator("xpath=ancestor::mat-radio-button[1]").click();
-        await expect(saved).toBeChecked();
-        await expect(fresh).not.toBeChecked();
-      } finally {
-        await context.close();
-      }
-    });
+  test("SAM-24819 @qst @cl @base-store @registered - Validate switching between delivery modes or saved/new address",async({browser},info)=>{
+    const cfg=config();let context,reads;
+    try{
+      const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});context=prepared.context;
+      await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24819',action:'switch'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24819',savedToNewRoundtripProven:true,paymentSubmitted:false});
+    }finally{reads?.stop();await context?.close();}
   });
 
   test("SAM-24815 @qst @cl @base-store @guest - Save option not visible", async ({ page }) => {
@@ -705,6 +680,8 @@ test.describe("CL QST - Base Store Official P1", () => {
       await expect(shipping.locator('input[name="line2"]:visible').first()).toHaveValue("QA AUTOMATION SHIPPING");
       await expect(billing.locator('input[name="line2"]:visible')).toHaveValue("QA AUTOMATION BILLING");
       await expect(billing.locator('input[name="line1"]:visible')).toHaveValue("124");
+      await test.step('Continue to Payment while preserving the distinct Billing and Shipping forms',()=>continueClRegisteredDeliveryToPayment(page,{addressReady:true,receipt:'FACTURA'}));
+      await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
     });
   });
 

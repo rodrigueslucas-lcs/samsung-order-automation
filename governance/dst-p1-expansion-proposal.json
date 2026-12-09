@@ -174,8 +174,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 256,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 258,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -236,6 +236,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -302,8 +312,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 277,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 279,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -378,6 +388,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -444,8 +464,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 328,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 330,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -513,6 +533,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -580,8 +610,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 350,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 352,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -637,6 +667,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -701,8 +741,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 357,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 359,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -758,6 +798,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -822,8 +872,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 365,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 367,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -879,6 +929,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -943,8 +1003,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 372,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 374,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1000,6 +1060,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1066,8 +1136,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 382,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 384,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1132,6 +1202,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1197,8 +1277,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 412,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 414,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1250,6 +1330,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1314,8 +1404,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 428,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 430,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1381,6 +1471,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1446,8 +1546,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 453,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 455,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1503,6 +1603,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1569,8 +1679,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 146,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 148,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1662,6 +1772,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1727,8 +1847,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 468,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 470,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1784,6 +1904,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1849,8 +1979,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 476,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 478,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -1915,6 +2045,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -1980,8 +2120,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 499,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 501,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2064,6 +2204,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2130,8 +2280,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 573,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 575,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2191,6 +2341,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2257,8 +2417,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 585,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 587,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2315,6 +2475,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2381,8 +2551,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 596,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 598,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2448,6 +2618,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2514,8 +2694,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 647,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 622,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2572,6 +2752,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2637,8 +2827,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 683,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 658,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -2700,6 +2890,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2765,8 +2965,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 655,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 630,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -2826,6 +3026,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -2891,8 +3101,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 671,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 646,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -2949,6 +3159,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3014,8 +3234,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 626,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 613,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3076,6 +3296,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3142,8 +3372,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 711,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 688,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3205,6 +3435,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3271,7 +3511,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3323,6 +3563,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3391,7 +3641,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3443,6 +3693,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3510,7 +3770,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3562,6 +3822,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3629,8 +3899,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 797,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 774,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3682,6 +3952,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3749,8 +4029,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 781,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 758,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -3804,6 +4084,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -3870,8 +4160,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 734,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 711,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -3939,6 +4229,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -4007,8 +4307,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 761,
-        "sourceSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+        "line": 738,
+        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4070,6 +4370,16 @@
             "previousSha256": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73",
             "currentSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "f78281e139886b28746e6325d7a93529a644090a316a1558b145c91b17a5c9f4",
+            "currentSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
+            "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -4699,8 +5009,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 291,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 292,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4793,6 +5103,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -4859,8 +5179,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 292,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 293,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -4954,6 +5274,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -5019,8 +5349,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 301,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 302,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -5116,6 +5446,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -5325,8 +5665,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 316,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 317,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -5473,6 +5813,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -5538,8 +5888,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 477,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 478,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5629,6 +5979,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -5693,8 +6053,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 486,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 487,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5784,6 +6144,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -5848,8 +6218,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 487,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 488,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5939,6 +6309,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6003,8 +6383,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 488,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 489,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6094,6 +6474,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6160,8 +6550,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 489,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 490,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6251,6 +6641,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6315,8 +6715,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 490,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 491,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6406,6 +6806,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6470,8 +6880,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 491,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 492,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6585,6 +6995,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6651,8 +7071,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 544,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 545,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6742,6 +7162,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6807,8 +7237,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 545,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 546,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6898,6 +7328,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -6963,8 +7403,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 546,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 547,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7054,6 +7494,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -7119,8 +7569,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 547,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 548,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7222,6 +7672,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -7288,8 +7748,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 585,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 586,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7383,6 +7843,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -7448,8 +7918,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 597,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 598,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7548,6 +8018,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -7614,8 +8094,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 609,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 610,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7715,6 +8195,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -7780,8 +8270,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 624,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 625,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7871,6 +8361,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -7936,8 +8436,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 625,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 626,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8027,6 +8527,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -8092,8 +8602,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 626,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 627,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8187,6 +8697,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -8252,8 +8772,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 643,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 636,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8343,6 +8863,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -8408,8 +8938,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 648,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 641,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8499,6 +9029,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -8566,8 +9106,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 746,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 739,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8657,6 +9197,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -8724,8 +9274,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 649,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 642,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8815,6 +9365,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -8881,8 +9441,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 659,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 652,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9007,6 +9567,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -9072,8 +9642,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 744,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 737,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9163,6 +9733,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -9231,8 +9811,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 745,
-        "sourceSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+        "line": 738,
+        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9322,6 +9902,16 @@
             "previousSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
             "currentSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "44695a06f320b58e5bd86368b3228d5b2ac00ceb95a87856df2e89ae4fe0b937",
+            "currentSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
+            "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
           }
         ]
       },
@@ -13545,8 +14135,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 72,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 74,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -13573,6 +14163,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -13636,8 +14231,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 90,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 92,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -13669,6 +14264,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -13732,8 +14332,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 122,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 125,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -13760,6 +14360,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -14334,8 +14939,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 42,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 44,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open PE storefront in desktop context",
@@ -14362,6 +14967,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -14426,8 +15036,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 152,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 155,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -14458,6 +15068,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -14522,8 +15137,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 140,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 143,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -14551,6 +15166,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -14709,8 +15329,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-        "line": 36,
-        "sourceSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+        "line": 37,
+        "sourceSha256": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -14752,6 +15372,11 @@
             "previousSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
             "currentSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+            "currentSha256": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -14816,8 +15441,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-        "line": 78,
-        "sourceSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+        "line": 79,
+        "sourceSha256": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -14851,6 +15476,11 @@
             "previousSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
             "currentSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+            "currentSha256": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -14916,8 +15546,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-        "line": 91,
-        "sourceSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+        "line": 92,
+        "sourceSha256": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -14957,6 +15587,11 @@
             "previousSha256": "e3cb08d79836c2daec6f8fb2a05b6a0d80cb6371dad3070a3d5cccace59f0fe1",
             "currentSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
             "reason": "QST Save shipping/billing completion through existing dual-record persistence/owned cleanup flow. Static only, no profile write or financial runtime."
+          },
+          {
+            "previousSha256": "388bd1dceffafd9f9ea441edafa6c318ade5c2253bcdb868a39a5e5846eb6fa1",
+            "currentSha256": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -15020,8 +15655,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 175,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 178,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -15045,6 +15680,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -15108,8 +15748,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 189,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 192,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -15138,6 +15778,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },
@@ -15201,8 +15846,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-        "line": 208,
-        "sourceSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+        "line": 221,
+        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -15234,6 +15879,11 @@
             "previousSha256": "1f407fe0bc247e87c20a640aaf6327f24f6c1ef869f9bea22fb2fa47e01af4f6",
             "currentSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
+            "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
           }
         ]
       },

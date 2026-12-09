@@ -1739,10 +1739,8 @@
       "sourcePriority": "Critical",
       "title": "Able to checkout with a New address",
       "spec": "tests/markets/pe/qst/base-store/registered-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
@@ -1757,9 +1755,37 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-address-pair-1796850532953/results.json",
+        "commit": "cd76a25f2b53a3114107e094213d34c455f33ce9",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "tests/markets/pe/qst/base-store/registered-safe.spec.js": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
+          "tests/markets/pe/qst/base-store/safe-reuse.spec.js": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+          "flows/smb/dstPeAddresses.js": "2561e83fc3e30d6804a7981de193bebfc50b381e1eb91f59c97a9df918037044",
+          "pages/CheckoutPage.js": "335d4ad9f98266af000bd5ee6e2317f66c46e52d725e85b66e50947d5a66a67c",
+          "flows/pe/storefrontCheckout.js": "dc0b59a2907e5ea16d565a84d8465db7b0116be1e892122b70fa435b1e477ac1"
+        },
+        "ordersCreated": 0,
+        "paymentsSubmitted": 0,
+        "profileWrites": 0
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+          ],
+          "reason": "Before both new address form completion / official distinct-address Payment transition"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "requirement": "Independent new Shipping and Billing native fields read back, preserving Shipping after Billing entry",
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "reusesExistingFixtureAndSelectors": true,
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -1800,10 +1826,8 @@
       "sourcePriority": "Critical",
       "title": "Different billing and shipping",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Different forms are populated but required Payment navigation and final persisted address summaries are not proved."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
@@ -1818,9 +1842,37 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-address-pair-1796850532953/results.json",
+        "commit": "cd76a25f2b53a3114107e094213d34c455f33ce9",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "sourceDigests": {
+          "tests/markets/pe/qst/base-store/registered-safe.spec.js": "df205005bef159ea5cd88b94a9c952de2027c01c12767943c2d3b994810e446f",
+          "tests/markets/pe/qst/base-store/safe-reuse.spec.js": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+          "flows/smb/dstPeAddresses.js": "2561e83fc3e30d6804a7981de193bebfc50b381e1eb91f59c97a9df918037044",
+          "pages/CheckoutPage.js": "335d4ad9f98266af000bd5ee6e2317f66c46e52d725e85b66e50947d5a66a67c",
+          "flows/pe/storefrontCheckout.js": "dc0b59a2907e5ea16d565a84d8465db7b0116be1e892122b70fa435b1e477ac1"
+        },
+        "ordersCreated": 0,
+        "paymentsSubmitted": 0,
+        "profileWrites": 0
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Different forms are populated but required Payment navigation and final persisted address summaries are not proved."
+          ],
+          "reason": "Before both new address form completion / official distinct-address Payment transition"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "requirement": "Distinct Shipping/Billing native form readbacks plus required navigation to Payment",
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "reusesExistingFixtureAndSelectors": true,
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -2838,10 +2890,8 @@
       "sourcePriority": "Critical",
       "title": "Able to checkout with a New address",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
@@ -2859,6 +2909,23 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+          ],
+          "reason": "Before both new address form completion / official distinct-address Payment transition"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "requirement": "Independent new Shipping and Billing native fields read back, preserving Shipping after Billing entry",
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "reusesExistingFixtureAndSelectors": true,
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -2927,10 +2994,8 @@
       "sourcePriority": "Critical",
       "title": "Validate switching between delivery modes or saved/new address",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
@@ -2948,6 +3013,29 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
+          ],
+          "reason": "Before complete native Payment/Edit saved-to-new roundtrip reuse"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/smb/dstAddressJourney.js",
+        "assertions": [
+          "Saved native address ID and backend destination",
+          "Home delivery and Payment reached",
+          "Native Edit preserves original backend destination",
+          "New approved distinct unsaved destination entered",
+          "Final backend and collapsed UI summary match changed address"
+        ],
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -3987,10 +4075,8 @@
       "sourcePriority": "Critical",
       "title": "Able to checkout with a New address",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "dea9f88d767d1dd80eacf40e6702fd38b709d9d408d5dd9d8508a6845d6abdb0",
@@ -4008,6 +4094,23 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "New Shipping prefix exists; the full independent new Shipping/Billing contract and required continuation are incomplete."
+          ],
+          "reason": "Before both new address form completion / official distinct-address Payment transition"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "requirement": "Independent new Shipping and Billing native fields read back, preserving Shipping after Billing entry",
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "reusesExistingFixtureAndSelectors": true,
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -4047,10 +4150,8 @@
       "sourcePriority": "Critical",
       "title": "Different billing and shipping",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Different forms are populated but required Payment navigation and final persisted address summaries are not proved."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
@@ -4068,6 +4169,23 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Different forms are populated but required Payment navigation and final persisted address summaries are not proved."
+          ],
+          "reason": "Before both new address form completion / official distinct-address Payment transition"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "requirement": "Distinct Shipping/Billing native form readbacks plus required navigation to Payment",
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "reusesExistingFixtureAndSelectors": true,
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -4140,10 +4258,8 @@
       "sourcePriority": "Critical",
       "title": "Validate switching between delivery modes or saved/new address",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "f78af812a193503c739e92a56a6433c00ca9204fb92ea82d029d458324864943",
@@ -4161,6 +4277,29 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
+          ],
+          "reason": "Before complete native Payment/Edit saved-to-new roundtrip reuse"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/smb/dstAddressJourney.js",
+        "assertions": [
+          "Saved native address ID and backend destination",
+          "Home delivery and Payment reached",
+          "Native Edit preserves original backend destination",
+          "New approved distinct unsaved destination entered",
+          "Final backend and collapsed UI summary match changed address"
+        ],
+        "execution": "NOT_RUN_S2_COMMERCE_MAINTENANCE",
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -4631,11 +4770,12 @@
     }
   },
   "latestTechnicalValidation": {
-    "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
-    "workingTree": true,
+    "commit": "cd76a25f2b53a3114107e094213d34c455f33ce9",
+    "workingSourceIncluded": true,
     "gate": "npm run repo:refactor:gate",
+    "evidence": ".agent/qst-address-consolidated-gate-recheck.log",
     "governance": {
-      "pass": 2190,
+      "pass": 2211,
       "fail": 0,
       "skip": 0
     },
@@ -4649,12 +4789,36 @@
       "fail": 0,
       "skip": 0
     },
-    "additionalFocused": {
-      "address": 27,
-      "quantityInventory": 22,
-      "finalMetadataAndObserver": 12
-    },
     "type": "STATIC_DISCOVERY_GOVERNANCE_REPORTING",
     "doesNotApproveFullSuiteRuntime": true
-  }
+  },
+  "technicalValidationHistory": [
+    {
+      "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+      "workingTree": true,
+      "gate": "npm run repo:refactor:gate",
+      "governance": {
+        "pass": 2190,
+        "fail": 0,
+        "skip": 0
+      },
+      "executiveReporting": {
+        "pass": 4,
+        "fail": 0,
+        "skip": 0
+      },
+      "mxReporting": {
+        "pass": 39,
+        "fail": 0,
+        "skip": 0
+      },
+      "additionalFocused": {
+        "address": 27,
+        "quantityInventory": 22,
+        "finalMetadataAndObserver": 12
+      },
+      "type": "STATIC_DISCOVERY_GOVERNANCE_REPORTING",
+      "doesNotApproveFullSuiteRuntime": true
+    }
+  ]
 }

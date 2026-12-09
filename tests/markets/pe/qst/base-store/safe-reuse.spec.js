@@ -1,3 +1,4 @@
+import {assertPeBilling} from '../../../../../flows/smb/dstPeAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import { test, expect } from "@playwright/test";
 import HomePage from "../../../../../pages/HomePage";
@@ -196,14 +197,24 @@ test("SAM-25089 @qst @pe @base-store @safe @guest @reuse - Different billing and
   const { checkout } = await test.step("Reach guest delivery step", () =>
     reachPeGuestDelivery(page, config)
   );
+  expect([testData.address.street,testData.address.number]).not.toEqual([testData.billingAddress.street,testData.billingAddress.number]);
   await test.step("Fill shipping address", () => checkout.fillAddress(testData.address));
   await test.step("Validate different billing address", () =>
     checkout.validateDifferentBillingAddress(testData.billingAddress)
   );
 
+  await test.step('Preserve Shipping and complete the official transition to Payment',async()=>{
+    await assertPeBilling(page,testData.billingAddress);
+    await checkout.validateAddressValues(testData.address);
+    await checkout.selectShippingMethod();
+    await checkout.acceptTerms();
+    await checkout.continueToPayment();
+    await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+  });
+
   testInfo.annotations.push({
     type: "qst-reuse-note",
-    description: "Shipping and a distinct billing address are populated and validated in checkout without payment or order submission.",
+    description: "Shipping and a distinct billing address are populated and validated in checkout and the official Payment page is reached without payment or order submission.",
   });
 });
 

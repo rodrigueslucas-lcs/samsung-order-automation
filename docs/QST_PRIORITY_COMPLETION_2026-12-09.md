@@ -1,19 +1,19 @@
 # QST priority continuation — 2026-12-09
 
-QST/P1: **59 → 86/143 implemented (41.26% → 60.14%)**. Current remainder: 56 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
+QST/P1: **59 → 93/143 implemented (41.26% → 65.03%)**. Current remainder: 49 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
 
 | Market | Store | Official | Implemented | Partial | Not implemented | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | MX | BASE_STORE | 30 | 17 | 12 | 0 | 7 | 0 | 0 | 23 |
 | MX | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
-| PE | BASE_STORE | 28 | 12 | 16 | 0 | 6 | 0 | 0 | 22 |
+| PE | BASE_STORE | 28 | 14 | 14 | 0 | 8 | 0 | 0 | 20 |
 | PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
-| CO | BASE_STORE | 28 | 16 | 12 | 0 | 4 | 0 | 0 | 24 |
+| CO | BASE_STORE | 28 | 18 | 10 | 0 | 4 | 0 | 0 | 24 |
 | CO | EPP | 6 | 6 | 0 | 0 | 1 | 1 | 0 | 4 |
-| CL | BASE_STORE | 31 | 19 | 12 | 0 | 1 | 1 | 0 | 29 |
+| CL | BASE_STORE | 31 | 22 | 9 | 0 | 1 | 1 | 0 | 29 |
 | CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
 
-Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 19 PASS, two FAIL, zero BLOCKED and 122 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
+Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 21 PASS, two FAIL, zero BLOCKED and 120 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
 
 ## Priority cases
 
@@ -101,3 +101,23 @@ SAM-25086 PE, SAM-24903 CO and SAM-24813 CL are statically IMPLEMENTED / runtime
 Operator PSE/COBRE manual result is recorded separately from automated ADDI SAM-24914: BANK FOR TESTING, Bre-B/terms completed, submitOrder601/payment generic error/Error procesando el pago. Manual FAIL does not become an automated SAM result or prove ADDI availability. No payment repeat or related ticket investigation.
 
 Financial authorization received for one CO Rewards1point order and one CL Rewards50CLP order, preserving the balance. No redemption/payment was attempted: currentConfig returned503 HTML with SAP Commerce Cloud Maintenance in both countries while public homepages returned200. This is an environment prerequisite, not evidence of expired credentials. Existing keep-alive was not altered. BackOffice password-change blocker remains resolved by the earlier real four-search PASS; no redundant rerun.
+
+## Continuation: both new addresses and distinct Billing checkout
+
+SAM-25087 PE, SAM-24904 CO and SAM-24814 CL now fill and independently read back both new Shipping and Billing, using existing QST/DST Page Objects and approved fixtures; Billing cannot overwrite Shipping. The detailed official expected result is entry of both new addresses. Existing CO/CL extra Payment continuation is preserved; PE retains its unsaved form-only contract. No official source is changed.
+
+SAM-25089 PE and SAM-24816 CL now also complete their officially required Payment navigation after distinct native forms are validated. PE proves its billing identity/geography and preserved Shipping; CL preserves explicit FACTURA fields through the existing native delivery-mode acknowledgement. No financial submitter is instantiated. Static IMPLEMENTED / runtime NOT_RUN for all five.39 component regressions PASS; exact source/inventory and discovery/gates PASS, consolidated below. Implementation91/143 (63.64%),51PARTIAL,1localexclusion; current runtime and P2 counts unchanged.
+
+## Continuation: saved-to-new Payment/Edit roundtrip
+
+SAM-24910 CO and SAM-24819 CL now reuse the existing strict saved-address/native-ID/backend destination proof, Home delivery, Payment, native Edit, distinct approved unsaved new destination and final backend plus collapsed-UI summary. The exact official alternative allows saved-to-new switching; no store pickup alternative is invented. Simple radio toggling no longer suffices. Static IMPLEMENTED / runtime NOT_RUN; known CL saved-summary FAIL is retained and is not waived for these cases.16 existing roundtrip regressions PASS. Current coverage93/143(65.03%),49PARTIAL,1localexclusion,0NOT_IMPLEMENTED.10new fully implemented SAMs in this round; no new runtime PASS.
+
+## Actual PE address-pair verification
+
+SAM-25087 registered new Shipping/Billing PASS131.2s; SAM-25089 guest distinct Shipping/Billing through Payment PASS97.8s. Canonical targeted runner2PASS/0FAIL/0SKIP,4.5minutes; evidence test-results/evidence/qst-completion/pe-address-pair-1796850532953/results.json. Existing PE identity reused, normal PE lease released. No profile write, Rewards, payment or order. Tested base revisioncd76a25 plus captured working-source digests; original five local MX WIPs preserved. Current runtime21PASS/2FAIL/0BLOCKED/120NOT_RUN.
+
+CO/CL currentConfig later recovered to200, superseding the earlier503 prerequisite. Rewards still not attempted because their FIRST sessions awaited the existing human recovery; no duplicate login. Financial authorization for one minimum-value Rewards order perSAM is preserved.
+
+The first consolidated gate found2fixture-loader SyntaxErrors in the observer isolation test following the earlier exported bootstrap helper. Its VM loader now strips all named function exports; both success/failure cleanup assertions are unchanged.11focused observer/bootstrap testsPASS; original failed gate log retained, consolidated rerun PASS:2211governance,4executive,39MXreporting;0FAIL/0SKIP.
+
+Final address-block validation: npm run repo:refactor:gate PASS, including architecture, removed-boundary and PE generation audits, official scope/steps, all configured discovery,2211governance,4Executive and39MXreporting tests. No complete storefront campaign or Jenkins build was run. Protected BackOffice S2 credential remains configured in its existing ignored mechanism; the earlier four-search official PASS remains current.

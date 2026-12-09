@@ -1,3 +1,4 @@
+import {runDstAddressJourney} from '../../../../../flows/smb/dstAddressJourney';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import companyContact from '../../../../../flows/smb/coCompanyContact.cjs';
@@ -611,7 +612,7 @@ test("SAM-24904 @qst @co @base-store @registered - Able to checkout with New add
   const {context,page,delivery}=await coRegisteredDelivery(browser);
   try{
     const secondaryNumber=`113-${Date.now()%10000}`;
-    await coFillNewShipping(page,delivery,secondaryNumber);
+    await enterCoShippingBilling(page,delivery,{shippingNumber:secondaryNumber,billingNumber:"114-43"});
     await expect(delivery.locator('input[name="addressOptionShipping"][value="NEW_ADDRESS"]')).toBeChecked();
     await expect(delivery.locator('input[name="line2_c"]')).toHaveValue(new RegExp(`#?\\s*${secondaryNumber}$`));
     const save=delivery.locator('input[name="saveInAddressBook"]:not([disabled])').first();
@@ -623,23 +624,15 @@ test("SAM-24904 @qst @co @base-store @registered - Able to checkout with New add
 });
 test("SAM-24905 @qst @co @base-store - Save option not visible",async({page},i)=>runCanonicalCase("SAM-24905",page,i));
 test("SAM-24909 @qst @co @base-store - Validate Invalid address details",async({page},i)=>runCanonicalCase("SAM-24909",page,i));
-test("SAM-24910 @qst @co @base-store @registered - Validate switching delivery modes address",async({browser},i)=>{
-  evidence(i,"SAM-24910");
-  const {context,page,delivery}=await coRegisteredDelivery(browser);
+test("SAM-24910 @qst @co @base-store @registered - Validate switching delivery modes address",async({browser},info)=>{
+  evidence(info,'SAM-24910');const cfg=getCoQstConfig();let context,reads;
   try{
-    const saved=delivery.locator('input[name="addressOptionShipping"]:not([value="NEW_ADDRESS"])').first();
-    const fresh=delivery.locator('input[name="addressOptionShipping"][value="NEW_ADDRESS"]');
-    await coSelectSavedAddress(page,delivery,"Shipping");
-    await expect(saved).toBeChecked();
-    await coSelectAddressMode(page,delivery,"Shipping","NEW_ADDRESS");
-    await expect(fresh).toBeChecked();
-    await expect(saved).not.toBeChecked();
-    await expect(delivery.locator('mat-select[name="regionIso"]')).toBeVisible();
-    await coSelectSavedAddress(page,delivery,"Shipping");
-    await expect(saved).toBeChecked();
-    await expect(fresh).not.toBeChecked();
-  }finally{await context.close();}
+    const prepared=await coRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CO',store:'BASE_STORE'});}});context=prepared.context;
+    await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CO',store:'BASE_STORE',id:'SAM-24910',action:'switch'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+    recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:'SAM-24910',savedToNewRoundtripProven:true,paymentSubmitted:false});
+  }finally{reads?.stop();await context?.close();}
 });
+
 test("SAM-24911 @blocked @qst @co @base-store - Verify Back to Top",async({page},i)=>{
   const cfg=getCoQstConfig();
   test.skip(cfg.environment==="S2","BLOCKED: known CO STG2 storefront issue. Back to Top is currently failing and is being handled internally; re-enable after the storefront fix.");

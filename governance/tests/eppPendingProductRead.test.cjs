@@ -48,7 +48,7 @@ test('an exhausted pending-read deadline stays failed and never reloads the requ
 
 for(const failing of [false,true])test(`storefront detaches its product observer on ${failing?'failure':'success'}`,async()=>{
  let stopped=0;
- const wrapper=source.slice(source.indexOf('export async function openEppStore'),source.indexOf('async function openEppStoreContent')).replace('export ','');
+ const wrapper=source.slice(source.indexOf('export async function openEppStore'),source.indexOf('async function openEppStoreContent')).replace(/\bexport\s+(?=(?:async\s+)?function\b)/g,'');
  const open=vm.runInNewContext(wrapper+'\nopenEppStore;',{eppProductReads:{watchEppProductRead:()=>({stop:()=>stopped++})},openEppStoreContent:async()=>{if(failing)throw Error('fixture failure');return 'READY';}});
  if(failing)await assert.rejects(open({},cfg),/fixture failure/);else assert.equal(await open({},cfg),'READY');
  assert.equal(stopped,1);

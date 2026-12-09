@@ -1,3 +1,4 @@
+import {selectPeNewBillingAddress,assertPeBilling} from '../../../../../flows/smb/dstPeAddresses';
 import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
@@ -107,6 +108,15 @@ test.describe("PE QST - registered checkout safe reuse", () => {
       await checkout.validateAddressValues(testData.address);
     });
 
+    await test.step('Enter and read back independent new Billing without overwriting Shipping',async()=>{
+      await selectPeNewBillingAddress(page);
+      await checkout.validateDifferentBillingAddress(testData.billingAddress);
+      await assertPeBilling(page,testData.billingAddress);
+      await checkout.validateAddressValues(testData.address);
+      const saves=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] input[name="saveInAddressBook"]:not([disabled])');
+      for(let i=0;i<await saves.count();i++){const save=saves.nth(i);if(await save.isChecked())await save.uncheck();await expect(save).not.toBeChecked();}
+    });
+
     const saveAddress = page.getByRole("checkbox", {
       name: /Guardar datos de env[ií]o en Mi cuenta/i,
     });
@@ -119,7 +129,7 @@ test.describe("PE QST - registered checkout safe reuse", () => {
 
     testInfo.annotations.push({
       type: "qst-reuse-note",
-      description: "A new registered-user delivery address is populated and reflected in the checkout form without saving it or continuing to payment.",
+      description: "Independent new Shipping and Billing are entered and read back without overwriting each other or saving profile records.",
     });
   });
 });
