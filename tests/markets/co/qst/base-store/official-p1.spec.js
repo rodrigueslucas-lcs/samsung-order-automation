@@ -309,7 +309,7 @@ test("SAM-24874 @qst @co @base-store @registered - Validate My account menu",asy
     });
   } finally {await context.close();}
 });
-test("SAM-24875 @qst @co @base-store @safe - GNB menu",async({page},i)=>{evidence(i,"SAM-24875");const c=getCoQstConfig();await home(page,c);await expect(page.locator("header").first()).toBeVisible();await expect(page.locator("header a").first()).toBeVisible();});
+
 test("SAM-24879 @qst @co @base-store @safe - Facets Filter on PLP",async({},i)=>{
   evidence(i,"SAM-24879");
   const browser=await chromium.connectOverCDP(process.env.PREQA2_CDP_URL||"http://127.0.0.1:9223");

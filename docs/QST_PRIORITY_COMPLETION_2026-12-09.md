@@ -1,6 +1,6 @@
 # QST priority continuation — 2026-12-09
 
-QST/P1: **59 → 82/143 implemented (41.26% → 57.34%)**. Current remainder: 60 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
+QST/P1: **59 → 83/143 implemented (41.26% → 58.04%)**. Current remainder: 59 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
 
 | Market | Store | Official | Implemented | Partial | Not implemented | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -8,12 +8,12 @@ QST/P1: **59 → 82/143 implemented (41.26% → 57.34%)**. Current remainder: 60
 | MX | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
 | PE | BASE_STORE | 28 | 11 | 17 | 0 | 6 | 0 | 0 | 22 |
 | PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
-| CO | BASE_STORE | 28 | 14 | 14 | 0 | 2 | 0 | 1 | 25 |
+| CO | BASE_STORE | 28 | 15 | 13 | 0 | 4 | 0 | 0 | 24 |
 | CO | EPP | 6 | 6 | 0 | 0 | 1 | 1 | 0 | 4 |
 | CL | BASE_STORE | 31 | 18 | 13 | 0 | 1 | 1 | 0 | 29 |
 | CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
 
-Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 17 PASS, two FAIL, one BLOCKED and 123 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
+Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is 19 PASS, two FAIL, zero BLOCKED and 122 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and the trace proves both fiscal options were unselected and the storefront rejected missing invoice information. The saved-address path now selects the existing fiscal No control; the targeted rerun passed in 2.6 minutes. SAM-24812 CL initially failed because its observer callback was not invoked; after correction it reached Payment and verified the backend address, but failed the collapsed UI summary assertion. Both failures remain preserved. Technical adapter probes do not increment official SAM PASS.
 
 ## Priority cases
 
@@ -62,9 +62,9 @@ Integral consolidation PASS: 2,190 governance, four executive reporting and 39 M
 
 ## CO BackOffice completion
 
-SAM-24920 is IMPLEMENTED / BLOCKED: the QST now executes both Basic and Advanced searches for an existing CO order and the configured product. The former first-order/status inspection was insufficient. The existing DST business journey and financial-write guard are reused; QST evidence no longer inherits DST coverage/definition labels, while DST remains the unchanged default. Existing per-operation waits are preserved; the complete four-search journey uses the existing DST scenario budget.
+SAM-24920 is IMPLEMENTED / PASS: the QST now executes both Basic and Advanced searches for an existing CO order and the configured product. The former first-order/status inspection was insufficient. The existing DST business journey and financial-write guard are reused; QST evidence no longer inherits DST coverage/definition labels, while DST remains the unchanged default. Existing per-operation waits are preserved; the complete four-search journey uses the existing DST scenario budget.
 
-Focused checks: 19 BackOffice/safety/pilot tests, 10 inventory/source tests, CO discovery28, architecture/official-scope/business-step gates PASS. The first real preflight returned AUTH_BUSY from an alive CO lease owner; no browser, authentication or lock override was attempted. After normal lease release, canonical runtime reached the native Password Change Page (passwordChange.jsp), not an authenticated perspective. Operational status is BLOCKED: authorised account regularization is required. The raw Playwright FAIL and screenshot are preserved; no password was changed and no repeated login was started.
+Focused checks: 19 BackOffice/safety/pilot tests, 10 inventory/source tests, CO discovery28, architecture/official-scope/business-step gates PASS. The first real preflight returned AUTH_BUSY from an alive CO lease owner; no browser, authentication or lock override was attempted. After normal lease release, canonical runtime reached the native Password Change Page (passwordChange.jsp), not an authenticated perspective. That prerequisite was subsequently resolved by the operator: the existing ignored S2 credential was updated locally, the canonical four-search test passed, and the existing shared S2 Jenkins credential was updated. S1 was preserved. The raw Playwright FAIL and screenshot are preserved; automation did not rotate the account password; the operator performed that change. The original raw failure and prior prerequisite classification are preserved.
 
 ## CO company-contact completion
 
@@ -75,3 +75,11 @@ SAM-24900 Base Store and SAM-24942 EPP now explicitly select Purchase Company an
 CO EPP SAM-24931 remains raw FAIL: the bootstrap GET /getcookie.html did not expose its access marker before Cart execution. The same run then passed SAM-24942. No response/status/DOM proof supports classifying that failure as an environment outage, expired session or the known footer defect. Evidence: test-results/epp/co/s2/2026-12-09T16-01-45-823Z-59568/results.json.
 
 MX safe UI targeted verification: SAM-24963 My Account, SAM-24990 Contact and SAM-24995 guest Save absence all PASS (5.8 minutes total); evidence: test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json. Existing authenticated state was reused, no renewal/profile write/payment/order. All runtime was performed with the original protected local MX WIP preserved; only the pertinent business/source changes are published.
+
+## CO native GNB completion and credential recovery
+
+SAM-24875 is IMPLEMENTED / PASS: native CO GNB v5 category hover, unique visible L2 link outside nav, exact staging BC destination and its actual heading/filter/sort opener. The native sort button contains Ordenar plus its selected option; exact standalone text was a false expectation. One canonical spec owns the SAM, with file-level fixture trace disabled only because the connected PreQA context has mandatory validated public-API tracing. All other 27 CO fixture traces remain unchanged. Existing shared context/user pages survive; owned page/client close even on failure.
+
+Canonical runtime PASS in16.2s; evidence test-results/evidence/qst-completion/co-gnb-1796835149631/runtime-summary.json. Three original failed attempts (menu handling, sort text, duplicate trace start) and the separate zero-discovery configuration error remain in local raw evidence; neither is hidden or counted as an extra SAM. Discovery remains28 in2 canonical files. Four native/lifecycle/ownership regressions plus10 inventory/source contracts PASS.
+
+SAM-24920 passed after the operator credential update: test-results/evidence/qst-completion/co-backoffice-1796833839410/runtime-summary.json. The protected local S2 file and existing shared Jenkins secret were updated without logging/versioning the credential. No Jenkins campaign was triggered.

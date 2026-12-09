@@ -4545,7 +4545,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 279,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4623,6 +4623,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -4689,8 +4699,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 280,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 289,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -4769,6 +4779,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -4834,8 +4854,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 289,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 298,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -4916,6 +4936,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -4980,39 +5010,22 @@
       },
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
-        "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 303,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "file": "tests/markets/co/qst/base-store/gnb.spec.js",
+        "line": 10,
+        "sourceSha256": "547c9465fcc72d6089f4f41a3b4dc7ed3c3c3dda17626a969306e60db8ff4e43",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
-        "explicitStepLabels": [],
+        "explicitStepLabels": [
+          "Validate the CO global navigation and follow its native category to BC"
+        ],
         "observedMethodCalls": [
-          "page.locator"
+          "coGnb.validateCoPreQaGnb"
         ],
         "directConditionalSkip": false,
         "fileLevelReuseCandidates": [
-          "pages/HomePage.js",
+          "flows/co/gnb.cjs",
           "config/markets/co.js",
           "reporting/evidence/evidenceContext.js",
-          "utils/qstCoEvidenceMetadata.js",
-          "utils/coAuthState.js",
-          "pages/BackOfficeOrderPage.js",
-          "pages/MarketPaymentPage.js",
-          "pages/GuestOrderTrackingPage.js",
-          "pages/MailinatorPage.js",
-          "utils/backofficeAdminCredentials.js",
-          "utils/coTestCard.js",
-          "utils/destructiveGuards.js",
-          "tests/markets/co/qst/base-store/coQstFlows.js",
-          "flows/smb/cartPresentation.js",
-          "utils/authState.js",
-          "utils/coTrackingPrerequisite.cjs",
-          "utils/atomicJson.js",
-          "utils/authBrowserWindow.cjs",
-          "flows/smb/preQaBcCart.js",
-          "flows/co/logoutCart.cjs",
-          "flows/co/notificationReminder.cjs",
-          "flows/co/shippingReadiness.cjs",
-          "flows/co/deliveryTransition.cjs"
+          "utils/qstCoEvidenceMetadata.js"
         ],
         "sourceRevisions": [
           {
@@ -5059,6 +5072,24 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "547c9465fcc72d6089f4f41a3b4dc7ed3c3c3dda17626a969306e60db8ff4e43",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
+          }
+        ],
+        "previousOwners": [
+          {
+            "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
+            "line": 303,
+            "sourceSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Single-case canonical move required by Playwright worker-scoped trace configuration; no SAM duplication or history rewrite."
           }
         ]
       },
@@ -5124,8 +5155,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 304,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 313,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -5257,6 +5288,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -5322,8 +5363,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 454,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 474,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5398,6 +5439,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -5462,8 +5513,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 463,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 483,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5538,6 +5589,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -5602,8 +5663,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 464,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 484,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5678,6 +5739,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -5742,8 +5813,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 465,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 485,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5818,6 +5889,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -5884,8 +5965,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 466,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 486,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5960,6 +6041,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6024,8 +6115,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 467,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 487,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6100,6 +6191,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6164,8 +6265,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 468,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 488,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6264,6 +6365,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6330,8 +6441,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 521,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 541,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6406,6 +6517,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6471,8 +6592,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 522,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 542,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6547,6 +6668,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6612,8 +6743,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 523,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 543,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6688,6 +6819,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6753,8 +6894,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 524,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 544,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6841,6 +6982,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -6907,8 +7058,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 562,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 582,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6987,6 +7138,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7052,8 +7213,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 574,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 594,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7137,6 +7298,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7203,8 +7374,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 601,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 621,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7289,6 +7460,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7354,8 +7535,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 616,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 636,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7430,6 +7611,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7495,8 +7686,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 617,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 637,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7571,6 +7762,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7636,8 +7837,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 618,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 638,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7716,6 +7917,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7781,8 +7992,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 635,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 655,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7857,6 +8068,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -7922,8 +8143,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 640,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 660,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7998,6 +8219,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -8065,8 +8296,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 729,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 758,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8141,6 +8372,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -8208,8 +8449,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 641,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 661,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8284,6 +8525,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -8350,8 +8601,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 642,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 671,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8461,6 +8712,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -8526,8 +8787,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 727,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 756,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8602,6 +8863,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },
@@ -8670,8 +8941,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 728,
-        "sourceSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+        "line": 757,
+        "sourceSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8746,6 +9017,16 @@
             "previousSha256": "87824aca0fb3b108e053f867f07ea1d0c009932f9e99e84e79c834f3437044a8",
             "currentSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
             "reason": "Complete official CO Contact Purchase Company clauses for Base/EPP using known native inputs and existing synthetic fixture; unchanged default behavior for unrelated callers."
+          },
+          {
+            "previousSha256": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "currentSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "reason": "Complete CO GNB official navigation clause with observed native v5 category and BC page markers; existing CDP session/other lanes retained, no cart or auth mutation."
+          },
+          {
+            "previousSha256": "8e5aea3d157ec7312ee59cf0bdc38e654363ac50a13e54cc299531cb5159234f",
+            "currentSha256": "1858ddd34c899a808304abd89d782ed939916e46595fb5faa43feec6218710eb",
+            "reason": "Native CO GNB v5 scoped spec, awaited L2 menu and real sort control, mandatory connected-context trace; remaining27 QST fixture traces preserved."
           }
         ]
       },

@@ -2300,11 +2300,9 @@
       "priority": "P1",
       "sourcePriority": "Critical",
       "title": "GNB menu",
-      "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "GNB visibility is asserted without proving native navigation through GNB to BC."
-      ],
+      "spec": "tests/markets/co/qst/base-store/gnb.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "f24f4d7bbbc8880382cb1e364c50d5be0f581ab397f1cd80519d2985f34a2ad5",
@@ -2319,10 +2317,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/co-gnb-1796835149631/runtime-summary.json",
+        "commit": "b3b0a5d6227f87497d6f068a0c32c3bef1adcbc4",
+        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+        "mandatoryNativeCdpTrace": true,
+        "sourceDigests": {
+          "tests/markets/co/qst/base-store/gnb.spec.js": "547c9465fcc72d6089f4f41a3b4dc7ed3c3c3dda17626a969306e60db8ff4e43",
+          "flows/co/gnb.cjs": "353b7dd8c718bc47836fcdf175c0cea7207fa337e2e928830a729a42976fdd2d"
+        }
+      },
+      "implementationEvidence": {
+        "component": "flows/co/gnb.cjs#validateCoPreQaGnb",
+        "validation": "Observed native CO GNB v5 category, exact staging href, causal click to BC route and specific BC heading/Filters/Sort controls. Existing authorised PreQA2 CDP only, owned page cleanup and no cart mutation. Current staging validation is S2; S1 runtime is not inferred. Native L2 link outside nav is awaited after hover; exact native sort opener is verified. Case-specific mandatory CDP trace is finished and validated before cleanup; automatic fixture trace is disabled only in this canonical spec."
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/co-gnb-1796834132061/runtime-summary.json",
+          "commit": "b3b0a5d6227f87497d6f068a0c32c3bef1adcbc4",
+          "cause": "Native GNB top-level click did not prove BC navigation."
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/co-gnb-1796834335239/runtime-summary.json",
+          "commit": "b3b0a5d6227f87497d6f068a0c32c3bef1adcbc4",
+          "cause": "Native sort opener includes Recomendado; exact Ordenar text assertion was wrong."
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/co-gnb-1796834746103/runtime-summary.json",
+          "commit": "b3b0a5d6227f87497d6f068a0c32c3bef1adcbc4",
+          "cause": "Automatic fixture trace and mandatory connected-context trace attempted duplicate start."
+        }
+      ]
     },
     {
       "id": "SAM-24879",
@@ -3067,17 +3095,12 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/evidence/qst-completion/co-contact-bo-1796818307763/runtime-summary.json",
-        "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
-        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
-        "sourceDigests": {
-          "tests/markets/co/qst/base-store/official-p1.spec.js": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
-          "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39"
-        },
-        "rawPlaywrightStatus": "FAIL",
-        "blocker": "BACKOFFICE_PASSWORD_CHANGE_REQUIRED",
-        "cause": "Observed Password Change Page requires administrative credential regularization; no password was changed and no repeated login is authorized by this result."
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/co-backoffice-1796833839410/runtime-summary.json",
+        "commit": "b3b0a5d6227f87497d6f068a0c32c3bef1adcbc4",
+        "verificationType": "TARGETED_E2E_AFTER_OPERATOR_CREDENTIAL_UPDATE",
+        "rawPlaywrightStatus": "passed",
+        "previousFailurePreserved": true
       },
       "implementationEvidence": {
         "component": "flows/smb/dstBackOfficeSearch.js#validateDstBackOfficeSearch",
@@ -3089,6 +3112,19 @@
           "evidence": "test-results/evidence/qst-completion/co-contact-bo-1796818307763/runtime-summary.json",
           "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
           "cause": "Raw Playwright failure: authenticated perspective was not reached; redirected to passwordChange.jsp."
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/evidence/qst-completion/co-contact-bo-1796818307763/runtime-summary.json",
+          "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
+          "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+          "sourceDigests": {
+            "tests/markets/co/qst/base-store/official-p1.spec.js": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
+            "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39"
+          },
+          "rawPlaywrightStatus": "FAIL",
+          "blocker": "BACKOFFICE_PASSWORD_CHANGE_REQUIRED",
+          "cause": "Observed Password Change Page requires administrative credential regularization; no password was changed and no repeated login is authorized by this result."
         }
       ]
     },
