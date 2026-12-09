@@ -6,9 +6,9 @@ test('PE guest CTA is checked without clicking or proving registered checkout',a
  const guest={isVisible:async()=>true};
  const expect=target=>({toBeVisible:async()=>{},toBeEnabled:async()=>{assert.equal(target,guest);calls.push('guest-enabled');}});
  expect.poll=()=>({toBe:async()=>{}});
- const run=vm.runInNewContext(source+'\nvalidateEppCartUi;',{expect,test:{}});
+ const run=vm.runInNewContext(source+'\nvalidateEppCartUi;',{expect,test:{},cartUiAssertions:{cartUi:async(page,cart,entry)=>{assert.equal(entry.market,'PE');assert.equal(entry.store,'EPP');assert.equal(page,cart.page);calls.push('official-seven');return {clauses:7};}}});
  const cart={sku:'QA',currencyPattern:/S\//,continueButton:{isVisible:async()=>false},page:{locator:()=>node,getByRole:(_,opts)=>opts?guest:node},validateCartPage:async()=>{},validateProductInCart:async()=>{},validateOrderSummary:async()=>{},validateCheckoutButton:async()=>{throw Error('Wrong registered CTA');},screenshot:async()=>{}};
- await run(cart,{market:'PE'});assert.deepEqual(calls,['guest-enabled']);
+ await run(cart,{market:'PE'});assert.deepEqual(calls,['guest-enabled','official-seven']);
 });
 test('PE official registered checkout explicitly blocks both sign-in and guest alternatives',()=>{
  const spec=fs.readFileSync('tests/markets/pe/qst/epp/official-safe.spec.js','utf8');

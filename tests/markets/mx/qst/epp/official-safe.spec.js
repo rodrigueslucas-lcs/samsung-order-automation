@@ -35,7 +35,7 @@ test.describe("MX QST - Official EPP", () => {
       const current = cfg();
       requireProductConfig(current);
       const cart = await addConfiguredEppProduct(page, current, { currencyPattern: /\$\s*[\d.,]+/ });
-      await validateEppCartUi(cart);
+      await validateEppCartUi(cart,current);
     });
   });
 

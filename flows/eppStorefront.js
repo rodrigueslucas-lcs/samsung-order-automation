@@ -1,3 +1,4 @@
+import cartUiAssertions from './smb/cartUi.cjs';
 import { expect, test } from "@playwright/test";
 import ProductPage from "../pages/ProductPage";
 import CartPage from "../pages/CartPage";
@@ -270,6 +271,7 @@ export async function validateEppCartUi(cart,{market,environment,program}={}) {
     throw error;
   }
   await cart.screenshot('epp-cart-footer');
+  return cartUiAssertions.cartUi(cart.page,cart,{market,store:'EPP'});
 }
 
 export async function validateBackToTop(page) {

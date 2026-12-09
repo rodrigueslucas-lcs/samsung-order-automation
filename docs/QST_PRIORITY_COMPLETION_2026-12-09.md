@@ -1,19 +1,19 @@
 # QST priority continuation — 2026-12-09
 
-QST/P1: **59 → 74/143 implemented (41.26% → 51.75%)**. Current remainder: 68 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
+QST/P1: **59 → 78/143 implemented (41.26% → 54.55%)**. Current remainder: 64 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
 
 | Market | Store | Official | Implemented | Partial | Not implemented | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| MX | BASE_STORE | 30 | 17 | 12 | 0 | 3 | 0 | 0 | 27 |
-| MX | EPP | 7 | 4 | 3 | 0 | 0 | 0 | 0 | 7 |
-| PE | BASE_STORE | 28 | 11 | 17 | 0 | 3 | 0 | 0 | 25 |
-| PE | EPP | 6 | 4 | 2 | 0 | 0 | 0 | 0 | 6 |
+| MX | BASE_STORE | 30 | 17 | 12 | 0 | 3 | 1 | 0 | 26 |
+| MX | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
+| PE | BASE_STORE | 28 | 11 | 17 | 0 | 4 | 0 | 0 | 24 |
+| PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
 | CO | BASE_STORE | 28 | 11 | 17 | 0 | 0 | 0 | 0 | 28 |
-| CO | EPP | 6 | 4 | 2 | 0 | 0 | 0 | 0 | 6 |
+| CO | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
 | CL | BASE_STORE | 31 | 18 | 13 | 0 | 0 | 0 | 0 | 31 |
-| CL | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
+| CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
 
-Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is six PASS and 137 NOT_RUN. Technical adapter probes do not increment official SAM PASS.
+Runtime columns are actual last targeted results at the tested revisions, not current authentication health or a complete-suite approval. Historical Jenkins results and the original SAM-24975 failure remain preserved. Current total is seven PASS, one FAIL and 135 NOT_RUN. SAM-24992 MX reached saved-address selection but failed Delivery → Payment; the raw failure is preserved and its cause is under investigation, without an environment/auth classification. Technical adapter probes do not increment official SAM PASS.
 
 ## Priority cases
 
@@ -45,3 +45,9 @@ CL_QST_ENVIRONMENT=S2 CL_QST_STORE=BS CL_QST_TARGET_IDS=SAM-24803 CL_AUTH_AUTO_R
 MX_QST_ENVIRONMENT=S2 MX_QST_TARGET_IDS=SAM-24992 MX_AUTH_AUTO_RENEW=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run qst:mx:base-store
 CL_QST_ENVIRONMENT=S2 CL_QST_STORE=BS CL_QST_TARGET_IDS=SAM-24812 CL_AUTH_AUTO_RENEW=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run qst:cl
 ```
+
+## EPP seven-clause Cart UI completion
+
+SAM-25022 MX, SAM-25114 PE, SAM-24931 CO and SAM-24841 CL now reuse the suite-neutral seven-clause cart contract. Existing product/summary/checkout assertions and narrowly matched footer-defect evidence remain intact. Native information icons, conditional services and rendered footer navigation cannot be omitted. MX now forwards its actual programme configuration. Twenty focused Cart UI/footer/guest regressions and ten inventory/source-revision tests passed; all four EPP discoveries (7/6/6/7), architecture, scope and business-step gates passed. These four SAMs remain NOT_RUN on the upgraded contract.
+
+Additional actual S2 result: SAM-25062 PE PASS on 166d135. Auth recovery subsequently restored CO FIRST and confirmed CO SECOND, publishing the bundle; MX/PE and CL sessions were recovered through the existing mechanism. PE EPP still required programme entitlement/activation in its last completed verification; another scoped verification is being finalized. No healthy identity was deliberately renewed.

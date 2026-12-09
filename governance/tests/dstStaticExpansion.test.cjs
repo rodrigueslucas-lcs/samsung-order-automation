@@ -44,18 +44,19 @@ function fakeExpect(value) {
     async toBeVisible(){assert.ok(value?.visible !== false,'required native element missing');},
     toBeGreaterThan(n){assert.ok(value>n,'empty required content');},
     toBe(n){assert.equal(value,n);},
+    toMatch(pattern){assert.match(value,pattern);},
     async toHaveURL(predicate){assert.ok(predicate(new URL(value.url())));},
   };
 }
 fakeExpect.poll = fn => ({async toBe(expected){assert.equal(await fn(),expected);}});
 
-function fixture({missing,loaded=true,services=false}={}) {
+function fixture({missing,loaded=true,services=false,market='CO',store='BASE_STORE'}={}) {
   const seen=[];
   const node=label=>({visible:label!==missing,first(){return this;},filter(){return this;},getByRole(role){return node(role);},locator(selector){return node(selector);},
     async innerText(){seen.push(label);return 'Configured product';},async count(){return label===missing?0:1;},async evaluate(){return loaded;},async scrollIntoViewIfNeeded(){seen.push('footer-scroll');}});
   const item=node('item');
-  const page={url:()=> 'https://stg2.shop.samsung.com/co/cart',getByRole:role=>node(role==='main'?'main':role)};
-  const main=node('main');main.getByRole=()=>node('information-icon');page.getByRole=role=>role==='main'?main:node(role);
+  const page={url:()=> 'https://stg2.shop.samsung.com/'+market.toLowerCase()+(store==='EPP'?'/multistore/qa/qa/cart':'/cart'),getByRole:role=>node(role==='main'?'main':role)};
+  const main=node('main');main.getByRole=()=>node('information-icon');const offer=node('information-icon');offer.innerText=async()=> 'Compra en cuotas y entrega';offer.all=async()=>[offer];main.locator=()=>offer;page.getByRole=role=>role==='main'?main:node(role);
   const cart={cartUrl:page.url(),sku:'SYNTHETIC-SKU',currencyPattern:/\$/,orderSummaryTitle:node('summary'),totalTitle:node('total'),async validateProductInCart(){seen.push('sku');}};
   const presentation={async findCartItemBySku(p,sku){assert.equal(sku,cart.sku);return item;},async validateCartItemPresentation(){seen.push('price-thumbnail');},async inspectAvailableServices(){seen.push('services');return {visible:services,controlCount:services?1:0,textCount:services?1:0};}};
   const source=fs.readFileSync('flows/smb/dstStaticExpansion.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function|const)/g,'');
@@ -76,6 +77,11 @@ test('broken product image and cross-store cart routes fail',async()=>{
   const s=fixture({loaded:false});await assert.rejects(s.api.cartUi(s.page,s.cart));
   const other=fixture();other.cart.cartUrl='https://stg2.shop.samsung.com/mx/cart';await assert.rejects(other.api.cartUi(other.page,other.cart));
 });
+for(const market of ['MX','PE','CO','CL']){
+ test(market+' EPP reuses all seven Cart UI clauses with conditional services',async()=>{const f=fixture({market,store:'EPP',services:true});const proof=await f.api.cartUi(f.page,f.cart,{market,store:'EPP'});assert.equal(proof.clauses,7);assert.equal(proof.services.visible,true);});
+ test(market+' EPP cannot pass without mandatory native information icons',async()=>{const f=fixture({market,store:'EPP',missing:'information-icon'});await assert.rejects(f.api.cartUi(f.page,f.cart,{market,store:'EPP'}));});
+}
+
 test('account menu includes all eight source options, including Services and Logout',()=>{
   const {api}=fixture();assert.equal(api.accountOptions.length,8);assert.ok(api.accountOptions.some(pattern=>pattern.test('Services')));assert.ok(api.accountOptions.some(pattern=>pattern.test('Logout')));
 });

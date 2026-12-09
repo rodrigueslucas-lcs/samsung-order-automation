@@ -11460,7 +11460,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 17,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Choose a PDP variant and prove selected option and changed product identity"
@@ -11474,6 +11474,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "STOREFRONT",
@@ -11538,7 +11545,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 24,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add the configured official MX EPP product from PDP to cart"
@@ -11554,6 +11561,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11618,7 +11632,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 33,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate official MX EPP cart product, summary and footer"
@@ -11632,6 +11646,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11696,7 +11717,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 42,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach MX EPP checkout and validate the contact-information section"
@@ -11712,6 +11733,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "CHECKOUT",
@@ -11778,7 +11806,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 54,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate Back to Top on the official MX EPP cart"
@@ -11792,6 +11820,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "CART_PROMOTION",
@@ -11858,7 +11893,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 63,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create one causal MX EPP card order and validate its confirmation"
@@ -11872,6 +11907,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -11940,7 +11982,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 69,
-        "sourceSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+        "sourceSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Inspect authenticated EPP cart, checkout and payment prerequisites"
@@ -11956,6 +11998,13 @@
           "flows/eppPaymentPrerequisites.js",
           "flows/eppStorefront.js",
           "utils/eppRuntimeData.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "5eaa18a5ca3ad6960d8ee0d7d88d018204bc975bad152206acecf84c16b3f4aa",
+            "currentSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
+            "reason": "MX EPP Cart UI now forwards its programme configuration into the shared seven-clause contract. Original source revisions preserved; no runtime approval inferred."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",

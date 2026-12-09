@@ -541,9 +541,12 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/evidence/qst-completion/mx-saved-1796814522706/runtime-summary.json",
+        "commit": "166d135aa9db31e4791011b884f5d7f517cccd4e",
+        "verificationType": "TARGETED_E2E",
+        "summarySha256": "4f0c09e15b78230079da32f2b9d02c1593f1641c3d2dc0f2acf6e1c20b27aeec",
+        "cause": "Delivery to Payment transition did not complete; raw failure and trace retained. Cause not yet classified; no environment/auth diagnosis inferred."
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
@@ -1015,10 +1018,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/mx/qst/epp/official-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -1036,6 +1037,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
+        "validation": "Exact seven official clauses: SKU name, price, loaded thumbnail, conditional services, order summary, native information icons and rendered footer navigation. Existing checkout checks and narrow known-footer-defect semantics preserved. Current runtime NOT_RUN."
       }
     },
     {
@@ -1302,9 +1307,11 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-cart-ui-1796814361835/runtime-summary.json",
+        "commit": "166d135aa9db31e4791011b884f5d7f517cccd4e",
+        "verificationType": "TARGETED_E2E",
+        "summarySha256": "b4922a7b0b5bb9dbdb62637119259e0b1a2fc735bfa3f4ad70210bd8348cd839"
       },
       "implementationEvidence": {
         "component": "flows/smb/cartUi.cjs#cartUi",
@@ -2094,10 +2101,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -2115,6 +2120,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
+        "validation": "Exact seven official clauses: SKU name, price, loaded thumbnail, conditional services, order summary, native information icons and rendered footer navigation. Existing checkout checks and narrow known-footer-defect semantics preserved. Current runtime NOT_RUN."
       }
     },
     {
@@ -3128,10 +3137,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/co/qst/epp/official-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -3149,6 +3156,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
+        "validation": "Exact seven official clauses: SKU name, price, loaded thumbnail, conditional services, order summary, native information icons and rendered footer navigation. Existing checkout checks and narrow known-footer-defect semantics preserved. Current runtime NOT_RUN."
       }
     },
     {
@@ -4257,10 +4268,8 @@
       "sourcePriority": "Critical",
       "title": "Cart page UI",
       "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official seven-clause cart presentation remains incomplete, including information icons and conditional service presentation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1ba1613af76976378907f6346ebc062bb07509af421be26d416c527760395f88",
@@ -4278,6 +4287,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
+        "validation": "Exact seven official clauses: SKU name, price, loaded thumbnail, conditional services, order summary, native information icons and rendered footer navigation. Existing checkout checks and narrow known-footer-defect semantics preserved. Current runtime NOT_RUN."
       }
     },
     {
