@@ -255,17 +255,27 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/evidence/qst-completion/SAM-24975-original-fail",
-        "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/SAM-24975-after-binding.json",
+        "commit": "580382defadd43017641db0ac217115592cb3376",
         "verificationType": "TARGETED_E2E",
-        "transcriptSha256": "31231e3540844d486c8f05fb35f8bdb3546ebc5918e2a3e6980fddaaccad60ec",
-        "cause": "Scheduled delivery label includes Tooltip text and its radio is bound by label.for; Payment and the final Rewards stage were not reached. Original trace retained."
+        "transcriptSha256": "c2e9a98ed9ac65cbd9a845be95c651c23e0359c41c018a4b34e75996a954f6fc"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstCartAssertions.js#validateRewardsText",
-        "validation": "Cart, Checkout and Payment native tooltip content; current runtime NOT_RUN"
-      }
+        "validation": "Cart, Checkout and Payment native tooltip content; targeted S2 runtime PASS on 580382d"
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/SAM-24975-original-fail",
+          "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
+          "verificationType": "TARGETED_E2E",
+          "transcriptSha256": "31231e3540844d486c8f05fb35f8bdb3546ebc5918e2a3e6980fddaaccad60ec",
+          "cause": "Scheduled delivery label includes Tooltip text and its radio is bound by label.for; Payment and the final Rewards stage were not reached. Original trace retained.",
+          "phase": "Before native scheduled label/control fix"
+        }
+      ]
     },
     {
       "id": "SAM-24981",
@@ -4381,5 +4391,26 @@
       "BLOCKED": 12,
       "NOT_RUN": 8
     }
+  },
+  "latestTechnicalValidation": {
+    "commit": "580382defadd43017641db0ac217115592cb3376",
+    "gate": "npm run repo:refactor:gate",
+    "governance": {
+      "pass": 2163,
+      "fail": 0,
+      "skip": 0
+    },
+    "executiveReporting": {
+      "pass": 4,
+      "fail": 0,
+      "skip": 0
+    },
+    "mxReporting": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "type": "STATIC_DISCOVERY_GOVERNANCE_REPORTING",
+    "doesNotApproveFullSuiteRuntime": true
   }
 }

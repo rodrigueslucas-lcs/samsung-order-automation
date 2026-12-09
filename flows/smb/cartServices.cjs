@@ -38,6 +38,29 @@ async function readServiceCart(page,config){
  try{await page.goto(config.cartUrl.href,{waitUntil:'domcontentloaded',timeout:60000});return await reads.read('cart');}
  finally{reads.stop();}
 }
+async function prepareCoCareSource(page,config,add,{read=readServiceCart}={}){
+ serviceScope(config);
+ const before=await read(page,config);
+ if(!Array.isArray(before.entries))throw Error('CO_CARE_CART_ENTRIES_UNPROVEN');
+ const sources=before.entries.filter(e=>!e.isServiceEntry&&e.product?.code===config.sku);
+ if(sources.length>1)throw Error('CO_CARE_SOURCE_AMBIGUOUS');
+ if(sources.length===1)return before;
+ if(typeof add!=='function')throw Error('CO_CARE_SOURCE_ADD_REQUIRED');
+ await add();
+ const after=await read(page,config);
+ if(after.entries?.filter(e=>!e.isServiceEntry&&e.product?.code===config.sku).length!==1)throw Error('CO_CARE_SOURCE_ADD_NOT_PERSISTED_NO_RETRY');
+ return after;
+}
+function coCareRemoveControl(page){
+ return page.getByRole('main').getByRole('button',{name:'Remove Servicios Especiales',exact:true});
+}
+async function confirmCoCareRemoval(page){
+ const remove=coCareRemoveControl(page);await expect(remove).toHaveCount(1);await expect(remove).toBeVisible();await remove.click();
+ const confirmation=page.getByRole('dialog');
+ await expect(confirmation.getByText(/Seguro que quieres eliminar este produ(?:c)?to del carrito/i)).toBeVisible();
+ await confirmation.getByRole('button',{name:/^S[ií], eliminar$/i}).click();
+ await expect(confirmation).toBeHidden();
+}
 async function openCoCareQuote(page,config){
  const item=await presentation.findCartItemBySku(page,config.sku);
  const add=item.getByRole('button',{name:/Servicios Especiales/});await expect(add).toHaveCount(1);
@@ -65,14 +88,14 @@ async function runCoCareJourney(page,config,{read=readServiceCart,open=openCoCar
  const pending=page.waitForResponse(r=>{const u=new URL(r.url());return r.request().method()==='POST'&&u.origin===new URL(scope.api).origin&&new RegExp('^/tokocommercewebservices/v2/co/users/current/carts/[^/]+/entries/\\d+/services$').test(u.pathname)},{timeout:60000});pending.catch(()=>{});
  await confirm.click();const acknowledged=await pending;if(!acknowledged.ok()||await acknowledged.finished())throw Error('CART_SERVICE_ADD_UNCONFIRMED_NO_RETRY');await expect(dialog).toBeHidden();
  const persisted=await read(page,config),proof=serviceEvidence(before,persisted,config,quote);
- const remove=page.getByRole('button',{name:/^(?:Eliminar|Remove) Samsung Care\+$/i});await expect(remove).toHaveCount(1);await expect(remove).toBeVisible();
+ const remove=coCareRemoveControl(page);await expect(remove).toHaveCount(1);await expect(remove).toBeVisible();
  // A separate reload proves persistence beyond optimistic service UI.
  serviceEvidence(before,await read(page,config),config,quote);await expect(remove).toBeVisible();
  const deletion=page.waitForResponse(r=>{const u=new URL(r.url());return r.request().method()==='DELETE'&&u.origin===new URL(scope.api).origin&&/^\/tokocommercewebservices\/v2\/co\/users\/current\/carts\/[^/]+\/entries\/\d+\/services(?:\/|$)/.test(u.pathname)},{timeout:60000});deletion.catch(()=>{});
- await remove.click();const deleted=await deletion;if(!deleted.ok()||await deleted.finished())throw Error('CART_SERVICE_REMOVE_UNCONFIRMED_NO_RETRY');
+ await confirmCoCareRemoval(page);const deleted=await deletion;if(!deleted.ok()||await deleted.finished())throw Error('CART_SERVICE_REMOVE_UNCONFIRMED_NO_RETRY');
  const after=await read(page,config),source=after.entries?.find(e=>e.product?.code===config.sku&&!e.isServiceEntry);
  const products=cart=>cart.entries.filter(e=>!e.isServiceEntry).map(e=>({sku:e.product?.code,quantity:e.quantity,total:e.totalPrice}));
  if(!source||source.quantity!==1||source.selectedAddedServices?.length||after.entries.some(e=>e.isServiceEntry)||after.totalPrice?.currencyIso!==scope.currency||after.totalPrice.value!==before.totalPrice.value||JSON.stringify(products(after))!==JSON.stringify(products(before)))throw Error('CART_SERVICE_REMOVAL_NOT_PERSISTED');
  await expect(remove).toHaveCount(0);return {...proof,persisted:true,removed:true,restoredCartTotal:after.totalPrice.value};
 }
-module.exports={serviceScope,requireServiceWrite,servicePrice,serviceEvidence,readServiceCart,openCoCareQuote,runCoCareJourney};
+module.exports={serviceScope,requireServiceWrite,servicePrice,serviceEvidence,readServiceCart,prepareCoCareSource,coCareRemoveControl,confirmCoCareRemoval,openCoCareQuote,runCoCareJourney};

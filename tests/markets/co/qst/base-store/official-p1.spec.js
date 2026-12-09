@@ -393,13 +393,13 @@ if(id==="SAM-24912"){
   return;
 }
 if(id==="SAM-24892"){
+  if(cfg.environment!=="S2")throw Error('CO_CARE_APPROVED_MASS_REQUIRED_FOR_ENVIRONMENT: supplied A34/plan fixture is approved for S2 only.');
   const approved=getCoQstConfig({...process.env,CO_QST_SKU:'SM-A346MLVELTC',CO_QST_PDP_URL:new URL('/co/p/SM-A346MLVELTC',cfg.baseUrl).href});
   const careConfig={...approved,scPlusPlanSku:'P-GT-NCXCS0HV'};
   const auth=getCoAuthState();await auth.installPersistedBrowserState(page.context(),page);await auth.validateAuthenticatedSession(page);
   // Reuse the existing cart if the approved SKU is already present. The shared
   // service contract preserves companion products and refuses ambiguous plans.
-  await page.goto(approved.cartUrl.href,{waitUntil:'domcontentloaded'});
-  if(!await page.getByRole('main').getByText(approved.sku,{exact:true}).filter({visible:true}).count())await cart(page,approved);
+  await careService.prepareCoCareSource(page,careConfig,()=>cart(page,approved));
   const proof=await test.step('Select the approved Care+ quote, accept terms, prove linked price, persistence and removal',()=>careService.runCoCareJourney(page,careConfig));
   recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:id,serviceCartProof:proof,officialOriginProven:false});
   throw Error('QST_OFFICIAL_GAP: CO Care+ cart journey proven, but the official BC/PDP service origin has not been implemented/proven. Cart-only evidence cannot pass SAM-24892.');

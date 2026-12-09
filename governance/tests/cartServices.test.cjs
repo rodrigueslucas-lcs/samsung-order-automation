@@ -29,3 +29,19 @@ test('Care preserves companion products rather than clearing unrelated cart rows
  assert.equal(service.serviceEvidence(before,after,config,200000).servicePrice,200000);
  after.entries[2].quantity=2;assert.throws(()=>service.serviceEvidence(before,after,config,200000),/UNRELATED_PRODUCT_CHANGED/);
 });
+test('source readiness awaits native cart data and never adds an already existing approved SKU',async()=>{
+ let resolve,adds=0;const pending=new Promise(r=>{resolve=r});
+ const task=service.prepareCoCareSource({},config,async()=>adds++,{read:()=>pending});
+ await Promise.resolve();assert.equal(adds,0);
+ resolve(carts().before);await task;assert.equal(adds,0);
+ let reads=0;await service.prepareCoCareSource({},config,async()=>adds++,{read:async()=>++reads===1?{entries:[]}:carts().before});assert.equal(adds,1);assert.equal(reads,2);
+ await assert.rejects(service.prepareCoCareSource({},config,async()=>adds++,{read:async()=>{throw Error('read failed')}}),/read failed/);assert.equal(adds,1);
+ await assert.rejects(service.prepareCoCareSource({},config,async()=>adds++,{read:async()=>({})}),/ENTRIES_UNPROVEN/);assert.equal(adds,1);
+});
+test('native CO service removal confirms only the service dialog and preserves unrelated Remove controls',async()=>{
+ const {chromium}=require('@playwright/test');const browser=await chromium.launch({headless:true});try{
+  const page=await browser.newPage();
+  await page.setContent('<main><button aria-label="Remove" onclick="window.wrong=true">Product</button><button onclick="document.querySelector(\'section\').hidden=false">Remove Servicios Especiales</button></main><section role="dialog" hidden><p>¿Seguro que quieres eliminar este produto del carrito?</p><button onclick="window.removed=(window.removed||0)+1;this.parentElement.hidden=true">Sí, eliminar</button></section>');
+  await service.confirmCoCareRemoval(page);assert.equal(await page.evaluate(()=>window.removed),1);assert.equal(await page.evaluate(()=>window.wrong),undefined);
+ }finally{await browser.close();}
+});

@@ -26,7 +26,7 @@ implemented, one local exclusion. DST/P2 remains **83/218 (38.07%)**.
   satisfy the official expected result. Existing known-defect guards remain.
 - SAM-24975 now validates actual hovered Rewards tooltip content independently
   on Cart, Checkout and Payment, reusing the existing DST business assertion.
-- Real targeted S2 runs: **SAM-25001 MX PASS; SAM-25094 PE PASS; SAM-25065 PE PASS**. SAM-25065 PE also passed all three Rewards stages. Other changed SAMs are NOT_RUN at this checkpoint. Technical fixtures are not E2E.
+- Real targeted S2 runs: **SAM-25001 MX PASS; SAM-25094 PE PASS; SAM-25065 PE PASS**. SAM-25065 PE also passed all three Rewards stages. SAM-24971 MX and SAM-24975 MX also passed in real S2 runs. Other changed SAMs are NOT_RUN at this checkpoint. Technical fixtures are not E2E.
 - Historical Jenkins results remain 122 PASS / 1 FAIL / 12 BLOCKED / 8 NOT_RUN;
   these are historical results, not approval of the current revision.
 
@@ -51,7 +51,7 @@ order confirmation. Their approved minima are respectively one point and
 
 SAM-24803 CL retains the approved S23 Ultra / Galaxy Book3 Ultra / Otro GB
 fixture. Current cart inspection exposed the native one-product service
-restriction; quantity and persisted-cart readiness are under investigation.
+restriction; the exact SKU quantity was normalized to one and the native questionnaire/device wizard was reached. The remaining model/capacity, quote and applied-service clauses are not yet proven.
 The manual successful application remains separate from automated proof.
 
 ## Validation and execution
@@ -60,7 +60,7 @@ Focused inventory/reporting tests: 30 PASS. Shared tooltip/inventory tests:
 37 PASS. Three-stage Rewards tooltip contract: one PASS, including rejection
 of a static label without a rendered tooltip. Architecture, official scope and
 business-step gates passed. Eight runner discoveries passed before this block;
-the initial integral consolidation gate returned 2,154 PASS and one historical source-hash mismatch. Previous hashes are preserved in appended source revision records; revalidation is required before claiming the final gate PASS.
+the initial integral consolidation gate returned 2,154 PASS and one historical source-hash mismatch. Previous hashes are preserved in appended source revision records. The frozen 580382d consolidation subsequently passed: 2,163 governance, four executive reporting and 39 MX reporting tests. These are technical validations, not a full QST runtime campaign.
 
 Future targeted commands (Git Bash, existing authenticated staging sessions):
 
@@ -74,11 +74,17 @@ No complete campaign, new authentication, payment, order, CronJob, corporate
 remote access or personal-session publication was performed. Original MX WIP
 and internal source exports remain local and excluded from publication.
 
-Additional runtime: SAM-24971 MX PASS; SAM-24975 MX FAIL before Payment.
-Consolidated new runtime: 4 PASS / 1 FAIL / 0 BLOCKED / 138 NOT_RUN.
+Additional runtime: SAM-24971 MX PASS; SAM-24975 MX PASS after the evidenced delivery binding correction.
+Consolidated current runtime: 5 PASS / 0 FAIL / 0 BLOCKED / 138 NOT_RUN. The original SAM-24975 FAIL remains in runtime history.
 The original failure trace is preserved locally. It shows a scheduled delivery
 label containing nested Tooltip text and an external label.for radio.
 The PO now accepts that exact native label suffix and proves the linked choice
 is unique, enabled and checked. Existing Standard ETA requirements and
 all timeouts remain unchanged. Its 23 focused regression tests passed; the
-failed SAM requires a new real run before its status can change.
+corrected SAM passed a new real S2 run on 580382d, including all three Rewards tooltip stages.
+
+## Care+ native cart validation
+
+The approved CO A34 / P-GT-NCXCS0HV cart leg passed a real targeted technical run: native quote 200,000 COP, quantity one, linked plan, cart price delta, separate reload persistence and confirmed native removal. The original companion product and quantities were preserved; the initial cart total was restored. This technical run is not an official SAM-24892 PASS because BC/PDP origin remains unproven.
+
+Source readiness now awaits authenticated native cart data before deciding whether to add the approved SKU. Removal uses the observed service-specific button and confirmation dialog, preserving unrelated product controls. Sixteen focused Care/inventory/proposal tests passed. No payment, order or Rewards redemption was performed.

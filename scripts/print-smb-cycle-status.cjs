@@ -9,7 +9,7 @@ if (!process.argv.includes('--historical-template')) {
       console.log('Historical Jenkins (older revisions): ' + JSON.stringify(g.historical));
       console.log('Current revision runtime: ' + JSON.stringify(g.current));
     }
-    console.log('No discovery/E2E/Jenkins build was executed. --historical-template preserves the previous 144-row template report.');
+    console.log('This read-only status command does not execute discovery, E2E or Jenkins builds. --historical-template preserves the previous 144-row template report.');
   }
   process.exit(0);
 }
