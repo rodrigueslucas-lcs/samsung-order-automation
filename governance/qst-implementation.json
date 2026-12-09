@@ -3036,10 +3036,8 @@
       "sourcePriority": "Critical",
       "title": "Backoffice",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "BackOffice opens the first order/status but does not implement all required basic/advanced order and product searches."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "6fefdeee7e1490e3083b827fa971c72604b4c3238033e9aa4cbd4679b86836d1",
@@ -3057,6 +3055,10 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/dstBackOfficeSearch.js#validateDstBackOfficeSearch",
+        "validation": "Exact official Basic/Advanced search for an existing market order and configured product; reuses proven read-only journey with QST-specific evidence and unchanged DST default. No order creation, CronJob or admin write."
       }
     },
     {

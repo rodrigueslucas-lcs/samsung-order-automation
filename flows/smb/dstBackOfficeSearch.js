@@ -8,7 +8,8 @@ import evidenceContext from '../../reporting/evidence/evidenceContext';
 
 // Both official cases require order AND product searches in basic AND advanced
 // mode. Listing an arbitrary first order is insufficient. All records are read-only.
-export async function validateDstBackOfficeSearch(page, testInfo, { market, id }) {
+export async function validateDstBackOfficeSearch(page, testInfo, { market, id, suite = 'DST' }) {
+  if (!['DST', 'QST'].includes(suite)) throw new Error('READ_ONLY_SEARCH_SUITE_INVALID');
   if (!['CO', 'CL'].includes(market)) throw new Error('DST_BO_MARKET_INVALID');
   const config = market === 'CO' ? coConfig.getCoQstConfig() : clConfig.getClQstConfig();
   const environment = config.environment;
@@ -16,7 +17,7 @@ export async function validateDstBackOfficeSearch(page, testInfo, { market, id }
   process.env.BACKOFFICE_ENV = environment.toLowerCase();
   const identity = credentials.getBackOfficeAdminCredentials({ ...process.env, BACKOFFICE_ENV: environment.toLowerCase() });
   if (!identity.password) throw new Error(`DST_BO_CREDENTIALS_REQUIRED: ${market} ${environment}; no login or renewal started.`);
-  await safety.installPilotSafety(page, testInfo, id, environment);
+  await safety.installPilotSafety(page, testInfo, id, environment, { suite, market });
   const backOffice = new BackOfficeSearchPage(page);
   await test.step(`${market} ${environment} · Authenticate authorized BackOffice administrator`, async () => {
     await backOffice.login({ ...identity, authority: 'admin' });
@@ -44,7 +45,7 @@ export async function validateDstBackOfficeSearch(page, testInfo, { market, id }
     await backOffice.validateProductBasicAndAdvancedSearch(config.sku);
   });
   evidenceContext.recordBusinessEvidence(testInfo, {
-    suite: 'DST', market, store: 'BASE_STORE', environment, zephyrId: id,
+    suite, market, store: 'BASE_STORE', environment, zephyrId: id,
     orderCode, sku: config.sku, orderBasicSearch: true, orderAdvancedSearch: true,
     productBasicSearch: true, productAdvancedSearch: true, businessWritesPerformed: false,
     preconditionClarification: 'Operator confirmed customer checkout/payment text is generic export boilerplate; original source retained.',

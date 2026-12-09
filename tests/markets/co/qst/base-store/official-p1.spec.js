@@ -1,3 +1,4 @@
+import { validateDstBackOfficeSearch } from '../../../../../flows/smb/dstBackOfficeSearch';
 import { runCompleteQuantity } from '../../../../../flows/smb/dstCartQuantity';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import {enterCoShippingBilling} from '../../../../../flows/smb/dstCoAddresses';
@@ -12,11 +13,9 @@ import coConfigModule from "../../../../../config/markets/co";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext";
 import coEvidenceMetadata from "../../../../../utils/qstCoEvidenceMetadata";
 import coAuthStateModule from "../../../../../utils/coAuthState";
-import BackOfficeOrderPage from "../../../../../pages/BackOfficeOrderPage";
 import MarketPaymentPage from "../../../../../pages/MarketPaymentPage";
 import GuestOrderTrackingPage from "../../../../../pages/GuestOrderTrackingPage";
 import MailinatorPage from "../../../../../pages/MailinatorPage";
-import backofficeCredentials from "../../../../../utils/backofficeAdminCredentials.js";
 import coTestCard from "../../../../../utils/coTestCard.js";
 import destructiveGuards from "../../../../../utils/destructiveGuards.js";
 import { addConfiguredProductToCoCart, bootstrapCoStorefront } from "./coQstFlows";
@@ -47,7 +46,6 @@ const {getCoQstConfig}=coConfigModule;
 const {recordBusinessEvidence}=evidenceContext;
 const {getCoQstEvidenceMetadata}=coEvidenceMetadata;
 const {CO_AUTH_STATE_PATH,getCoAuthState,hasCoAuthState}=coAuthStateModule;
-const {getBackOfficeAdminCredentials}=backofficeCredentials;
 const {getCoTestCard}=coTestCard;
 const {requirePaymentSubmitOptIn}=destructiveGuards;
 const {validateCartItemPresentation,inspectAvailableServices}=cartPresentation;
@@ -340,7 +338,7 @@ test("SAM-24879 @qst @co @base-store @safe - Facets Filter on PLP",async({},i)=>
   }finally{await page.close();await browser.close();}
 });
 async function runCanonicalCase(id,page,info){evidence(info,id);const cfg=getCoQstConfig();
-if(id==="SAM-24920"){process.env.BACKOFFICE_ENV=cfg.environment.toLowerCase();const credentials=getBackOfficeAdminCredentials();test.skip(!credentials.password,"Shared environment-scoped BackOffice credentials are required.");const orders=new BackOfficeOrderPage(page);await orders.login({...credentials,authority:"admin"});await orders.openAdminOrders();const order=await orders.openFirstAdminOrderAndReadStatus();expect(order.orderCode).toBeTruthy();expect(order.status).toBeTruthy();return;}
+if(id==="SAM-24920"){test.setTimeout(600000);await validateDstBackOfficeSearch(page,info,{market:"CO",id,suite:"QST"});return;}
 if(id==="SAM-24912"){
   test.setTimeout(600000);
   requirePaymentSubmitOptIn();

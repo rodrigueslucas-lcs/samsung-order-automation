@@ -1,6 +1,6 @@
 # QST priority continuation — 2026-12-09
 
-QST/P1: **59 → 79/143 implemented (41.26% → 55.24%)**. Current remainder: 63 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
+QST/P1: **59 → 80/143 implemented (41.26% → 55.94%)**. Current remainder: 62 partial and one local exclusion (SAM-25006), pending official reconciliation. No remaining placeholder-only case is counted as fully implemented. DST/P2 remains **83/218 (38.07%)**, independently tracked. The unassigned SAM-25030 and historical 144-row P1 template remain separate.
 
 | Market | Store | Official | Implemented | Partial | Not implemented | PASS | FAIL | BLOCKED | NOT_RUN |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -8,7 +8,7 @@ QST/P1: **59 → 79/143 implemented (41.26% → 55.24%)**. Current remainder: 63
 | MX | EPP | 7 | 5 | 2 | 0 | 0 | 0 | 0 | 7 |
 | PE | BASE_STORE | 28 | 11 | 17 | 0 | 4 | 0 | 0 | 24 |
 | PE | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
-| CO | BASE_STORE | 28 | 12 | 16 | 0 | 1 | 0 | 0 | 27 |
+| CO | BASE_STORE | 28 | 13 | 15 | 0 | 1 | 0 | 0 | 27 |
 | CO | EPP | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
 | CL | BASE_STORE | 31 | 18 | 13 | 0 | 1 | 1 | 0 | 29 |
 | CL | EPP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 7 |
@@ -59,3 +59,9 @@ SAM-24883 CO now reuses the existing complete native quantity helper: observed q
 Address-focused regression: 27 PASS; quantity/inventory/source-contract block: 22 PASS. Source digests identify exact WIP code for runtime performed before the corrective commit; prior committed revisions and raw failures are retained. No full QST campaign, payment, Rewards redemption or CronJob was executed.
 
 Integral consolidation PASS: 2,190 governance, four executive reporting and 39 MX reporting tests; zero failures/skips. Final changed owners were also validated by targeted CO/CL discovery, 27 address regressions, 22 quantity/inventory contracts and 12 final metadata/observer tests. This does not approve a full suite runtime.
+
+## CO BackOffice completion
+
+SAM-24920 is IMPLEMENTED / NOT_RUN: the QST now executes both Basic and Advanced searches for an existing CO order and the configured product. The former first-order/status inspection was insufficient. The existing DST business journey and financial-write guard are reused; QST evidence no longer inherits DST coverage/definition labels, while DST remains the unchanged default. Existing per-operation waits are preserved; the complete four-search journey uses the existing DST scenario budget.
+
+Focused checks: 19 BackOffice/safety/pilot tests, 10 inventory/source tests, CO discovery28, architecture/official-scope/business-step gates PASS. The first real preflight returned AUTH_BUSY from an alive CO lease owner; no browser, authentication or lock override was attempted. A bounded observer waits for normal release before one guarded execution; no functional PASS is inferred.

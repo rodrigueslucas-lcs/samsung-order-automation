@@ -7,8 +7,10 @@ function pilotScreenshotOptions(options, testInfo) {
   return { ...options, path: testInfo.outputPath('business-screenshots', path.basename(options.path)) };
 }
 
-async function installPilotSafety(page, testInfo, id, environment) {
-  recordBusinessEvidence(testInfo, evidence(id, environment));
+async function installPilotSafety(page, testInfo, id, environment, { suite = 'DST', market } = {}) {
+  if (!['DST', 'QST'].includes(suite)) throw new Error('READ_ONLY_SEARCH_SUITE_INVALID');
+  if (suite === 'QST' && !['CO','CL'].includes(market)) throw new Error('READ_ONLY_SEARCH_MARKET_INVALID');
+  recordBusinessEvidence(testInfo, suite === 'DST' ? evidence(id, environment) : { suite, market, store: 'BASE_STORE', environment, zephyrId: id, businessWritesPerformed: false });
   // Legacy BasePage helpers write fixed screenshot names. Isolate only those
   // calls for this pilot page so previous QST/legacy artifacts remain intact.
   const screenshot = page.screenshot.bind(page);
