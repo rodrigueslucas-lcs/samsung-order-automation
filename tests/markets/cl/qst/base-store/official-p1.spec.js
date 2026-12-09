@@ -1,3 +1,4 @@
+import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {clShippingFixture,enterClShipping} from '../../../../../flows/smb/dstClAddresses';
 import {enterClBilling} from '../../../../../flows/smb/dstClBilling';
 import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
@@ -772,6 +773,7 @@ test.describe("CL QST - Base Store Official P1", () => {
   }
 
   test('SAM-24825 @partial @qst @cl @base-store @registered @payment - Payment using Rewards',async({browser},info)=>{
+    rewardsAttempts.assertRewardsOrderAvailable('CL',config().environment);
     const {context,page}=await clRegisteredDelivery(browser,{singleItem:true});
     try{
       await test.step('Reach CL Payment through the existing registered delivery flow',()=>continueClRegisteredDeliveryToPayment(page));

@@ -1,3 +1,4 @@
+import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {runDstAddressJourney} from '../../../../../flows/smb/dstAddressJourney';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
@@ -640,6 +641,7 @@ test("SAM-24911 @blocked @qst @co @base-store - Verify Back to Top",async({page}
 });
 test("SAM-24912 @destructive @qst @co @base-store @registered - Payment using credit card with reg user",async({page},i)=>runCanonicalCase("SAM-24912",page,i));
 test("SAM-24915 @partial @qst @co @base-store @registered @payment - Payment using Rewards",async({browser},i)=>{
+  rewardsAttempts.assertRewardsOrderAvailable('CO',getCoQstConfig().environment);
   evidence(i,'SAM-24915');
   const {context,page,delivery}=await coRegisteredDelivery(browser,{isolated:true});
   try{

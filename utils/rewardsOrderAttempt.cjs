@@ -1,0 +1,30 @@
+const fs=require('node:fs'),path=require('node:path');
+const guards=require('./destructiveGuards');
+const approved={CO:{id:'SAM-24915',amount:1},CL:{id:'SAM-24825',amount:50}};
+function scope(market,environment){if(environment!=='S2'||!approved[market])throw Error('REWARDS_APPROVED_S2_SCOPE_REQUIRED');return{market,environment,...approved[market]};}
+function filename(s){return path.resolve('playwright/.auth',`rewards-order-attempt-${s.market.toLowerCase()}-s2-${s.id}.json`);}
+function assertRewardsOrderAvailable(market,environment,{io=fs}={}){
+ const s=scope(market,environment),file=filename(s);if(!io.existsSync(file))return s;
+ let record;try{record=JSON.parse(io.readFileSync(file,'utf8'));}catch{throw Error('REWARDS_ATTEMPT_UNREADABLE_NO_RETRY');}
+ if(record.market!==market||record.environment!==environment||record.id!==s.id||record.amount!==s.amount)throw Error('REWARDS_ATTEMPT_IDENTITY_MISMATCH_NO_RETRY');
+ throw Error(record.status==='CONFIRMED'?'REWARDS_ORDER_AUTHORIZATION_ALREADY_CONSUMED':'AMBIGUOUS_REWARDS_ATTEMPT_RECONCILE_BEFORE_CART_OR_SUBMIT');
+}
+function beginRewardsOrderAttempt(page,market,{io=fs,env=process.env,now=()=>new Date().toISOString()}={}){
+ const s=assertRewardsOrderAvailable(market,'S2',{io}),u=new URL(page.url());
+ if(u.username||u.password||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!==`/${market.toLowerCase()}/checkout/one`||u.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
+ guards.requirePaymentSubmitOptIn(env);guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
+ const file=filename(s);io.mkdirSync(path.dirname(file),{recursive:true});let record={...s,status:'REDEEMING',at:now()};
+ try{io.writeFileSync(file,JSON.stringify(record),{flag:'wx'});}catch(e){if(e.code==='EEXIST')throw Error('AMBIGUOUS_REWARDS_ATTEMPT_RECONCILE_BEFORE_CART_OR_SUBMIT');throw e;}
+ const persist=next=>{io.writeFileSync(file,JSON.stringify(next));record=next;};
+ const order=code=>{if(!new RegExp(`^${market}\\d{6}-\\d{8}(?:_\\d+)?$`).test(code))throw Error('REWARDS_CAUSAL_ORDER_REQUIRED');return code;};
+ return{
+  redeemed(proof){
+   if(record.status!=='REDEEMING'||!proof||!['balanceBefore','balanceAfter','remainingBefore','remainingAfter'].every(k=>Number.isSafeInteger(proof[k]))||proof.balanceBefore<=s.amount||proof.balanceAfter<=0||proof.balanceBefore-proof.balanceAfter!==s.amount||proof.remainingAfter<=0||proof.remainingBefore-proof.remainingAfter!==s.amount)throw Error('REWARDS_MINIMUM_BALANCE_AND_REMAINDER_PROOF_REQUIRED');
+   persist({...record,status:'REDEEMED',proof:Object.fromEntries(['balanceBefore','balanceAfter','remainingBefore','remainingAfter'].map(k=>[k,proof[k]]))});
+  },
+  submitting(){if(record.status!=='REDEEMED')throw Error('REWARDS_REDEMPTION_MUST_BE_PROVEN_BEFORE_CARD_SUBMIT');persist({...record,status:'SUBMITTING'});},
+  observe(code){order(code);if(!['SUBMITTING','OBSERVED_ORDER'].includes(record.status)||record.orderCode&&record.orderCode!==code)throw Error('REWARDS_CAUSAL_ORDER_MISMATCH');persist({...record,status:'OBSERVED_ORDER',orderCode:code});},
+  confirm(code){order(code);if(record.status!=='OBSERVED_ORDER'||record.orderCode!==code)throw Error('REWARDS_CAUSAL_ORDER_MISMATCH');persist({...record,status:'CONFIRMED',confirmedAt:now()});},
+ };
+}
+module.exports={assertRewardsOrderAvailable,beginRewardsOrderAttempt};

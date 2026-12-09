@@ -174,8 +174,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 258,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 259,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -246,6 +246,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -312,8 +317,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 279,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 280,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -398,6 +403,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -464,8 +474,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 330,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 331,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -543,6 +553,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -610,8 +625,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 352,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 353,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -677,6 +692,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -741,8 +761,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 359,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 360,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -808,6 +828,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -872,8 +897,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 367,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 368,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -939,6 +964,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1003,8 +1033,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 374,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 375,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1070,6 +1100,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1136,8 +1171,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 384,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 385,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1212,6 +1247,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1277,8 +1317,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 414,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 415,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1340,6 +1380,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1404,8 +1449,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 430,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 431,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1481,6 +1526,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1546,8 +1596,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 455,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 456,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1613,6 +1663,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1679,8 +1734,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 148,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 149,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1782,6 +1837,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1847,8 +1907,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 470,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 471,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1914,6 +1974,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -1979,8 +2044,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 478,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 479,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -2055,6 +2120,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2120,8 +2190,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 501,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 502,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2214,6 +2284,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2280,8 +2355,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 575,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 576,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2351,6 +2426,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2417,8 +2497,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 587,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 588,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2485,6 +2565,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2551,8 +2636,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 598,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 599,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2628,6 +2713,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2694,8 +2784,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 622,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 623,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2762,6 +2852,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2827,8 +2922,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 658,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 659,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -2900,6 +2995,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -2965,8 +3065,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 630,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 631,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -3036,6 +3136,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3101,8 +3206,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 646,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 647,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -3169,6 +3274,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3234,8 +3344,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 613,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 614,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3306,6 +3416,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3372,8 +3487,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 688,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 689,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3445,6 +3560,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3511,7 +3631,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3573,6 +3693,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3641,7 +3766,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3703,6 +3828,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3770,7 +3900,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3832,6 +3962,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -3899,8 +4034,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 774,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 775,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3962,6 +4097,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -4029,8 +4169,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 758,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 759,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -4094,6 +4234,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -4160,8 +4305,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 711,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 712,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4239,6 +4384,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -4307,8 +4457,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-        "line": 738,
-        "sourceSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+        "line": 739,
+        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4380,6 +4530,11 @@
             "previousSha256": "875e6e57a489dcd4dd440f3121b423eb717e1f1aaf1595bdde95b6028a993fe1",
             "currentSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
+            "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -5009,8 +5164,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 292,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 293,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5113,6 +5268,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -5179,8 +5339,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 293,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 294,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -5284,6 +5444,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -5349,8 +5514,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 302,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 303,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -5456,6 +5621,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -5665,8 +5835,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 317,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 318,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -5823,6 +5993,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -5888,8 +6063,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 478,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 479,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -5989,6 +6164,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -6053,8 +6233,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 487,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 488,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6154,6 +6334,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -6218,8 +6403,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 488,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 489,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6319,6 +6504,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -6383,8 +6573,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 489,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 490,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6484,6 +6674,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -6550,8 +6745,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 490,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 491,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6651,6 +6846,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -6715,8 +6915,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 491,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 492,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6816,6 +7016,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -6880,8 +7085,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 492,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 493,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7005,6 +7210,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -7071,8 +7281,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 545,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 546,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7172,6 +7382,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -7237,8 +7452,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 546,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 547,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7338,6 +7553,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -7403,8 +7623,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 547,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 548,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7504,6 +7724,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -7569,8 +7794,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 548,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 549,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7682,6 +7907,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -7748,8 +7978,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 586,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 587,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7853,6 +8083,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -7918,8 +8153,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 598,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 599,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8028,6 +8263,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -8094,8 +8334,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 610,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 611,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8205,6 +8445,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -8270,8 +8515,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 625,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 626,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8371,6 +8616,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -8436,8 +8686,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 626,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 627,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8537,6 +8787,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -8602,8 +8857,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 627,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 628,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8707,6 +8962,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -8772,8 +9032,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 636,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 637,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8873,6 +9133,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -8938,8 +9203,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 641,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 642,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9039,6 +9304,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -9106,8 +9376,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 739,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 741,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9207,6 +9477,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -9274,8 +9549,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 642,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 643,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9375,6 +9650,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -9441,8 +9721,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 652,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 654,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9577,6 +9857,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -9642,8 +9927,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 737,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 739,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9743,6 +10028,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
@@ -9811,8 +10101,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 738,
-        "sourceSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+        "line": 740,
+        "sourceSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9912,6 +10202,11 @@
             "previousSha256": "81e5253279ea84b9e53d36674063d88e168c5926f0db92fd5ef2373433a70cb4",
             "currentSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
             "reason": "Reuse strict existing saved-to-new Payment/Edit roundtrip for CO/CL QST, no runtime/financial claim."
+          },
+          {
+            "previousSha256": "b956152e614744edf558782b297cea72d81c4934ffdcc2c88397dd48d8ebc6f2",
+            "currentSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
+            "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
           }
         ]
       },
