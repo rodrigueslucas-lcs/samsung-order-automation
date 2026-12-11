@@ -499,7 +499,15 @@ export default class PaymentPage extends BasePage {
     const input = this.page.frameLocator(frameSelector).locator(inputSelector);
 
     await input.waitFor({ state: "visible", timeout: 60000 });
-    await input.click();
+    if (this.marketProfile?.code === "CO") {
+      // The CO checkout can misplace cross-origin iframe hit testing while
+      // scrolling. Native keyboard entry needs no pointer-coordinate retry.
+      await expect(input).toBeEditable();
+      await input.focus();
+      await expect(input).toBeFocused();
+    } else {
+      await input.click();
+    }
     await input.press(process.platform === "darwin" ? "Meta+A" : "Control+A");
     await input.press("Backspace");
     await input.pressSequentially(value, { delay: 80 });
