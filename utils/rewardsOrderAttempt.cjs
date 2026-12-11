@@ -15,6 +15,10 @@ function beginRewardsOrderAttempt(page,market,{io=fs,env=process.env,now=()=>new
  guards.requirePaymentSubmitOptIn(env);guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
  const file=filename(s);io.mkdirSync(path.dirname(file),{recursive:true});let record={...s,status:'REDEEMING',at:now()};
  try{io.writeFileSync(file,JSON.stringify(record),{flag:'wx'});}catch(e){if(e.code==='EEXIST')throw Error('AMBIGUOUS_REWARDS_ATTEMPT_RECONCILE_BEFORE_CART_OR_SUBMIT');throw e;}
+ return controlAttempt(s,file,record,{io,now});
+}
+function controlAttempt(s,file,record,{io,now}){
+ const market=s.market;
  const persist=next=>{io.writeFileSync(file,JSON.stringify(next));record=next;};
  const order=code=>{if(!new RegExp(`^${market}\\d{6}-\\d{8}(?:_\\d+)?$`).test(code))throw Error('REWARDS_CAUSAL_ORDER_REQUIRED');return code;};
  return{
@@ -27,4 +31,19 @@ function beginRewardsOrderAttempt(page,market,{io=fs,env=process.env,now=()=>new
   confirm(code){order(code);if(record.status!=='OBSERVED_ORDER'||record.orderCode!==code)throw Error('REWARDS_CAUSAL_ORDER_MISMATCH');persist({...record,status:'CONFIRMED',confirmedAt:now()});},
  };
 }
-module.exports={assertRewardsOrderAvailable,beginRewardsOrderAttempt};
+function resumeRedeemedRewardsAttempt(page,market,proof,{io=fs,env=process.env,now=()=>new Date().toISOString()}={}){
+ const s=scope(market,'S2'),u=new URL(page.url());
+ if(u.username||u.password||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!==`/${market.toLowerCase()}/checkout/one`||u.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
+ guards.requirePaymentSubmitOptIn(env);guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
+ const file=filename(s);let record;try{record=JSON.parse(io.readFileSync(file,'utf8'));}catch{throw Error('REWARDS_ATTEMPT_UNREADABLE_NO_RETRY');}
+ if(record.market!==market||record.environment!==s.environment||record.id!==s.id||record.amount!==s.amount)throw Error('REWARDS_ATTEMPT_IDENTITY_MISMATCH_NO_RETRY');
+ // This is continuation before a card submission, never a payment retry or a
+ // second redemption. An observed/submitting/confirmed order remains blocked.
+ const prior=record.proof;
+ if(record.status!=='REDEEMED'||record.orderCode||!prior||!proof||
+  !['balanceBefore','balanceAfter','remainingBefore','remainingAfter'].every(k=>Number.isSafeInteger(prior[k]))||
+  prior.balanceBefore-prior.balanceAfter!==s.amount||prior.remainingBefore-prior.remainingAfter!==s.amount||prior.balanceAfter<=0||prior.remainingAfter<=0||
+  !['balanceAfter','remainingAfter'].every(k=>Number.isSafeInteger(proof[k])&&proof[k]===prior[k]))throw Error('REWARDS_REDEEMED_RESUME_PROOF_REQUIRED_NO_RETRY');
+ return controlAttempt(s,file,record,{io,now});
+}
+module.exports={assertRewardsOrderAvailable,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};
