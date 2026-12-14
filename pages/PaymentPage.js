@@ -499,8 +499,8 @@ export default class PaymentPage extends BasePage {
     const input = this.page.frameLocator(frameSelector).locator(inputSelector);
 
     await input.waitFor({ state: "visible", timeout: 60000 });
-    if (["CO", "PE"].includes(this.marketProfile?.code)) {
-      // CO and PE can misplace cross-origin iframe hit testing while
+    if (["CO", "PE", "CL"].includes(this.marketProfile?.code)) {
+      // CO, PE and CL can misplace cross-origin iframe hit testing while
       // scrolling. Native keyboard entry needs no pointer-coordinate retry.
       await expect(input).toBeEditable();
       await input.focus();
