@@ -79,7 +79,9 @@
         "evidence": "test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json",
         "commit": "31ae97fc2524867f7f9325406f40505b6f8d2757",
         "verificationType": "TARGETED_E2E",
-        "preExistingProtectedWipPreserved": true
+        "preExistingProtectedWipPreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -197,7 +199,9 @@
         "evidence": "test-results/evidence/qst-completion/mx-complement-original-results.json",
         "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
         "verificationType": "TARGETED_E2E",
-        "transcriptSha256": "31231e3540844d486c8f05fb35f8bdb3546ebc5918e2a3e6980fddaaccad60ec"
+        "transcriptSha256": "31231e3540844d486c8f05fb35f8bdb3546ebc5918e2a3e6980fddaaccad60ec",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/cartUi.cjs#cartUi",
@@ -261,7 +265,9 @@
         "evidence": "test-results/evidence/qst-completion/SAM-24975-after-binding.json",
         "commit": "580382defadd43017641db0ac217115592cb3376",
         "verificationType": "TARGETED_E2E",
-        "transcriptSha256": "c2e9a98ed9ac65cbd9a845be95c651c23e0359c41c018a4b34e75996a954f6fc"
+        "transcriptSha256": "c2e9a98ed9ac65cbd9a845be95c651c23e0359c41c018a4b34e75996a954f6fc",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstCartAssertions.js#validateRewardsText",
@@ -489,7 +495,9 @@
         "evidence": "test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json",
         "commit": "31ae97fc2524867f7f9325406f40505b6f8d2757",
         "verificationType": "TARGETED_E2E",
-        "preExistingProtectedWipPreserved": true
+        "preExistingProtectedWipPreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -552,7 +560,9 @@
         "sourceDigests": {
           "pages/MxCheckoutPage.js": "11cd25ae0699843b045320beb6f00bec469c1099b2bdd6c1045d8e7d7a563208",
           "flows/smb/dstAddressJourney.js": "8552f833db4b609189d396511dd8f0db72befa21d05e1cd9dd956f008b6f32d9"
-        }
+        },
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
@@ -659,7 +669,9 @@
         "evidence": "test-results/evidence/qst-completion/mx-safe-ui-1796832878909/runtime-summary.json",
         "commit": "31ae97fc2524867f7f9325406f40505b6f8d2757",
         "verificationType": "TARGETED_E2E",
-        "preExistingProtectedWipPreserved": true
+        "preExistingProtectedWipPreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -750,7 +762,9 @@
         "evidence": "test-results/evidence/qst-completion/SAM-25001.json",
         "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
         "verificationType": "TARGETED_E2E",
-        "transcriptSha256": "d9f47b37fc0236443543bc0ad342ae3987428c7138aafc3cde4b74da22fe8ba0"
+        "transcriptSha256": "d9f47b37fc0236443543bc0ad342ae3987428c7138aafc3cde4b74da22fe8ba0",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
@@ -801,7 +815,9 @@
         "formalHomologation": false,
         "remainingOfficialClauses": [
           "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
-        ]
+        ],
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -956,7 +972,9 @@
         "verificationType": "BROWSER_AUTOMATION_EXISTING_OPERATOR_SESSION",
         "canonicalSpecExecuted": false,
         "automaticLoginVerified": false,
-        "previousFailurePreserved": true
+        "previousFailurePreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "runtimeHistory": [
         {
@@ -1374,7 +1392,9 @@
         "evidence": "test-results/evidence/qst-completion/pe-cart-ui-1796814361835/runtime-summary.json",
         "commit": "166d135aa9db31e4791011b884f5d7f517cccd4e",
         "verificationType": "TARGETED_E2E",
-        "summarySha256": "b4922a7b0b5bb9dbdb62637119259e0b1a2fc735bfa3f4ad70210bd8348cd839"
+        "summarySha256": "b4922a7b0b5bb9dbdb62637119259e0b1a2fc735bfa3f4ad70210bd8348cd839",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/cartUi.cjs#cartUi",
@@ -1440,7 +1460,9 @@
         "evidence": "test-results/evidence/qst-completion/SAM-25065.json",
         "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
         "verificationType": "TARGETED_E2E",
-        "transcriptSha256": "5da27b40d7b272c3bf3beb955f261cad040261840c1a2bd59f50118593779b1e"
+        "transcriptSha256": "5da27b40d7b272c3bf3beb955f261cad040261840c1a2bd59f50118593779b1e",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "Existing registered checkout flows and native Rewards tooltip assertion",
@@ -1658,7 +1680,9 @@
         "status": "PASS",
         "evidence": "test-results/evidence/qst-completion/pe-checkout-ui-1796818483490/runtime-summary.json",
         "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
-        "verificationType": "TARGETED_E2E"
+        "verificationType": "TARGETED_E2E",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -1720,7 +1744,9 @@
         "evidence": "test-results/evidence/qst-completion/pe-saved-1796781448622/runtime-summary.json",
         "commit": "1d389f589cf5f73eaf6a2a80f044f2765ab1cc9b",
         "verificationType": "TARGETED_E2E",
-        "summarySha256": "db8016af1b40406a18bfadf5c37df0dc0abf3ac7f9e56fb4a7155dfceb8ca80d"
+        "summarySha256": "db8016af1b40406a18bfadf5c37df0dc0abf3ac7f9e56fb4a7155dfceb8ca80d",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
@@ -1813,7 +1839,9 @@
         },
         "ordersCreated": 0,
         "paymentsSubmitted": 0,
-        "profileWrites": 0
+        "profileWrites": 0,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationHistory": [
         {
@@ -1860,7 +1888,9 @@
         "status": "PASS",
         "evidence": "test-results/evidence/qst-completion/pe-checkout-ui-1796818483490/runtime-summary.json",
         "commit": "c64d64e121ee1b3197c17b6ad6c5a1aaffe9ddde",
-        "verificationType": "TARGETED_E2E"
+        "verificationType": "TARGETED_E2E",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -1900,7 +1930,9 @@
         },
         "ordersCreated": 0,
         "paymentsSubmitted": 0,
-        "profileWrites": 0
+        "profileWrites": 0,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationHistory": [
         {
@@ -1979,7 +2011,9 @@
         "evidence": "test-results/evidence/qst-completion/SAM-25094.json",
         "commit": "440071dea1b9242b7799011ee1dc5dd241205850",
         "verificationType": "TARGETED_E2E",
-        "transcriptSha256": "54021dd904fc240fb5f375cf17107c1bfce2d882b36205b17f15472dbc98ac21"
+        "transcriptSha256": "54021dd904fc240fb5f375cf17107c1bfce2d882b36205b17f15472dbc98ac21",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
@@ -2019,7 +2053,9 @@
         "orderCode": "PE261214-79066094",
         "executionBaseCommit": "02d8b922344022fd1e0e7d6617c886b1cf514ef1",
         "workingTreeExecution": true,
-        "environment": "S2"
+        "environment": "S2",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
@@ -2138,9 +2174,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/evidence-retention-2026-12-14/SAM-25099-observed-failure.json",
+        "commit": "6a378a2249e59f68b073b52b83e1750c37f42ca6",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E_OBSERVED_OUTPUT",
+        "canonicalSpecExecuted": true,
+        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": false,
+        "financialSubmission": false,
+        "reason": "Native Guest delivery POST returned HTTP500 before card entry; root-cause diagnostic pending"
       }
     },
     {
@@ -2173,7 +2217,9 @@
         "verificationType": "BROWSER_AUTOMATION_EXISTING_OPERATOR_SESSION",
         "canonicalSpecExecuted": false,
         "automaticLoginVerified": false,
-        "previousFailurePreserved": true
+        "previousFailurePreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "runtimeHistory": [
         {
@@ -2486,7 +2532,9 @@
         "sourceDigests": {
           "tests/markets/co/qst/base-store/gnb.spec.js": "547c9465fcc72d6089f4f41a3b4dc7ed3c3c3dda17626a969306e60db8ff4e43",
           "flows/co/gnb.cjs": "353b7dd8c718bc47836fcdf175c0cea7207fa337e2e928830a729a42976fdd2d"
-        }
+        },
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/co/gnb.cjs#validateCoPreQaGnb",
@@ -2636,7 +2684,9 @@
         "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
         "sourceDigests": {
           "tests/markets/co/qst/base-store/official-p1.spec.js": "969a8e266156d43d3b81e234e2446e941f45b79be24354ae2c037f9a1037dfd3"
-        }
+        },
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstCartQuantity.js#runCompleteQuantity",
@@ -2878,7 +2928,9 @@
         "sourceDigests": {
           "tests/markets/co/qst/base-store/official-p1.spec.js": "98c413db12cba2c57088401dc8c4b1c87ee33c1517933a22302d18bc00ac167e",
           "flows/smb/coCompanyContact.cjs": "3944fd6d2fc3345da482918da417e2332cec510b381799a2cfe0d5811f1eda39"
-        }
+        },
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/coCompanyContact.cjs#fillCoCompanyContact",
@@ -3213,7 +3265,9 @@
         "environment": "S2",
         "orderCode": "CO261214-79066106",
         "rawPlaywrightStatus": "passed",
-        "workingTreeExecution": true
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       }
     },
     {
@@ -3300,7 +3354,9 @@
         "canonicalSpecExecuted": false,
         "orderCode": "CO261210-79046072",
         "rawPlaywrightStatus": "passed",
-        "previousFailurePreserved": true
+        "previousFailurePreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
@@ -3372,7 +3428,9 @@
         "commit": "b3b0a5d6227f87497d6f068a0c32c3bef1adcbc4",
         "verificationType": "TARGETED_E2E_AFTER_OPERATOR_CREDENTIAL_UPDATE",
         "rawPlaywrightStatus": "passed",
-        "previousFailurePreserved": true
+        "previousFailurePreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstBackOfficeSearch.js#validateDstBackOfficeSearch",
@@ -3934,7 +3992,9 @@
         "status": "PASS",
         "evidence": "test-results/evidence/qst-completion/cl-recycle-1796816116193/runtime-summary.json",
         "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
-        "verificationType": "TARGETED_E2E"
+        "verificationType": "TARGETED_E2E",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/cl/recycleFlows.cjs#runClRecycleJourney",
@@ -4150,7 +4210,9 @@
         "sourceDigests": {
           "tests/markets/cl/qst/base-store/official-p1.spec.js": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73"
         },
-        "cause": "Payment reached and backend destination verified; collapsed UI summary lacked required street/number. No assertion removed; cause classification pending."
+        "cause": "Payment reached and backend destination verified; collapsed UI summary lacked required street/number. No assertion removed; cause classification pending.",
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
@@ -4514,7 +4576,9 @@
         "environment": "S2",
         "orderCode": "CL261214-79066377_261214165216555",
         "rawPlaywrightStatus": "passed",
-        "workingTreeExecution": true
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "runtimeHistory": [
         {
@@ -4618,7 +4682,9 @@
         "canonicalSpecExecuted": false,
         "orderCode": "CL261210-79042407_7",
         "rawPlaywrightStatus": "failed",
-        "previousFailurePreserved": true
+        "previousFailurePreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
         "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
@@ -4691,7 +4757,9 @@
         "verificationType": "BROWSER_AUTOMATION_EXISTING_OPERATOR_SESSION",
         "canonicalSpecExecuted": false,
         "automaticLoginVerified": false,
-        "previousFailurePreserved": true
+        "previousFailurePreserved": true,
+        "rawEvidenceAvailable": false,
+        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "runtimeHistory": [
         {

@@ -46,6 +46,8 @@ MX SAM-25002/SAM-25045 conservam as lacunas oficiais condicionais de ClearSale/C
 
 ## Execuções desta rodada
 
+**Retenção de evidências:** a limpeza inicial de uma execução manual MX em 14/12 removeu a pasta compartilhada `test-results/evidence`. A correção `ade7cf5` limita a limpeza aos dois JSONs do relatório corrente e possui regressões para raízes padrão e personalizada. Trinta referências de resultados observados foram marcadas com `rawEvidenceAvailable=false` e um índice local em `test-results/qst-priority/evidence-retention-2026-12-14/observations.json`. Esse índice não substitui os traces originais e nenhum arquivo bruto foi reconstruído. Resultados e Order IDs previamente observados permanecem no histórico; novos artefatos ficam em pasta isolada. Os artefatos EPP fora dessa pasta compartilhada não foram removidos por essa limpeza.
+
 | País/loja | SAM | Jornada de cartão | Pedido | Limite da evidência |
 |---|---|---|---|---|
 | PE Base Store S2 | SAM-25095 | PASS canônico | PE261214-79066094 | Novo pedido, SKU/quantidade/total e confirmação comprovados |
