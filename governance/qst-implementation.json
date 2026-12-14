@@ -1159,6 +1159,24 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "cardOrderRuntime": {
+        "status": "PASS",
+        "evidence": "test-results/epp/mx/s2/2026-12-14T16-20-57-985Z-43152/evidence/qst-evidence.json",
+        "commit": "5f3edd1836ddd9aab61c6a417d203353e49b1d2d",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "environment": "S2",
+        "orderCode": "MX261214-79066194",
+        "runId": "2026-12-14T16-20-57-985Z-43152",
+        "rawPlaywrightStatus": "passed",
+        "authRenewed": false,
+        "scope": "CARD_SUBMISSION_CAUSAL_ORDER_AND_PUBLIC_CONFIRMATION",
+        "formalHomologation": false,
+        "remainingOfficialClauses": [
+          "EPP new causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+        ],
+        "workingTreeExecution": true
       }
     },
     {
@@ -1984,7 +2002,8 @@
         "previousFailuresPreserved": true,
         "orderCode": "PE261214-79066094",
         "executionBaseCommit": "02d8b922344022fd1e0e7d6617c886b1cf514ef1",
-        "workingTreeExecution": true
+        "workingTreeExecution": true,
+        "environment": "S2"
       },
       "implementationEvidence": {
         "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
@@ -3596,10 +3615,29 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/epp/co/s2/2026-12-14T16-44-01-192Z-51128/evidence/qst-evidence.json",
+        "commit": "f1f5d4d1ad821a8a13cc9448d42f8303b1f41c0b",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "environment": "S2",
+        "orderCode": "CO261214-79066165",
+        "runId": "2026-12-14T16-44-01-192Z-51128",
+        "rawPlaywrightStatus": "passed",
+        "authRenewed": false,
+        "workingTreeExecution": true,
+        "primaryConsentApproved": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "rawPlaywrightStatus": "failed",
+          "environment": "S2",
+          "evidence": "test-results/epp/co/s2/2026-12-14T16-34-13-691Z-29656/results.json",
+          "reason": "PRIMARY_CHECKOUT_CONSENT_NOT_AUTHORIZED",
+          "financialSubmission": false
+        }
+      ]
     },
     {
       "id": "SAM-24784",
@@ -4802,9 +4840,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/epp/cl/s2/2026-12-14T16-28-28-947Z-41024/evidence/qst-evidence.json",
+        "commit": "5f3edd1836ddd9aab61c6a417d203353e49b1d2d",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "environment": "S2",
+        "orderCode": "CL261214-79066340_261214163205057",
+        "runId": "2026-12-14T16-28-28-947Z-41024",
+        "rawPlaywrightStatus": "passed",
+        "authRenewed": false,
+        "workingTreeExecution": true
       }
     },
     {
