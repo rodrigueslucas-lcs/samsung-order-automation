@@ -786,6 +786,22 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "cardOrderRuntime": {
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/mx-card-1797267596508/runtime-summary.json",
+        "commit": "24a96b92eee1395df691c3551f2a363609e53104",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "environment": "S2",
+        "orderCode": "MX261214-79066105",
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "scope": "CARD_SUBMISSION_CAUSAL_ORDER_AND_PUBLIC_CONFIRMATION",
+        "formalHomologation": false,
+        "remainingOfficialClauses": [
+          "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+        ]
       }
     },
     {
@@ -3189,9 +3205,15 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/co-card-1797267253560/runtime-summary.json",
+        "commit": "24a96b92eee1395df691c3551f2a363609e53104",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "environment": "S2",
+        "orderCode": "CO261214-79066106",
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true
       }
     },
     {
@@ -4484,10 +4506,26 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/cl-card-1797266934593/runtime-summary.json",
+        "commit": "24a96b92eee1395df691c3551f2a363609e53104",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "environment": "S2",
+        "orderCode": "CL261214-79066377_261214165216555",
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/cl-card-1797266317285/runtime-summary.json",
+          "environment": "S2",
+          "financialSubmission": false,
+          "signature": "Native card iframe pointer interception before submit",
+          "rawPlaywrightStatus": "failed"
+        }
+      ]
     },
     {
       "id": "SAM-24823",

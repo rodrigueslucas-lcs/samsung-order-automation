@@ -26,6 +26,8 @@ $env:MX_QST_ENVIRONMENT='S2'; $env:MX_QST_TARGET_IDS='SAM-25002'; npm run qst:mx
 $env:MX_QST_ENVIRONMENT='S2'; $env:MX_QST_TARGET_IDS='SAM-25045'; npm run qst:mx:epp
 # PE Base Store
 $env:PE_QST_ENVIRONMENT='S2'; $env:PE_QST_TARGET_IDS='SAM-25095'; npm run qst:pe:base-store
+# PE Base Store Guest — confirmação com cartão explícito
+$env:PE_QST_ENVIRONMENT='S2'; $env:PE_QST_TARGET_IDS='SAM-25099'; $env:PE_QST_CONFIRMATION_METHOD='card'; npm run qst:pe:base-store
 # PE EPP
 $env:PE_QST_ENVIRONMENT='S2'; $env:PE_QST_TARGET_IDS='SAM-25138'; npm run qst:pe:epp
 # CO Base Store
@@ -47,9 +49,12 @@ MX SAM-25002/SAM-25045 conservam as lacunas oficiais condicionais de ClearSale/C
 | País/loja | SAM | Jornada de cartão | Pedido | Limite da evidência |
 |---|---|---|---|---|
 | PE Base Store S2 | SAM-25095 | PASS canônico | PE261214-79066094 | Novo pedido, SKU/quantidade/total e confirmação comprovados |
+| MX Base Store S2 | SAM-25002 | PASS canônico da finalização | MX261214-79066105 | Mantidas as lacunas oficiais condicionais ClearSale/CronJob |
 | MX EPP S2 | SAM-25045 | PASS canônico da finalização | MX261214-79066194 | Não homologa as cláusulas adicionais ClearSale/CronJob; implementação oficial permanece PARTIAL |
 | CL EPP S2 | SAM-24864 | PASS canônico | CL261214-79066340_261214163205057 | Pedido causal da execução e confirmação; journal CONFIRMED |
 | CO EPP S2 | SAM-24953 | PASS canônico | CO261214-79066165 | Consentimento da FIRST autorizado pelo operador; pedido causal e confirmação comprovados; raw FAIL inicial preservado |
+| CL Base Store S2 | SAM-24822 | PASS canônico | CL261214-79066377_261214165216555 | Reexecução após correção de foco; FAIL anterior preservado |
+| CO Base Store S2 | SAM-24912 | PASS canônico | CO261214-79066106 | Submissão única, confirmação e Order ID comprovados |
 | PE EPP S2 | SAM-25138 | BLOCKED por pré-requisito conhecido | — | pe_membership_vip: CORPORATE_ACTIVATION_REQUIRED confirmado pelo keeper em 14/12; nenhum novo login tentado |
 
 Evidências locais EPP: `test-results/epp/mx/s2/2026-12-14T16-20-57-985Z-43152`, `test-results/epp/cl/s2/2026-12-14T16-28-28-947Z-41024` e `test-results/epp/co/s2/2026-12-14T16-44-01-192Z-51128`. O bloqueio CO anterior permanece em `test-results/epp/co/s2/2026-12-14T16-34-13-691Z-29656`. Os preflights reutilizaram sessões verificadas, sem login. Execuções usam o working tree compartilhado, com os WIPs anteriores preservados; não se atribui todo o conteúdo local aos commits desta entrega. Nenhum resultado S1 é inferido.
