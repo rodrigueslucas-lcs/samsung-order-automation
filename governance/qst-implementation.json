@@ -1960,10 +1960,8 @@
       "sourcePriority": "Critical",
       "title": "Payment using credit/debit card with reg user",
       "spec": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "bd654b9ba03b2e3d1e24211ccd962a55bde50c30c880688007de3fcde245516f",
@@ -1978,10 +1976,46 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/pe-card-1797264863727/runtime-summary.json",
+        "commit": "4941bd9c9207c942886b1b3765909a16b7bf8d7d",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "previousFailuresPreserved": true,
+        "orderCode": "PE261214-79066094",
+        "executionBaseCommit": "02d8b922344022fd1e0e7d6617c886b1cf514ef1",
+        "workingTreeExecution": true
+      },
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/pe/registeredCardOrder.js",
+        "assertions": [
+          "Existing authenticated PE checkout and address-to-Payment flow",
+          "Approved PE credit/debit card fixture retained and submit enabled",
+          "Single authorized payment submit guarded by durable unresolved-attempt journal",
+          "New authenticated order absent from pre-submit history with exact SKU, quantity and total",
+          "Successful confirmation and captured matching Order ID"
+        ],
+        "execution": "Runtime result recorded independently"
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/pe-card-1797264062200/runtime-summary.json",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "financialSubmission": false,
+          "signature": "Iframe pointer interception before payment submission"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/pe-card-1797264488687/runtime-summary.json",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "financialSubmission": false,
+          "signature": "HTTP/2 pseudo-header rejected during pre-submit causal read"
+        }
+      ]
     },
     {
       "id": "SAM-25096",

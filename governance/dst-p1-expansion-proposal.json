@@ -16479,18 +16479,18 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
-        "line": 29,
-        "sourceSha256": "04c56ee32f503d4ea1c2af4ed089b1008f494050083cfa87713a86228496904f",
+        "line": 31,
+        "sourceSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
-          "Validate authenticated PE storefront session",
-          "Validate credit/debit card payment option"
+          "Validate authenticated PE storefront session"
         ],
         "observedMethodCalls": [
+          "cardAttempt.assertAvailable",
           "auth.validateAuthenticatedSession",
           "keyboard.press",
-          "payment.selectCreditCard",
-          "annotations.push"
+          "completePeRegisteredCardOrder",
+          "recordBusinessEvidence"
         ],
         "directConditionalSkip": false,
         "fileLevelReuseCandidates": [
@@ -16498,7 +16498,16 @@
           "config/markets/pe.js",
           "reporting/evidence/evidenceContext.js",
           "utils/qstPeEvidenceMetadata.js",
-          "tests/markets/pe/qst/base-store/peQstFlows.js"
+          "tests/markets/pe/qst/base-store/peQstFlows.js",
+          "flows/pe/registeredCardOrder.js",
+          "utils/peCardOrderAttempt.cjs"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "04c56ee32f503d4ea1c2af4ed089b1008f494050083cfa87713a86228496904f",
+            "currentSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
+            "reason": "SAM-25095 now completes authorized registered card order with causal readback and confirmation; SAM-25096 unchanged. Official source fields and historical evidence retained."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -16564,8 +16573,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
-        "line": 52,
-        "sourceSha256": "04c56ee32f503d4ea1c2af4ed089b1008f494050083cfa87713a86228496904f",
+        "line": 47,
+        "sourceSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -16584,6 +16593,13 @@
           "reporting/evidence/evidenceContext.js",
           "utils/qstPeEvidenceMetadata.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "04c56ee32f503d4ea1c2af4ed089b1008f494050083cfa87713a86228496904f",
+            "currentSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
+            "reason": "SAM-25095 now completes authorized registered card order with causal readback and confirmation; SAM-25096 unchanged. Official source fields and historical evidence retained."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
