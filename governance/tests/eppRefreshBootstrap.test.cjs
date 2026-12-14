@@ -2,6 +2,39 @@ const {test}=require('node:test');const assert=require('node:assert/strict');
 const {getEppConfig}=require('../../config/markets/epp');const {needsEppBootstrap,prepareEppCookie,reuseNativeEppSession}=require('../../scripts/auth-refresh-epp.cjs');
 const config=getEppConfig('MX',{ENVIRONMENT:'S2'});
 const page=(url,text)=>({url:()=>url,isClosed:()=>false,locator:()=>({innerText:async()=>text})});
+
+test('an ended failed EPP connection reattaches only its dedicated profile and closes before disconnect',async()=>{
+ const {closeUnattachedEndedEppBrowser}=require('../../scripts/auth-refresh-epp.cjs');
+ const files=require('../../utils/eppSession.cjs').getEppSessionPaths(config),calls=[];
+ const ended={stage:'CONNECT_BROWSER',humanRequired:false,handoff:{attemptState:'ENDED',endedStage:'CONNECT_BROWSER'}};
+ assert.equal(await closeUnattachedEndedEppBrowser(config,files,ended,{capture:async(identity,options)=>{
+  assert.deepEqual(identity,{market:'mx',environment:'S2',slot:'primary'});
+  assert.equal(options.profilesRoot,require('path').dirname(files.profile));calls.push('reattach');
+  return{closeEnded:async options=>{assert.deepEqual(options,{rootUrl:config.rootUrl.href,attemptState:'ENDED',humanRequired:false});calls.push('close');return true;},dispose:async()=>calls.push('disconnect')};
+ }}),true);
+ assert.deepEqual(calls,['reattach','close','disconnect']);
+});
+
+test('human and unrelated-stage EPP attempts never acquire a cleanup connection',async()=>{
+ const {closeUnattachedEndedEppBrowser}=require('../../scripts/auth-refresh-epp.cjs');
+ for(const state of [
+  {stage:'CONNECT_BROWSER',humanRequired:true,handoff:{attemptState:'ENDED',endedStage:'CONNECT_BROWSER'}},
+  {stage:'CONNECT_BROWSER',humanRequired:false,handoff:{attemptState:'HUMAN_PENDING',endedStage:'CONNECT_BROWSER'}},
+  {stage:'ACCOUNT_LOGIN',humanRequired:false,handoff:{attemptState:'ENDED',endedStage:'ACCOUNT_LOGIN'}},
+  {stage:'CONNECT_BROWSER',humanRequired:false,handoff:{attemptState:'ENDED',endedStage:'ACCOUNT_LOGIN'}},
+ ])assert.equal(await closeUnattachedEndedEppBrowser(config,{},state,{capture:()=>{throw Error('MUST_NOT_ATTACH');}}),false);
+});
+
+test('reattached cleanup preserves a newer human/business page and disconnects even on close failure',async()=>{
+ const {closeUnattachedEndedEppBrowser}=require('../../scripts/auth-refresh-epp.cjs');
+ const files=require('../../utils/eppSession.cjs').getEppSessionPaths(config);
+ const state={stage:'CONNECT_BROWSER',humanRequired:false,handoff:{attemptState:'ENDED',endedStage:'CONNECT_BROWSER'}};
+ for(const fail of [false,true]){let disconnected=false;
+  const run=()=>closeUnattachedEndedEppBrowser(config,files,state,{capture:async()=>({closeEnded:async()=>{if(fail)throw Error('CLOSE_UNPROVEN');return false;},dispose:async()=>{disconnected=true;}})});
+  if(fail)await assert.rejects(run,/CLOSE_UNPROVEN/);else assert.equal(await run(),false);
+  assert.equal(disconnected,true);
+ }
+});
 test('an owned empty EPP document requires one staging bootstrap instead of resuming an empty page',async()=>{assert.equal(await needsEppBootstrap(page(config.rootUrl.href,''),config),true);});
 test('rendered EPP and verification gates are preserved in place',async()=>{for(const text of ['Hola QA','Código de verificación rechazado','Iniciar sesión'])assert.equal(await needsEppBootstrap(page(config.rootUrl.href,text),config),false);});
 test('unreadable body is uncertainty, not permission to repeat setup',async()=>{const p=page(config.rootUrl.href,'');p.locator=()=>({innerText:async()=>{throw Error('fixture unavailable');}});assert.equal(await needsEppBootstrap(p,config),false);assert.equal(await needsEppBootstrap(page('about:blank',''),config),true);});

@@ -41,6 +41,21 @@ async function closeRecordedEppProviderDenial(browser,{reason,recordedReason,hum
   return denied?close(denied,{includeSecurityBlocked:true,profileDir}):false;
 }
 
+async function closeUnattachedEndedEppBrowser(config,files,{stage,humanRequired,handoff}={}, {
+  capture=require('../utils/authBrowserLifecycle.cjs').captureAuthBrowser,
+}={}) {
+  if(stage!=='CONNECT_BROWSER'||humanRequired||handoff?.attemptState!=='ENDED'||
+      handoff.endedStage!=='CONNECT_BROWSER')return false;
+  // A native Chrome can be launched before connectAuthBrowser throws. There
+  // is then no assigned browser handle for the normal finally branch to close.
+  // Reattach only to this exact existing profile; never launch or renew it.
+  const owned=await capture({market:config.market.toLowerCase(),environment:config.environment,
+    slot:config.authSlot||'primary'},{profilesRoot:path.dirname(files.profile)});
+  if(!owned)return false;
+  try{return await owned.closeEnded({rootUrl:config.rootUrl.href,attemptState:'ENDED',humanRequired:false});}
+  finally{await owned.dispose();}
+}
+
 function isEppPage(page, config) {
   try { const url = new URL(page.url()); return !page.isClosed() && url.origin === config.rootUrl.origin && url.pathname.startsWith(config.rootUrl.pathname); }
   catch { return false; }
@@ -377,6 +392,12 @@ async function refresh(market, environment) {
     try { await require('../utils/authBrowserTermination.cjs').boundedAuthCleanup(()=>guard?.dispose()).catch(()=>report('Navigation guard cleanup deadline; closing the owned attempt next.')); }
     finally {
       try {
+      if (!success && !browser && !humanRequired) {
+        try {
+          if(await closeUnattachedEndedEppBrowser(config,files,{stage,humanRequired,handoff:readHandoff(files)}))
+            report('Ended connection attempt: owned auth-only Chrome closed after reattachment.');
+        } catch { report('Ended connection cleanup unproven; existing human or unrelated windows preserved.'); }
+      }
       if (success && browser) await require('../utils/authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir:files.profile});
       if (!success && browser) try {
         const cleanup = require('../utils/authIdleBrowser.cjs');
@@ -404,4 +425,4 @@ if (require.main === module) refresh(process.argv[2], process.argv[3] || "S2").c
   console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · inspect the preceding cleanup outcome; no raw provider error or credential printed.`);
   process.exitCode = error.exitCode || 1;
 });
-module.exports = { closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
+module.exports = { closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
