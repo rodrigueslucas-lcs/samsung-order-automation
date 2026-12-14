@@ -1,7 +1,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const { requirePaymentSubmitOptIn } = require('./destructiveGuards');
 function scope(config, id = 'SAM-25095') {
-  if (!['SAM-25095', 'SAM-25099'].includes(id)) throw Error('PE_CARD_SCENARIO_NOT_APPROVED');
+  if (!['SAM-25095', 'SAM-25096', 'SAM-25097', 'SAM-25099'].includes(id)) throw Error('PE_CARD_SCENARIO_NOT_APPROVED');
   const root = new URL(config.baseUrl);
   const hosts = { S1: 'stg.shop.samsung.com', S2: 'stg2.shop.samsung.com' };
   if (!hosts[config.environment] || root.protocol !== 'https:' || root.hostname !== hosts[config.environment] ||
@@ -28,6 +28,10 @@ function begin(page, config, { io = fs, env = process.env, now = () => new Date(
   io.mkdirSync(path.dirname(file), { recursive: true });
   io.writeFileSync(file, JSON.stringify(record), { flag: 'wx' });
   return {
+    candidate(code) {
+      if (!/^PE\d{6}-\d{8}(?:_\d+)?$/.test(code || '') || record.status !== 'SUBMITTING') throw Error('PE_PAYMENT_REFERENCE_INVALID');
+      record = { ...record, candidateOrderCode: code }; io.writeFileSync(file, JSON.stringify(record));
+    },
     observe(code) {
       if (!/^PE\d{6}-\d{8}(?:_\d+)?$/.test(code || '') || record.status !== 'SUBMITTING') throw Error('PE_CARD_CAUSAL_ORDER_REQUIRED');
       record = { ...record, status: 'OBSERVED_ORDER', orderCode: code }; io.writeFileSync(file, JSON.stringify(record));

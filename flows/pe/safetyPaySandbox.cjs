@@ -77,4 +77,13 @@ async function completePeSafetyPaySandbox(page, { orderCode, storefrontOrigin })
   await bank.close();
 }
 
-module.exports = { readSafetyPayAttempt, assertSandboxOrder, completePeSafetyPaySandbox, waitForSamsungReturn };
+async function resolvePePaymentOutcomePage(page, result) {
+  const context = page.context();
+  const gateway = candidate => { try { return new URL(candidate.url()).origin === 'https://sandbox-gateway.safetypay.com'; } catch { return false; } };
+  let target = context.pages().find(gateway);
+  if (!target && (/^https:\/\/sandbox-gateway\.safetypay\.com(?:\/|$)/i.test(result?.finalUrl || '') || result?.type === 'POPUP')) {
+    await expect.poll(() => { target = context.pages().find(gateway); return Boolean(target); }, {timeout:30000,intervals:[250,500,1000],message:'SafetyPay popup must become observable before the sandbox flow continues'}).toBe(true);
+  }
+  return target || page;
+}
+module.exports = { readSafetyPayAttempt, assertSandboxOrder, completePeSafetyPaySandbox, waitForSamsungReturn, resolvePePaymentOutcomePage };

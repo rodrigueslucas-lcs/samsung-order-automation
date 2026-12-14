@@ -2098,7 +2098,7 @@
       "spec": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+        "Native Cash selection, amount limit and guarded submit implemented; actual code101 outcome has not proved a new matching order and confirmation. Provider outcome requires authoritative reconciliation."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -2114,10 +2114,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/pe-card-1797283125325/runtime-summary.json",
+        "commit": "e364fb8d89d0bd22636db30f6bf7c0c37f8df362",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "failed",
+        "candidateOrderCode": "PE261214-79066192",
+        "orderCreationProven": false,
+        "reason": "Native Pago Efectivo returned business code101/reference, but new causal order readback and receipt were not proven. Unresolved attempt retained; no resubmission."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-25097",
@@ -2127,10 +2142,8 @@
       "sourcePriority": "Critical",
       "title": "Payment using Internet Banking",
       "spec": "tests/markets/pe/qst/base-store/payment-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "81042183f0196697dddc8050fea87a6ad2bc8a1a8b06a84cb9d27d9848ac6bbd",
@@ -2145,9 +2158,29 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/pe-card-1797282157369/runtime-summary.json",
+        "commit": "e364fb8d89d0bd22636db30f6bf7c0c37f8df362",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "failed",
+        "candidateOrderCode": "PE261214-79067777",
+        "orderCreationProven": false,
+        "reason": "Native pe-Bancapor submitOrder HTTP200 returned code601 payment generic error; no SafetyPay sandbox handoff. Unresolved attempt retained; no resubmission."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ],
+      "implementationEvidence": {
+        "source": "flows/pe/internetBankingOrder.js",
+        "tests": "governance/tests/peInternetBankingOrder.test.cjs",
+        "scope": "Native method, one guarded submit, genuine existing SafetyPay sandbox, Samsung receipt with matching Order ID; runtime integration fails before provider handoff."
       }
     },
     {
@@ -2174,18 +2207,42 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-priority/evidence-retention-2026-12-14/SAM-25099-observed-failure.json",
-        "commit": "6a378a2249e59f68b073b52b83e1750c37f42ca6",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/pe-card-1797281552370/runtime-summary.json",
+        "commit": "e364fb8d89d0bd22636db30f6bf7c0c37f8df362",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E_OBSERVED_OUTPUT",
+        "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
         "workingTreeExecution": true,
-        "rawPlaywrightStatus": "failed",
-        "rawEvidenceAvailable": false,
-        "financialSubmission": false,
-        "reason": "Native Guest delivery POST returned HTTP500 before card entry; root-cause diagnostic pending"
-      }
+        "executionBaseCommit": "b2925d7ae3e9e9e286c7877e7cb518645dc0fded",
+        "orderCode": "PE261214-79067744",
+        "rawPlaywrightStatus": "passed",
+        "deliveryModeCode": "pe-NORMAL2-0to1KG",
+        "originalCarrierIssueUnresolved": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/evidence-retention-2026-12-14/SAM-25099-observed-failure.json",
+          "commit": "6a378a2249e59f68b073b52b83e1750c37f42ca6",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E_OBSERVED_OUTPUT",
+          "canonicalSpecExecuted": true,
+          "workingTreeExecution": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": false,
+          "financialSubmission": false,
+          "reason": "Native Guest delivery POST returned HTTP500 before card entry; root-cause diagnostic pending"
+        },
+        {
+          "status": "FAIL",
+          "environment": "S2",
+          "evidence": "test-results/qst-priority/pe-card-1797281114159/runtime-summary.json",
+          "rawPlaywrightStatus": "failed",
+          "financialSubmission": false,
+          "reason": "Native pe-NORMAL-0to1KG delivery update returned500 twice; trace retained"
+        }
+      ]
     },
     {
       "id": "SAM-25103",

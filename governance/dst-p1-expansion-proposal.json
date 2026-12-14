@@ -14865,8 +14865,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 72,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 42,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -14904,6 +14904,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -14974,8 +14979,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 85,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 55,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible Galaxy S25 BOGO product to cart",
@@ -15025,6 +15030,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -15089,8 +15099,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 142,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 112,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15126,6 +15136,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -15190,8 +15205,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 156,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 126,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15229,6 +15244,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -15292,8 +15312,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 190,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 160,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15336,6 +15356,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -16407,8 +16432,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 323,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 293,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16446,6 +16471,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -16510,7 +16540,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
         "line": 31,
-        "sourceSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
+        "sourceSha256": "ae4fa208558b98eae3cb2d7eeb25f08aae4de4dd04049f6c23b1ac75276090da",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session"
@@ -16537,6 +16567,11 @@
             "previousSha256": "04c56ee32f503d4ea1c2af4ed089b1008f494050083cfa87713a86228496904f",
             "currentSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
             "reason": "SAM-25095 now completes authorized registered card order with causal readback and confirmation; SAM-25096 unchanged. Official source fields and historical evidence retained."
+          },
+          {
+            "previousSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
+            "currentSha256": "ae4fa208558b98eae3cb2d7eeb25f08aae4de4dd04049f6c23b1ac75276090da",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -16604,7 +16639,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
         "line": 47,
-        "sourceSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
+        "sourceSha256": "ae4fa208558b98eae3cb2d7eeb25f08aae4de4dd04049f6c23b1ac75276090da",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -16629,6 +16664,11 @@
             "previousSha256": "04c56ee32f503d4ea1c2af4ed089b1008f494050083cfa87713a86228496904f",
             "currentSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
             "reason": "SAM-25095 now completes authorized registered card order with causal readback and confirmation; SAM-25096 unchanged. Official source fields and historical evidence retained."
+          },
+          {
+            "previousSha256": "d16571db35f3fd59d235e93420d95f50be24983484ffd0a39098662a257bd6cd",
+            "currentSha256": "ae4fa208558b98eae3cb2d7eeb25f08aae4de4dd04049f6c23b1ac75276090da",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },
@@ -16695,7 +16735,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/payment-safe.spec.js",
         "line": 11,
-        "sourceSha256": "00410dceacc914571d6e292213f0ae88f3e913f578580269b4cc67118ac6286f",
+        "sourceSha256": "6ac2ebf7a49bca7621eb76be3e3f6ab507e14371f08dcfca25a67f1049860688",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest payment step",
@@ -16711,6 +16751,13 @@
           "reporting/evidence/evidenceContext.js",
           "utils/qstPeEvidenceMetadata.js",
           "tests/markets/pe/qst/base-store/peQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "00410dceacc914571d6e292213f0ae88f3e913f578580269b4cc67118ac6286f",
+            "currentSha256": "6ac2ebf7a49bca7621eb76be3e3f6ab507e14371f08dcfca25a67f1049860688",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -16777,8 +16824,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 237,
-        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+        "line": 207,
+        "sourceSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare known PE test card and validate readiness",
@@ -16826,6 +16873,11 @@
             "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
             "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
+          },
+          {
+            "previousSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "currentSha256": "bb180f6394664e97429ac1f780068fcc6716fcd3a7a9e6750e49c4b37cc199f0",
+            "reason": "Targeted PE payment completion; shared existing SafetyPay outcome resolver, guarded Internet Banking/Cash submission and causal confirmation. Other SAM bodies preserved."
           }
         ]
       },

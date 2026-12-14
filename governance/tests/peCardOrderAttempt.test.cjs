@@ -55,3 +55,11 @@ test('a guest journal cannot satisfy another scenario identity', () => {
   io.files.set(api.scope(config), io.files.get(api.scope(config, 'SAM-25099')));
   assert.throws(() => api.assertAvailable(config, { io, env }), /IDENTITY_MISMATCH/);
 });
+test('an Internet Banking reference remains unresolved until the actual order is confirmed', () => {
+  const io=memory(),id='SAM-25097',a=api.begin(page,config,{io,env,id});
+  a.candidate('PE261214-12345678');
+  const record=JSON.parse(io.files.get(api.scope(config,id)));
+  assert.equal(record.status,'SUBMITTING');assert.equal(record.orderCode,undefined);assert.equal(record.candidateOrderCode,'PE261214-12345678');
+  assert.throws(()=>a.confirm('PE261214-12345678'),/MISMATCH/);
+  assert.throws(()=>api.assertAvailable(config,{io,env,id}),/UNRESOLVED/);
+});

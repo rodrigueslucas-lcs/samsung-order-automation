@@ -36,36 +36,6 @@ async function recoverPeCart(page, cfg, cart, label) {
   await cart.validateProductInCart();
 }
 
-async function resolvePePaymentOutcomePage(page, result, cfg) {
-  if (cfg.environment === "S1") return page;
-
-  const context = page.context();
-  const isSafetyPayGateway = (candidate) => {
-    try {
-      return new URL(candidate.url()).origin === "https://sandbox-gateway.safetypay.com";
-    } catch {
-      return false;
-    }
-  };
-
-  let gatewayPage = context.pages().find(isSafetyPayGateway) || null;
-  const resultPointsToGateway = /^https:\/\/sandbox-gateway\.safetypay\.com(?:\/|$)/i.test(result?.finalUrl || "");
-  const popupOutcome = result?.type === "POPUP";
-
-  if (!gatewayPage && (resultPointsToGateway || popupOutcome)) {
-    await expect.poll(() => {
-      gatewayPage = context.pages().find(isSafetyPayGateway) || null;
-      return Boolean(gatewayPage);
-    }, {
-      message: "SafetyPay popup must become observable before the sandbox flow continues",
-      timeout: 30000,
-      intervals: [250, 500, 1000],
-    }).toBe(true);
-  }
-
-  return gatewayPage || page;
-}
-
 test.describe("PE QST - official safe gap reconciliation", () => {
   test.describe.configure({ timeout: 420000 });
 
@@ -279,7 +249,7 @@ test.describe("PE QST - official safe gap reconciliation", () => {
       }
     });
 
-    const outcomePage = await resolvePePaymentOutcomePage(page, result, cfg);
+    const outcomePage = await safetyPaySandbox.resolvePePaymentOutcomePage(page, result);
     await test.step("Validate visible new order confirmation screen", async () => {
       if (!useCard && new URL(outcomePage.url()).origin === "https://sandbox-gateway.safetypay.com") {
         await safetyPaySandbox.completePeSafetyPaySandbox(outcomePage, {

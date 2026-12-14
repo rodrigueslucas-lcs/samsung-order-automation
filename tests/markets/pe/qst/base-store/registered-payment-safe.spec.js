@@ -3,7 +3,7 @@ import peAuthStateModule from "../../../../../utils/peAuthState";
 import peConfigModule from "../../../../../config/markets/pe";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext";
 import peEvidenceMetadata from "../../../../../utils/qstPeEvidenceMetadata";
-import { reachPeRegisteredPayment } from "./peQstFlows";
+import { completePeRegisteredCashOrder } from "../../../../../flows/pe/registeredCashOrder";
 import { completePeRegisteredCardOrder } from "../../../../../flows/pe/registeredCardOrder";
 import cardAttempt from "../../../../../utils/peCardOrderAttempt.cjs";
 
@@ -44,9 +44,11 @@ test.describe("PE QST - registered payment scenarios", () => {
     recordBusinessEvidence(testInfo, { ...proof, authorizedSubmit: true, environment: config.environment });
   });
 
-  test("SAM-25096 @qst @pe @base-store @safe @registered - Payment using Cash Payment baseline", async ({ page }, testInfo) => {
+  test("SAM-25096 @qst @pe @base-store @destructive @registered - Complete Cash Payment and new order confirmation", async ({ page }, testInfo) => {
     test.setTimeout(360000);
     recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata("SAM-25096"));
+    const config = getPeQstConfig();
+    cardAttempt.assertAvailable(config, { id: "SAM-25096" });
 
     const auth = getPeAuthState();
     await test.step("Validate authenticated PE storefront session", async () => {
@@ -54,16 +56,7 @@ test.describe("PE QST - registered payment scenarios", () => {
       await page.keyboard.press("Escape");
     });
 
-    const config = getPeQstConfig();
-    const { payment } = await reachPeRegisteredPayment(page, config, { expectedPaymentMode: /^Pago Efectivo\b/i });
-    await test.step("Validate Pago Efectivo payment option", async () => {
-      await payment.selectPagoEfectivo();
-    });
-
-    testInfo.annotations.push({
-      type: "qst-reuse-note",
-      description:
-        "Registered-user Pago Efectivo availability and controlled payment panel are validated without payment submission. Official successful-payment criteria remain pending destructive proof.",
-    });
+    const proof = await test.step("Complete the authorized Cash payment journey", () => completePeRegisteredCashOrder(page, config));
+    recordBusinessEvidence(testInfo, proof);
   });
 });
