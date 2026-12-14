@@ -14865,8 +14865,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 67,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 72,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -14899,6 +14899,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },
@@ -14969,8 +14974,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 84,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 85,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible Galaxy S25 BOGO product to cart",
@@ -15015,6 +15020,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },
@@ -15079,8 +15089,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 141,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 142,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15111,6 +15121,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },
@@ -15175,8 +15190,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 155,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 156,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15209,6 +15224,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },
@@ -15272,8 +15292,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 189,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 190,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15311,6 +15331,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },
@@ -16382,8 +16407,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 318,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 323,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16416,6 +16441,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },
@@ -16747,8 +16777,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-        "line": 236,
-        "sourceSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+        "line": 237,
+        "sourceSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare known PE test card and validate readiness",
@@ -16791,6 +16821,11 @@
             "previousSha256": "6619a02bc392c753fa4c3f6140fa141aa1184f27490a5b419b425aa0786b493f",
             "currentSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "3d46257e06858b4127f83deadeddb22fd5776db62f73cf315df87014018f4e19",
+            "currentSha256": "32be68d1cc533627212d3175f789f8ffb5c528bf91929f0062748e332ca5a8d2",
+            "reason": "SAM-25099 explicit card option on S2, existing defaults retained, market-owned PE payment adapter and isolated guarded attempt; other cases unchanged."
           }
         ]
       },

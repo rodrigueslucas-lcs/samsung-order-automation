@@ -34,6 +34,8 @@ const PROVEN_PE_QST_ST2_SKU = "SM-F741BLBKPEO";
 
 function getPeQstConfig(environment = process.env) {
   const envName = targetEnvironment(environment);
+  const confirmationMethod = environment.PE_QST_CONFIRMATION_METHOD || (envName === "S1" ? "card" : "internet-banking");
+  if (!["card", "internet-banking"].includes(confirmationMethod)) throw new Error("Unsupported PE_QST_CONFIRMATION_METHOD.");
   const defaultBase = envName === "S2"
     ? "https://stg2.shop.samsung.com/pe/"
     : "https://stg.shop.samsung.com/pe/";
@@ -72,6 +74,7 @@ function getPeQstConfig(environment = process.env) {
   return Object.freeze({
     market: "PE",
     environment: envName,
+    confirmationMethod,
     environmentLabel: envName === "S2" ? "S2/STG2" : "S1/STG",
     locale: "es-PE",
     currency: "PEN",

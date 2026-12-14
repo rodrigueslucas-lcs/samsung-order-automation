@@ -3,6 +3,7 @@ import CartPage from "../../pages/CartPage";
 import GuestLoginPage from "../../pages/GuestLoginPage";
 import CheckoutPage from "../../pages/CheckoutPage";
 import PaymentPage from "../../pages/PaymentPage";
+import MarketPaymentPage from "../../pages/MarketPaymentPage";
 import { testData } from "../../utils/testData";
 import peBusinessEvidence from "../../utils/peBusinessEvidence.cjs";
 import productCartReadback from "../../utils/productCartReadback.cjs";
@@ -92,7 +93,7 @@ export async function reachPeGuestPayment(page, config, options = {}) {
       checkout.continueToPayment({ expectedPaymentMode: options.expectedPaymentMode })
     );
   });
-  const payment = new PaymentPage(page);
+  const payment = new MarketPaymentPage(page, { market: "PE" });
   await payment.validatePaymentPage({ expectedPaymentMode: options.expectedPaymentMode });
   await options.observeStage?.('payment', page);
   return { cart, checkout, payment };

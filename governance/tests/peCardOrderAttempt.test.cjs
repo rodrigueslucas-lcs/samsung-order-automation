@@ -42,3 +42,16 @@ test('a cart route cannot create a submission journal', () => {
   assert.throws(() => api.begin({ url: () => config.baseUrl + 'cart' }, config, { io, env }), /PAYMENT_ROUTE/);
   assert.equal(io.files.size, 0);
 });
+test('registered and guest card attempts retain independent unresolved journals', () => {
+  const io = memory();
+  api.begin(page, config, { io, env });
+  api.begin(page, config, { io, env, id: 'SAM-25099' });
+  assert.equal(io.files.size, 2);
+  for (const id of ['SAM-25095', 'SAM-25099']) assert.throws(() => api.assertAvailable(config, { io, env, id }), /UNRESOLVED/);
+  assert.throws(() => api.scope(config, 'SAM-99999'), /SCENARIO_NOT_APPROVED/);
+});
+test('a guest journal cannot satisfy another scenario identity', () => {
+  const io = memory(); api.begin(page, config, { io, env, id: 'SAM-25099' });
+  io.files.set(api.scope(config), io.files.get(api.scope(config, 'SAM-25099')));
+  assert.throws(() => api.assertAvailable(config, { io, env }), /IDENTITY_MISMATCH/);
+});
