@@ -934,10 +934,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/backoffice-assisted-2026-12-11/SAM-25011.json",
+        "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
+        "verificationType": "BROWSER_AUTOMATION_EXISTING_OPERATOR_SESSION",
+        "canonicalSpecExecuted": false,
+        "automaticLoginVerified": false,
+        "previousFailurePreserved": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-25016",
@@ -2087,10 +2098,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/backoffice-assisted-2026-12-11/SAM-25103.json",
+        "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
+        "verificationType": "BROWSER_AUTOMATION_EXISTING_OPERATOR_SESSION",
+        "canonicalSpecExecuted": false,
+        "automaticLoginVerified": false,
+        "previousFailurePreserved": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-25104",
@@ -3196,14 +3218,26 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/rewards-functional-2026-12-11/SAM-24915.json",
+        "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
+        "verificationType": "AUTHORIZED_CONTROLLED_E2E",
+        "canonicalSpecExecuted": false,
+        "orderCode": "CO261210-79046072",
+        "rawPlaywrightStatus": "passed",
+        "previousFailurePreserved": true
       },
       "implementationEvidence": {
         "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
         "validation": "Observed native component and input contract; exact minimum, maximum-balance opt-out, native form/terms/action readiness. No financial click, order or runtime PASS inferred."
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24919",
@@ -4467,14 +4501,26 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/rewards-functional-2026-12-11/SAM-24825.json",
+        "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
+        "verificationType": "AUTHORIZED_CONTROLLED_E2E_PLUS_READONLY_API_RECONCILIATION",
+        "canonicalSpecExecuted": false,
+        "orderCode": "CL261210-79042407_7",
+        "rawPlaywrightStatus": "failed",
+        "previousFailurePreserved": true
       },
       "implementationEvidence": {
         "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
         "validation": "Observed native component and input contract; exact minimum, maximum-balance opt-out, native form/terms/action readiness. No financial click, order or runtime PASS inferred."
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24826",
@@ -4529,10 +4575,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/evidence/qst-completion/backoffice-assisted-2026-12-11/SAM-24830.json",
+        "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
+        "verificationType": "BROWSER_AUTOMATION_EXISTING_OPERATOR_SESSION",
+        "canonicalSpecExecuted": false,
+        "automaticLoginVerified": false,
+        "previousFailurePreserved": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24831",

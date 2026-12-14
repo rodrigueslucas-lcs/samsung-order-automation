@@ -170,7 +170,23 @@ export default class BackOfficePage extends BasePage {
       await passwordInput.pressSequentially(password, { delay: 35 });
       await passwordInput.press("Tab");
       await this.waitForZkReady({ timeout: 10000 }).catch(() => {});
-      await this.page.getByRole("button", { name: "Sign In", exact: true }).click();
+      const [loginResponse] = await Promise.all([
+        this.page.waitForResponse(response => {
+          const target = new URL(response.url());
+          return response.request().method() === "POST" &&
+            target.origin === new URL(this.url).origin &&
+            target.pathname === "/backoffice/j_spring_security_check";
+        }, { timeout: 60000 }),
+        this.page.getByRole("button", { name: "Sign In", exact: true }).click(),
+      ]);
+      // The custom login returns HTTP 200 with a rejection Location header.
+      // Its immediate redirect can disappear before waitForURL observes it.
+      const location = await loginResponse.headerValue("location");
+      const errorCode = await loginResponse.headerValue("x-bo-login-error-code");
+      const rejected = location && new URL(location, this.url).searchParams.has("login_error");
+      if (rejected || errorCode !== null) {
+        throw new Error("BackOffice rejected this login attempt; the native authentication response reported login_error. No automatic credential retry.");
+      }
 
       const proceedButton = this.page.getByRole("button", { name: "PROCEED", exact: true });
       // A timed-out loser must not reject the whole login while another
