@@ -29,7 +29,10 @@ const executionArtifacts = [
   reportFile,
   runtimeSummaryFile,
   path.join(artifactDir, "playwright"),
-  path.join(artifactDir, "evidence"),
+  // The default evidence directory also contains other markets' retained runs.
+  // This reporter owns these JSON files, never the entire shared directory.
+  path.join(artifactDir, "evidence", "qst-evidence.json"),
+  path.join(artifactDir, "evidence", "qst-summary.json"),
   path.join(artifactDir, "executive"),
   allureResultsDir,
   allureReportDir,
