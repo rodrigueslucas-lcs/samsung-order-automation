@@ -7,7 +7,7 @@ import MarketPaymentPage from "../../pages/MarketPaymentPage";
 import { testData } from "../../utils/testData";
 import peBusinessEvidence from "../../utils/peBusinessEvidence.cjs";
 import productCartReadback from "../../utils/productCartReadback.cjs";
-import { test } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 const { captureBusinessExchange, attachProductContext } = peBusinessEvidence;
 
@@ -84,7 +84,15 @@ export async function reachPeGuestPayment(page, config, options = {}) {
   });
   await test.step("Select shipping method and accept terms", async () => {
     await captureBusinessExchange(page, testInfo, "Delivery Method", async () => {
-      await checkout.selectShippingMethod();
+      if (config.guestDeliveryModeCode) {
+        const modes = page.locator('input[type="radio"][name$="delivery_mode_option"]');
+        await modes.first().waitFor({ state: "attached", timeout: 60000 });
+        const choice = modes.and(page.locator(`[id$="${config.guestDeliveryModeCode}"]`));
+        await expect(choice, "Configured native delivery code must identify one eligible option").toHaveCount(1);
+        await expect(choice).toBeEnabled();
+        if (!await choice.isChecked()) await checkout.persistShippingSelection(choice.locator("xpath=ancestor::label[1]"));
+        await expect(choice).toBeChecked();
+      } else await checkout.selectShippingMethod();
       await checkout.acceptTerms();
     });
   });

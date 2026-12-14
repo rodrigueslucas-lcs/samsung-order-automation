@@ -36,6 +36,8 @@ function getPeQstConfig(environment = process.env) {
   const envName = targetEnvironment(environment);
   const confirmationMethod = environment.PE_QST_CONFIRMATION_METHOD || (envName === "S1" ? "card" : "internet-banking");
   if (!["card", "internet-banking"].includes(confirmationMethod)) throw new Error("Unsupported PE_QST_CONFIRMATION_METHOD.");
+  const guestDeliveryModeCode = environment.PE_QST_GUEST_DELIVERY_MODE || null;
+  if (guestDeliveryModeCode && !/^[A-Za-z0-9_-]{1,80}$/.test(guestDeliveryModeCode)) throw new Error("Invalid PE_QST_GUEST_DELIVERY_MODE.");
   const defaultBase = envName === "S2"
     ? "https://stg2.shop.samsung.com/pe/"
     : "https://stg.shop.samsung.com/pe/";
@@ -75,6 +77,7 @@ function getPeQstConfig(environment = process.env) {
     market: "PE",
     environment: envName,
     confirmationMethod,
+    guestDeliveryModeCode,
     environmentLabel: envName === "S2" ? "S2/STG2" : "S1/STG",
     locale: "es-PE",
     currency: "PEN",

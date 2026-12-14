@@ -11,3 +11,8 @@ test('explicit card enables the existing guest confirmation journey on S2 withou
 test('an unsupported provider selection fails before a financial journey can start',()=>{
  assert.throws(()=>getPeQstConfig({PE_QST_ENVIRONMENT:'S2',PE_QST_CONFIRMATION_METHOD:'unknown'}),/Unsupported PE_QST_CONFIRMATION_METHOD/);
 });
+test('Guest delivery preference is explicit and defaults remain unchanged',()=>{
+ assert.equal(getPeQstConfig({PE_QST_ENVIRONMENT:'S2'}).guestDeliveryModeCode,null);
+ assert.equal(getPeQstConfig({PE_QST_ENVIRONMENT:'S2',PE_QST_GUEST_DELIVERY_MODE:'pe-NORMAL2-0to1KG'}).guestDeliveryModeCode,'pe-NORMAL2-0to1KG');
+ assert.throws(()=>getPeQstConfig({PE_QST_GUEST_DELIVERY_MODE:'invalid"]'}),/Invalid PE_QST_GUEST_DELIVERY_MODE/);
+});
