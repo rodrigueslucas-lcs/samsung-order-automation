@@ -23,14 +23,14 @@ export async function completePeRegisteredCashOrder(page,config){
   const baseline=await reader.beforeSubmit(),journal=orderAttempt.begin(page,config,{id});
   const result=await test.step('Submit the authorized Cash order exactly once',()=>payment.submitSelectedPaymentMode());
   if(/^PE\d{6}-\d{8}(?:_\d+)?$/.test(result.orderCode||''))journal.candidate(result.orderCode);
-  const created=await reader.afterSubmit(baseline);
+  const receipt=page.context().pages().find(p=>{try{const u=new URL(p.url());return u.origin===config.baseUrl.origin&&u.pathname.startsWith('/pe/orderConfirmation');}catch{return false;}})||page;
+  const visible=await test.step('Validate the Samsung Cash receipt before reconciling its exact new order',()=>new OrderConfirmationPage(receipt).validateOrderCreated());
+  if(!result.orderCode||!visible.includes(result.orderCode.split('_')[0]))throw Error('PE_CASH_RECEIPT_REFERENCE_MISMATCH');
+  const created=await reader.afterSubmit(baseline,{confirmedOrderCode:result.orderCode});
   if(!created)throw Error('PE_CASH_NEW_ORDER_UNPROVEN_RECONCILE_NO_RETRY');
   if(result.orderCode&&result.orderCode.split('_')[0]!==created.orderCode.split('_')[0])throw Error('PE_CASH_ORDER_REFERENCE_MISMATCH');
   journal.observe(created.orderCode);
-  const receipt=page.context().pages().find(p=>{try{const u=new URL(p.url());return u.origin===config.baseUrl.origin&&u.pathname.startsWith('/pe/orderConfirmation');}catch{return false;}})||page;
-  await test.step('Validate the new Samsung Cash order confirmation and matching Order ID',async()=>{
-   const visible=await new OrderConfirmationPage(receipt).validateOrderCreated();expect(visible).toContain(created.orderCode.split('_')[0].replace(/^PE/,''));
-  });
+  expect(visible).toContain(created.orderCode.split('_')[0]);
   journal.confirm(created.orderCode);
   return{orderCode:created.orderCode,paymentMode:'Pago Efectivo',outcome:result.type,total,officialMaximum:10000,confirmationValidated:true,causalOrderReadback:true,authorizedSubmit:true,environment:config.environment};
  }finally{page.off('response',observe);}

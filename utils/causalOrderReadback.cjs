@@ -14,15 +14,22 @@ function createCausalOrderReadback({ market, site }, { read, sku, quantity = 1, 
       baselineAt = Date.now();
       return codes;
     },
-    afterSubmit: async baseline => {
+    afterSubmit: async (baseline, { confirmedOrderCode = null } = {}) => {
       const candidates = (await history()).filter(order => valid(order.code) && !baseline.has(order.code) &&
         (typeof order.site === 'string' ? order.site : order.site?.uid || order.siteUid) === site);
-      if (candidates.length !== 1) return null;
-      const order = await read('/users/current/orders/' + encodeURIComponent(candidates[0].code) + '?fields=FULL');
+      // Deferred payment orders can have a genuine receipt before the history
+      // list includes them. Accept only the receipt-validated exact identity,
+      // then prove its creation time, own site and controlled cart via GET.
+      const receiptOnly = candidates.length === 0 && valid(confirmedOrderCode) && !baseline.has(confirmedOrderCode);
+      if (candidates.length !== 1 && !receiptOnly) return null;
+      const code = receiptOnly ? confirmedOrderCode : candidates[0].code;
+      if (confirmedOrderCode && code !== confirmedOrderCode) return null;
+      const order = await read('/users/current/orders/' + encodeURIComponent(code) + '?fields=FULL');
+      if (receiptOnly && (typeof order.site === 'string' ? order.site : order.site?.uid || order.siteUid) !== site) return null;
       if ([order.status, order.paymentStatus].some(status => /CANCEL|REJECT|DECLIN|FAIL/i.test(typeof status === 'string' ? status : status?.code || ''))) return null;
       const created = Number(order.placed || order.created) || Date.parse(order.placed || order.created);
       if (!Number.isFinite(baselineAt) || !Number.isFinite(created) || created < baselineAt - 60000 || created > Date.now() + 60000) return null;
-      if (order.code !== candidates[0].code || !Array.isArray(order.entries) || order.entries.length !== 1 ||
+      if (order.code !== code || !Array.isArray(order.entries) || order.entries.length !== 1 ||
           order.entries[0].product?.code !== sku || order.entries[0].quantity !== quantity || !(order.totalPrice?.value > 0) ||
           (expectedTotal !== null && order.totalPrice.value !== expectedTotal)) return null;
       return { orderCode: order.code };

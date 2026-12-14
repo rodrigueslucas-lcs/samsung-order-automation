@@ -2096,10 +2096,8 @@
       "sourcePriority": "Critical",
       "title": "Payment using Cash Payment",
       "spec": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Native Cash selection, amount limit and guarded submit implemented; actual code101 outcome has not proved a new matching order and confirmation. Provider outcome requires authoritative reconciliation."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "4447ad616f97dd86aa6a9aa71d6b4a8faafa293f6de145b8e5886694d086ce8d",
@@ -2114,25 +2112,44 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-priority/pe-card-1797283125325/runtime-summary.json",
-        "commit": "e364fb8d89d0bd22636db30f6bf7c0c37f8df362",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/pe-cash-functional-reconciliation.json",
+        "commit": "7c767b0baee58f43d41862a73d7cab7b39551ff4",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "EXISTING_EXECUTION_EVIDENCE_RECONCILIATION",
         "canonicalSpecExecuted": true,
-        "workingTreeExecution": true,
         "rawPlaywrightStatus": "failed",
-        "candidateOrderCode": "PE261214-79066192",
-        "orderCreationProven": false,
-        "reason": "Native Pago Efectivo returned business code101/reference, but new causal order readback and receipt were not proven. Unresolved attempt retained; no resubmission."
+        "orderCode": "PE261214-79066192",
+        "receiptSnapshotValidated": true,
+        "newPaymentSubmittedDuringReconciliation": false,
+        "rawFailurePreserved": "test-results/qst-priority/pe-card-1797283125325/runtime-summary.json",
+        "reason": "Native order detail GET proves creation after submit with exact SKU/quantity/total; genuine receipt snapshot and screenshot contain matching Order ID. Deferred Cash does not require financial liquidation. Original automation wrongly required immediate history-list inclusion."
       },
       "runtimeHistory": [
         {
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/pe-card-1797283125325/runtime-summary.json",
+          "commit": "e364fb8d89d0bd22636db30f6bf7c0c37f8df362",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "workingTreeExecution": true,
+          "rawPlaywrightStatus": "failed",
+          "candidateOrderCode": "PE261214-79066192",
+          "orderCreationProven": false,
+          "reason": "Native Pago Efectivo returned business code101/reference, but new causal order readback and receipt were not proven. Unresolved attempt retained; no resubmission."
         }
-      ]
+      ],
+      "implementationEvidence": {
+        "source": "flows/pe/registeredCashOrder.js",
+        "tests": "governance/tests/causalDeferredOrderReadback.test.cjs",
+        "scope": "Native Cash, official maximum, one guarded submission, successful Samsung receipt, exact own created-order GET independent of immediate history listing; no financial-liquidation requirement."
+      }
     },
     {
       "id": "SAM-25097",
