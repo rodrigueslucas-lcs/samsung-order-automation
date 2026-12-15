@@ -2646,10 +2646,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336451852/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:08:27.199Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24875",
@@ -2796,14 +2811,29 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336451852/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:08:27.199Z",
+        "implementationStatusUnchanged": true
       },
       "implementationEvidence": {
         "component": "flows/smb/cartUi.cjs#cartUi",
         "validation": "All seven detailed source clauses; existing strict positive/negative DST contracts reused, runtime NOT_RUN"
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24883",
@@ -3040,10 +3070,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336629802/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:13:38.777Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24899",
@@ -3169,10 +3214,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336629802/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:13:38.777Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24903",
@@ -3247,9 +3307,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336629802/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:13:38.777Z",
+        "implementationStatusUnchanged": true
       },
       "implementationHistory": [
         {
@@ -3267,7 +3335,14 @@
         "reusesExistingFixtureAndSelectors": true,
         "profileWrite": false,
         "paymentSubmit": false
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24905",
@@ -3293,10 +3368,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336629802/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:13:38.777Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24909",
@@ -3322,10 +3412,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797336629802/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:13:38.777Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24910",
@@ -4013,10 +4118,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-1797337089958/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:18:11.891Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24791",
@@ -4042,14 +4162,30 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-1797337089958/runtime-summary.json",
+        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T12:18:11.891Z",
+        "implementationStatusUnchanged": true,
+        "failureType": "TEST_AUTOMATION_ERROR"
       },
       "implementationEvidence": {
         "component": "flows/smb/cartUi.cjs#cartUi",
         "validation": "All seven detailed source clauses; existing strict positive/negative DST contracts reused, runtime NOT_RUN"
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24793",
