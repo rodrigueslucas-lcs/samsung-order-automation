@@ -73,3 +73,29 @@ test('exclusive journal lock blocks overlapping begin operations',()=>{
  assert.throws(()=>guard.begin(paymentPage,config,{io,env}),/JOURNAL_BUSY/);
  assert.equal(guard.isAttemptBlocked(Error('MX_PAYPAL_ATTEMPT_JOURNAL_BUSY')),true);
 });
+
+test('operator reconciliation requires exact identity and both independent attestations',()=>{
+ const io=memory(),a=guard.begin(paymentPage,config,{io,env});
+ a.provider('https://www.sandbox.paypal.com/checkoutnow');
+ const at=guard.attemptStatus(config,{io}).at;
+ const options={at,providerEvidence:'provider-terminal.json',commerceEvidence:'commerce-readback.json',noActiveRun:true,providerTerminalUnpaid:true,commerceNoFinalOrder:true};
+ assert.throws(()=>guard.reconcileUnapproved(config,{...options,commerceNoFinalOrder:false},{io}),/EVIDENCE_REQUIRED/);
+ assert.throws(()=>guard.reconcileUnapproved(config,{...options,at:'wrong'},{io}),/IDENTITY_REQUIRED/);
+ assert.equal(guard.attemptStatus(config,{io}).status,'PROVIDER_PENDING');
+ assert.equal(guard.reconcileUnapproved(config,options,{io}).status,'RECONCILED_NO_PAYMENT');
+ assert.equal(io.archives()[0].reconciliation.method,'OPERATOR_ATTESTED');
+ assert.equal(io.archives()[0].status,'PROVIDER_PENDING');
+ assert.throws(()=>a.approval(),/EXISTING_ATTEMPT/);
+ assert.equal(guard.attemptStatus(config,{io}).status,'AVAILABLE');
+ guard.begin(paymentPage,config,{io,env});
+ assert.equal(guard.attemptStatus(config,{io}).status,'SUBMITTING');
+});
+test('operator unapproved reconciliation never releases an approval-submitting attempt',()=>{
+ const io=memory(),a=guard.begin(paymentPage,config,{io,env});
+ a.provider('https://www.sandbox.paypal.com/checkoutnow');a.approval();
+ const status=guard.attemptStatus(config,{io});
+ assert.equal(status.approvalRecorded,true);
+ assert.equal(Object.hasOwn(status,'providerUrl'),false);
+ assert.throws(()=>guard.reconcileUnapproved(config,{at:status.at,providerEvidence:'provider.json',commerceEvidence:'commerce.json',noActiveRun:true,providerTerminalUnpaid:true,commerceNoFinalOrder:true},{io}),/IDENTITY_REQUIRED/);
+ assert.equal(io.archives().length,0);
+});

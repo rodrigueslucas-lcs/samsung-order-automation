@@ -33,6 +33,25 @@ function archiveAttempt(file,record,io){
  io.writeFileSync(destination,JSON.stringify(record,null,2),{flag:'wx',mode:0o600});
  io.unlinkSync(file);
 }
+function attemptStatus(config,{io=fs}={}){
+ const record=readAttempt(attemptPath(config),io);
+ if(!record)return {status:'AVAILABLE'};
+ return {status:record.status,at:record.at,approvalRecorded:Boolean(record.approvalAt),orderCode:record.orderCode||null,reusable:confirmed(record)};
+}
+// An operator may close only an unapproved attempt after independently
+// verifying a terminal unpaid provider outcome and no finalized commerce order.
+// Evidence references are attestations, not automatic provider verification.
+function reconcileUnapproved(config,{at,providerEvidence,commerceEvidence,noActiveRun=false,providerTerminalUnpaid=false,commerceNoFinalOrder=false},{io=fs}={}){
+ const file=attemptPath(config);
+ const reference=value=>typeof value==='string'&&/^[A-Za-z0-9_.:/-]{3,200}$/.test(value)&&!value.includes('://');
+ if(!at||!reference(providerEvidence)||!reference(commerceEvidence)||!noActiveRun||!providerTerminalUnpaid||!commerceNoFinalOrder)throw Error('PAYPAL_RECONCILIATION_EVIDENCE_REQUIRED');
+ return withJournalLock(file,io,()=>{
+  const record=readAttempt(file,io);
+  if(!record||record.at!==at||!['SUBMITTING','PROVIDER_PENDING'].includes(record.status)||record.approvalAt||record.orderCode||record.confirmedAt)throw Error('PAYPAL_UNAPPROVED_ATTEMPT_IDENTITY_REQUIRED');
+  archiveAttempt(file,{...record,reconciliation:{outcome:'RECONCILED_NO_PAYMENT',method:'OPERATOR_ATTESTED',providerEvidence,commerceEvidence,at:new Date().toISOString(),noActiveRun:true,providerTerminalUnpaid:true,commerceNoFinalOrder:true}},io);
+  return {status:'RECONCILED_NO_PAYMENT',at:record.at};
+ });
+}
 function begin(page,config,{io=fs,env=process.env}={}){
  requirePaymentSubmitOptIn(env);
  const file=attemptPath(config);
@@ -60,7 +79,7 @@ function begin(page,config,{io=fs,env=process.env}={}){
 }
 function requireSandboxPage(value){const u=new URL(value);if(u.protocol!=='https:'||!['sandbox.paypal.com','www.sandbox.paypal.com'].includes(u.hostname)||u.port||u.username||u.password)throw Error('PAYPAL_SANDBOX_REQUIRED_BEFORE_CREDENTIALS');return u;}
 function loadBuyer({io=fs}={}){const p=path.resolve('playwright/.auth/mx-s2-paypal-buyer.json');let b;try{b=JSON.parse(io.readFileSync(p,'utf8'));}catch{throw Error('PAYPAL_APPROVED_LOCAL_BUYER_REQUIRED');}if(b.environment!=='S2'||b.provider!=='PAYPAL_SANDBOX'||typeof b.email!=='string'||!b.email.includes('@')||typeof b.password!=='string'||!b.password)throw Error('PAYPAL_APPROVED_LOCAL_BUYER_REQUIRED');return b;}
-module.exports={attemptPath,assertAvailable,begin,isAttemptBlocked,requireSandboxPage,loadBuyer};
+module.exports={attemptPath,assertAvailable,begin,isAttemptBlocked,attemptStatus,reconcileUnapproved,requireSandboxPage,loadBuyer};
 
 // PayPal also sets parent-domain cookies on sandbox. Preserve them without
 // importing Samsung cart/account identity into a fresh guest context.

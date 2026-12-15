@@ -97,3 +97,19 @@ The first command only verifies/signs in to the approved sandbox buyer. The seco
 ## Reusable PayPal journal lifecycle
 
 A confirmed journal with approval, confirmation timestamp and matching MX order ID is eligible for a fresh explicitly opted-in S2 execution. At the next native checkout submission, the previous record is preserved under `playwright/.auth/paypal-attempt-history/` before a new exclusive attempt is created. Unresolved, malformed or incomplete records remain blocked; no automatic release based on generic-error is permitted. The canonical spec reports a journal precondition as skipped/blocked instead of a product FAIL. The original functional PASS remains separate. Local pending attempts require provider and Samsung reconciliation before release; no local journal is modified by this repository change.
+
+### Protected operator reconciliation (MX S2 only)
+
+Inspect the current journal without printing provider URLs, tokens or buyer credentials:
+
+```bash
+node scripts/reconcile-mx-paypal-attempt.cjs --status
+```
+
+If an unapproved SUBMITTING/PROVIDER_PENDING attempt is independently verified as terminal and unpaid by the provider, with no finalized Samsung order from that attempt, and no process is still using it, an operator may explicitly reconcile the exact timestamp printed by the status command. Preserve the actual evidence files locally; use their short non-secret references in the command:
+
+```bash
+node scripts/reconcile-mx-paypal-attempt.cjs --reconcile-unapproved --attempt-at "<exact at>" --provider-evidence "<provider evidence ref>" --commerce-evidence "<Samsung evidence ref>" --confirm-no-active-run --confirm-provider-terminal-unpaid --confirm-commerce-no-final-order
+```
+
+These flags are human attestations; the CLI does not query the provider or Samsung or verify the evidence contents. A generic-error page or absent order ID alone is insufficient. Approval-submitting, observed-order, confirmed, malformed and mismatched attempts cannot be released by this command. The active record is archived with its original state plus reconciliation metadata before the active slot is released. No payment is submitted by this CLI.
