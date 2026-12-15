@@ -71,3 +71,25 @@ First completed-report merge: 99 IMPLEMENTED; 44 PASS, 4 FAIL, 1 BLOCKED, 94 NOT
 Native focusable summary information trigger is now supported only for CL Base Store. All seven Cart UI clauses and the strict tooltip stacking/Back to Top interaction remain required. Canonical runs cl-1797337365878 (five PASS) and cl-1797339212738 (SAM-24821 PASS) resolve the two automation selector failures, retaining their raw FAIL history. Newly validated CL cases: SAM-24790, SAM-24791, SAM-24808, SAM-24810, SAM-24815, SAM-24816, SAM-24821. No existing Rewards/sticky defect was waived.
 
 Consolidated QST: 99/143 IMPLEMENTED, 50 PASS, 3 FAIL, 1 BLOCKED, 89 NOT_RUN. P2 remains 83/218 implemented. These are separate implementation and functional indicators. Focused CL/cart/tooltip tests passed; official scope, business-step and repository architecture gates passed. No order or payment was submitted by these CL cases. Suspended owner-spec WIP remains unstaged.
+
+## PayPal autonomy and credential isolation
+
+The original SAM-25004 functional PASS and order MX261214-79068806 remain unchanged. A separate autonomy dimension records raw canonical failures and never downgrades or fabricates the original result.
+
+A synthetic-secret experiment proved that `trace:off` does not prevent credential values appearing in Playwright Test fill-step titles. Buyer sign-in now runs in a plain Node process with API debugging disabled, no Test reporter/trace/video, protected ignored credentials/state, and constant-only status output. The test worker never fills or receives buyer credentials. Automatic failure screenshots/video are disabled for this spec; the explicit Samsung confirmation screenshot remains.
+
+Real isolated sign-in completed READY automatically. Native protected dashboard GET 200 plus visible sign-out proves reuse; its current Spanish template has no heading role. Negative regression rejects URL/HTTP alone, hidden sign-out, sign-in route and Production. Synthetic isolated entry also proved that no dummy secret reaches parent Test step metadata.
+
+Canonical autonomy attempts:
+- mx-paypal-autonomy-1797339632468: failed in the overly strict dashboard verifier, before merchant initiation.
+- mx-paypal-autonomy-1797340299400: buyer READY; stopped at required product-condition acknowledgement, before merchant initiation. The approved test purchase now explicitly handles this native condition.
+- mx-paypal-autonomy-1797340529913: reached the existing provider handoff automatically, but no payment-plan control appeared. No approval was recorded. Read-only reopening of the SAME pending handoff returned `/pay/generic-error`, without login fields. Cause of the initial provider failure remains unproven; no new merchant attempt or approval was issued during inspection.
+
+The new private journal stays PROVIDER_PENDING and blocks another purchase. Original confirmed journal is retained in a protected ignored archive. No new order is confirmed in this round. Full autonomous end-to-end success remains NOT PROVEN; do not interpret automatic buyer READY as a PayPal TC PASS.
+
+Local commands (Git Bash):
+```bash
+node scripts/paypal-sandbox-session.cjs
+MX_QST_ENVIRONMENT=S2 MX_QST_TARGET_IDS=SAM-25004 MX_QST_HEADLESS=0 ALLOW_PAYMENT_SUBMIT=1 npm run qst:mx:base-store
+```
+The first command only verifies/signs in to the approved sandbox buyer. The second is the canonical destructive TC; it intentionally refuses to purchase while the pending journal is unresolved. Do not delete that guard or resubmit blindly. All browser contexts owned by these attempts close through finally; existing authentication/keep-alive profiles remain intact.

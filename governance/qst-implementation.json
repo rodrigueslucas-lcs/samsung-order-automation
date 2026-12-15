@@ -901,6 +901,49 @@
           "evidence": null,
           "commit": null
         }
+      ],
+      "autonomyVerification": {
+        "status": "FAIL",
+        "environment": "S2",
+        "evidence": "test-results/qst-priority/continuation-20261215/mx-paypal-autonomy-1797340529913/runtime-summary.json",
+        "stage": "PROVIDER_PLAN_NOT_RENDERED",
+        "buyerSessionVerified": true,
+        "newMerchantAttempt": true,
+        "approvalRecorded": false,
+        "newOrderConfirmed": false,
+        "attemptGuard": "PROVIDER_PENDING",
+        "originalFunctionalPassPreserved": true,
+        "rawPlaywrightStatus": "failed",
+        "at": "2026-12-15T13:21:04.313Z",
+        "providerReadOnlyEvidence": "test-results/qst-priority/continuation-20261215/paypal-pending-shape.json",
+        "providerRecoveryPath": "/pay/generic-error",
+        "paymentApprovalRecorded": false,
+        "automaticRetryForbidden": true
+      },
+      "autonomyHistory": [
+        {
+          "status": "FAIL",
+          "environment": "S2",
+          "evidence": "test-results/qst-priority/continuation-20261215/mx-paypal-autonomy-1797339632468/runtime-summary.json",
+          "stage": "ISOLATED_BUYER_PREFLIGHT",
+          "newMerchantAttempt": false,
+          "newOrder": false,
+          "originalFunctionalPassPreserved": true,
+          "rawPlaywrightStatus": "failed",
+          "at": "2026-12-15T13:08:38.869Z"
+        },
+        {
+          "status": "FAIL",
+          "environment": "S2",
+          "evidence": "test-results/qst-priority/continuation-20261215/mx-paypal-autonomy-1797340299400/runtime-summary.json",
+          "stage": "PRODUCT_CONDITION_ACKNOWLEDGEMENT",
+          "buyerSessionVerified": true,
+          "newMerchantAttempt": false,
+          "newOrder": false,
+          "originalFunctionalPassPreserved": true,
+          "rawPlaywrightStatus": "failed",
+          "at": "2026-12-15T13:15:41.000Z"
+        }
       ]
     },
     {

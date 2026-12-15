@@ -40,4 +40,10 @@ function singlePaymentPlan(text, cartTotal) {
   }
   return {amount,savings,merchantTotal:cartTotal,currency:'MXN',installments:1};
 }
-Object.assign(module.exports, {providerState,loadBuyerState,saveBuyerState,singlePaymentPlan});
+function checkoutPhase(value,{emailVisible=false,planVisible=false}={}){
+ const url=requireSandboxPage(value);
+ if(url.pathname==='/pay/generic-error')return 'PROVIDER_ERROR';
+ if(emailVisible)return 'LOGIN_REQUIRED';
+ return planVisible?'READY':'WAIT';
+}
+Object.assign(module.exports, {providerState,loadBuyerState,saveBuyerState,singlePaymentPlan,checkoutPhase});

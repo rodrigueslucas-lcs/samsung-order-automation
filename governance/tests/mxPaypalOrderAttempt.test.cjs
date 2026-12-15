@@ -1,6 +1,14 @@
 const test=require('node:test'),assert=require('node:assert/strict');const guard=require('../../utils/mxPaypalOrderAttempt.cjs');
 const config={environment:'S2',baseUrl:new URL('https://stg2.shop.samsung.com/mx/')},env={ALLOW_PAYMENT_SUBMIT:'1'};
 
+test('provider generic-error and an unexpected login never count as ready or authorize another purchase',()=>{
+ assert.equal(guard.checkoutPhase('https://www.sandbox.paypal.com/pay/generic-error',{planVisible:true}),'PROVIDER_ERROR');
+ assert.equal(guard.checkoutPhase('https://www.sandbox.paypal.com/checkoutnow',{emailVisible:true,planVisible:true}),'LOGIN_REQUIRED');
+ assert.equal(guard.checkoutPhase('https://www.sandbox.paypal.com/checkoutnow',{planVisible:true}),'READY');
+ assert.equal(guard.checkoutPhase('https://www.sandbox.paypal.com/checkoutnow'),'WAIT');
+ assert.throws(()=>guard.checkoutPhase('https://www.paypal.com/checkoutnow',{planVisible:true}),/SANDBOX_REQUIRED/);
+});
+
 test('sandbox state retains parent-domain PayPal authentication without importing a Samsung cart',()=>{
  const state=guard.providerState({cookies:[{domain:'.paypal.com'},{domain:'.sandbox.paypal.com'},{domain:'.samsung.com'},{domain:'paypal.com.evil.example'}],origins:[{origin:'https://www.sandbox.paypal.com'},{origin:'https://stg2.shop.samsung.com'}]});
  assert.deepEqual(state.cookies.map(c=>c.domain),['.paypal.com','.sandbox.paypal.com']);

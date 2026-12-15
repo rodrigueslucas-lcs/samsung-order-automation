@@ -4,7 +4,7 @@ import evidenceContext from '../../../../../reporting/evidence/evidenceContext.j
 import metadata from '../../../../../utils/qstEvidenceMetadata.js';
 
 // Provider credentials must never enter Playwright trace/network attachments.
-test.use({trace:'off'});
+test.use({trace:'off',screenshot:'off',video:'off'});
 test.describe.configure({timeout:420000});
 test('SAM-25004 @qst @mx @base-store @destructive - Complete PayPal sandbox payment and validate the order',async({browser,mxConfig},testInfo)=>{
   evidenceContext.recordBusinessEvidence(testInfo,metadata.getMxQstEvidenceMetadata('SAM-25004'));

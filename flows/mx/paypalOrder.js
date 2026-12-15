@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { reachMxGuestDelivery } from '../../tests/markets/mx/dst/base-store/mxFlows';
+import { reachMxGuestStandardPayment } from './guestStandardPayment';
 import PaymentPage from '../../pages/PaymentPage';
 import MarketPaymentPage from '../../pages/MarketPaymentPage';
 import paypalAttempt from '../../utils/mxPaypalOrderAttempt.cjs';
+import sandboxAuth from '../../utils/paypalSandboxAuth.cjs';
 
 export async function completeMxPaypalOrder(browser, config, testInfo) {
   paypalAttempt.assertAvailable(config);
-  const buyer = paypalAttempt.loadBuyer();
+  await test.step('Verify the sandbox buyer in an isolated credential-safe process',()=>sandboxAuth.ensurePaypalSandboxBuyer());
   const context = await browser.newContext({storageState:paypalAttempt.loadBuyerState(),viewport:{width:1440,height:900}});
   const page = await context.newPage();
   let cart;
@@ -21,30 +22,7 @@ export async function completeMxPaypalOrder(browser, config, testInfo) {
   });
   try {
     await test.step('Prepare one guest product and acknowledge native Standard delivery', async () => {
-      const {checkout} = await reachMxGuestDelivery(page,config,'mx.qst.sam-25004@example.com');
-      await checkout.fillDelivery({postalCode:'01000',street:'Avenida Revolucion',exteriorNumber:'1000'});
-      // The phone exposes Standard and Scheduled. Scheduled alone does not
-      // imply that the appliance-only One Stop Service exists.
-      const label = page.locator('label').filter({hasText:/Entrega Estándar/}).filter({visible:true});
-      await expect(label).toHaveCount(1);
-      const radio = label.locator('input[type="radio"]');
-      await expect(radio).toHaveCount(1);
-      if (!await radio.isChecked()) {
-        const updated = page.waitForResponse(response => {
-          const url = new URL(response.url());
-          return response.request().method() === 'POST' &&
-            url.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-            url.pathname === '/tokocommercewebservices/v2/mx/users/current/carts/current/deliverymodes/update';
-        });
-        await label.click();
-        expect((await updated).ok()).toBe(true);
-      }
-      await expect(radio).toBeChecked();
-      await checkout.selectNoInvoice();
-      await Promise.all([
-        page.waitForURL(/CHECKOUT_STEP_PAYMENT/,{waitUntil:'domcontentloaded',timeout:60000}),
-        page.getByRole('button',{name:'Continuar',exact:true}).click(),
-      ]);
+      await reachMxGuestStandardPayment(page,config,'mx.qst.sam-25004@example.com',{acceptProductConditions:true});
     });
 
     const payment = new PaymentPage(page);
@@ -77,22 +55,19 @@ export async function completeMxPaypalOrder(browser, config, testInfo) {
     paypalAttempt.requireSandboxPage(popup.url());
     attempt.provider(popup.url());
 
-    await test.step('Reuse the approved sandbox buyer or sign in without credential tracing', async () => {
-      const email = popup.locator('#email');
+    await test.step('Reuse the independently verified sandbox buyer session', async () => {
       const planButton = popup.getByRole('button',{name:/^(Elija un plan|Cambiar de plan)$/});
-      await expect.poll(async () => await email.isVisible() || await planButton.isVisible(),{timeout:30000}).toBe(true);
-      if (await email.isVisible()) {
-        const cookieClose=popup.getByRole('button',{name:'Close',exact:true});
-        if(await cookieClose.isVisible())await cookieClose.click();
-        await email.fill(buyer.email);
-        await popup.getByRole('button',{name:'Avançar',exact:true}).click();
-        const password=popup.locator('#password');
-        await expect(password).toBeVisible();
-        paypalAttempt.requireSandboxPage(popup.url());
-        await password.fill(buyer.password);
-        await popup.getByRole('button',{name:'Log in',exact:true}).click();
-      }
-      await expect(planButton).toBeVisible({timeout:30000});
+      // Credentials are never passed to APIs instrumented by Test reporters.
+      // An unexpected login gate must be reconciled rather than leaking input
+      // values into API-step titles or blindly reopening another purchase.
+      const phase=async()=>paypalAttempt.checkoutPhase(popup.url(),{
+        emailVisible:await popup.locator('#email').isVisible(),planVisible:await planButton.isVisible(),
+      });
+      await expect.poll(phase,{timeout:30000}).not.toBe('WAIT');
+      const current=await phase();
+      if(current==='PROVIDER_ERROR')throw Error('PAYPAL_SANDBOX_GENERIC_ERROR_RECONCILE_UNAPPROVED_ATTEMPT');
+      if(current==='LOGIN_REQUIRED')throw Error('PAYPAL_BUYER_SESSION_NOT_ACCEPTED_RECONCILE_BEFORE_RETRY');
+      expect(current).toBe('READY');
     });
 
     const quote = await test.step('Validate MXN and choose the quoted single-payment plan', async () => {
