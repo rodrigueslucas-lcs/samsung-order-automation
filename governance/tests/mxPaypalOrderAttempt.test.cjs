@@ -22,8 +22,54 @@ test('a preliminary order code cannot be confirmed before buyer approval',()=>{
  const a=guard.begin({url:()=> 'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT'},config,{io:memory(),env});
  assert.throws(()=>a.observe('MX261214-12345678'),/BUYER_APPROVAL/);
 });
-function memory(){let value;return{existsSync:()=>value!==undefined,mkdirSync(){},writeFileSync(_file,text,options){if(options?.flag==='wx'&&value!==undefined)throw Error('EEXIST');value=text;},readFileSync:()=>value,record:()=>JSON.parse(value)};}
+function memory(){
+ const files=new Map(),dirs=new Set();
+ let active;
+ return {
+  existsSync:file=>files.has(file)||dirs.has(file),
+  mkdirSync(file,options){if(dirs.has(file)&&!options?.recursive){const e=Error('EEXIST');e.code='EEXIST';throw e;}dirs.add(file);},
+  rmdirSync(file){dirs.delete(file);},
+  writeFileSync(file,text,options){if(options?.flag==='wx'&&files.has(file))throw Error('EEXIST');files.set(file,text);if(file.endsWith('mx-s2-paypal-SAM-25004.json'))active=file;},
+  readFileSync:file=>files.get(file),
+  unlinkSync:file=>files.delete(file),
+  record:()=>JSON.parse(files.get(active)),
+  archives:()=>[...files.entries()].filter(([file])=>file.includes('paypal-attempt-history')).map(([,value])=>JSON.parse(value))
+ };
+}
 test('PayPal rejects production, S1, wrong market and missing payment permission',()=>{for(const patch of [{environment:'S1'},{baseUrl:new URL('https://shop.samsung.com/mx/')},{baseUrl:new URL('https://stg2.shop.samsung.com/pe/')}])assert.throws(()=>guard.assertAvailable({...config,...patch},{io:memory(),env}));assert.throws(()=>guard.assertAvailable(config,{io:memory(),env:{}}));});
-test('unresolved and confirmed attempts both prevent an accidental new purchase',()=>{const io=memory();const a=guard.begin({url:()=> 'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT'},config,{io,env});assert.throws(()=>guard.assertAvailable(config,{io,env}),/EXISTING_ATTEMPT/);a.provider('https://www.sandbox.paypal.com/checkoutnow');a.approval();a.observe('MX261214-12345678');a.confirm('MX261214-12345678');assert.throws(()=>guard.assertAvailable(config,{io,env}),/EXISTING_ATTEMPT/);});
 test('sandbox origin verification happens before credentials or payment approval',()=>{for(const url of ['https://www.paypal.com/checkoutnow','https://www.sandbox.paypal.com.evil.example/','http://www.sandbox.paypal.com/'])assert.throws(()=>guard.requireSandboxPage(url));assert.doesNotThrow(()=>guard.requireSandboxPage('https://www.sandbox.paypal.com/checkoutnow'));});
 test('provider approval is single-shot and exact order identity is mandatory',()=>{const io=memory(),a=guard.begin({url:()=> 'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT'},config,{io,env});assert.throws(()=>a.approval());a.provider('https://www.sandbox.paypal.com/checkoutnow');a.approval();assert.throws(()=>a.approval());a.observe('MX261214-12345678');assert.throws(()=>a.confirm('MX261214-87654321'));a.confirm('MX261214-12345678');assert.equal(io.record().status,'CONFIRMED');});
+
+const paymentPage={url:()=> 'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT'};
+test('confirmed attempt is archived once and the next authorized run gets a separate identity',()=>{
+ const io=memory(),a=guard.begin(paymentPage,config,{io,env});
+ assert.throws(()=>guard.assertAvailable(config,{io,env}),/EXISTING_ATTEMPT/);
+ a.provider('https://www.sandbox.paypal.com/checkoutnow');
+ assert.throws(()=>guard.begin(paymentPage,config,{io,env}),/EXISTING_ATTEMPT/);
+ a.approval();a.observe('MX261214-12345678');a.confirm('MX261214-12345678');
+ const first=io.record();assert.doesNotThrow(()=>guard.assertAvailable(config,{io,env}));
+ assert.equal(io.archives().length,0);
+ guard.begin(paymentPage,config,{io,env});
+ assert.deepEqual(io.archives(),[first]);
+ assert.notEqual(io.record().attemptId,first.attemptId);
+ assert.equal(io.record().status,'SUBMITTING');
+ assert.throws(()=>guard.begin(paymentPage,config,{io,env}),/EXISTING_ATTEMPT/);
+});
+test('approval-submitting and observed-order states remain blocked',()=>{
+ const io=memory(),a=guard.begin(paymentPage,config,{io,env});
+ a.provider('https://www.sandbox.paypal.com/checkoutnow');a.approval();
+ assert.throws(()=>guard.begin(paymentPage,config,{io,env}),/EXISTING_ATTEMPT/);
+ a.observe('MX261214-12345678');
+ assert.throws(()=>guard.begin(paymentPage,config,{io,env}),/EXISTING_ATTEMPT/);
+});
+test('corrupt and incomplete confirmed records fail closed',()=>{
+ const io=memory(),file=guard.attemptPath(config);
+ io.writeFileSync(file,'invalid');assert.throws(()=>guard.assertAvailable(config,{io,env}),/EXISTING_ATTEMPT/);
+ io.writeFileSync(file,JSON.stringify({id:'SAM-25004',market:'MX',environment:'S2',status:'CONFIRMED'}));
+ assert.throws(()=>guard.assertAvailable(config,{io,env}),/EXISTING_ATTEMPT/);
+});
+test('exclusive journal lock blocks overlapping begin operations',()=>{
+ const io=memory();io.mkdirSync(guard.attemptPath(config)+'.lock');
+ assert.throws(()=>guard.begin(paymentPage,config,{io,env}),/JOURNAL_BUSY/);
+ assert.equal(guard.isAttemptBlocked(Error('MX_PAYPAL_ATTEMPT_JOURNAL_BUSY')),true);
+});

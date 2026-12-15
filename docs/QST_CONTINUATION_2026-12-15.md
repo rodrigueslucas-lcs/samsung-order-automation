@@ -93,3 +93,7 @@ node scripts/paypal-sandbox-session.cjs
 MX_QST_ENVIRONMENT=S2 MX_QST_TARGET_IDS=SAM-25004 MX_QST_HEADLESS=0 ALLOW_PAYMENT_SUBMIT=1 npm run qst:mx:base-store
 ```
 The first command only verifies/signs in to the approved sandbox buyer. The second is the canonical destructive TC; it intentionally refuses to purchase while the pending journal is unresolved. Do not delete that guard or resubmit blindly. All browser contexts owned by these attempts close through finally; existing authentication/keep-alive profiles remain intact.
+
+## Reusable PayPal journal lifecycle
+
+A confirmed journal with approval, confirmation timestamp and matching MX order ID is eligible for a fresh explicitly opted-in S2 execution. At the next native checkout submission, the previous record is preserved under `playwright/.auth/paypal-attempt-history/` before a new exclusive attempt is created. Unresolved, malformed or incomplete records remain blocked; no automatic release based on generic-error is permitted. The canonical spec reports a journal precondition as skipped/blocked instead of a product FAIL. The original functional PASS remains separate. Local pending attempts require provider and Samsung reconciliation before release; no local journal is modified by this repository change.
