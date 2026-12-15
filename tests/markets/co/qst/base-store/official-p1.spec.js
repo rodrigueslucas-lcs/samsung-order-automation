@@ -10,7 +10,7 @@ import { runCompleteQuantity } from '../../../../../flows/smb/dstCartQuantity';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import {enterCoShippingBilling} from '../../../../../flows/smb/dstCoAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
-import careService from '../../../../../flows/smb/cartServices.cjs';
+import coCarePdpJourney from '../../../../../flows/co/carePdpJourney.cjs';
 import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import { test as base, expect, chromium } from "@playwright/test";
 import fs from "node:fs";
@@ -409,13 +409,9 @@ if(id==="SAM-24892"){
   if(cfg.environment!=="S2")throw Error('CO_CARE_APPROVED_MASS_REQUIRED_FOR_ENVIRONMENT: supplied A34/plan fixture is approved for S2 only.');
   const approved=getCoQstConfig({...process.env,CO_QST_SKU:'SM-A346MLVELTC',CO_QST_PDP_URL:new URL('/co/p/SM-A346MLVELTC',cfg.baseUrl).href});
   const careConfig={...approved,scPlusPlanSku:'P-GT-NCXCS0HV'};
-  const auth=getCoAuthState();await auth.installPersistedBrowserState(page.context(),page);await auth.validateAuthenticatedSession(page);
-  // Reuse the existing cart if the approved SKU is already present. The shared
-  // service contract preserves companion products and refuses ambiguous plans.
-  await careService.prepareCoCareSource(page,careConfig,()=>cart(page,approved));
-  const proof=await test.step('Select the approved Care+ quote, accept terms, prove linked price, persistence and removal',()=>careService.runCoCareJourney(page,careConfig));
-  recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:id,serviceCartProof:proof,officialOriginProven:false});
-  throw Error('QST_OFFICIAL_GAP: CO Care+ cart journey proven, but the official BC/PDP service origin has not been implemented/proven. Cart-only evidence cannot pass SAM-24892.');
+  const proof=await coCarePdpJourney.runCoCarePdpCartJourney(page.context().browser(),careConfig,{addProduct:isolated=>cart(isolated,approved)});
+  recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:id,serviceCartProof:proof,officialOriginProven:false,operatorApprovedEquivalence:true,formalHomologation:false});
+  return;
 }
 const c=await cart(page,cfg);
 if(id==="SAM-24882"){await test.step("Prove all seven official CO Cart UI clauses",()=>cartUiAssertions.cartUi(page,c,{market:"CO",store:"BASE_STORE"}));await c.validateCartPage();await validateCartItemPresentation(page,{sku:cfg.sku,currencyPattern:/\$\s*[\d.,]+/});await c.validateOrderSummary();await inspectAvailableServices(page);await c.validateCartFooter();return;}
@@ -501,7 +497,7 @@ test("SAM-24886 @qst @co @base-store @guest - Verify rewards text as Guest User"
     expect(prohibited).toEqual([]);recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:'SAM-24886',...proof});
   }finally{await context.close();}
 });
-test("SAM-24892 @partial @qst @co @base-store - Add SC+ from BC PDP Page",async({page},i)=>runCanonicalCase("SAM-24892",page,i));
+test("SAM-24892 @qst @co @base-store - Add SC+ from BC PDP Page",async({page},i)=>runCanonicalCase("SAM-24892",page,i));
 test("SAM-24893 @qst @co @base-store - Verify trade-up cart page",async({page},i)=>runCanonicalCase("SAM-24893",page,i));
 test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user logs out",async({browser},i)=>{
   evidence(i,"SAM-24896");

@@ -5165,7 +5165,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 295,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5278,6 +5278,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -5345,7 +5350,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 296,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -5459,6 +5464,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -5525,7 +5535,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 305,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -5641,6 +5651,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -5851,7 +5866,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 320,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -6018,6 +6033,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -6083,8 +6103,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 481,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 477,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6194,6 +6214,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -6258,8 +6283,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 490,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 486,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6369,6 +6394,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -6433,8 +6463,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 491,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 487,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6544,6 +6574,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -6608,8 +6643,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 492,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 488,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6719,6 +6754,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -6785,8 +6825,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 504,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 500,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6896,6 +6936,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -6960,8 +7005,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 505,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 501,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7071,6 +7116,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -7135,8 +7185,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 506,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 502,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7270,6 +7320,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -7336,8 +7391,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 559,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 555,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7447,6 +7502,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -7512,8 +7572,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 560,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 556,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7623,6 +7683,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -7688,8 +7753,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 561,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 557,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7799,6 +7864,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -7864,8 +7934,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 562,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 558,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7987,6 +8057,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -8053,8 +8128,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 600,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 596,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8168,6 +8243,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -8233,8 +8313,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 612,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 608,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8353,6 +8433,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -8419,8 +8504,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 624,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 620,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8540,6 +8625,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -8605,8 +8695,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 639,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 635,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8716,6 +8806,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -8781,8 +8876,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 640,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 636,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8892,6 +8987,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -8957,8 +9057,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 641,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 637,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9072,6 +9172,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -9137,8 +9242,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 650,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 646,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9248,6 +9353,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -9313,8 +9423,8 @@
       "sensitiveSourceValuesRedacted": true,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 655,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 651,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9424,6 +9534,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -9491,8 +9606,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 754,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 750,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9602,6 +9717,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -9669,8 +9789,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 656,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 652,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9780,6 +9900,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -9846,8 +9971,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 667,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 663,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9992,6 +10117,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -10057,8 +10187,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 752,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 748,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10168,6 +10298,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },
@@ -10236,8 +10371,8 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
-        "line": 753,
-        "sourceSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+        "line": 749,
+        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10347,6 +10482,11 @@
             "previousSha256": "2a7132390bca3c4601b45cc43ce15819b25ec5b49548274ad785d7f30cd61c96",
             "currentSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "reason": "Complete CO guest Rewards Cart/Checkout/Payment text and rendered tooltip using existing native business actions and clean anonymous identity; runtime not inferred."
+          },
+          {
+            "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
+            "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
           }
         ]
       },

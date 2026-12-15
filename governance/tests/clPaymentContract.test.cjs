@@ -74,6 +74,14 @@ function installments(options) {
   return { selected, run: () => choose({ installmentsCombobox: control }, { attach: async () => {} }) };
 }
 
+test('proven CL S2 card recovery permits installment revalidation without removing bank quarantine',()=>{
+  const source=fs.readFileSync('flows/cl/paymentFlows.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
+  const calls=[];
+  const block=vm.runInNewContext(source+'\nblockClS2OrderClosureKnownDefect;',{evidenceContext:{recordBusinessEvidence(){}},test:{skip(condition){if(condition)calls.push('skip');}}});
+  block({title:'SAM-24824 installments',annotations:[]},'S2');assert.equal(calls.length,0);
+  block({title:'SAM-24823 bank',annotations:[]},'S2');assert.deepEqual(calls,['skip']);
+});
+
 test('CL installment scenario never accepts one installment or interest-bearing mass', async () => {
   for (const choices of [[], [{ value: '1', text: '1 cuota de $16.480' }], [{ value: '3', text: '3 cuotas con interés' }]]) {
     const s = installments(choices);

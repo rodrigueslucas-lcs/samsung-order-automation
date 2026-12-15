@@ -141,7 +141,7 @@
       "status": "OPEN",
       "priority": "Critical",
       "rootCause": "Environment Issue",
-      "notes": "CL S2 cannot currently complete order creation/confirmation, so the installments official order-dependent scenario is blocked by RT-751761 and must remain non-gating."
+      "notes": "Historical RT-751761 remains OPEN; its blanket CL S2 card-order outage premise was superseded by the canonical SAM-24822 confirmed order CL261214-79066377. SAM-24824 no longer skips before execution: revalidate its own explicitly offered interest-free installments and causal order. Do not infer ticket resolution or waive unrelated failures. Bank-transfer quarantines remain separate."
     },
     {
       "market": "CO",

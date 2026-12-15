@@ -9,8 +9,10 @@ import clCausalReadback from './causalOrderReadback.cjs';
 const { recordBusinessEvidence } = evidenceContext;
 const CL_S2_RT_751761_BLOCKED_IDS = new Set([
   "SAM-24823",
-  "SAM-24824",
 ]);
+// SAM-24822 now proves S2 Mercado card order creation with the same fixture.
+// Do not pre-skip installments from the historical global-outage assumption.
+// Its own offered interest-free option and final order still must be proven.
 
 function blockClS2OrderClosureKnownDefect(testInfo, environment) {
   const samId = testInfo.title.match(/SAM-\d+/)?.[0];

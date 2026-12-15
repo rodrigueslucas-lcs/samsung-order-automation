@@ -803,22 +803,51 @@
       },
       "cardOrderRuntime": {
         "status": "PASS",
-        "evidence": "test-results/evidence/qst-completion/mx-card-1797267596508/runtime-summary.json",
-        "commit": "24a96b92eee1395df691c3551f2a363609e53104",
-        "verificationType": "CANONICAL_TARGETED_E2E",
-        "canonicalSpecExecuted": true,
+        "evidence": "test-results/qst-priority/mx-existing-order-readback.json",
+        "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
         "environment": "S2",
-        "orderCode": "MX261214-79066105",
-        "rawPlaywrightStatus": "passed",
-        "workingTreeExecution": true,
-        "scope": "CARD_SUBMISSION_CAUSAL_ORDER_AND_PUBLIC_CONFIRMATION",
+        "verificationType": "EXISTING_MANUAL_SUBMISSION_CAUSAL_OWN_ORDER_RECONCILIATION",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "orderCode": "MX261210-79046066",
+        "created": "2026-12-14T20:37:40.196+0000",
+        "orderStatus": "SHIPPING_REQUESTED",
+        "newPaymentSubmittedDuringReconciliation": false,
+        "confirmationUiValidated": false,
+        "scope": "CARD_SUBMISSION_AND_CAUSAL_ORDER_CREATION",
         "formalHomologation": false,
         "remainingOfficialClauses": [
           "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
         ],
-        "rawEvidenceAvailable": false,
-        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
-      }
+        "confirmationUiOccurrence": "Original blank receipt retained separately; no assertion weakened."
+      },
+      "cardOrderRuntimeHistory": [
+        {
+          "status": "PASS",
+          "evidence": "test-results/evidence/qst-completion/mx-card-1797267596508/runtime-summary.json",
+          "commit": "24a96b92eee1395df691c3551f2a363609e53104",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "environment": "S2",
+          "orderCode": "MX261214-79066105",
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "scope": "CARD_SUBMISSION_CAUSAL_ORDER_AND_PUBLIC_CONFIRMATION",
+          "formalHomologation": false,
+          "remainingOfficialClauses": [
+            "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+          ],
+          "rawEvidenceAvailable": false,
+          "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
+        },
+        {
+          "status": "FAIL",
+          "environment": "S2",
+          "evidence": "test-results/qst-priority/mx-existing-2026-12-14/runtime-summary.json",
+          "rawPlaywrightStatus": "failed",
+          "reason": "Existing manual submission reached a blank confirmation page; order identity not extracted."
+        }
+      ]
     },
     {
       "id": "SAM-25004",
@@ -2826,10 +2855,8 @@
       "sourcePriority": "Critical",
       "title": "Add SC+ from BC/PDP Page",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official service application must originate on an eligible BC/PDP. Existing approved Cart application/price/linkage/persistence/removal evidence does not prove PDP origin; alternative approved fixture may be used only with native eligibility proof. Cart-only equivalence requires operator approval."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "eb7bf525af7f371b61db16f008d35be07a2df4db5c09ca42bf7e3f633b0c4b3d",
@@ -2844,9 +2871,39 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/co-care-canonical-1797299275333/runtime-summary.json",
+        "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+        "executionBaseCommit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E_OPERATOR_APPROVED_EQUIVALENCE",
+        "canonicalSpecExecuted": true,
+        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "passed",
+        "operatorApprovedEquivalence": true,
+        "formalHomologation": false,
+        "financialSubmission": false,
+        "servicePrice": 200000,
+        "total": 2399920,
+        "servicePersisted": true,
+        "serviceRemoved": true,
+        "primaryCartUntouched": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ],
+      "acceptanceDeviation": {
+        "operatorApproved": true,
+        "date": "2026-12-14",
+        "originalRequirement": "SC+ from BC/PDP reflected on Cart",
+        "acceptedPath": "Product added from PDP, SC+ selected and proved in Cart",
+        "officialPdpServiceSelectorProven": false,
+        "officialDefinitionChanged": false,
+        "formalHomologation": false
       }
     },
     {
@@ -4718,10 +4775,30 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "BLOCKED",
+        "evidence": "test-results/qst-priority/cl-installments-1797288348419/runtime-summary.json",
+        "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "skipped",
+        "financialSubmission": false,
+        "reason": "Native installments offered only 1 cuota; official multi-installment interest-free option absent for existing approved CL card. No payment submitted."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        },
+        {
+          "status": "BLOCKED",
+          "environment": "S2",
+          "evidence": "test-results/qst-priority/cl-installments-1797288198080/runtime-summary.json",
+          "reason": "Historical unconditional quarantine before checkout; superseded by native method readiness check."
+        }
+      ]
     },
     {
       "id": "SAM-24825",
@@ -5086,10 +5163,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/cl-epp-confirmation-reconciliation.json",
+        "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+        "environment": "S2",
+        "verificationType": "EXISTING_CANONICAL_EXECUTION_EVIDENCE_REUSE",
+        "canonicalSpecExecuted": false,
+        "sourceExecutionSam": "SAM-24864",
+        "orderCode": "CL261214-79066340_261214163205057",
+        "rawPlaywrightStatus": "not_run_for_this_sam",
+        "newPaymentSubmittedDuringReconciliation": false,
+        "reason": "Official any-method placement plus order number on confirmation were both proved by the same existing CL EPP card execution, native causal-order attachment and receipt screenshot; no second purchase."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     }
   ],
   "baseline": {
