@@ -134,7 +134,7 @@ async function prepareLoginToTotp(page, config, { loadPassword = () => require('
   if (current.origin === config.origin) return;
   if (current.hostname !== 'ycloud.accounts.ondemand.com') throw Error('KIBANA_LOGIN_ORIGIN_UNAPPROVED');
   const choice = page.getByText(TOTP_CHOICE);
-  const code = page.getByLabel(/^(?:Código|Code)(?:\s*\*)?$/i);
+  const code = page.getByLabel(/^(?:Código|Code|Passcode)(?:\s*\*)?$/i);
   await Promise.race([
     choice.waitFor({ state: 'visible', timeout: 30000 }),
     code.waitFor({ state: 'visible', timeout: 30000 }),

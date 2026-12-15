@@ -31,3 +31,14 @@ test('Already selected TOTP stays at the code field and foreign forms receive no
  }finally{await browser.close();}
 });
 
+test('English S2 Passcode label reaches the human gate without reading or submitting its value',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+  const page=await browser.newPage();
+  await page.route('https://ycloud.accounts.ondemand.com/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:`<button onclick="this.hidden=true;document.querySelector('section').hidden=false">TOTP Two-Factor Authentication</button><section hidden><label for="j_otpcode">Passcode</label><input id="j_otpcode" name="j_otpcode"><button onclick="window.submitted=true">Continue</button></section>`}));
+  await page.goto('https://ycloud.accounts.ondemand.com/totp');
+  await session.prepareLoginToTotp(page,config(),{loadPassword:()=>{throw Error('healthy SSO must not load credentials')}});
+  assert.equal(await page.getByLabel('Passcode',{exact:true}).isVisible(),true);
+  assert.equal(await page.evaluate(()=>window.submitted),undefined);
+ }finally{await browser.close();}
+});
+

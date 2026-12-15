@@ -2213,20 +2213,45 @@
         "workingTreeExecution": true,
         "rawPlaywrightStatus": "failed",
         "candidateOrderCode": "PE261214-79067777",
-        "orderCreationProven": false,
-        "reason": "Native pe-Bancapor submitOrder HTTP200 returned code601 payment generic error; no SafetyPay sandbox handoff. Unresolved attempt retained; no resubmission."
+        "orderCreationProven": true,
+        "reason": "Kibana proves a temporary order created after the original submit, then the same request correlation records java.net.SocketException: Connection reset and SafetyPay payment page URL response null. FAIL is for the missing genuine SafetyPay handoff, not TEMPORARY status or missing financial capture. No payment retried.",
+        "orderCode": "PE261214-79067777_261214210429444",
+        "orderStatus": "TEMPORARY",
+        "providerHandoffProven": false,
+        "backendEvidence": "test-results/qst-priority/pe-safetypay-final-diagnosis.json",
+        "failureClassification": "EXTERNAL_BACKEND_PROVIDER_TRANSPORT"
       },
       "runtimeHistory": [
         {
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/pe-card-1797282157369/runtime-summary.json",
+          "commit": "e364fb8d89d0bd22636db30f6bf7c0c37f8df362",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "workingTreeExecution": true,
+          "rawPlaywrightStatus": "failed",
+          "candidateOrderCode": "PE261214-79067777",
+          "orderCreationProven": false,
+          "reason": "Native pe-Bancapor submitOrder HTTP200 returned code601 payment generic error; no SafetyPay sandbox handoff. Unresolved attempt retained; no resubmission."
         }
       ],
       "implementationEvidence": {
         "source": "flows/pe/internetBankingOrder.js",
         "tests": "governance/tests/peInternetBankingOrder.test.cjs",
         "scope": "Native method, one guarded submit, genuine existing SafetyPay sandbox, Samsung receipt with matching Order ID; runtime integration fails before provider handoff."
+      },
+      "orderCreationRuntime": {
+        "status": "PASS",
+        "scope": "ORDER_CREATION_AFTER_ORIGINAL_SUBMIT_ONLY",
+        "orderCode": "PE261214-79067777_261214210429444",
+        "evidence": "test-results/qst-priority/pe-safetypay-final-diagnosis.json",
+        "providerPaymentCompleted": false
       }
     },
     {
