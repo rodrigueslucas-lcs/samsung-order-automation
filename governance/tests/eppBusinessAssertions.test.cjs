@@ -8,6 +8,13 @@ const config = { market: 'MX', environment: 'S2', rootUrl: new URL('https://stg2
 let browser;
 test.before(async () => { browser = await chromium.launch({ headless: true }); });
 test.after(async () => { await browser?.close(); });
+
+test('CL Base native summary trigger still requires a visible tooltip above Back to Top',async()=>{
+ const html=z=>`<style>body{height:1800px}button{position:fixed;bottom:10px;right:10px;z-index:10}[role=tooltip]{display:none;position:fixed;bottom:15px;right:15px;z-index:${z};width:160px;height:60px;background:white}</style><main><div class="summary-rewards-benefit"><app-tooltip><span class="delivery-info-tooltip" tabindex="0" onmouseover="document.querySelector('[role=tooltip]').style.display='block'"><mat-icon role="img" aria-hidden="true" data-mat-icon-name="icon-info"><svg width="16" height="16"><path d="M1 1H15V15Z"/></svg></mat-icon></span></app-tooltip></div></main><button>Volver al inicio</button><div role="tooltip">Información de Rewards</div>`;
+ await fixture(html(30),page=>proveTooltipAboveBackToTop(page),'cart',new URL('https://stg2.shop.samsung.com/cl/'));
+ await fixture(html(0),page=>assert.rejects(proveTooltipAboveBackToTop(page)),'cart',new URL('https://stg2.shop.samsung.com/cl/'));
+ await fixture(html(30),page=>assert.rejects(proveTooltipAboveBackToTop(page),/no tooltip trigger/),'cart',new URL('https://stg2.shop.samsung.com/co/'));
+});
 async function fixture(html, action, suffix = 'cart', root = config.rootUrl) {
   const context = await browser.newContext();
   try {

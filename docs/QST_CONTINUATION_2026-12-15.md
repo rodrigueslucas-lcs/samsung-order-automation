@@ -65,3 +65,9 @@ autonomy purchase requires reconciliation of that known confirmed attempt and
 a separately authorized attempt; the existing approved order is never discarded.
 
 First completed-report merge: 99 IMPLEMENTED; 44 PASS, 4 FAIL, 1 BLOCKED, 94 NOT_RUN. This includes the original CL Cart UI failure, pending the ongoing corrected block's final report. PayPal runtime files are Git-ignored, owned by the current Windows user and have no Everyone/Authenticated Users/Builtin Users ACL grants. No credential values were inspected in logs or published.
+
+## CL runtime closure
+
+Native focusable summary information trigger is now supported only for CL Base Store. All seven Cart UI clauses and the strict tooltip stacking/Back to Top interaction remain required. Canonical runs cl-1797337365878 (five PASS) and cl-1797339212738 (SAM-24821 PASS) resolve the two automation selector failures, retaining their raw FAIL history. Newly validated CL cases: SAM-24790, SAM-24791, SAM-24808, SAM-24810, SAM-24815, SAM-24816, SAM-24821. No existing Rewards/sticky defect was waived.
+
+Consolidated QST: 99/143 IMPLEMENTED, 50 PASS, 3 FAIL, 1 BLOCKED, 89 NOT_RUN. P2 remains 83/218 implemented. These are separate implementation and functional indicators. Focused CL/cart/tooltip tests passed; official scope, business-step and repository architecture gates passed. No order or payment was submitted by these CL cases. Suspended owner-spec WIP remains unstaged.

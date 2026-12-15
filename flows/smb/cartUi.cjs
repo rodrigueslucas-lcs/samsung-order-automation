@@ -2,6 +2,28 @@ const {expect}=require('@playwright/test');
 const presentation=require('./cartPresentation');
 
 async function cartInformationIcons(page, entry = {}) {
+  if (entry.market === 'CL' && entry.store === 'BASE_STORE') {
+    // SAM-24791 native trace: the summary uses a focusable tooltip with a
+    // decorative inline SVG. A service-specific accessible image is absent.
+    const summary = page.getByRole('main').locator('.cart-totals__wrapper');
+    const triggers = summary.locator('.summary-rewards-benefit app-tooltip .delivery-info-tooltip');
+    await expect(triggers.first(), 'Native CL summary information trigger').toBeVisible();
+    let count = 0;
+    for (const trigger of await triggers.all()) {
+      await expect(trigger).toHaveAttribute('tabindex', '0');
+      const icon = trigger.locator('mat-icon[data-mat-icon-name="icon-info"]');
+      await expect(icon, 'Native CL information icon').toBeVisible();
+      const svg = icon.locator('svg');
+      await expect(svg, 'Information SVG must actually render').toBeVisible();
+      await expect.poll(() => svg.evaluate(element => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.width > 0 && bounds.height > 0 && element.querySelectorAll('path,circle').length > 0;
+      })).toBe(true);
+      count++;
+    }
+    expect(count, 'CL cart information icons remain mandatory').toBeGreaterThan(0);
+    return count;
+  }
   if (entry.market === 'CO' && entry.store === 'EPP') {
     // Captured native CO programme layout: installment/delivery information
     // uses decorative images beside explanatory text, not service tooltips.

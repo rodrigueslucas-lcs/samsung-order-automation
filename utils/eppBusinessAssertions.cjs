@@ -124,8 +124,14 @@ async function proveTooltipAboveBackToTop(page) {
   await expect(back).toBeVisible({ timeout: 15000 });
   const tooltip = page.getByRole('tooltip').filter({ visible: true }).first();
   if (!(await tooltip.isVisible())) {
-    const trigger = page.getByRole('img', { name: 'service-item-title-tooltip', exact: true })
-      .or(page.locator('[aria-describedby], [mattooltip], [ng-reflect-message]')).filter({ visible: true }).last();
+    const route = new URL(page.url());
+    const clBase = ['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(route.origin) && route.pathname === '/cl/cart';
+    const generic = page.getByRole('img', { name: 'service-item-title-tooltip', exact: true })
+      .or(page.locator('[aria-describedby], [mattooltip], [ng-reflect-message]'));
+    // Native CL Base snapshot: keyboard-focusable summary tooltip, with an
+    // aria-hidden decorative SVG instead of the service-specific image.
+    const trigger = (clBase ? generic.or(page.getByRole('main').locator('.summary-rewards-benefit app-tooltip .delivery-info-tooltip[tabindex="0"]')) : generic)
+      .filter({ visible: true }).last();
     if(await trigger.count()===0)throw Object.assign(new Error('The cart has no tooltip trigger for the official stacking scenario.'),{code:'EPP_TOOLTIP_TRIGGER_NOT_AVAILABLE'});
     await expect(trigger).toBeVisible();
     await trigger.hover();
