@@ -1,3 +1,4 @@
+import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {clShippingFixture,enterClShipping} from '../../../../../flows/smb/dstClAddresses';
 import {enterClBilling} from '../../../../../flows/smb/dstClBilling';
@@ -612,11 +613,11 @@ test.describe("CL QST - Base Store Official P1", () => {
   });
 
   test("SAM-24819 @qst @cl @base-store @registered - Validate switching between delivery modes or saved/new address",async({browser},info)=>{
-    const cfg=config();let context,reads;
+    const cfg=config(),destinationProof=clQstAddressProof.createClQstDestinationProof();let context,reads;
     try{
       const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});context=prepared.context;
-      await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24819',action:'switch'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
-      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24819',savedToNewRoundtripProven:true,paymentSubmitted:false});
+      await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24819',action:'switch'},reads,async()=>null,{proveDstDestination:destinationProof.prove,editDstDelivery:destinationProof.edit,openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+      destinationProof.assertCompleted();evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24819',savedToNewRoundtripProven:true,paymentSubmitted:false});
     }finally{reads?.stop();await context?.close();}
   });
 

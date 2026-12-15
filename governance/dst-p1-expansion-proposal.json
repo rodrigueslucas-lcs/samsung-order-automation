@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 259,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -251,6 +251,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -318,7 +323,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -408,6 +413,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -475,7 +485,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 331,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -558,6 +568,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -626,7 +641,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 353,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -697,6 +712,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -762,7 +782,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 360,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -833,6 +853,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -898,7 +923,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 368,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -969,6 +994,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1034,7 +1064,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 375,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1105,6 +1135,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1172,7 +1207,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 385,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1252,6 +1287,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1318,7 +1358,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 415,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1385,6 +1425,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1450,7 +1495,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 431,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1531,6 +1576,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1597,7 +1647,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 456,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1668,6 +1718,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1735,7 +1790,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 149,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1842,6 +1897,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -1908,7 +1968,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 471,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -1979,6 +2039,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2045,7 +2110,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 479,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -2125,6 +2190,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2191,7 +2261,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2289,6 +2359,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2356,7 +2431,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 576,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2431,6 +2506,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2498,7 +2578,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 588,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2570,6 +2650,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2637,7 +2722,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 599,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2718,6 +2803,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2785,7 +2875,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 623,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2857,6 +2947,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -2923,7 +3018,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 659,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -3000,6 +3095,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3066,7 +3166,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 631,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -3141,6 +3241,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3207,7 +3312,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 647,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -3279,6 +3384,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3345,7 +3455,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 614,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3421,6 +3531,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3488,7 +3603,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 689,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3565,6 +3680,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3631,7 +3751,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3698,6 +3818,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3766,7 +3891,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3833,6 +3958,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -3900,7 +4030,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3967,6 +4097,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -4035,7 +4170,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 775,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4102,6 +4237,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -4170,7 +4310,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 759,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -4239,6 +4379,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -4306,7 +4451,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 712,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4389,6 +4534,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },
@@ -4458,7 +4608,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 739,
-        "sourceSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4535,6 +4685,11 @@
             "previousSha256": "4518868423eeea61aa6e13203d630938fc4800a562525e55900209dd25421ced",
             "currentSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "reason": "Specific CO/CL Rewards unresolved-attempt check before any cart preparation; financial journey remains PARTIAL and no submit performed."
+          },
+          {
+            "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
+            "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
           }
         ]
       },

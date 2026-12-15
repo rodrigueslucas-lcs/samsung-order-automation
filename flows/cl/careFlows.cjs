@@ -34,6 +34,14 @@ async function openClCareServices(page, config) {
   await available.finished();
 }
 
+function clCareRemoveControl(page, config) {
+  // Canonical S2 snapshot: the selected Care+ plan is rendered under Servicios
+  // Adicionales. Preserve S1's existing contract until native evidence changes.
+  return page.getByRole('main').getByRole('button', {
+    name: config.environment === 'S2' ? 'Eliminar Servicios Adicionales' : 'Eliminar Samsung Care+', exact: true,
+  });
+}
+
 async function addAndValidateClCare(page, config) {
   if (!['https://stg.shop.samsung.com', 'https://stg2.shop.samsung.com'].includes(config.cartUrl.origin) ||
       config.cartUrl.pathname !== '/cl/cart') throw new Error('CL SC+ validation requires the CL staging cart.');
@@ -66,13 +74,13 @@ async function addAndValidateClCare(page, config) {
   if (!result.ok()) throw new Error(`CL SC+ addition failed with HTTP ${result.status()}; inspect before retrying.`);
   await result.finished();
   await expect(dialog).toBeHidden({ timeout: 60000 });
-  await expect(page.getByRole('button', { name: 'Eliminar Samsung Care+', exact: true })).toBeVisible({ timeout: 60000 });
+  await expect(clCareRemoveControl(page, config)).toBeVisible({ timeout: 60000 });
   // A second navigation proves server persistence, rather than optimistic UI.
   const after = await readClCart(page, config);
   const evidence = clCareEvidence(after, { sku: config.sku, planSku: config.scPlusPlanSku });
   expect(evidence.total).toBeCloseTo(before.totalPrice.value + evidence.servicePrice, 2);
-  await expect(page.getByRole('button', { name: 'Eliminar Samsung Care+', exact: true })).toBeVisible({ timeout: 60000 });
+  await expect(clCareRemoveControl(page, config)).toBeVisible({ timeout: 60000 });
   return evidence;
 }
 
-module.exports = { clCareEvidence, openClCareServices, addAndValidateClCare };
+module.exports = { clCareEvidence, openClCareServices, clCareRemoveControl, addAndValidateClCare };

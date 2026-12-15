@@ -1,0 +1,39 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {chromium,expect}=require('@playwright/test');
+const contracts=require('../../utils/dstAddressContracts.cjs');
+const create=vm.runInNewContext(fs.readFileSync('utils/clQstAddressProof.cjs','utf8')+'\ncreateClQstDestinationProof;',{URL,module:{exports:{}},require:id=>id==='@playwright/test'?{expect:expect.configure({timeout:300})}:contracts});
+test('native CL address Edit is distinct from delivery-mode and saved-profile Edit, with no first-match fallback',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+  const page=await browser.newPage();
+  const link=(kind)=>`<div class="delivery-item-actions"><a class="actions__edit" href="#" onclick="event.preventDefault();sessionStorage.edit='${kind}';history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY')">Editar</a></div>`;
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:`<section data-activestepname="CHECKOUT_STEP_DELIVERY"><div class="address-details">${link('address')}</div><div class="delivery-item-wrapper">${link('mode')}</div><div class="saved-address__actions">${link('profile')}</div></section>`}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  await create().edit(page);assert.equal(await page.evaluate(()=>sessionStorage.edit),'address');
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');await page.evaluate(()=>{sessionStorage.removeItem('edit');document.querySelector('.address-details').append(document.querySelector('.address-details .delivery-item-actions').cloneNode(true))});
+  await assert.rejects(create().edit(page));assert.equal(await page.evaluate(()=>sessionStorage.getItem('edit')),null);
+ }finally{await browser.close()}
+});
+test('CL QST proves saved identity/Home before Edit and all changed address fields after Edit, with normal hydration wait',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+  const page=await browser.newPage();await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_DELIVERY">2. Delivery</section>'}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  const saved={id:'owned-saved',line1:'100',line2:'Calle QA'},changed={line1:'200',line2:'Avenida QA'};let actual=saved;
+  const reads={read:async()=>({deliveryAddress:actual,deliveryMode:{code:'cl-NORMAL'}})},proof=create();
+  await proof.prove(page,reads,saved);assert.throws(()=>proof.assertCompleted());
+  actual=changed;await page.evaluate(()=>setTimeout(()=>document.querySelector('section').textContent='Avenida QA 200',80));
+  await proof.prove(page,reads,changed);proof.assertCompleted();
+  await assert.rejects(proof.prove(page,reads,changed),/AMBIGUOUS/);
+ }finally{await browser.close()}
+});
+test('wrong persisted ID, pickup, missing final summary and other-market routes cannot pass',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+  const page=await browser.newPage();await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_DELIVERY">2. Delivery</section>'}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  const saved={id:'owned-saved',line1:'100',line2:'Calle QA'},changed={line1:'200',line2:'Avenida QA'};
+  for(const cart of [{deliveryAddress:{...saved,id:'other'},deliveryMode:{code:'cl-NORMAL'}},{deliveryAddress:saved,deliveryMode:{code:'cl-PICKUP'}}])await assert.rejects(create().prove(page,{read:async()=>cart},saved));
+  const proof=create();await proof.prove(page,{read:async()=>({deliveryAddress:saved,deliveryMode:{code:'cl-NORMAL'}})},saved);
+  await assert.rejects(proof.prove(page,{read:async()=>({deliveryAddress:changed,deliveryMode:{code:'cl-NORMAL'}})},changed));assert.throws(()=>proof.assertCompleted());
+  await page.goto('https://stg2.shop.samsung.com/co/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  await assert.rejects(create().prove(page,{read:async()=>{throw Error('MUST_NOT_READ')}},saved),/CL_QST_NATIVE_PAYMENT_CHECKPOINT_REQUIRED/);
+ }finally{await browser.close()}
+});

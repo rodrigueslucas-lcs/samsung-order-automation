@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { getClQstConfig } = require('../../config/markets/cl');
-const { clCareEvidence, openClCareServices } = require('../../flows/cl/careFlows.cjs');
+const { clCareEvidence, openClCareServices, clCareRemoveControl } = require('../../flows/cl/careFlows.cjs');
 const plan = require('../cl-qst-plan.json');
 
 test('CL Care+ uses verified S2 data and requires explicit S1 data', () => {
@@ -25,6 +25,15 @@ function cart() {
     { product: { code: 'care' }, quantity: 1, isServiceEntry: true, totalPrice: { value: 36990 } },
   ] };
 }
+
+test('CL Care+ delete proof uses the exact native S2 service button inside main, preserving S1', () => {
+  for (const [environment, name] of [['S2','Eliminar Servicios Adicionales'],['S1','Eliminar Samsung Care+']]) {
+    const events=[];
+    const page={getByRole(role){assert.equal(role,'main');return {getByRole(role,options){events.push({role,...options});return 'native-control'}}}};
+    assert.equal(clCareRemoveControl(page,{environment}),'native-control');
+    assert.deepEqual(events,[{role:'button',name,exact:true}]);
+  }
+});
 
 test('Care+ proof requires both source linkage and a persisted priced service entry', () => {
   assert.equal(clCareEvidence(cart(), { sku: 'phone', planSku: 'care' }).servicePrice, 36990);
