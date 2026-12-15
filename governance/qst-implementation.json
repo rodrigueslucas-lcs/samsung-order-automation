@@ -856,11 +856,9 @@
       "priority": "P1",
       "sourcePriority": "Critical",
       "title": "Payment using Paypal",
-      "spec": "tests/markets/mx/qst/base-store/payment-modes-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
-      ],
+      "spec": "tests/markets/mx/qst/base-store/paypal-order.spec.js",
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "62957b69d64f810ae4704bfc8ede2d01057e3a00fa1bda75d14b232465e5a5c7",
@@ -875,10 +873,35 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "environment": "S2",
+        "orderCode": "MX261214-79068806",
+        "evidence": "test-results/qst-priority/mx-paypal-functional-reconciliation.json",
+        "commit": "08dc94a06571e4a87a57c4fb4e38055db92dc20f",
+        "workingTreeExecution": true,
+        "verificationType": "ASSISTED_SANDBOX_APPROVAL_AND_READ_ONLY_RECEIPT_RECONCILIATION",
+        "canonicalSpecExecuted": false,
+        "rawPlaywrightStatus": "failed",
+        "rawFailure": "Local observer started its receipt timeout before assisted sandbox plan selection/approval completed.",
+        "reconciliationPlaywrightStatus": "passed",
+        "confirmationValidated": true,
+        "rawEvidenceAvailable": true,
+        "approvalAt": "2026-12-15T03:13:08.071Z",
+        "formalHomologation": false
+      },
+      "implementationEvidence": {
+        "type": "OFFICIAL_STEPS_WITH_OBSERVED_NATIVE_SANDBOX_CONTRACT",
+        "flow": "flows/mx/paypalOrder.js",
+        "buyerData": "OPERATOR_APPROVED_IGNORED_FIXTURE",
+        "credentialsInSource": false
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-25005",

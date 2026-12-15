@@ -61,18 +61,6 @@ async function validatePaymentMode({ page, mxConfig, testInfo, id, label, nested
   });
 }
 
-test("SAM-25004 @qst @mx @base-store @safe - PayPal payment mode is available and selectable", async ({ page, mxConfig }, testInfo) => {
-  await validatePaymentMode({
-    page,
-    mxConfig,
-    testInfo,
-    id: "SAM-25004",
-    label: /Billeteras digitales/i,
-    nestedLabel: /PayPal/i,
-    title: "PayPal",
-  });
-});
-
 test("SAM-25005 @qst @mx @base-store @safe - Pay in Cash payment mode is available and selectable", async ({ page, mxConfig }, testInfo) => {
   await validatePaymentMode({
     page,
