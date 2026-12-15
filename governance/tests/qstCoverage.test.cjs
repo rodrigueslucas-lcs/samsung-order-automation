@@ -29,10 +29,10 @@ test("MX coverage classifies every official case consistently as evidence evolve
 
 test("MX partial plan contains every current Partial exactly once", () => {
   const result = validateMxPartialPlan();
-  assert.equal(result.partialTotal, 21);
+  assert.equal(result.partialTotal, 20);
   assert.deepEqual(result.groups, {
     quickAssertion: 4,
-    existingFlowExtension: 7,
+    existingFlowExtension: 6,
     newBusinessFlow: 3,
     eppContext: 7,
   });

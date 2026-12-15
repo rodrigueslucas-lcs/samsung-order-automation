@@ -2,8 +2,8 @@ const {expect}=require('@playwright/test');
 const presentation=require('./cartPresentation');
 
 async function cartInformationIcons(page, entry = {}) {
-  if (entry.market === 'CL' && entry.store === 'BASE_STORE') {
-    // SAM-24791 native trace: the summary uses a focusable tooltip with a
+  if (entry.market === 'CL' && ['BASE_STORE','EPP'].includes(entry.store)) {
+    // SAM-24791/24841 native evidence: the summary uses a focusable tooltip with a
     // decorative inline SVG. A service-specific accessible image is absent.
     const summary = page.getByRole('main').locator('.cart-totals__wrapper');
     const triggers = summary.locator('.summary-rewards-benefit app-tooltip .delivery-info-tooltip');

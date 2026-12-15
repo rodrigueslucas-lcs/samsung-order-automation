@@ -4,41 +4,120 @@
   "source": "governance/mx-qst-coverage.json",
   "policy": "Expected-result-first. This file is an implementation plan only; coverage remains partial until the official Expected Result is proven in the intended store/business path.",
   "summary": {
-    "partialTotal": 21,
+    "partialTotal": 20,
     "quickAssertion": 4,
-    "existingFlowExtension": 7,
+    "existingFlowExtension": 6,
     "newBusinessFlow": 3,
     "eppContext": 7
   },
   "groups": {
     "quickAssertion": [
-      {"id":"SAM-24971","title":"Cart page UI","reason":"Core cart UI is proven; remaining work is limited to the still-unproven official presentation details."},
-      {"id":"SAM-24975","title":"Rewards text on cart/checkout/payment","reason":"Rewards copy is already asserted across the journey; tooltip/detail behavior remains the documented assertion gap."},
-      {"id":"SAM-24989","title":"Order Summary on checkout page","reason":"Checkout summary values are proven; only deeper official presentation detail remains."},
-      {"id":"SAM-25016","title":"Sticky checkout button on mobile","reason":"Sticky cart CTA is proven on mobile; deeper checkout sticky behavior remains a bounded refinement."}
+      {
+        "id": "SAM-24971",
+        "title": "Cart page UI",
+        "reason": "Core cart UI is proven; remaining work is limited to the still-unproven official presentation details."
+      },
+      {
+        "id": "SAM-24975",
+        "title": "Rewards text on cart/checkout/payment",
+        "reason": "Rewards copy is already asserted across the journey; tooltip/detail behavior remains the documented assertion gap."
+      },
+      {
+        "id": "SAM-24989",
+        "title": "Order Summary on checkout page",
+        "reason": "Checkout summary values are proven; only deeper official presentation detail remains."
+      },
+      {
+        "id": "SAM-25016",
+        "title": "Sticky checkout button on mobile",
+        "reason": "Sticky cart CTA is proven on mobile; deeper checkout sticky behavior remains a bounded refinement."
+      }
     ],
     "existingFlowExtension": [
-      {"id":"SAM-24968","title":"Facets/Filter","reason":"Real facet interaction exists; finish proving the expected result-change behavior in target runtime."},
-      {"id":"SAM-24982","title":"Verify trade-up cart page","reason":"Trade-up interaction exists; extend it through the remaining resulting-cart/delete assertions."},
-      {"id":"SAM-24986","title":"Cart value on logout","reason":"Second-account cart isolation is proven; explicit logout semantics remain to match the official wording exactly."},
-      {"id":"SAM-25000","title":"Switching delivery modes or saved/new address","reason":"Saved/new address switching is proven; delivery-mode switching remains the missing branch."},
-      {"id":"SAM-25004","title":"Paypal","reason":"Availability and selection are proven safely; order submission is intentionally not yet claimed."},
-      {"id":"SAM-25005","title":"Pay in Cash","reason":"Availability and selection are proven safely; order submission is intentionally not yet claimed."},
-      {"id":"SAM-25010","title":"Track Order","reason":"OTP request/read/submit is implemented; S2 still reproduces order-not-found after accepted OTP, so keep implementation coverage separate from runtime defect status."}
+      {
+        "id": "SAM-24968",
+        "title": "Facets/Filter",
+        "reason": "Real facet interaction exists; finish proving the expected result-change behavior in target runtime."
+      },
+      {
+        "id": "SAM-24982",
+        "title": "Verify trade-up cart page",
+        "reason": "Trade-up interaction exists; extend it through the remaining resulting-cart/delete assertions."
+      },
+      {
+        "id": "SAM-24986",
+        "title": "Cart value on logout",
+        "reason": "Second-account cart isolation is proven; explicit logout semantics remain to match the official wording exactly."
+      },
+      {
+        "id": "SAM-25000",
+        "title": "Switching delivery modes or saved/new address",
+        "reason": "Saved/new address switching is proven; delivery-mode switching remains the missing branch."
+      },
+      {
+        "id": "SAM-25005",
+        "title": "Pay in Cash",
+        "reason": "Availability and selection are proven safely; order submission is intentionally not yet claimed."
+      },
+      {
+        "id": "SAM-25010",
+        "title": "Track Order",
+        "reason": "OTP request/read/submit is implemented; S2 still reproduces order-not-found after accepted OTP, so keep implementation coverage separate from runtime defect status."
+      }
     ],
     "newBusinessFlow": [
-      {"id":"SAM-24981","title":"Add SC+ from BC/PDP Page","reason":"SC+ cart behavior is proven, but the exact official BC/PDP-origin journey still needs to be demonstrated."},
-      {"id":"SAM-24991","title":"Able to add/edit new/saved address","reason":"Registered new-address behavior exists; full edit/change semantics for persisted addresses still require explicit coverage."},
-      {"id":"SAM-25006","title":"Rewards","reason":"Historical implementation is retained for traceability only. The copied Colombia PSE path is excluded from active MX scope until Samsung provides a valid MX-specific Rewards execution path."}
+      {
+        "id": "SAM-24981",
+        "title": "Add SC+ from BC/PDP Page",
+        "reason": "SC+ cart behavior is proven, but the exact official BC/PDP-origin journey still needs to be demonstrated."
+      },
+      {
+        "id": "SAM-24991",
+        "title": "Able to add/edit new/saved address",
+        "reason": "Registered new-address behavior exists; full edit/change semantics for persisted addresses still require explicit coverage."
+      },
+      {
+        "id": "SAM-25006",
+        "title": "Rewards",
+        "reason": "Historical implementation is retained for traceability only. The copied Colombia PSE path is excluded from active MX scope until Samsung provides a valid MX-specific Rewards execution path."
+      }
     ],
     "eppContext": [
-      {"id":"SAM-25020","title":"Variants/selectors on PDP","reason":"Operator corrected the scope to PDP variants/selectors. MX S2 runtime is proven; S1 still requires eligible EPP product data."},
-      {"id":"SAM-25021","title":"Able to add to Cart from PDP","reason":"Dedicated MX EPP PDP/cart automation now exists and needs runtime validation in the official EPP environment."},
-      {"id":"SAM-25022","title":"Cart page UI","reason":"Dedicated MX EPP cart UI automation now exists; runtime proof and full official presentation validation are still pending."},
-      {"id":"SAM-25034","title":"Step 1: Contact information","reason":"Dedicated MX EPP checkout contact-information automation now exists and still requires runtime proof in EPP context."},
-      {"id":"SAM-25044","title":"Back to Top","reason":"Dedicated MX EPP Back to Top automation now exists and still requires runtime proof on the official EPP cart path."},
-      {"id":"SAM-25045","title":"Payment using credit card with reg user","reason":"Official EPP card-payment case is represented but remains blocked pending authenticated EPP checkout, approved card handling and explicit order authorization."},
-      {"id":"SAM-25046","title":"Pay in Cash","reason":"Official MX EPP Pay in Cash case is represented but remains blocked until the EPP payment path is runtime-proven and order submission is explicitly authorized."}
+      {
+        "id": "SAM-25020",
+        "title": "Variants/selectors on PDP",
+        "reason": "Operator corrected the scope to PDP variants/selectors. MX S2 runtime is proven; S1 still requires eligible EPP product data."
+      },
+      {
+        "id": "SAM-25021",
+        "title": "Able to add to Cart from PDP",
+        "reason": "Dedicated MX EPP PDP/cart automation now exists and needs runtime validation in the official EPP environment."
+      },
+      {
+        "id": "SAM-25022",
+        "title": "Cart page UI",
+        "reason": "Dedicated MX EPP cart UI automation now exists; runtime proof and full official presentation validation are still pending."
+      },
+      {
+        "id": "SAM-25034",
+        "title": "Step 1: Contact information",
+        "reason": "Dedicated MX EPP checkout contact-information automation now exists and still requires runtime proof in EPP context."
+      },
+      {
+        "id": "SAM-25044",
+        "title": "Back to Top",
+        "reason": "Dedicated MX EPP Back to Top automation now exists and still requires runtime proof on the official EPP cart path."
+      },
+      {
+        "id": "SAM-25045",
+        "title": "Payment using credit card with reg user",
+        "reason": "Official EPP card-payment case is represented but remains blocked pending authenticated EPP checkout, approved card handling and explicit order authorization."
+      },
+      {
+        "id": "SAM-25046",
+        "title": "Pay in Cash",
+        "reason": "Official MX EPP Pay in Cash case is represented but remains blocked until the EPP payment path is runtime-proven and order submission is explicitly authorized."
+      }
     ]
   },
   "priority": [
@@ -50,7 +129,6 @@
     "SAM-24982",
     "SAM-24986",
     "SAM-25000",
-    "SAM-25004",
     "SAM-25005",
     "SAM-25010",
     "SAM-24981",

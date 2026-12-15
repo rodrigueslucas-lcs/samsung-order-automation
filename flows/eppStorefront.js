@@ -160,12 +160,11 @@ export async function validateEppLogin(page, cfg) {
   } finally { proof.stop(); }
 }
 
-export async function validateEppVariants(page, cfg) {
-  enforceEppQst(!cfg.pdpUrl||!cfg.sku, 'BLOCKED: MISSING_OR_UNPROVEN_EPP_PRODUCT for PDP variants.',cfg);
-  await openEppStore(page, { ...cfg, entryUrl: cfg.pdpUrl });
-  try { await business.provePdpVariantSelection(page,cfg); }
-  catch(error){if(error.eppReason==='MISSING_OR_UNPROVEN_EPP_PRODUCT')enforceEppQst(true,error.eppReason,cfg);throw error;}
-  await businessScreenshot(page,'epp-pdp-selected-variant');
+export async function validateEppFilters(page, cfg) {
+  enforceEppQst(!cfg.plpUrl, 'BLOCKED: approved EPP PLP is required for official facet/filter validation.',cfg);
+  await openEppStore(page, { ...cfg, entryUrl: cfg.plpUrl });
+  await business.proveFilterEffect(page,cfg);
+  await businessScreenshot(page,'epp-plp-filtered-products');
 }
 
 export async function validateEppCheckout(page, cfg) {
@@ -199,6 +198,7 @@ export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$
   if (!cfg.pdpUrl || !cfg.sku) {
     throw new Error(`${cfg.market} ${cfg.environment} EPP needs ${cfg.market}_EPP_QST_PDP_URL and ${cfg.market}_EPP_QST_SKU for product/cart scenarios.`);
   }
+  if(fromPlp)enforceEppQst(!cfg.plpUrl, `BLOCKED: ${cfg.market} ${cfg.environment} EPP PLP is required for the official PLP-to-PDP step.`,cfg);
   if(resetMxCart){
     if(cfg.market!=='MX')throw new Error('The controlled MX cart setup cannot target another market.');
     await openEppStore(page,{...cfg,entryUrl:cfg.pdpUrl||cfg.rootUrl});
@@ -206,7 +206,6 @@ export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$
     await cart.clearMxCartAndConfirmEmpty();
   }
   if (fromPlp) {
-    enforceEppQst(!cfg.plpUrl, `BLOCKED: ${cfg.market} ${cfg.environment} EPP PLP is required for the official PLP-to-PDP step.`,cfg);
     await openEppStore(page, { ...cfg, entryUrl: cfg.plpUrl });
     await business.chooseConfiguredPdpFromPlp(page, cfg);
   } else await openEppStore(page, { ...cfg, entryUrl: cfg.pdpUrl });

@@ -26,7 +26,7 @@ test.describe("PE QST - Official EPP", () => {
     await test.step("Add the configured PE EPP product from PDP", async () => {
       const current = cfg();
       requireProductConfig(current);
-      const cart = await addConfiguredEppProduct(page, current, { currencyPattern: /S\/\s*[\d,.]+/ });
+      const cart = await addConfiguredEppProduct(page, current, { fromPlp: true, currencyPattern: /S\/\s*[\d,.]+/ });
       await cart.validateProductInCart();
     });
   });

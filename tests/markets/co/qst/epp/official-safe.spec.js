@@ -1,7 +1,7 @@
 import { test, expect } from "../../../../../utils/eppTestFixtures";
 import eppConfigModule from "../../../../../config/markets/epp";
 import {runEppPaymentPrerequisiteCase} from '../../../../../flows/eppPaymentPrerequisites';
-import { addConfiguredEppProduct, validateEppLogin, validateEppVariants, validateEppCheckout, validateEppContact, openEppStore, validateBackToTop, validateEppCartUi } from "../../../../../flows/eppStorefront";
+import { addConfiguredEppProduct, validateEppLogin, validateEppFilters, validateEppCheckout, validateEppContact, openEppStore, validateBackToTop, validateEppCartUi } from "../../../../../flows/eppStorefront";
 
 const { getEppConfig } = eppConfigModule;
 const cfg = () => getEppConfig("CO");
@@ -14,10 +14,10 @@ function requireProductConfig(current) {
 test.describe("CO QST - Official EPP", () => {
   test.describe.configure({ timeout: 420000 });
 
-  test("SAM-24929 @qst @co @epp @safe - Variants/selectors on PDP", async ({ page }, testInfo) => {
-    await test.step("Choose a PDP variant and prove selected option and changed product identity", async () => {
+  test("SAM-24929 @qst @co @epp @safe - Facets/filter on PLP", async ({ page }, testInfo) => {
+    await test.step("Select an official PLP facet and prove the changed product results", async () => {
       const current = cfg();
-      await validateEppVariants(page, current);
+      await validateEppFilters(page, current);
     });
   });
 
@@ -25,7 +25,7 @@ test.describe("CO QST - Official EPP", () => {
     await test.step("Add the configured CO EPP product from PDP", async () => {
       const current = cfg();
       requireProductConfig(current);
-      const cart = await addConfiguredEppProduct(page, current, { currencyPattern: /\$\s*[\d.,]+/ });
+      const cart = await addConfiguredEppProduct(page, current, { fromPlp: true, currencyPattern: /\$\s*[\d.,]+/ });
       await cart.validateProductInCart();
     });
   });
