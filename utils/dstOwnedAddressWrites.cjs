@@ -1,6 +1,14 @@
 const { expect } = require('@playwright/test');
 const contracts = require('./dstAddressContracts.cjs');
 
+function addressMutationHeaders(headers) {
+  // Browser HTTP/2 pseudo-headers cannot be passed to APIRequestContext's
+  // HTTP transport. Keep native identity headers, discard transport metadata.
+  return Object.fromEntries(Object.entries(headers).filter(([name, value]) =>
+    typeof value === 'string' && !name.startsWith(':') &&
+    !['host','content-length','connection','transfer-encoding'].includes(name.toLowerCase())));
+}
+
 function ownedAddressSession(page, reads, beforePayload, fixtures, matches, env = process.env, { timeoutMs = 30000 } = {}) {
   contracts.requireProfileWrite(env);
   const api = new URL(reads.scope.api);
@@ -47,7 +55,7 @@ function ownedAddressSession(page, reads, beforePayload, fixtures, matches, env 
         if (request.method() !== 'GET' || url.origin + url.pathname !== reads.scope.api + 'addresses') throw Error('DST_OWNED_ADDRESS_NATIVE_IDENTITY_REQUIRED');
         let response;
         try { response = await page.context().request.delete(reads.scope.api + 'addresses/' + encodeURIComponent(id), {
-          headers: await request.allHeaders(), maxRedirects: 0, failOnStatusCode: false, timeout: 30000,
+          headers: addressMutationHeaders(await request.allHeaders()), maxRedirects: 0, failOnStatusCode: false, timeout: 30000,
         }); } catch { throw Error('DST_OWNED_ADDRESS_CLEANUP_TRANSPORT_FAILED'); }
         if (!response.ok()) throw Error('DST_OWNED_ADDRESS_CLEANUP_REJECTED'); // No DELETE retry.
       }
@@ -59,4 +67,4 @@ function ownedAddressSession(page, reads, beforePayload, fixtures, matches, env 
   };
 }
 
-module.exports = { ownedAddressSession };
+module.exports = { ownedAddressSession, addressMutationHeaders };

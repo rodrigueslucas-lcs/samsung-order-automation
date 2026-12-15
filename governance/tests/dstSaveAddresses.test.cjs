@@ -33,8 +33,16 @@ test('Save fixture composition retains approved geography/identity/house data an
  const billing={...original,street:'APPROVED BILLING',number:'124',companyTaxNumber:'SYNTHETIC'};
  const api=vm.runInNewContext(load('flows/smb/dstSaveAddresses.js')+'\ndstSavedFixtures;',{dstShippingFixture:()=>original,peAddressFixtures:()=>({billing}),clBillingFixture:billing,ProfilePage:{prototype:{qaAddress(marker,base){return{...base,street:'QA AUTOMATION '+marker,number:'TC '+marker}}}}});
  for(const market of ['PE','CL']){
-  const result=api({}, {market,store:'EPP',id:'SAM-TEST'},12345);
-  assert.match(result.shipping.street,/^QA AUTOMATION DST SAM-TEST 12345 S$/);assert.match(result.billing.street,/ B$/);
+  const id=market==='PE'?'SAM-25086':'SAM-24813',entry={market,store:'EPP',id};
+  const result=api({}, entry,12345);
+  assert.equal(result.shipping.street,`QA AUTOMATION DST ${id.replace(/-/g,' ')} 12345 S`);assert.match(result.billing.street,/ B$/);
+  assert.doesNotMatch(result.shipping.street,/-/);assert.doesNotMatch(result.billing.street,/-/);
+  // Exact native line2 pattern captured in the CL failing trace; the old QA
+  // marker is invalid while both independently generated addresses are valid.
+  const nativeStreet=/^(?!\s*$)[0-9a-zA-ZáéíóúñüÁÉÍÓÚÑÜ\s]*$/;
+  assert.equal(nativeStreet.test(`QA AUTOMATION DST ${id} 12345 S`),false);
+  assert.match(result.shipping.street,nativeStreet);assert.match(result.billing.street,nativeStreet);
+  assert.equal(entry.id,id);
   assert.equal(result.shipping.number,original.number);assert.equal(result.billing.number,billing.number);assert.equal(result.shipping.region,original.region);assert.equal(result.billing.companyTaxNumber,billing.companyTaxNumber);
  }
  const co=api({}, {market:'CO'},12345);assert.equal(co.shipping.number,'113-2345');assert.equal(co.billing.number,'114-2345');assert.equal(original.street,'APPROVED SHIPPING');

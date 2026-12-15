@@ -1633,10 +1633,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/pe-profile-1797359127732/runtime-summary.json",
+        "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T18:25:30.017Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-25057",
@@ -2111,9 +2126,18 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/continuation-20261215/pe-profile-1797360040315/runtime-summary.json",
+        "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T18:40:44.079Z",
+        "implementationStatusUnchanged": true,
+        "failureType": "FUNCTIONAL_FAIL"
       },
       "implementationHistory": [
         {
@@ -2134,7 +2158,28 @@
           "Only test-owned records cleaned in finally"
         ],
         "execution": "NOT_RUN_PROFILE_WRITE_REQUIRES_SEPARATE_AUTHORIZATION"
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/pe-profile-1797359453224/runtime-summary.json",
+          "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T18:30:55.680Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_AUTOMATION_ERROR"
+        }
+      ]
     },
     {
       "id": "SAM-25087",
@@ -3790,7 +3835,7 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
+        "status": "BLOCKED",
         "evidence": "test-results/qst-priority/continuation-20261215/co-1797358851624/runtime-summary.json",
         "commit": "10e1ffc61be188d890d5026026c8df5d3082705c",
         "environment": "S2",
@@ -3801,7 +3846,9 @@
         "rawEvidenceAvailable": true,
         "at": "2026-12-15T18:22:52.410Z",
         "implementationStatusUnchanged": true,
-        "failureType": "TEST_AUTOMATION_ERROR"
+        "failureType": "TEST_DATA_DISTINCT_DESTINATION_REQUIRED",
+        "blocker": "Native selected saved address equals approved new-address fixture; a distinct approved destination is required. No arbitrary data created.",
+        "reconciliation": "Prerequisite classification from exact DST_APPROVED_DISTINCT_SHIPPING_FIXTURE_REQUIRED; original Playwright FAIL retained in raw report and history."
       },
       "implementationHistory": [
         {
@@ -3831,6 +3878,20 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-1797358851624/runtime-summary.json",
+          "commit": "10e1ffc61be188d890d5026026c8df5d3082705c",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T18:22:52.410Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_AUTOMATION_ERROR"
         }
       ]
     },
@@ -4424,10 +4485,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797359283757/runtime-summary.json",
+        "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T18:28:07.331Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24786",
@@ -5027,9 +5103,18 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797359763692/runtime-summary.json",
+        "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T18:36:06.214Z",
+        "implementationStatusUnchanged": true,
+        "failureType": "ENVIRONMENT_ERROR"
       },
       "implementationHistory": [
         {
@@ -5050,7 +5135,14 @@
           "Only test-owned records cleaned in finally"
         ],
         "execution": "NOT_RUN_PROFILE_WRITE_REQUIRES_SEPARATE_AUTHORIZATION"
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24814",

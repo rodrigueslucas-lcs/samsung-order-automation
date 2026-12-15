@@ -18,7 +18,11 @@ export function dstSavedFixtures(config, entry, now = Date.now()) {
   const billing = entry.market === 'PE' ? peAddressFixtures(config, entry.store).billing : clBillingFixture;
   // Existing ProfilePage QA fixture factory; retain approved city, identity,
   // invoice and numeric house data. Only the existing QA marker is unique.
-  const qa = (kind, base) => ({ ...ProfilePage.prototype.qaAddress.call({ qaMarker: 'QA AUTOMATION' }, `DST ${entry.id} ${now} ${kind}`, base), number: base.number });
+  // PE checkout rejects the hyphen in the generated SAM marker as a special
+  // character. Namespace the QA street with words, without changing the SAM
+  // identity or the approved geography/house data used by the scenario.
+  const markerId = entry.id.replace(/-/g, ' ');
+  const qa = (kind, base) => ({ ...ProfilePage.prototype.qaAddress.call({ qaMarker: 'QA AUTOMATION' }, `DST ${markerId} ${now} ${kind}`, base), number: base.number });
   return { shipping: qa('S', shipping), billing: qa('B', billing) };
 }
 
