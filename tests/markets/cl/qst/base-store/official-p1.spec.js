@@ -1,4 +1,5 @@
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
+import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {clShippingFixture,enterClShipping} from '../../../../../flows/smb/dstClAddresses';
 import {enterClBilling} from '../../../../../flows/smb/dstClBilling';
@@ -366,11 +367,13 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   });
 
-  test("SAM-24793 @qst @cl @base-store - Order Summary on cart page", async ({ page }) => {
-    await test.step("Validate CL order summary on cart page", async () => {
-      const { cart: current } = await cart(page);
-      await current.validateOrderSummary();
-    });
+  test("SAM-24793 @qst @cl @base-store - Order Summary on cart page",async({page},info)=>{
+    const cfg=config(),readback=observeCart(page,'CL',cfg.environment);
+    try{
+      const {cart:current}=await cart(page);await current.validateOrderSummary();
+      const proof=await test.step('Prove right-side native prices and all applied voucher/promotion messages',()=>validateNativeSummary(page,current,readback,{rightSide:true}));
+      evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24793',...proof});
+    }finally{readback.stop();}
   });
 
   test("SAM-24794 @qst @cl @base-store @registered - Verify rewards as a rewards user", async ({ browser }, testInfo) => {

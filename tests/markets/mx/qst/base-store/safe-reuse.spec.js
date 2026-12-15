@@ -1,3 +1,4 @@
+import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
@@ -11,7 +12,6 @@ import {
 } from "./mxQstFlows";
 import {
   reachMxGuestDelivery,
-  continueMxDeliveryToPaymentWithRecovery,
 } from "../../dst/base-store/mxFlows";
 
 const { recordBusinessEvidence } = evidenceContext;
@@ -90,9 +90,11 @@ test("SAM-24989 @qst @mx @base-store @safe - Order Summary on checkout page", as
     relatedZephyrIds: ["SAM-24990", "SAM-24994", "SAM-24995"],
   });
 
-  let checkout;
+  const readback=observeCart(page,'MX',mxConfig.environment);
+  try{
+  let currentCart;
   await test.step("Reach guest Delivery with the controlled cart", async () => {
-    ({ checkout } = await reachMxGuestDelivery(page, mxConfig, "mx.qst.address@example.com"));
+    ({ cart:currentCart } = await reachMxGuestDelivery(page, mxConfig, "mx.qst.address@example.com"));
   });
 
   await test.step("Validate subtotal, IVA and total in the checkout summary", async () => {
@@ -102,18 +104,15 @@ test("SAM-24989 @qst @mx @base-store @safe - Order Summary on checkout page", as
     expect(summary.total).toBeGreaterThan(0);
   });
 
-  await test.step("Fill a valid Delivery address", async () => {
-    const address = await checkout.fillDelivery({
-      postalCode: "01000",
-      street: "Avenida Revolucion",
-      exteriorNumber: "1000",
-    });
-    expect(address.lookupStatus).toBe(200);
-    expect(address.selectedColonia).toBeTruthy();
+  await test.step('Match the right-side summary prices, applied vouchers and public promotions to native cart data',async()=>{
+    const proof=await validateNativeSummary(page,currentCart,readback,{rightSide:true});
+    const model=await readback.read();
+    const nativeSummary=await validateMxCheckoutSummaryPresentation(page);
+    expect(nativeSummary.iva,'Native checkout IVA must match the same cart tax').toBeCloseTo(model.totalTax.value,2);
+    recordBusinessEvidence(testInfo,proof);
   });
 
-  await test.step("Continue to Payment with bounded recovery and validate the payment page", async () => {
-    await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: "01000" });
-    await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/i);
-  });
+  // Official SAM-24989 ends with the checkout summary. Address changes and
+  // the Delivery-to-Payment transition belong to their own QST scenarios.
+  }finally{readback.stop();}
 });

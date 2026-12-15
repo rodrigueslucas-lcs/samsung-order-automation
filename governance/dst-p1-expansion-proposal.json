@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 259,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -256,6 +256,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -323,7 +328,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -418,6 +423,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -485,7 +495,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 331,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -573,6 +583,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -641,7 +656,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 353,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to add to cart from pdp"
@@ -717,6 +732,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -782,7 +802,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 360,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -858,6 +878,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -923,7 +948,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 368,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -999,6 +1024,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1064,7 +1094,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 375,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1140,6 +1170,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1207,7 +1242,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 385,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1292,6 +1327,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1358,7 +1398,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 415,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1430,6 +1470,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1495,7 +1540,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 431,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1581,6 +1626,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1647,7 +1697,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 456,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1723,6 +1773,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1790,7 +1845,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 149,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1902,6 +1957,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -1968,7 +2028,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 471,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -2044,6 +2104,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -2110,7 +2175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 479,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -2195,6 +2260,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -2261,7 +2331,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2364,6 +2434,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -2431,7 +2506,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 576,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2511,6 +2586,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -2578,7 +2658,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 588,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2655,6 +2735,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -2722,7 +2807,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 599,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2808,6 +2893,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -2875,7 +2965,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 623,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -2952,6 +3042,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3018,7 +3113,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 659,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -3100,6 +3195,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3166,7 +3266,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 631,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -3246,6 +3346,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3312,7 +3417,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 647,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -3389,6 +3494,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3455,7 +3565,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 614,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3536,6 +3646,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3603,7 +3718,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 689,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3685,6 +3800,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3751,7 +3871,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3823,6 +3943,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -3891,7 +4016,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3963,6 +4088,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -4030,7 +4160,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4102,6 +4232,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -4170,7 +4305,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 775,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4242,6 +4377,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -4310,7 +4450,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 759,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -4384,6 +4524,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -4451,7 +4596,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 712,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4539,6 +4684,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -4608,7 +4758,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 739,
-        "sourceSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4690,6 +4840,11 @@
             "previousSha256": "d65192a7971e885de680cdd4cfcabda25847208780e2cac5b0e5764004fcb4c7",
             "currentSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "reason": "QST-only SAM-24819 native address Edit and two destination checkpoints; unrelated working-tree changes excluded. Runtime still FAIL at missing new-address control."
+          },
+          {
+            "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
+            "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -5369,7 +5524,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 295,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5487,6 +5642,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -5554,7 +5724,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 296,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -5673,6 +5843,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -5739,7 +5924,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 305,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -5860,6 +6045,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -6070,7 +6270,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 320,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -6242,6 +6442,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -6308,7 +6523,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 477,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6423,6 +6638,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -6488,7 +6718,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 486,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6603,6 +6833,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -6668,7 +6913,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 487,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6783,6 +7028,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -6848,7 +7108,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 488,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6963,6 +7223,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -7030,7 +7305,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 500,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7145,6 +7420,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -7210,7 +7500,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 501,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7325,6 +7615,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -7390,7 +7695,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -7529,6 +7834,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -7596,7 +7916,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 555,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7711,6 +8031,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -7777,7 +8112,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 556,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7892,6 +8227,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -7958,7 +8308,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 557,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8073,6 +8423,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -8139,7 +8504,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 558,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8266,6 +8631,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -8333,7 +8713,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 596,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8452,6 +8832,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -8518,7 +8913,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 608,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8642,6 +9037,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -8709,7 +9119,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 620,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8834,6 +9244,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -8900,7 +9325,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 635,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9015,6 +9440,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -9081,7 +9521,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 636,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9196,6 +9636,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -9262,7 +9717,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 637,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9381,6 +9836,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -9447,7 +9917,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 646,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9562,6 +10032,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -9628,7 +10113,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 651,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9743,6 +10228,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -9811,7 +10311,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 750,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9926,6 +10426,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -9994,7 +10509,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 652,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10109,6 +10624,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -10176,7 +10706,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 663,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -10326,6 +10856,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -10392,7 +10937,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 748,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10507,6 +11052,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -10576,7 +11136,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 749,
-        "sourceSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10691,6 +11251,21 @@
             "previousSha256": "eed6beede2406b4add86a3d2dad58b6f27a02101e563f7991d832ed8f56c18b1",
             "currentSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
             "reason": "SAM-24892 operator-approved PDP-product/Cart-service equivalence, isolated guest context and full existing SC+ price/link/persistence/removal contract. Unrelated Summary WIP excluded from publication."
+          },
+          {
+            "previousSha256": "7129a0159558288d00db394a682aeeadfb7f3dba4f82067012d817b597215902",
+            "currentSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "fb676d976a19fd4d6796b9d8eb8487571165920ef7326a78282529402f27295e",
+            "currentSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "reason": "QST-only SAM-24910 selects an existing native saved address distinct from approved new fixture and targets address Edit, excluding carrier links. Unrelated working-tree Summary changes excluded."
+          },
+          {
+            "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
+            "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -11757,7 +12332,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 26,
-        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+        "sourceSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the controlled MX cart",
@@ -11783,6 +12358,11 @@
             "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
             "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "currentSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -11849,7 +12429,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 50,
-        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+        "sourceSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare and validate the controlled single-SKU cart",
@@ -11874,6 +12454,11 @@
             "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
             "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "currentSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -12419,7 +13004,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 68,
-        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+        "sourceSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the controlled cart",
@@ -12443,6 +13028,11 @@
             "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
             "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "currentSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -12510,7 +13100,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
         "line": 85,
-        "sourceSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+        "sourceSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest Delivery with the controlled cart",
@@ -12534,6 +13124,11 @@
             "previousSha256": "c5e22752f2a66de77538bf29d6969f7872438d9b48638525d6c0bebca5dc4de2",
             "currentSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
             "reason": "QST completion 2026-12-08: current official ownership reconciliation, strict tooltip/Rewards/Cart UI clause completion and explicit incomplete Care+ origin. Preserve historical proposal and DST runtime results; no source export fields changed."
+          },
+          {
+            "previousSha256": "4eb21b2ec8b124856800cbdb2065c9b49e67225c6a34cf29d7ff05dfb6e04b56",
+            "currentSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -14987,7 +15582,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 74,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15019,6 +15614,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -15083,7 +15683,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 92,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15120,6 +15720,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -15184,7 +15789,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 125,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15216,6 +15821,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -15841,7 +16451,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 44,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open PE storefront in desktop context",
@@ -15873,6 +16483,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -15938,7 +16553,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 155,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15974,6 +16589,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -16039,7 +16659,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 143,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16072,6 +16692,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -16557,7 +17182,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 178,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -16586,6 +17211,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -16650,7 +17280,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 192,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -16684,6 +17314,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },
@@ -16748,7 +17383,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 221,
-        "sourceSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -16785,6 +17420,11 @@
             "previousSha256": "edff2413c58b879f930cbd119e92f963b5fea37d6887dfb1cab970e2ad032f26",
             "currentSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "reason": "QST both new address forms and distinct-address Payment transition, existing native components/fixtures; no runtime or financial claim."
+          },
+          {
+            "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
+            "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
           }
         ]
       },

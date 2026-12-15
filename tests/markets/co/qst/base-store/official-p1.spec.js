@@ -1,3 +1,6 @@
+import coQstSavedSelection from '../../../../../utils/coQstSavedSelection.cjs';
+import {selectDstSavedAddress as selectCoSavedAddress,dstShippingFixture as coNewShippingFixture} from '../../../../../flows/smb/dstAddressJourney';
+import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {runCoGuestRewards} from '../../../../../flows/co/guestRewards';
 import pilotSafety from '../../../../../utils/dstPilot.cjs';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
@@ -271,12 +274,19 @@ async function coFillNewBilling(page,delivery,secondaryNumber="113-43"){
 async function coAdvanceDeliveryToPayment(page,delivery,continueButton){
   await coDeliveryTransition.advanceCoDeliveryToPayment(page,delivery,continueButton,{click:coClick});
 }
-async function coContinueToPayment(page,delivery){
+async function coContinueToPayment(page,delivery,{allHomeGroups=false}={}){
   for(const field of ["termsAndCondition","termsAndCondition2"]){
     await coDismissReminder(page);
     await delivery.locator(`input[name="${field}"]`).check();
   }
   await coDismissReminder(page);
+  if(allHomeGroups){
+    await coQstSavedSelection.selectHomeDeliveryGroups(page,delivery,coClick);
+    await coClick(page,delivery.getByRole("button",{name:/Continuar con el pago/i}));
+    await expect.poll(()=>coDeliveryTransition.coPaymentPanelReady(page),{timeout:30000,message:"All native Home delivery groups must reach a usable Payment panel"}).toBe(true);
+    await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+    return;
+  }
   await coAdvanceDeliveryToPayment(page,delivery,delivery.getByRole("button",{name:/Continuar con el pago/i}));
 }
 async function coSelectSavedAddress(page,delivery,kind){
@@ -419,7 +429,7 @@ if(id==="SAM-24883"){await test.step("Prove native quantity increase/decrease, a
 
 if(id==="SAM-24893"){await expect(page.getByText(/Trade[- ]?up|Plan Canje|Renueva/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24898"){await coGuestCheckout(page,c);return;}
-if(id==="SAM-24899"){await coGuestCheckout(page,c);await expect(page.getByText(/Resumen|Order Summary|Ver pedido/i).filter({visible:true}).first()).toBeVisible({timeout:60000});await expect(page.getByText(/Total/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
+
 if(id==="SAM-24900"){await coGuestCheckout(page,c);await fillCoGuestContact(page,{purchaseCompany:true});return;}
 if(id==="SAM-24905"){
   await coGuestCheckout(page,c);
@@ -553,7 +563,15 @@ test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user lo
   }finally{await context.close();}
 });
 test("SAM-24898 @qst @co @base-store - Checkout button on cart page",async({page},i)=>runCanonicalCase("SAM-24898",page,i));
-test("SAM-24899 @qst @co @base-store - Order Summary on checkout page",async({page},i)=>runCanonicalCase("SAM-24899",page,i));
+test("SAM-24899 @qst @co @base-store - Order Summary on checkout page",async({page},info)=>{
+  evidence(info,'SAM-24899');const cfg=getCoQstConfig(),readback=observeCart(page,'CO',cfg.environment);
+  try{
+    await coNotificationReminder.installCoNotificationReminder(page);const current=await cart(page,cfg);await coGuestCheckout(page,current);
+    await expect(page.getByText(/Resumen|Order Summary|Ver pedido/i).filter({visible:true}).first()).toBeVisible({timeout:60000});
+    const proof=await test.step('Match the right-side Checkout prices, applied voucher and public promotion messages to native data',()=>validateNativeSummary(page,current,readback,{rightSide:true}));
+    recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:'SAM-24899',...proof});
+  }finally{readback.stop();}
+});
 test("SAM-24900 @qst @co @base-store - Step 1 Contact Details Section",async({page},i)=>runCanonicalCase("SAM-24900",page,i));
 test("SAM-24901 @qst @co @base-store @registered - Add Edit saved new address",async({browser},i)=>{
   test.skip(process.env.ALLOW_PROFILE_WRITE!=="1","Persistent CO address edits require ALLOW_PROFILE_WRITE=1.");
@@ -638,7 +656,7 @@ test("SAM-24910 @qst @co @base-store @registered - Validate switching delivery m
   evidence(info,'SAM-24910');const cfg=getCoQstConfig();let context,reads;
   try{
     const prepared=await coRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CO',store:'BASE_STORE'});}});context=prepared.context;
-    await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CO',store:'BASE_STORE',id:'SAM-24910',action:'switch'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+    await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CO',store:'BASE_STORE',id:'SAM-24910',action:'switch'},reads,async()=>null,{selectDstSavedAddress:(page,reads)=>coQstSavedSelection.selectDistinctSavedAddress(page,reads,coNewShippingFixture(cfg,{market:'CO',store:'BASE_STORE'}),selectCoSavedAddress),editDstDelivery:coQstSavedSelection.editSavedDestination,continueDstPayment:(page)=>coContinueToPayment(page,page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]'),{allHomeGroups:true}),openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
     recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:'SAM-24910',savedToNewRoundtripProven:true,paymentSubmitted:false});
   }finally{reads?.stop();await context?.close();}
 });

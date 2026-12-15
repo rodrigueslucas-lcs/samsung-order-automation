@@ -585,10 +585,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "FAIL",
+        "evidence": "test-results/qst-priority/continuation-20261215/mx-1797374992393/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T22:50:52.183Z",
+        "implementationStatusUnchanged": true,
+        "failureType": "ENVIRONMENT_ERROR"
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/mx-1797374226366/runtime-summary.json",
+          "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T22:37:58.784Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_AUTOMATION_ERROR"
+        }
+      ]
     },
     {
       "id": "SAM-24990",
@@ -647,10 +677,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/mx-profile-1797360256376/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T18:45:17.594Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24992",
@@ -1692,8 +1737,10 @@
       "sourcePriority": "Critical",
       "title": "Able to add to Cart from PDP",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "IMPLEMENTED",
-      "clauseGaps": [],
+      "implementationStatus": "PARTIAL",
+      "clauseGaps": [
+        "Official PLP-to-PDP navigation and explicit variant selection are not implemented by the current direct-PDP consumer."
+      ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
@@ -1711,7 +1758,22 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
-      }
+      },
+      "implementationHistory": [
+        {
+          "status": "IMPLEMENTED",
+          "clauseGaps": [],
+          "reason": "Targeted consumer review found mandatory official PLP-to-PDP and explicit variant steps absent from the direct-PDP helper.",
+          "at": "2026-12-15T22:48:57.286Z"
+        }
+      ],
+      "runtimePrerequisites": [
+        {
+          "requirement": "Approved compatible PE PLP and SKU, plus observed native PDP variant controls before Add to Cart",
+          "status": "NOT_AVAILABLE",
+          "canonicalRuntimeNotExecuted": true
+        }
+      ]
     },
     {
       "id": "SAM-25062",
@@ -1758,10 +1820,8 @@
       "sourcePriority": "Critical",
       "title": "Order Summary on cart page",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
@@ -1776,9 +1836,49 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/pe-1797374398515/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T22:40:00.696Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ],
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+          ],
+          "at": "2026-12-15T22:44:57.026Z"
+        }
+      ],
+      "implementationReview": {
+        "at": "2026-12-15T22:44:57.026Z",
+        "definitionHashes": {
+          "steps": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+          "expected": "7ba30507b80bb972226b4f4117f253144826ad7d1a9824381979ad72a20e5fdc"
+        },
+        "coveredClauses": [
+          "right-side summary geometry",
+          "native subtotal, savings and total values",
+          "coupon code field",
+          "available coupons",
+          "information text"
+        ],
+        "runtimeEvidence": "test-results/qst-priority/continuation-20261215/pe-1797374398515/runtime-summary.json",
+        "sourceSha256": "afc4d6cbcea775a7b49490c2b5157af837891353dbc60ead1d50c5b87bd4558c"
       }
     },
     {
@@ -2126,18 +2226,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-priority/continuation-20261215/pe-profile-1797360040315/runtime-summary.json",
-        "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/pe-profile-1797372306431/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T18:40:44.079Z",
-        "implementationStatusUnchanged": true,
-        "failureType": "FUNCTIONAL_FAIL"
+        "at": "2026-12-15T22:05:08.838Z",
+        "implementationStatusUnchanged": true
       },
       "implementationHistory": [
         {
@@ -2178,6 +2277,20 @@
           "at": "2026-12-15T18:30:55.680Z",
           "implementationStatusUnchanged": true,
           "failureType": "TEST_AUTOMATION_ERROR"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/pe-profile-1797360040315/runtime-summary.json",
+          "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T18:40:44.079Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "FUNCTIONAL_FAIL"
         }
       ]
     },
@@ -3469,10 +3582,8 @@
       "sourcePriority": "Critical",
       "title": "Order Summary on checkout page",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
@@ -3487,9 +3598,48 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797374573052/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T22:42:55.221Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ],
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+          ],
+          "at": "2026-12-15T22:50:55.860Z"
+        }
+      ],
+      "implementationReview": {
+        "at": "2026-12-15T22:50:55.860Z",
+        "definitionHashes": {
+          "steps": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+          "expected": "3ee3b2506f7f3194e8646c074db90b57da8140454c84e89d42ec39de868f236c"
+        },
+        "coveredClauses": [
+          "right-side checkout summary geometry",
+          "native subtotal/discount/total prices",
+          "applied vouchers",
+          "public applied promotion messages"
+        ],
+        "runtimeEvidence": "test-results/qst-priority/continuation-20261215/co-1797374573052/runtime-summary.json",
+        "sourceSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2"
       }
     },
     {
@@ -3631,9 +3781,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-profile-1797360582958/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T18:49:46.261Z",
+        "implementationStatusUnchanged": true
       },
       "implementationHistory": [
         {
@@ -3654,7 +3812,14 @@
           "Only test-owned records cleaned in finally"
         ],
         "execution": "NOT_RUN_PROFILE_WRITE_REQUIRES_SEPARATE_AUTHORIZATION"
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24904",
@@ -3835,20 +4000,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/qst-priority/continuation-20261215/co-1797358851624/runtime-summary.json",
-        "commit": "10e1ffc61be188d890d5026026c8df5d3082705c",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797375253377/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T18:22:52.410Z",
-        "implementationStatusUnchanged": true,
-        "failureType": "TEST_DATA_DISTINCT_DESTINATION_REQUIRED",
-        "blocker": "Native selected saved address equals approved new-address fixture; a distinct approved destination is required. No arbitrary data created.",
-        "reconciliation": "Prerequisite classification from exact DST_APPROVED_DISTINCT_SHIPPING_FIXTURE_REQUIRED; original Playwright FAIL retained in raw report and history."
+        "at": "2026-12-15T22:54:15.794Z",
+        "implementationStatusUnchanged": true
       },
       "implementationHistory": [
         {
@@ -3890,6 +4052,64 @@
           "workingTreeExecution": true,
           "rawEvidenceAvailable": true,
           "at": "2026-12-15T18:22:52.410Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_AUTOMATION_ERROR"
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-1797358851624/runtime-summary.json",
+          "commit": "10e1ffc61be188d890d5026026c8df5d3082705c",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T18:22:52.410Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_DATA_DISTINCT_DESTINATION_REQUIRED",
+          "blocker": "Native selected saved address equals approved new-address fixture; a distinct approved destination is required. No arbitrary data created.",
+          "reconciliation": "Prerequisite classification from exact DST_APPROVED_DISTINCT_SHIPPING_FIXTURE_REQUIRED; original Playwright FAIL retained in raw report and history."
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-1797372828676/runtime-summary.json",
+          "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T22:13:51.263Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_AUTOMATION_ERROR"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-1797373166452/runtime-summary.json",
+          "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T22:19:28.531Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "FUNCTIONAL_FAIL"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-1797373891127/runtime-summary.json",
+          "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T22:31:33.372Z",
           "implementationStatusUnchanged": true,
           "failureType": "TEST_AUTOMATION_ERROR"
         }
@@ -4089,10 +4309,32 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "environment": "S2",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-existing-tracking-1797373300886/proof.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "verificationType": "EXISTING_CONFIRMED_GUEST_ORDER_NATIVE_TRACKING_RECONCILIATION",
+        "canonicalSpecExecuted": false,
+        "nativeProbeStatus": "passed",
+        "rawPlaywrightStatus": null,
+        "rawEvidenceAvailable": true,
+        "orderCode": "CO261116-78884404",
+        "trackingStatus": "Procesando",
+        "readOnly": true,
+        "newOrderCreated": false,
+        "otpRecorded": false,
+        "manualIntervention": false,
+        "originalOrderCreationReexecuted": false,
+        "creationEvidence": "Existing confirmed CO S2 guest fixture; fresh OTP establishes the same order/email association and native order details.",
+        "at": "2026-12-15T22:21:40.886Z"
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24920",
@@ -4654,10 +4896,8 @@
       "sourcePriority": "Critical",
       "title": "Order Summary on cart page",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
@@ -4672,9 +4912,48 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-1797374646534/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T22:44:12.487Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ],
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+          ],
+          "at": "2026-12-15T22:50:55.867Z"
+        }
+      ],
+      "implementationReview": {
+        "at": "2026-12-15T22:50:55.867Z",
+        "definitionHashes": {
+          "steps": "2f2b785aed30ea2d07909f543aeaddae49eb4da4d085e93c25a1c59769ceccf7",
+          "expected": "1d419963e4c62eda716664d5f644816c53a5a8e9183cdd0f6ec1e9a6217f56f9"
+        },
+        "coveredClauses": [
+          "right-side cart summary geometry",
+          "native subtotal/discount/total prices",
+          "applied vouchers",
+          "public applied promotion messages"
+        ],
+        "runtimeEvidence": "test-results/qst-priority/continuation-20261215/cl-1797374646534/runtime-summary.json",
+        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94"
       }
     },
     {
@@ -4749,10 +5028,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-1797376049439/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T23:07:32.638Z",
+        "implementationStatusUnchanged": true
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24803",
@@ -5104,15 +5398,15 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797359763692/runtime-summary.json",
-        "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797372440619/runtime-summary.json",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
         "rawPlaywrightStatus": "failed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T18:36:06.214Z",
+        "at": "2026-12-15T22:07:23.006Z",
         "implementationStatusUnchanged": true,
         "failureType": "ENVIRONMENT_ERROR"
       },
@@ -5141,6 +5435,20 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797359763692/runtime-summary.json",
+          "commit": "0f051196703023142bedde6584e2d2b7ca78e97a",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T18:36:06.214Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "ENVIRONMENT_ERROR"
         }
       ]
     },
@@ -5734,10 +6042,30 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/cl-existing-confirmation-1797372706257/results.json",
+        "environment": "S2",
+        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "verificationType": "EXISTING_APPROVED_ORDER_NATIVE_CONFIRMATION_RECONCILIATION",
+        "canonicalSpecExecuted": false,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "orderCode": "CL261214-79066377_261214165216555",
+        "creationSam": "SAM-24822",
+        "creationCommit": "24a96b92eee1395df691c3551f2a363609e53104",
+        "originalCreationRawEvidenceRetained": false,
+        "readOnly": true,
+        "newOrderCreated": false,
+        "manualIntervention": false,
+        "at": "2026-12-15T22:11:48.573Z"
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24830",
