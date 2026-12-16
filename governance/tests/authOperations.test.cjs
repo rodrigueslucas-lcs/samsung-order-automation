@@ -10,6 +10,37 @@ const {render}=require('../../reporting/auth-operations/render.cjs');
 const {main:dashboard}=require('../../scripts/auth-operations-dashboard.cjs');
 const {main:keepalive}=require('../../scripts/auth-keepalive-once.cjs');
 const NOW=Date.parse('2026-10-24T04:00:00Z');
+test('standalone receipt requires the correct market, host, slot and unchanged storage pair',t=>{
+  const {verificationReceipts}=require('../../scripts/auth-operations-dashboard.cjs');
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'verified-proof-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const prefix=path.join(root,'playwright/.auth/mx-s2-second');
+  fs.mkdirSync(path.dirname(prefix),{recursive:true});
+  const touch=suffix=>{fs.writeFileSync(prefix+suffix,'not JSON');return fs.statSync(prefix+suffix).mtimeMs;};
+  const marker={environment:'S2',hostname:'stg2.shop.samsung.com',slot:'second',verifiedAt:at,
+    authStateMtimeMs:touch('-user.json'),sessionStorageMtimeMs:touch('-session-storage.json')};
+  const read=patch=>{
+    fs.writeFileSync(prefix+'-verified.json',JSON.stringify({...marker,...patch}));
+    return verificationReceipts(root,'S2');
+  };
+  assert.deepEqual(read({}),[{market:'mx',environment:'S2',slot:'second',at}]);
+  for(const patch of [{slot:'primary'},{environment:'S1'},{hostname:'stg.shop.samsung.com'},{authStateMtimeMs:0},{sessionStorageMtimeMs:0}])assert.deepEqual(read(patch),[]);
+  fs.unlinkSync(prefix+'-user.json');
+  assert.deepEqual(read({}),[]);
+});
+test('standalone verification survives BUSY without creating a cycle or displacing a newer denial',()=>{
+  const receipt={market:'mx',slot:'primary',environment:'S2',at:new Date(NOW-60000).toISOString()};
+  const check=(status,proof=receipt)=>buildModel({now:NOW,cycles:[cycle({identities:[{market:'mx',slot:'primary',status}],finalized:[]})],verificationReceipts:[proof]});
+  const busy=check('BUSY');
+  assert.equal(busy.metrics.healthy,1);
+  assert.equal(busy.sessions[0].lastVerified,receipt.at);
+  assert.equal(busy.sessions[0].lastOutcome,'BUSY');
+  assert.equal(busy.sessions[0].jenkins,'UNKNOWN');
+  assert.equal(busy.metrics.cycles,1);
+  assert.equal(busy.metrics.healthyCycles,0);
+  for(const status of ['FAILED','NEEDS_REFRESH','HUMAN_REQUIRED','VERIFYING','REFRESHING'])assert.equal(check(status).metrics.healthy,0);
+  for(const delta of [60000,-31*60000])assert.equal(check('BUSY',{...receipt,at:new Date(NOW+delta).toISOString()}).metrics.healthy,0);
+});
 const at=new Date(NOW).toISOString();
 const identities=()=>Object.entries(SLOTS).flatMap(([market,slots])=>slots.map(slot=>({market,slot,status:'HEALTHY',attempts:1,verifyDurationMs:50})));
 const cycle=(overrides={})=>({schemaVersion:1,environment:'S2',startedAt:at,finishedAt:at,state:'COMPLETE',identities:identities(),finalized:[{market:'mx',status:'READY',changed:false,published:false,synchronized:true}],events:[],...overrides});

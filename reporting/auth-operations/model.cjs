@@ -18,7 +18,7 @@ function legacyCycles({ keepalive, regional = [] } = {}) {
   }
   return result;
 }
-function buildModel({ cycles = [], scheduler, activity, corrupt = 0, environment = 'S2', now = Date.now() } = {}) {
+function buildModel({ cycles = [], verificationReceipts = [], scheduler, activity, corrupt = 0, environment = 'S2', now = Date.now() } = {}) {
   const history = cycles.map(row=>{try{return cleanCycle(row);}catch{return null;}}).filter(row => row?.environment === environment && Date.parse(row.startedAt)<=now+60000).sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt));
   const events = history.flatMap(cycle => {
     const entries = [...cycle.events];
@@ -29,6 +29,14 @@ function buildModel({ cycles = [], scheduler, activity, corrupt = 0, environment
   const freshnessMs = (scheduler?.intervalMinutes || 15) * 2 * 60000;
   const sessions = Object.entries(SLOTS).flatMap(([market,slots])=>slots.map(slot=>{
     const own = events.filter(e=>e.kind==='identity'&&e.market===market&&e.slot===slot);
+    // A standalone proof can predate a BUSY observation. Keep that observation,
+    // all newer failures/gates and the actual cycle/publication counts intact.
+    const proof=verificationReceipts.find(r=>r.environment===environment&&r.market===market&&r.slot===slot);
+    const timestamp=Date.parse(proof?.at);
+    if(timestamp<=now && !own.some(e=>e.status!=='BUSY' && Date.parse(e.at)>=timestamp)){
+      own.push({kind:'identity',market,slot,status:'HEALTHY',at:proof.at});
+      own.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+    }
     const latest = own.at(-1), verified = own.filter(e=>SUCCESS.has(e.status)).at(-1);
     const refreshed = own.filter(e=>['RECOVERED','REFRESHED'].includes(e.status)).at(-1);
     const human = own.filter(e=>e.status==='HUMAN_REQUIRED').at(-1);

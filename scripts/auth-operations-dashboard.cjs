@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { readCycles, dataDirectory, activity: safeActivity } = require('../utils/authOperationsStore.cjs');
+const { readCycles, dataDirectory, activity: safeActivity, SLOTS } = require('../utils/authOperationsStore.cjs');
 const { readScheduler } = require('../utils/authOperationsScheduler.cjs');
 const { jenkinsBuildsIdle } = require('../utils/authJenkinsActivity.cjs');
 const { publisherEnvironment } = require('../utils/jenkinsPublisherConfig.cjs');
@@ -37,6 +37,30 @@ async function atomicText(file,text) {
 function readMetadata(file) {
   try {if(fs.statSync(file).size>1048576)return null;return JSON.parse(fs.readFileSync(file,'utf8'));} catch{return null;}
 }
+// Standalone verifiers do not write regional summaries. Read only their receipt
+// and stat the matching pair. Never load browser storage into the dashboard.
+function verificationReceipts(sourceRoot, environment) {
+  const hostname = environment === 'S2' ? 'stg2.shop.samsung.com' : 'stg.shop.samsung.com';
+  const receipts = [];
+  for (const [market, slots] of Object.entries(SLOTS)) for (const slot of slots) {
+    const prefix = path.join(sourceRoot, 'playwright/.auth', market+'-'+environment.toLowerCase()+(slot==='second'?'-second':''));
+    const marker = readMetadata(prefix+'-verified.json');
+    if (marker?.environment !== environment || marker.hostname !== hostname) continue;
+    // CO and PE encode the slot in the filename only.
+    if ((marker.slot !== undefined || market==='mx' || market==='cl') && marker.slot !== slot) continue;
+    const matches = (suffix, mtime) => {
+      const stat = fs.lstatSync(prefix+suffix);
+      return stat.isFile() && stat.mtimeMs === mtime;
+    };
+    try {
+      if (matches('-user.json',marker.authStateMtimeMs) && matches('-session-storage.json',marker.sessionStorageMtimeMs)
+          && typeof marker.verifiedAt === 'string' && Number.isFinite(Date.parse(marker.verifiedAt))) {
+        receipts.push({market, slot, environment, at:new Date(marker.verifiedAt).toISOString()});
+      }
+    } catch { /* Missing or being replaced. A receipt alone proves nothing. */ }
+  }
+  return receipts;
+}
 async function main({argv=process.argv.slice(2),env=process.env,read=readCycles,scheduler=readScheduler,activity=jenkinsBuildsIdle,now=Date.now,log=console.log}={}) {
   const args=parseArgs(argv), suffix=args.environment.toLowerCase();
   const stored=read({directory:dataDirectory(env),environment:args.environment});
@@ -54,7 +78,7 @@ async function main({argv=process.argv.slice(2),env=process.env,read=readCycles,
     if(!refreshOrigin&&configured.JENKINS_URL)refreshOrigin=new URL(configured.JENKINS_URL).origin;
     buildActivity=safeActivity(await activity(configured));
   } catch { /* Unavailable metadata is displayed as unknown, never as idle. */ }
-  const model=buildModel({cycles:[...stored.cycles,...legacy],scheduler:scheduler(args.environment,{env,now:now()}),activity:buildActivity,corrupt:stored.corrupt,environment:args.environment,now:now()});
+  const model=buildModel({cycles:[...stored.cycles,...legacy],verificationReceipts:verificationReceipts(args.sourceRoot,args.environment),scheduler:scheduler(args.environment,{env,now:now()}),activity:buildActivity,corrupt:stored.corrupt,environment:args.environment,now:now()});
   const eppViews=['S1','S2'].map(environment=>{
     const programs=['MX','PE','CO','CL'].flatMap(market=>require('../config/markets/epp').getEppPrograms(market,environment).map(program=>({market,program,key:market+':'+program.id,directory:path.resolve(args.sourceRoot,'playwright/.auth/epp',environment.toLowerCase(),market.toLowerCase(),...(program.legacy?[]:['programs',program.id]))})));
     const metadata=Object.fromEntries(programs.map(p=>[p.key,readMetadata(path.join(p.directory,'identity.json'))]));
@@ -85,4 +109,4 @@ async function main({argv=process.argv.slice(2),env=process.env,read=readCycles,
   return model;
 }
 if(require.main===module)main().catch(()=>{console.error('[auth:operations] Report unavailable; authentication was not changed.');process.exitCode=1;});
-module.exports={main,parseArgs,readMetadata,atomicText};
+module.exports={main,parseArgs,readMetadata,atomicText,verificationReceipts};
