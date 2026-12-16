@@ -1024,23 +1024,22 @@
       },
       "cardOrderRuntime": {
         "status": "PASS",
-        "evidence": "test-results/qst-priority/mx-existing-order-readback.json",
-        "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+        "evidence": "http://localhost:8080/job/Samsung-SMB-MX/31/artifact/test-results/jenkins/mx-qst-targeted/runtime-summary.json",
+        "commit": "1988e38c966989ab85983675a77de138c135434a",
         "environment": "S2",
-        "verificationType": "EXISTING_MANUAL_SUBMISSION_CAUSAL_OWN_ORDER_RECONCILIATION",
+        "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
-        "orderCode": "MX261210-79046066",
-        "created": "2026-12-14T20:37:40.196+0000",
-        "orderStatus": "SHIPPING_REQUESTED",
-        "newPaymentSubmittedDuringReconciliation": false,
-        "confirmationUiValidated": false,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:57:04.561Z",
+        "reason": "Registered credit-card checkout confirmed. No ClearSale or CronJob proof inferred.",
+        "orderCode": "MX261215-79080383",
         "scope": "CARD_SUBMISSION_AND_CAUSAL_ORDER_CREATION",
+        "confirmationUiValidated": true,
         "formalHomologation": false,
         "remainingOfficialClauses": [
           "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
-        ],
-        "confirmationUiOccurrence": "Original blank receipt retained separately; no assertion weakened."
+        ]
       },
       "cardOrderRuntimeHistory": [
         {
@@ -1067,6 +1066,26 @@
           "evidence": "test-results/qst-priority/mx-existing-2026-12-14/runtime-summary.json",
           "rawPlaywrightStatus": "failed",
           "reason": "Existing manual submission reached a blank confirmation page; order identity not extracted."
+        },
+        {
+          "status": "PASS",
+          "evidence": "test-results/qst-priority/mx-existing-order-readback.json",
+          "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+          "environment": "S2",
+          "verificationType": "EXISTING_MANUAL_SUBMISSION_CAUSAL_OWN_ORDER_RECONCILIATION",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "orderCode": "MX261210-79046066",
+          "created": "2026-12-14T20:37:40.196+0000",
+          "orderStatus": "SHIPPING_REQUESTED",
+          "newPaymentSubmittedDuringReconciliation": false,
+          "confirmationUiValidated": false,
+          "scope": "CARD_SUBMISSION_AND_CAUSAL_ORDER_CREATION",
+          "formalHomologation": false,
+          "remainingOfficialClauses": [
+            "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+          ],
+          "confirmationUiOccurrence": "Original blank receipt retained separately; no assertion weakened."
         }
       ]
     },
@@ -1288,9 +1307,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "http://localhost:8080/job/Samsung-SMB-MX/31/artifact/test-results/jenkins/mx-qst-targeted/runtime-summary.json",
+        "commit": "1988e38c966989ab85983675a77de138c135434a",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T03:00:02.797Z",
+        "reason": "Guest prerequisite stopped before payment on optional scheduled One Stop Service."
       }
     },
     {
@@ -3807,9 +3833,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "http://localhost:8080/job/Samsung-SMB-CO/23/artifact/test-results/jenkins/co-qst-targeted/runtime-summary.json",
+        "commit": "1e142425c389f03ecd03ef44d1e70a65c98bc90c",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:39:09.905Z",
+        "reason": "Native checkout address journey passed in the S2 Base Store job."
       }
     },
     {
@@ -5376,9 +5409,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "http://localhost:8080/job/Samsung-SMB-CL/19/artifact/test-results/jenkins/cl-qst/runtime-summary.json",
+        "commit": "349c1aac450b2414537ad1f47943fd36926313b9",
+        "environment": "S2",
+        "verificationType": "JENKINS_OFFICIAL_QST",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "skipped",
+        "at": "2026-12-16T01:03:09.774Z",
+        "financialSubmission": false,
+        "reason": "Samsung Account required interactive CAPTCHA inside checkout during headless CI."
       }
     },
     {
@@ -5528,16 +5568,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/evidence/qst-completion/cl-saved-1796816814250/runtime-summary.json",
-        "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
-        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
-        "sourceDigests": {
-          "tests/markets/cl/qst/base-store/official-p1.spec.js": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73"
-        },
-        "cause": "Payment reached and backend destination verified; collapsed UI summary lacked required street/number. No assertion removed; cause classification pending.",
-        "rawEvidenceAvailable": false,
-        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/saved-s2-1797388974688/CL/runtime-summary.json",
+        "commit": "1988e38c966989ab85983675a77de138c135434a",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:43:10.101Z",
+        "reason": "Saved address identity, lines and home delivery persisted through the native Payment panel.",
+        "executionBaseCommit": "1e142425c389f03ecd03ef44d1e70a65c98bc90c"
       },
       "implementationEvidence": {
         "component": "flows/smb/dstAddressJourney.js#completeSavedAddressCheckout",
@@ -5549,6 +5590,30 @@
           "evidence": "test-results/evidence/qst-completion/cl-saved-1796816581697/runtime-summary.json",
           "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
           "cause": "Address observer option never invoked; original TypeError preserved."
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/evidence/qst-completion/cl-saved-1796816814250/runtime-summary.json",
+          "commit": "e67f9dfd0365f4e5c1540d1d1e5652458c938143",
+          "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+          "sourceDigests": {
+            "tests/markets/cl/qst/base-store/official-p1.spec.js": "93e619101e841f8cd4e48d9950ef453de2b9c135386f3c4da69a1a7ab67e2c73"
+          },
+          "cause": "Payment reached and backend destination verified; collapsed UI summary lacked required street/number. No assertion removed; cause classification pending.",
+          "rawEvidenceAvailable": false,
+          "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "http://localhost:8080/job/Samsung-SMB-CL/20/artifact/test-results/jenkins/cl-qst-targeted/runtime-summary.json",
+          "commit": "e626d8045e6d5c0ffbf5455a977330c6e031b20e",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T02:31:55.953Z",
+          "reason": "Earlier run required the collapsed delivery lines before the saved-address proof was corrected."
         }
       ]
     },
@@ -5887,18 +5952,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-priority/continuation-20261215/cl-1797357893746/runtime-summary.json",
-        "commit": "d1e73f48a948039f0d278d4481468cd0231766c6",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/edit-s2-1797390498154/CL/runtime-summary.json",
+        "commit": "4001358f88285f79d28f5f2f9f6797ebbef38ec3",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
-        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T18:04:59.287Z",
-        "implementationStatusUnchanged": true,
-        "failureType": "TEST_AUTOMATION_ERROR"
+        "at": "2026-12-16T03:08:24.337Z",
+        "reason": "Saved to new address, distinct home delivery persisted and changed lines visible in the summary. Profile save disabled.",
+        "executionBaseCommit": "1988e38c966989ab85983675a77de138c135434a"
       },
       "implementationHistory": [
         {
@@ -5956,6 +6020,32 @@
           "at": "2026-12-15T17:58:04.803Z",
           "implementationStatusUnchanged": true,
           "failureType": "TEST_AUTOMATION_ERROR"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/cl-1797357893746/runtime-summary.json",
+          "commit": "d1e73f48a948039f0d278d4481468cd0231766c6",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T18:04:59.287Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_AUTOMATION_ERROR"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "http://localhost:8080/job/Samsung-SMB-CL/20/artifact/test-results/jenkins/cl-qst-targeted/runtime-summary.json",
+          "commit": "e626d8045e6d5c0ffbf5455a977330c6e031b20e",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T02:34:48.663Z",
+          "reason": "The new address option was not ready after Edit."
         }
       ]
     },
@@ -6094,9 +6184,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "http://localhost:8080/job/Samsung-SMB-CL/19/artifact/test-results/jenkins/cl-qst/runtime-summary.json",
+        "commit": "349c1aac450b2414537ad1f47943fd36926313b9",
+        "environment": "S2",
+        "verificationType": "JENKINS_OFFICIAL_QST",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "skipped",
+        "at": "2026-12-16T01:47:46.742Z",
+        "financialSubmission": false,
+        "reason": "Build guard for RT-751761 prevented direct transfer execution. This skip does not establish a fresh gateway failure."
       }
     },
     {

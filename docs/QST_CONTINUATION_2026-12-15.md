@@ -217,3 +217,33 @@ The three blocked runs retain raw Playwright failures. No unsuccessful prerequis
 At this checkpoint QST has 103 fully implemented of 143, 39 partial and one exclusion. Unique functional results increased from 79 to 82 PASS (71 autonomous, four assisted, seven controlled), six FAIL, seven BLOCKED and 48 NOT_RUN. 61 remain without PASS. The intersection of fully implemented and functional PASS is 80. Two operator-approved Rewards results remain separate from implementation completeness. DST stays frozen at 83/218 P2.
 
 Jenkins Base Store S2 runs before c0dadf0 and e626d80 were MX #30 (25 passed, four failed), PE #17 (21 passed, seven failed), CO #22 (19 passed, eight failed, one blocked) and CL #19 (22 passed, six failed, three blocked). These build results count executions and do not replace historical SAM evidence. The fixes cover S2 PDP readiness, native MX credit-only UPP selection and CL cart isolation. Unreconciled payment submissions must not be repeated.
+
+## S2 Base Store follow-up, 16 December
+
+These were filtered official P1 jobs. Previously approved cases were included only to check a failing build or a changed flow. The 16 results below measure the executed specs. A successful spec may cover only part of a Zephyr case.
+
+| Jenkins build | PASS | FAIL | Evidence and disposition |
+| --- | ---: | ---: | --- |
+| [PE 18](http://localhost:8080/job/Samsung-SMB-PE/18/) | 3 | 0 | 25061, 25065, 25090. The last spec does not close the order. |
+| [CO 23](http://localhost:8080/job/Samsung-SMB-CO/23/) | 4 | 0 | 24875, 24879, 24880 and 24901. PreQA2 worked again. 24880 still lacks full variant evidence. 24901 passed checkout. |
+| [CL 20](http://localhost:8080/job/Samsung-SMB-CL/20/) | 1 | 5 | 24790 passed. 24812 and 24819 passed in subsequent isolated runs. 24803, 24813 and 24825 remain red in this build. |
+| [MX 31](http://localhost:8080/job/Samsung-SMB-MX/31/) | 1 | 2 | 25002 confirmed a registered card order. 24969 offered stock alerts. 25010 stopped before submitting a guest order. |
+
+Use the archived test-results/jenkins/{market}-qst-targeted/runtime-summary.json in each job. Earlier full-suite results are retained under the corresponding {market}-qst directory of each previous build.
+
+### Confirmed changes
+
+- SAM-24812 passed in test-results/qst-priority/saved-s2-1797388974688/CL/runtime-summary.json. The saved ID, address lines, home mode and rendered payment panel were proven. Source published in 1988e38.
+- SAM-24819 passed in test-results/qst-priority/edit-s2-1797390498154/CL/runtime-summary.json. After editing, the old home radio remained checked. Selecting a distinct offered standard home mode triggered the native delivery update. The new address persisted and appeared on checkout. The profile save remained off. Source published in 4001358.
+- SAM-25010 now uses native standard delivery for S2 guest checkout. The mandatory product condition is handled separately from marketing. The S1 path stays unchanged. The MX 31 failure occurred before payment, on an optional service absent for the phone. The registered purchase from SAM-25002 is not a guest tracking prerequisite.
+
+### Outstanding findings
+
+- MX 31, SAM-24969. The exact Galaxy A06 variant showed inventory alerts. The catalogue listed S25 models with Comprar. Listing availability alone cannot prove the required native variant, price, colour and cart increment. SAM-25004 in MX 30 did not have a ready PayPal buyer. Keep the existing assisted approval and reconcile before another purchase.
+- CL 20, SAM-24803. Two assessment responses succeeded but the entry service request returned HTTP 400 with NullPointerError. SAM-24813 did not have an independently usable billing save control. SAM-24825 exposed two expanded forms during preparation. These raw failures remain visible alongside prior approvals. CL 19 also had HTTP 500 on address save for 24785. No repeat profile write. 24807 required interactive authentication during checkout, 24823 hit the existing transfer guard, 24824 lacked an interest-free installment offer.
+- PE 17. The BOGO product did not return a matching gift. Cash, SafetyPay and guest card failures require checking existing submissions and provider outcomes before a repeat. A delivery error does not prove payment failure.
+- CO 22. Cart price composition, ambiguous submitted card result, expired login and duplicate forms affected 24892, 24912, 24914 and 24915 respectively. Preserve prior valid evidence and the PSE hold. 24911 remains under its existing storefront restriction.
+
+### Unique QST results
+
+Coverage stayed at 103 fully implemented, 39 partial and one excluded. Functional PASS increased from 79 to 85 of 143. The six additions are 25061, 24790, 24840, 24901, 24812 and 24819. The 85 include 74 autonomous, four assisted and seven controlled results. 83 have both full implementation and functional approval. The remaining two approvals are controlled Rewards results. Five are FAIL, nine BLOCKED and 44 NOT_RUN. There are 58 without a functional PASS. Failed reruns remain build observations even where prior valid approvals are retained. DST remains at 83 of 218 P2.
