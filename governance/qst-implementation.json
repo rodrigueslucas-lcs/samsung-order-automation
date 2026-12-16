@@ -567,10 +567,8 @@
       "sourcePriority": "Critical",
       "title": "Order Summary on checkout page",
       "spec": "tests/markets/mx/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
@@ -585,18 +583,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-priority/continuation-20261215/mx-1797374992393/runtime-summary.json",
-        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/continuation-20261215/mx-1797376248508/runtime-summary.json",
+        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T22:50:52.183Z",
-        "implementationStatusUnchanged": true,
-        "failureType": "ENVIRONMENT_ERROR"
+        "at": "2026-12-15T23:11:45.707Z",
+        "implementationStatusUnchanged": true
       },
       "runtimeHistory": [
         {
@@ -617,8 +614,47 @@
           "at": "2026-12-15T22:37:58.784Z",
           "implementationStatusUnchanged": true,
           "failureType": "TEST_AUTOMATION_ERROR"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/mx-1797374992393/runtime-summary.json",
+          "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T22:50:52.183Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "ENVIRONMENT_ERROR"
         }
-      ]
+      ],
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Official complete price/savings/voucher/promotion/information contract is not all asserted; subtotal/total visibility is insufficient."
+          ],
+          "at": "2026-12-15T23:13:50.496Z"
+        }
+      ],
+      "implementationReview": {
+        "at": "2026-12-15T23:13:50.496Z",
+        "definitionHashes": {
+          "steps": "421476ac5b057a04896cdf4b3df7de256ab406eb3dc66c6db8529b52f81ad555",
+          "expected": "3ee3b2506f7f3194e8646c074db90b57da8140454c84e89d42ec39de868f236c"
+        },
+        "coveredClauses": [
+          "right-side checkout summary geometry",
+          "native subtotal/discount/total prices",
+          "native IVA amount compared with cart tax",
+          "applied vouchers",
+          "public applied promotion messages"
+        ],
+        "runtimeEvidence": "test-results/qst-priority/continuation-20261215/mx-1797376248508/runtime-summary.json",
+        "sourceSha256": "37032b668b16b716763ec04d1f61e45a9ae6c19b20f4135e0514ea4c3bb790fe"
+      }
     },
     {
       "id": "SAM-24990",
@@ -1942,10 +1978,41 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "BLOCKED",
+        "evidence": "test-results/qst-priority/continuation-20261215/pe-1797377304852/runtime-summary.json",
+        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-15T23:28:29.403Z",
+        "implementationStatusUnchanged": true,
+        "failureType": "TEST_DATA_BLOCKED",
+        "reason": "Configured SM-S931BDBLLTP was added to a clean native cart: exactly one paid source, quantity 1, base PEN3500 and total PEN3490, but no giveAway entries. A currently BOGO-eligible PE fixture/promotion is required. Original Playwright FAIL and trace remain unchanged."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/pe-1797377304852/runtime-summary.json",
+          "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T23:28:29.403Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "FUNCTIONAL_FAIL"
+        }
+      ]
     },
     {
       "id": "SAM-25074",
@@ -4139,14 +4206,46 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/qst-priority/continuation-20261215/co-1797376539929/runtime-summary.json",
+        "environment": "S2",
+        "verificationType": "EXISTING_EXPLICIT_S2_QUARANTINE",
+        "canonicalSpecExecuted": false,
+        "rawPlaywrightStatus": "skipped",
+        "rawEvidenceAvailable": true,
+        "reason": "BLOCKED: known CO STG2 storefront issue. Back to Top is currently failing and is being handled internally; re-enable after the storefront fix.",
+        "at": "2026-12-15T23:15:43.399Z",
+        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826"
       },
       "implementationEvidence": {
         "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
         "validation": "Strict actual DOM stacking/paint order; existing positive and negative contract tests; runtime NOT_RUN"
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ],
+      "compatibilityRuntime": [
+        {
+          "environment": "S1",
+          "status": "BLOCKED",
+          "rawPlaywrightStatus": "failed",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-s1-1797376879817/runtime-summary.json",
+          "reason": "Configured product is explicitly sold out on native S1 PDP before Back to Top validation.",
+          "at": "2026-12-15T23:21:22.726Z"
+        },
+        {
+          "environment": "S1",
+          "status": "BLOCKED",
+          "rawPlaywrightStatus": "failed",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-s1-1797377030304/runtime-summary.json",
+          "reason": "Configured product is explicitly sold out on native S1 PDP before Back to Top validation.",
+          "at": "2026-12-15T23:23:53.664Z"
+        }
+      ]
     },
     {
       "id": "SAM-24912",
@@ -4619,10 +4718,24 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "BLOCKED",
+        "environment": "S2",
+        "evidence": "test-results/epp/co/s2/2026-12-16T00-06-40-747Z-71540/results.json",
+        "canonicalSpecExecuted": false,
+        "rawPlaywrightStatus": "skipped",
+        "rawEvidenceAvailable": true,
+        "verificationType": "EXISTING_EXPLICIT_S2_QUARANTINE",
+        "reason": "Existing explicit CO EPP Back to Top quarantine RT-746043; no business assertions executed.",
+        "at": "2026-12-16T00:06:48.329Z",
+        "commit": "855f9426cf5b754d28f160ed8f12bde8555a782c"
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24953",
@@ -6195,9 +6308,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/epp/cl/s2/2026-12-15T23-16-31-718Z-60164/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "reason": "Approved CL S2 EPP PLP configuration is absent. Official PLP-to-PDP prerequisite fails before cart mutation. Read-only navigation discovery timed out at getcookie bootstrap; no authentication invalidity inferred.",
+        "at": "2026-12-15T23:16:36.145Z",
+        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826"
       },
       "runtimePrerequisites": [
         {
@@ -6205,6 +6325,13 @@
           "configurationField": "CL_EPP_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
           "canonicalRuntimeNotExecuted": true
+        }
+      ],
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
         }
       ]
     },

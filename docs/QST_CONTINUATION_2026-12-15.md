@@ -165,3 +165,26 @@ CO SAM-24910 now selects an existing distinct saved destination, scopes Edit to 
 PE owned-save cleanup was reconciled before canonical rerun; SAM-25086 passed with both destinations and cleanup. CL SAM-24813 still fails because Billing Save remains disabled even with valid marker text; it was not forced. The active PayPal attempt remains protected PROVIDER_PENDING. Its original approved PASS is unchanged; no new PayPal order was created.
 
 Focused native-selection/completeness tests: 9 PASS. Official scope and business-step gates PASS. Full publication validation will be recorded separately; the unrelated AddressJourney WIP and five MX WIP files remain local. No P2 expansion, payment, order submission, auth renewal or CronJob was performed in this block.
+
+## Published continuation and functional checkpoint
+
+QST only: 102/143 IMPLEMENTED (71.33%); 80 unique functional PASS, 6 FAIL, 5 BLOCKED and 52 NOT_RUN. There are 63 remaining SAMs before 143 functional PASS. DST/P2 remains frozen at 83/218. Compared with b94f818: implementation 99→102 and functional PASS 50→80. Four Summary cases were completed (SAM-24989, SAM-25064, SAM-24899, SAM-24793); PE SAM-25061 was honestly downgraded to PARTIAL for the missing official PLP/variant path.
+
+PASS provenance is 69 canonical autonomous, four assisted and seven controlled/reconciliation proofs. New canonical MX Summary PASS: mx-1797376248508. The old Summary failures remain in history.
+
+| Market | Store | Official | Implemented | PASS | FAIL | BLOCKED | NOT_RUN |
+|---|---|---:|---:|---:|---:|---:|---:|
+| MX | BASE_STORE | 30 | 19 | 18 | 1 | 0 | 11 |
+| MX | EPP | 7 | 5 | 3 | 0 | 0 | 4 |
+| PE | BASE_STORE | 28 | 17 | 15 | 1 | 1 | 11 |
+| PE | EPP | 6 | 5 | 0 | 0 | 0 | 6 |
+| CO | BASE_STORE | 28 | 21 | 20 | 0 | 1 | 7 |
+| CO | EPP | 6 | 6 | 2 | 1 | 1 | 2 |
+| CL | BASE_STORE | 31 | 23 | 18 | 3 | 1 | 9 |
+| CL | EPP | 7 | 6 | 4 | 0 | 1 | 2 |
+
+PE SAM-25068 retains its original raw FAIL. Native trace proves a clean cart followed by only SM-S931BDBLLTP quantity 1, PEN3490, with no giveAway entry: a currently eligible BOGO promotion/fixture is missing. Functional status is BLOCKED. CL EPP SAM-24840 is BLOCKED before cart mutation because the approved EPP PLP is not configured; raw Playwright FAIL is retained. Read-only discovery using the existing runner fixture proved CL EPP commerce READY but found no eligible programme PLP link; no route was invented. CO Back to Top SAM-24911 and SAM-24952 preserve their explicit S2 quarantines. Two S1 SAM-24911 attempts stopped at native sold-out PDPs (default refrigerator and existing approved A34); these results are retained separately from the S2 quarantine.
+
+The exact b2957d6 publication tree passed the complete static/discovery gate: 2346 governance tests, four Executive and 39 MX reporting tests. A detached checkout was used to preserve unrelated working-tree AddressJourney changes; it contains no copied credentials or sessions. The Desktop attach tool could not register it; review path: C:/Users/lucas.afonso/.codex/worktrees/qst-publication-20261215/samsung-order-automation. No full campaign was run.
+
+Published functional implementation: b2957d6. Targeted authentication corrections: 855f942, validated separately by 153 focused tests. PE FIRST completed fresh real verification, automatic dedicated-browser closure and a subsequent HEALTHY/READY Jenkins publication cycle. CO SECOND became HEALTHY in the subsequent regional cycle. MX EPP is not declared healthy; its latest recovery remains under investigation. The PayPal original approved PASS/order remains intact, while its later PROVIDER_PENDING intent stays protected: the read-only existing-token visit still returned generic-error without terminal unpaid proof. No additional PayPal purchase was generated.
