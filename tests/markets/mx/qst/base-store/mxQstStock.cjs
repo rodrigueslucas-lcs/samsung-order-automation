@@ -1,0 +1,17 @@
+// MX #36: the default Flip6 was sold out. Keep the change scoped to the
+// affected Base Store cases, with explicit operator fixtures taking precedence.
+const affected = new Set([
+  '24986', '24988', '24989', '24990', '24991', '24992', '24993', '24994',
+  '24995', '24999', '25000', '25001', '25002', '25005', '25010', '25016',
+]);
+
+function withMxQstStock(config, title, env = process.env) {
+  const id = /^SAM-(\d+)\b/.exec(title)?.[1];
+  if (!affected.has(id) || config.environment !== 'S2' || config.country !== 'MX' ||
+      config.baseUrl.href !== 'https://stg2.shop.samsung.com/mx/' ||
+      config.sku !== 'SM-F741BAKJLTM' || env.MX_QST_SKU || env.MX_SMOKE_SKU || env.MX_SMOKE_PDP_URL) return config;
+  const sku = 'SM-F956BDBMLTM';
+  return { ...config, sku, pdpUrl: new URL('/mx/p/' + sku, config.baseUrl) };
+}
+
+module.exports = { withMxQstStock };

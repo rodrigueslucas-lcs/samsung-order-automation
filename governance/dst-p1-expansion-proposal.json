@@ -13279,7 +13279,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/cart-isolation-safe.spec.js",
         "line": 56,
-        "sourceSha256": "e138824ceb92cadc8660b2b7735212bd2524870ca9c71a4f504d51d3f0589756",
+        "sourceSha256": "464c3ab74ee6590add36027d33e5a9be3c337cc566c83f0afe3ec896b5af3dad",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate the dedicated second-account authenticated session",
@@ -13649,7 +13649,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/profile-address-destructive.spec.js",
         "line": 44,
-        "sourceSha256": "49dd9feb3c74b6af328b668aebae4cc5bf49d1f31a48e7928670c41703f06d3a",
+        "sourceSha256": "79c3613ba4d9cb4dc73c0bdedb0d538c7d2b6a8fb8bf4836dd1adbbc189537af",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Clean stale QA-only address data and reach registered Delivery",
@@ -13759,7 +13759,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 45,
-        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+        "sourceSha256": "dec9f8803bd59f084170712e1ab2b923bc30eea4d93ab8f11f8882d258dc9252",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery and load address modes",
@@ -13851,7 +13851,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 68,
-        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+        "sourceSha256": "dec9f8803bd59f084170712e1ab2b923bc30eea4d93ab8f11f8882d258dc9252",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery and open New address mode",
@@ -13942,7 +13942,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 98,
-        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+        "sourceSha256": "dec9f8803bd59f084170712e1ab2b923bc30eea4d93ab8f11f8882d258dc9252",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery with Add-to-Cart diagnostics enabled",
@@ -14220,7 +14220,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 161,
-        "sourceSha256": "1326be18b4274e8996fc25864a1603195cc85b703b606d88d5c7dc4a3005aef8",
+        "sourceSha256": "dec9f8803bd59f084170712e1ab2b923bc30eea4d93ab8f11f8882d258dc9252",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery with saved/new address modes",
@@ -14409,7 +14409,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-order.spec.js",
         "line": 51,
-        "sourceSha256": "0b6568d7733481eefecdab848229822e8791ae431343e44899cb205b59b45a1b",
+        "sourceSha256": "a2708a9f9712e78836da1ce3eb5e4b5e148a5b0908f39cca8ee6b81dbb2a5a8f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered-user Payment with bounded Delivery recovery",
@@ -14598,7 +14598,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/payment-modes-safe.spec.js",
         "line": 64,
-        "sourceSha256": "913cf6f0d4cf68e9754dc85fe3f5d983779af78d8b234a7ff0f43189cc6d85cd",
+        "sourceSha256": "6077803eacd508d0fb39a8e35fc75c5535aac836cbb87876492e6493d5319bc1",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],

@@ -3,7 +3,7 @@ import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJ
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import MxCheckoutPage from "../../../../../pages/MxCheckoutPage";
-import { test, expect } from "../../dst/base-store/mx.auth.fixture";
+import { test, expect } from "./mxQstAuth.fixture";
 import { prepareMxQstCart } from "./mxQstFlows";
 
 const { recordBusinessEvidence } = evidenceContext;

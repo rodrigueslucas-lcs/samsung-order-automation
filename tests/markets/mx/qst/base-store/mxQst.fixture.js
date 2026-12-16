@@ -1,3 +1,4 @@
+import stock from "./mxQstStock.cjs";
 import { test as base, expect } from "@playwright/test";
 import mxConfigModule from "../../../../../utils/mxConfig";
 import mxStagingGuard from "../../../../../utils/mxStagingGuard";
@@ -27,14 +28,8 @@ function classifyBusinessApi(response) {
 }
 
 export const test = base.extend({
-  mxConfig: async ({}, use) => {
-    const baseConfig = getMxConfig();
-    const sku = process.env.MX_QST_SKU || baseConfig.sku;
-    await use({
-      ...baseConfig,
-      sku,
-      pdpUrl: new URL(`/mx/p/${sku}`, baseConfig.baseUrl.origin),
-    });
+  mxConfig: async ({}, use, testInfo) => {
+    await use(stock.withMxQstStock(getMxConfig(), testInfo.title));
   },
   mxCareConfig: async ({ mxConfig }, use, testInfo) => {
     // The S2 Flip6 cart exposes Galaxy Canje, but the Fold6 exposes both

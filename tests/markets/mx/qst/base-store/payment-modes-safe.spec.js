@@ -1,3 +1,4 @@
+import { reachMxGuestStandardPayment } from "../../../../../flows/mx/guestStandardPayment";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import { test, expect } from "./mxQst.fixture";
@@ -12,7 +13,9 @@ async function validatePaymentMode({ page, mxConfig, testInfo, id, label, nested
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata(id));
 
   const { checkout } = await test.step("Reach MX guest payment step", async () =>
-    reachMxGuestPayment(page, mxConfig, `mx.qst.${id.toLowerCase()}@example.com`)
+    mxConfig.environment === "S2" && mxConfig.sku === "SM-F956BDBMLTM"
+      ? reachMxGuestStandardPayment(page, mxConfig, "mx.qst.sam-25005@example.com", { acceptProductConditions: true })
+      : reachMxGuestPayment(page, mxConfig, `mx.qst.${id.toLowerCase()}@example.com`)
   );
 
   const button = page.getByRole("button", { name: label }).filter({ visible: true }).first();

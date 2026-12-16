@@ -4,7 +4,7 @@ import destructiveGuards from "../../../../../utils/destructiveGuards";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import mxTestCard from "../../../../../utils/mxTestCard.js";
-import { test, expect } from "../../dst/base-store/mx.auth.fixture";
+import { test, expect } from "./mxQstAuth.fixture";
 import { prepareMxQstCart } from "./mxQstFlows";
 import { continueMxDeliveryToPaymentWithRecovery } from "../../dst/base-store/mxFlows";
 

@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import authStateModule from "../../../../../utils/authState";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
-import { test, expect, maximizeMxWindow } from "../../dst/base-store/mx.auth.fixture";
+import { test, expect, maximizeMxWindow } from "./mxQstAuth.fixture";
 import { prepareMxQstCart, resetMxCartViaUi, mxQstCart } from "./mxQstFlows";
 
 const { createAuthState } = authStateModule;

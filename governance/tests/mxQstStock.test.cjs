@@ -1,0 +1,20 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { getMxConfig } = require('../../utils/mxConfig');
+const { withMxQstStock } = require('../../tests/markets/mx/qst/base-store/mxQstStock.cjs');
+
+test('MX #36 registered and guest cases use the approved Fold6 only on S2', () => {
+  const cfg = getMxConfig({ MX_QST_ENVIRONMENT: 'S2' });
+  for (const id of [24986,24988,24989,24990,24991,24992,24993,24994,24995,24999,25000,25001,25002,25005,25010,25016]) {
+    const updated = withMxQstStock(cfg, 'SAM-'+id+' @qst', {});
+    assert.equal(updated.sku,'SM-F956BDBMLTM');
+    assert.equal(updated.pdpUrl.href,'https://stg2.shop.samsung.com/mx/p/SM-F956BDBMLTM');
+  }
+  for (const title of ['SAM-25004 @qst', 'SAM-249880', 'SAM-24971 @qst'])
+    assert.equal(withMxQstStock(cfg,title,{}),cfg);
+  for (const field of ['MX_QST_SKU','MX_SMOKE_SKU','MX_SMOKE_PDP_URL'])
+    assert.equal(withMxQstStock(cfg,'SAM-24988',{[field]:'explicit'}),cfg);
+  for (const item of [getMxConfig({}), {...cfg,country:'PE'}, {...cfg,sku:'other'}, {...cfg,baseUrl:new URL('https://stg2.shop.samsung.com/mx/epp/')}])
+    assert.equal(withMxQstStock(item,'SAM-24988',{}),item);
+  assert.equal(cfg.sku,'SM-F741BAKJLTM');
+});
