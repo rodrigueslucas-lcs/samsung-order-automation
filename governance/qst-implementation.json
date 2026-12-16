@@ -202,44 +202,66 @@
       "currentRuntime": {
         "status": "PASS",
         "environment": "S2",
-        "evidence": "test-results/dst/mx/base_store/p1/1796412812415-50316/results.json",
-        "verificationType": "EXISTING_OFFICIAL_SAM_DST_P1_EXECUTION_EVIDENCE_REUSE",
-        "commit": "d1e73f48a948039f0d278d4481468cd0231766c6",
-        "commitMeaning": "Reconciliation checkpoint; original execution revision unavailable in raw report metadata",
-        "executionCommit": null,
-        "sourceExecutionSam": "SAM-24969",
-        "sourceSuite": "DST/P1",
-        "canonicalSpecExecuted": false,
-        "qstCanonicalReplayStatus": "NOT_RUN",
+        "evidence": "test-results/qst-priority/mx-ultra-1797392164921/result.json",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "commit": "59c387d1d717371170ec9231889ffc2429bbc64c",
+        "canonicalSpecExecuted": true,
         "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "officialStepAndExpectedHashesMatch": true,
-        "sharedBusinessFlow": "flows/smb/preQaBcCart.js",
-        "sameControlledInputs": {
-          "market": "mx",
-          "sku": "SM-A065MLBALTM",
-          "plpPath": "/mx/smartphones/all-smartphones/",
-          "pdpBuyingTool": true
-        },
+        "at": "2026-12-16T03:36:07.047Z",
+        "sourceSuite": "QST/P1",
         "nativeEvidence": {
-          "color": "Azul Claro",
-          "storage": "64 GB",
-          "price": 2599,
+          "modelCode": "SM-S938BZBMLTM",
+          "color": "Azul Titanio",
+          "storage": "512 GB",
+          "price": 35999,
           "addHttp": 200,
           "skuQuantityBefore": 1,
           "skuQuantityAfter": 2
         },
-        "mandatoryTraceSha256": "86c33c14a3e8c059891fb8a860c262de13a6d491d5d4a8fd989963fa660efcf8",
-        "at": "2026-12-04T19:33:33.637Z",
-        "reconciledAt": "2026-12-15T17:36:27.748Z",
-        "newExecution": false,
-        "formalHomologation": false
+        "reason": "PreQA2 listing to native variant, total, colour, accessories continuation and reloaded S2 cart. Prior A06 evidence retained."
       },
       "runtimeHistory": [
         {
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "PASS",
+          "environment": "S2",
+          "evidence": "test-results/dst/mx/base_store/p1/1796412812415-50316/results.json",
+          "verificationType": "EXISTING_OFFICIAL_SAM_DST_P1_EXECUTION_EVIDENCE_REUSE",
+          "commit": "d1e73f48a948039f0d278d4481468cd0231766c6",
+          "commitMeaning": "Reconciliation checkpoint; original execution revision unavailable in raw report metadata",
+          "executionCommit": null,
+          "sourceExecutionSam": "SAM-24969",
+          "sourceSuite": "DST/P1",
+          "canonicalSpecExecuted": false,
+          "qstCanonicalReplayStatus": "NOT_RUN",
+          "rawPlaywrightStatus": "passed",
+          "rawEvidenceAvailable": true,
+          "officialStepAndExpectedHashesMatch": true,
+          "sharedBusinessFlow": "flows/smb/preQaBcCart.js",
+          "sameControlledInputs": {
+            "market": "mx",
+            "sku": "SM-A065MLBALTM",
+            "plpPath": "/mx/smartphones/all-smartphones/",
+            "pdpBuyingTool": true
+          },
+          "nativeEvidence": {
+            "color": "Azul Claro",
+            "storage": "64 GB",
+            "price": 2599,
+            "addHttp": 200,
+            "skuQuantityBefore": 1,
+            "skuQuantityAfter": 2
+          },
+          "mandatoryTraceSha256": "86c33c14a3e8c059891fb8a860c262de13a6d491d5d4a8fd989963fa660efcf8",
+          "at": "2026-12-04T19:33:33.637Z",
+          "reconciledAt": "2026-12-15T17:36:27.748Z",
+          "newExecution": false,
+          "formalHomologation": false
         }
       ]
     },
