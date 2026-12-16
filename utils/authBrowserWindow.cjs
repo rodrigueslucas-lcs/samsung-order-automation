@@ -3,18 +3,26 @@
 const isDevToolsFrontend = target => target.url.startsWith('devtools://') && ['page','other'].includes(target.type);
 
 async function closeAuthDevTools(cdp, targets, {pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}) {
-  const current = targets || (await cdp.send('Target.getTargets', { filter: [{ exclude: false }] })).targetInfos;
+  const readTargets = async () => (await cdp.send('Target.getTargets', { filter: [{ exclude: false }] })).targetInfos;
+  let current = targets || await readTargets();
+  const requested = new Set();
   let closed = 0;
-  for (const target of current.filter(isDevToolsFrontend)) {
-    try { await cdp.send('Target.closeTarget', { targetId: target.targetId });closed++; }
-    catch (error) {
-      if (!/No target with given id|Target closed|Target with given id not found/i.test(String(error.message))) throw error;
+  for (let check = 0; check < 20; check++) {
+    // Restored frontends may appear after the first snapshot. Request each
+    // close once, then verify destruction without closing the inspected tab.
+    for (const { targetId } of current.filter(isDevToolsFrontend)) {
+      if (requested.has(targetId)) continue;
+      requested.add(targetId);
+      try {
+        const result = await cdp.send('Target.closeTarget', { targetId });
+        if (result?.success !== false) closed++;
+      } catch (error) {
+        if (!/No target with given id|Target closed|Target with given id not found/i.test(String(error.message))) throw error;
+      }
     }
-  }
-  for(let check=0;check<20;check++){
-    const remaining = (await cdp.send('Target.getTargets', { filter: [{ exclude: false }] })).targetInfos;
-    if(!remaining.some(isDevToolsFrontend))return closed;
-    if(check<19)await pause(100);
+    current = await readTargets();
+    if (!current.some(isDevToolsFrontend)) return closed;
+    if (check < 19) await pause(100);
   }
   throw Object.assign(new Error('Dedicated auth DevTools frontend did not close.'), {code:'AUTH_DEVTOOLS_CLOSE_FAILED'});
 }
@@ -51,6 +59,7 @@ async function prepareAuthBrowserWindow(page, { closeDevTools = true } = {}) {
       if (current.bounds.windowState !== 'maximized') throw new Error('The auth Chrome window did not remain maximized.');
     }
     await page.bringToFront();
+    if (closeDevTools) await closeAuthDevTools(cdp);
   } finally {
     await cdp.detach();
   }

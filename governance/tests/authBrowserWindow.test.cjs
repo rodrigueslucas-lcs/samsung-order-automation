@@ -103,3 +103,30 @@ test('an unclosed DevTools frontend remains a typed failure instead of claiming 
  const cdp={send:async method=>method==='Target.getTargets'?{targetInfos:[frontend]}:{success:false}};
  await assert.rejects(closeAuthDevTools(cdp,[frontend],{pause:async()=>{}}),e=>e.code==='AUTH_DEVTOOLS_CLOSE_FAILED');
 });
+
+test('DevTools restored after the initial target snapshot closes once without touching login', async () => {
+  const { closeAuthDevTools } = require('../../utils/authBrowserWindow.cjs');
+  const login = { targetId: 'login', type: 'page', url: 'https://account.samsung.com/' };
+  const panel = { targetId: 'panel', type: 'page', url: 'devtools://devtools/bundled/devtools_app.html' };
+  let reads = 0;
+  const ids = [];
+  const cdp = { async send(method, params) {
+    if (method === 'Target.closeTarget') {
+      ids.push(params.targetId);
+      return { success: true };
+    }
+    return { targetInfos: ++reads < 3 ? [login, panel] : [login] };
+  } };
+  assert.equal(await closeAuthDevTools(cdp, [login], { pause: async () => {} }), 1);
+  assert.deepEqual(ids, ['panel']);
+});
+
+test('auth checks again after focus and honors the explicit DevTools opt-out', async () => {
+  for (const closeDevTools of [true, false]) {
+    const { page, calls } = fixture();
+    await prepareAuthBrowserWindow(page, { closeDevTools });
+    const afterFocus = calls.slice(calls.findIndex(([name]) => name === 'front') + 1);
+    assert.equal(afterFocus.some(([name]) => name === 'Target.getTargets'), closeDevTools);
+    assert.equal(calls.some(([name]) => name === 'Target.closeTarget'), closeDevTools);
+  }
+});
