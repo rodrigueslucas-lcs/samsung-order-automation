@@ -13,7 +13,8 @@ const { completeAccountLogin, discardRejectedAccountPages, closeRejectedAccountW
 const { writeJsonAtomically } = require("../utils/atomicJson");
 const { proveEppAccess: observe, findEppVerifiedContinue, eppAccountLoginAction, configuredEppAuthEntry } = require("../utils/eppAccessState.cjs");
 const { installEppNavigationGuard } = require('../utils/eppNavigationGuard.cjs');
-function assertEppPasswordOutcome(handoff,passwordVisible) {
+function assertEppPasswordOutcome(handoff,passwordVisible,{humanRequired=false}={}) {
+  if(handoff.passwordAttempted===true&&passwordVisible&&humanRequired)throw Object.assign(new Error('The existing password attempt is awaiting visible CAPTCHA/MFA; keep this human handoff.'),{code:'AUTH_HUMAN_REQUIRED',eppReason:'EPP_HUMAN_PENDING',exitCode:79});
   if(handoff.passwordAttempted===true&&passwordVisible)throw Object.assign(new Error('Previous password submission outcome is unproven; end this attempt without repeating credentials.'),{code:'AUTH_PASSWORD_OUTCOME_UNPROVEN',eppReason:'AUTH_PASSWORD_OUTCOME_UNPROVEN',exitCode:1});
 }
 function isProvenEppRenderBlock(error) {
@@ -278,7 +279,9 @@ async function refresh(market, environment) {
       stage = "SAMSUNG_ACCOUNT";
       const handoff = readHandoff(files);
       if (resumeOnly && config.authSlot !== 'second' && typeof handoff.passwordAttempted !== 'boolean') throw Object.assign(new Error('Retained EPP credential outcome is unknown; no replay.'),{exitCode:79,eppReason:'HANDOFF_STATE_UNKNOWN'});
-      assertEppPasswordOutcome(handoff,await page.locator('input[type="password"]:visible').count()>0);
+      const passwordVisible=await page.locator('input[type="password"]:visible').count()>0;
+      const humanGate=handoff.passwordAttempted===true&&passwordVisible&&await require('../utils/authIdleBrowser.cjs').hasVisibleAuthHumanGate(page);
+      assertEppPasswordOutcome(handoff,passwordVisible,{humanRequired:humanGate});
       await prepareAuthBrowserWindow(page);
       report("Samsung Account opened; human CAPTCHA/MFA only");
       assertEppAuthContinuation(page,guard);

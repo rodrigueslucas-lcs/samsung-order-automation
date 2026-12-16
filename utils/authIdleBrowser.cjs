@@ -77,11 +77,15 @@ async function closeEndedAuthBrowser(browser,{market,environment,rootUrl,profile
   const allowed=()=>{
     const pages=browser.contexts().flatMap(c=>c.pages()).filter(p=>!p.isClosed());
     return pages.length>0&&pages.every(p=>{const value=p.url();if(value==='about:blank'||value==='chrome-error://chromewebdata/'||value.startsWith('devtools://'))return true;
-      try{const u=new URL(value);const callback=[`/${market}/login/returnURL`,'/login/returnURL'].includes(u.pathname);return u.origin===origin&&(routes.has(u.pathname)||callback)&&(callback||!u.search)&&!u.hash;}catch{return false;}});
+      try{const u=new URL(value);const callback=[`/${market}/login/returnURL`,'/login/returnURL',`/${market}/login/authorize`].includes(u.pathname);return u.origin===origin&&(routes.has(u.pathname)||callback)&&(callback||!u.search)&&!u.hash;}catch{return false;}});
   };
   if(!allowed())return false;
   await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir,canClose:allowed});
   return true;
+}
+async function hasVisibleAuthHumanGate(page) {
+  if(await page.locator('iframe[title="reCAPTCHA" i]:not(.grecaptcha-badge iframe):not([src*="size=invisible"]), iframe[src*="bframe"], iframe[title*="challenge" i], iframe[title*="desaf" i]').filter({visible:true}).count())return true;
+  return page.getByText(/Two-step verification|Verification code|c[oó]digo de verificaci[oó]n|Verificaci[oó]n en dos pasos/i).first().isVisible();
 }
 async function closeUnprovenPasswordAuthBrowser(browser,{market,environment,rootUrl,profileDir,attemptState,passwordAttempted,reason,humanRequired=false}={}, {close=require('./authBrowserTermination.cjs').closeOwnedAuthBrowser}={}) {
   if(attemptState!=='ENDED'||passwordAttempted!==true||reason!=='AUTH_PASSWORD_OUTCOME_UNPROVEN'||humanRequired||!browser?.isConnected())return false;
@@ -98,8 +102,7 @@ async function closeUnprovenPasswordAuthBrowser(browser,{market,environment,root
       if(url.origin===origin&&['/getcookie.html',root.pathname].includes(url.pathname)&&!url.search&&!url.hash)continue;
       if(url.origin!=='https://account.samsung.com'||url.pathname!=='/iam/sign-in/password')return false;
       if(!await page.locator('input[type="password"], #iptLgnPlnPD').filter({visible:true}).first().isVisible())return false;
-      if(await page.locator('iframe[title="reCAPTCHA" i]:not(.grecaptcha-badge iframe):not([src*="size=invisible"]), iframe[src*="bframe"], iframe[title*="challenge" i], iframe[title*="desaf" i]').filter({visible:true}).count())return false;
-      if(await page.getByText(/Two-step verification|Verification code|c[oó]digo de verificaci[oó]n|Verificaci[oó]n en dos pasos/i).first().isVisible())return false;
+      if(await hasVisibleAuthHumanGate(page))return false;
       passwordPage=true;
     }
     return passwordPage;
@@ -107,4 +110,4 @@ async function closeUnprovenPasswordAuthBrowser(browser,{market,environment,root
   if(!await allowed())return false;
   await close(browser,{profileDir,canClose:allowed});return true;
 }
-module.exports = { closeIdleAuthBrowser, closeBlockedEppAuthBrowser, closeEndedAuthBrowser, closeUnprovenPasswordAuthBrowser };
+module.exports = { closeIdleAuthBrowser, closeBlockedEppAuthBrowser, closeEndedAuthBrowser, closeUnprovenPasswordAuthBrowser, hasVisibleAuthHumanGate };

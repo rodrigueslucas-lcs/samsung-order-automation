@@ -13,6 +13,7 @@ function fixture({captcha=false,mfa=false,password=true,foreign=false}={}){
 test('a previously attempted visible password is an ended unknown outcome, never another CAPTCHA request',()=>{
  assert.throws(()=>assertEppPasswordOutcome({passwordAttempted:true},true),e=>e.code==='AUTH_PASSWORD_OUTCOME_UNPROVEN'&&e.eppReason===e.code&&e.exitCode===1);
  assert.doesNotThrow(()=>assertEppPasswordOutcome({passwordAttempted:false},true));assert.doesNotThrow(()=>assertEppPasswordOutcome({passwordAttempted:true},false));
+ assert.throws(()=>assertEppPasswordOutcome({passwordAttempted:true},true,{humanRequired:true}),e=>e.exitCode===79&&e.eppReason==='EPP_HUMAN_PENDING');
 });
 test('only exact native programme-render evidence blocks recovery; auth/network errors are not reclassified',()=>{
  assert.equal(isProvenEppRenderBlock({eppStage:'PROGRAM_PROOF',eppReason:'COMMERCE_CONTENT_NOT_RENDERED'}),true);
