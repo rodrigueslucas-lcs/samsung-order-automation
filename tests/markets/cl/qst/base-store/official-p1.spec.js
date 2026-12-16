@@ -425,10 +425,16 @@ test.describe("CL QST - Base Store Official P1", () => {
         await bootstrapClStorefront(page, cfg);
         await page.goto(cfg.baseUrl.href, { waitUntil: "domcontentloaded", timeout: 60000 });
         await getClAuthState().validateCurrentPageAuthenticated(page);
-        await clPaymentCart.prepareClPaymentCart(page, cfg);
-        const before=await cartServices.readServiceCart(page,cfg);
-        if(!before.entries?.some(e=>!e.isServiceEntry&&e.product?.code===cfg.sku))await addConfiguredProductToClCart(page,cfg);
-        await clPaymentCart.normalizeClPaymentQuantity(page,new CartPage(page,{sku:cfg.sku,cartUrl:cfg.cartUrl.href,productNamePattern:null}));
+        const reads=addressContracts.watchAddressReads(page,cfg,{market:'CL',store:'BASE_STORE'});
+        try {
+          await clPaymentCart.prepareClPaymentCart(page, cfg);
+          const readBack=()=>reads.read('cart');
+          const before=await readBack();
+          if(!before.entries?.some(e=>!e.isServiceEntry&&e.product?.code===cfg.sku))await addConfiguredProductToClCart(page,cfg);
+          // The textbox changes before the debounced quantity update. A new
+          // navigation here would cancel that write and restore two units.
+          await clPaymentCart.normalizeClPaymentQuantity(page,new CartPage(page,{sku:cfg.sku,cartUrl:cfg.cartUrl.href,productNamePattern:null}),{readBack});
+        } finally { reads.stop(); }
       });
       const proof=await test.step('Apply approved Recicla y Ahorra, prove linked service and price, reload persistence and confirmed removal',()=>clRecycle.runClRecycleJourney(page,cfg,{serial:process.env.CL_QST_RECYCLE_SERIAL||'QATESTCL0001'}));
       evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24803',...proof});
@@ -607,10 +613,11 @@ test.describe("CL QST - Base Store Official P1", () => {
             const save=step.locator(component).locator('input[name="saveInAddressBook"]');
             await expect(save).toHaveCount(1);
             const control=save.locator('xpath=ancestor::mat-checkbox[1]');
-            // CL can hide the disabled secondary toggle. The native Cart and
-            // two independent address records must still both be proven.
-            if(component==='app-billing-address-v2' && await save.isDisabled() && await control.isHidden()){
-              info.annotations.push({type:'CL billing',description:'Only the shipping save option was offered. Both records must persist.'});
+            // CL #22 also renders this disabled toggle visibly. Never force it.
+            // The native cart and both independent Hybris records remain required.
+            if(component==='app-billing-address-v2' && await save.isDisabled()){
+              await expect(save).toBeDisabled();
+              info.annotations.push({type:'CL billing',description:'Billing save disabled. Both records must persist after selecting shipping save.'});
               continue;
             }
             await expect(control).toBeVisible();
