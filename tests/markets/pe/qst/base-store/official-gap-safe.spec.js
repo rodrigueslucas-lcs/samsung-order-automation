@@ -1,3 +1,4 @@
+import peCare from '../../../../../flows/pe/cartCare.cjs';
 import {verifyExistingPeIdentity} from '../../../../../flows/pe/existingIdentity';
 import {reachPeRegisteredPayment} from '../../../../../flows/pe/storefrontCheckout';
 import rewardsAssertions from '../../../../../flows/smb/dstCartAssertions';
@@ -116,12 +117,10 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     await test.step("Prepare PE cart with controlled product", () =>
       addConfiguredProductToPeCart(page, cfg)
     );
-    const care = page.getByText(/Samsung Care\+|SC\+/i).filter({ visible: true });
-    test.skip(!(await care.count()), "Configured PE SKU does not currently expose SC+; provide a verified SC+-eligible PE_QST_PDP_URL/PE_QST_SKU.");
-    await test.step("Validate Samsung Care+ surface in cart", async () => {
-      await expect(care.first()).toBeVisible();
-    });
-    testInfo.annotations.push({ type: "qst-reuse-note", description: "SC+ availability is proven without mutating cart services; add/remove persistence remains runtime acceptance work." });
+    const proof = await test.step("Add quoted SC+ and verify the linked service and its delete icon after reload", () =>
+      peCare.addPeCare(page, cfg)
+    );
+    recordBusinessEvidence(testInfo, { market: "PE", suite: "QST", zephyrId: "SAM-25074", ...proof });
   });
 
   test("SAM-25075 @qst @pe @base-store @safe - Verify Trade-in on cart page", async ({ page }, testInfo) => {
