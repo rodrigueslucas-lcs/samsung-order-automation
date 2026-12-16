@@ -32,7 +32,21 @@ test('CL flow submits once and uses causal confirmation only for its S2 card 601
  const calls=[];let onResponse;
  const page={on:(_event,fn)=>{onResponse=fn},off:()=>calls.push('detach'),url:()=> 'https://stg2.shop.samsung.com/cl/orderConfirmation;orderCode='+code,getByText:()=>({first:()=>({})})};
  const reader={beforeSubmit:async()=>{calls.push('baseline');return new Set()}};
- const run=vm.runInNewContext(source+'\ncontinueClRegisteredDeliveryToPayment=async()=>{emitCart();};executeClPaymentOrder;',{URL,Buffer,emitCart:()=>onResponse({}),process:{env:{CL_QST_ENVIRONMENT:'S2',ALLOW_PAYMENT_SUBMIT:'1'}},test:{skip:condition=>{assert.equal(condition,false)},step:async(_name,fn)=>fn()},expect:()=>({toMatch:()=>{},toHaveURL:async()=>{},toBeVisible:async()=>{}}),evidenceContext:{recordBusinessEvidence(){}},installBusinessNetworkEvidence(){},clTestCard:{getClTestCard:()=>({})},MarketPaymentPage:class{async selectCreditCard(){}async fillCardData(){}async validateCreditCardReady(){}async placeOrderAndCapture(){calls.push('submit');throw Error('Payment submit returned submitOrderDataWsDto business code 601 despite HTTP success.')}},clCausalReadback:{isClCartResponse:()=>true,createClReadbackFromCartResponse:async()=>reader,confirmClCreatedOrder:async(_page,actualReader,baseline)=>{assert.equal(actualReader,reader);assert.equal(baseline.size,0);calls.push('causal-confirmation');return{orderCode:code,outcome:'CAUSAL_ORDER_CONFIRMED_AFTER_601'}}}});
+ const run=vm.runInNewContext(source+'\ncontinueClRegisteredDeliveryToPayment=async()=>{emitCart();};executeClPaymentOrder;',{URL,Buffer,emitCart:()=>onResponse({}),process:{env:{CL_QST_ENVIRONMENT:'S2',ALLOW_PAYMENT_SUBMIT:'1'}},test:{skip:condition=>{assert.equal(condition,false)},step:async(_name,fn)=>fn()},expect:()=>({toMatch:()=>{},toHaveURL:async()=>{},toBeVisible:async()=>{}}),evidenceContext:{recordBusinessEvidence(){}},installBusinessNetworkEvidence(){},clTestCard:{getClTestCard:()=>({})},MarketPaymentPage:class{async selectCreditCard(){}async fillCardData(){}async validateCreditCardReady(){}async placeOrderAndCapture(){calls.push('submit');throw Error('Payment submit returned submitOrderDataWsDto business code 601 despite HTTP success.')}},clCausalReadback:{captureFailureReason:require('../../flows/cl/causalOrderReadback.cjs').captureFailureReason,isClCartResponse:()=>true,createClReadbackFromCartResponse:async()=>reader,confirmClCreatedOrder:async(_page,actualReader,baseline)=>{assert.equal(actualReader,reader);assert.equal(baseline.size,0);calls.push('causal-confirmation');return{orderCode:code,outcome:'CAUSAL_ORDER_CONFIRMED_AFTER_601'}}}});
  await run({}, {title:'SAM-24826',annotations:[],attach:async()=>{}},{reachDelivery:async()=>({page,context:{close:async()=>calls.push('close')}})});
  assert.equal(calls.filter(c=>c==='submit').length,1);assert.deepEqual(calls,['baseline','submit','causal-confirmation','detach','close']);
+});
+
+test('CL #25 capture timeout can recover only through a unique new order and confirmation',async()=>{
+ const {captureFailureReason}=require('../../flows/cl/causalOrderReadback.cjs');
+ const reason=captureFailureReason(Error('The single registered-card submit completed with TIMEOUT, but no order number was observable. Do not retry blindly.'));
+ assert.equal(reason,'TIMEOUT');
+ for(const message of ['Test timeout of 420000ms exceeded.', 'TimeoutError: click', 'business code 601', 'The single registered-card submit completed with ERROR_MESSAGE, but no order number was observable. Do not retry blindly.'])
+  assert.equal(captureFailureReason(Error(message)),null);
+ for(const opt of [{},{old:true},{multiple:true},{uiFails:true}]){
+  const f=fixture(opt),reader=await createClReadbackFromCartResponse(f.page,f.response),before=await reader.beforeSubmit();f.submit();
+  const proof=confirmClCreatedOrder(f.page,reader,before,reason);
+  if(Object.keys(opt).length)await assert.rejects(proof,/no unique causal|confirmation UI missing/);
+  else assert.equal((await proof).outcome,'CAUSAL_ORDER_CONFIRMED_AFTER_TIMEOUT');
+ }
 });

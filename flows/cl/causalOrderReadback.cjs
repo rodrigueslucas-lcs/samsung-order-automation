@@ -35,7 +35,12 @@ async function createClReadbackFromCartResponse(page, response) {
     },
   });
 }
-async function confirmClCreatedOrder(page, reader, baseline) {
+function captureFailureReason(error) {
+  if (/^Payment submit returned submitOrderDataWsDto business code 601 despite HTTP success\./.test(error?.message)) return '601';
+  if (/^The single registered-card submit completed with TIMEOUT, but no order number was observable\. Do not retry blindly\./.test(error?.message)) return 'TIMEOUT';
+  return null;
+}
+async function confirmClCreatedOrder(page, reader, baseline, reason = '601') {
   assertClOrderReadRoute(page);
   let result;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -43,13 +48,13 @@ async function confirmClCreatedOrder(page, reader, baseline) {
     if (result) break;
     if (attempt < 2) await page.waitForTimeout(2000);
   }
-  if (!result) throw new Error('CL 601 has no unique causal new order; no payment retry or confirmation PASS.');
+  if (!result) throw new Error(`CL ${reason} has no unique causal new order; no payment retry or confirmation PASS.`);
   const url = new URL('/cl/orderConfirmation;orderCode=' + encodeURIComponent(result.orderCode), storefront);
   await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForURL(current => current.origin === storefront && current.pathname === url.pathname, { timeout: 60000 });
   await page.getByText(result.orderCode.replace(/_\d+$/, ''), { exact: false }).filter({ visible: true }).first().waitFor({ timeout: 30000 });
   await page.getByText(/recibimos tu (?:orden|pedido).*exitos[ao]|gracias por tu compra|pedido confirmado|orden confirmada|pedido.*validaci[oó]n/i)
     .filter({ visible: true }).first().waitFor({ timeout: 30000 });
-  return { ...result, outcome: 'CAUSAL_ORDER_CONFIRMED_AFTER_601', finalUrl: url.href };
+  return { ...result, outcome: 'CAUSAL_ORDER_CONFIRMED_AFTER_' + reason, finalUrl: url.href };
 }
-module.exports = { isClCartResponse, createClReadbackFromCartResponse, confirmClCreatedOrder };
+module.exports = { isClCartResponse, createClReadbackFromCartResponse, confirmClCreatedOrder, captureFailureReason };

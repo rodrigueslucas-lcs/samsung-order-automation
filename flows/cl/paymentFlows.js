@@ -188,6 +188,10 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
   const cardProvider = String(process.env.CL_QST_CARD_PROVIDER || (environment === "S2" ? "mercado" : "webpay")).toLowerCase();
   if (!["webpay", "mercado"].includes(cardProvider)) throw new Error("CL_QST_CARD_PROVIDER must be webpay or mercado.");
   const flowCard = kind === "card" && cardProvider === "webpay";
+  const causalCard = environment === 'S2' && kind === 'card' && !flowCard;
+  // CL #25 exhausted the test budget during the single-submit response wait.
+  // Reserve time for read-only order history and confirmation before starting.
+  if (causalCard && testInfo.timeout > 0) testInfo.setTimeout(Math.max(testInfo.timeout, 900000));
   const paymentMode = flowCard ? "Webpay Credit / Debit Card" :
     kind === "transfer" ? "Direct Bank Transfer" :
       kind === "installments" ? "Interest-free installments" : "Credit / Debit Card";
@@ -200,7 +204,6 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
 
   const { context, page } = await reachDelivery(browser, { singleItem: true, paymentProduct: true });
   let observedCart;
-  const causalCard = environment === 'S2' && kind === 'card' && !flowCard;
   const observeCart = response => { if (clCausalReadback.isClCartResponse(response)) observedCart = response; };
   if (causalCard) page.on('response', observeCart);
   installBusinessNetworkEvidence(page, testInfo, "CL");
@@ -236,8 +239,10 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
         submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-[^/]+\/submitOrder$/i,
       } : {}); }
       catch (error) {
-        if (!reader || !/business code 601 despite HTTP success/.test(String(error.message))) throw error;
-        result = await clCausalReadback.confirmClCreatedOrder(page, reader, baseline);
+        if (!reader) throw error;
+        const reason = clCausalReadback.captureFailureReason(error);
+        if (!reason) throw error;
+        result = await clCausalReadback.confirmClCreatedOrder(page, reader, baseline, reason);
       }
       expect(result.orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/i);
       const publicOrderCode = result.orderCode.replace(/_\d+$/, "");
