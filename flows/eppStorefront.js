@@ -4,6 +4,7 @@ import ProductPage from "../pages/ProductPage";
 import CartPage from "../pages/CartPage";
 import accessState from "../utils/eppAccessState.cjs";
 import business from "../utils/eppBusinessAssertions.cjs";
+import choice from "../utils/qstPdpChoice.cjs";
 import serverProof from "../utils/eppServerProof.cjs";
 import mxReadback from '../utils/mxCartReadback.cjs';
 import eppOverlays from '../utils/eppStorefrontOverlays.cjs';
@@ -199,6 +200,7 @@ export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$
     throw new Error(`${cfg.market} ${cfg.environment} EPP needs ${cfg.market}_EPP_QST_PDP_URL and ${cfg.market}_EPP_QST_SKU for product/cart scenarios.`);
   }
   if(fromPlp)enforceEppQst(!cfg.plpUrl, `BLOCKED: ${cfg.market} ${cfg.environment} EPP PLP is required for the official PLP-to-PDP step.`,cfg);
+  if (fromPlp) choice.listing(cfg, cfg.plpUrl);
   if(resetMxCart){
     if(cfg.market!=='MX')throw new Error('The controlled MX cart setup cannot target another market.');
     await openEppStore(page,{...cfg,entryUrl:cfg.pdpUrl||cfg.rootUrl});
@@ -207,7 +209,8 @@ export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$
   }
   if (fromPlp) {
     await openEppStore(page, { ...cfg, entryUrl: cfg.plpUrl });
-    await business.chooseConfiguredPdpFromPlp(page, cfg);
+    const pdpUrl = await choice.chooseListedVariant(page, cfg);
+    cfg = { ...cfg, pdpUrl };
   } else await openEppStore(page, { ...cfg, entryUrl: cfg.pdpUrl });
   const product = new ProductPage(page, {
     setupUrl: null,

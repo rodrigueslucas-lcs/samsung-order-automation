@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 259,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -261,6 +261,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -328,7 +333,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -428,6 +433,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -495,7 +505,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 331,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -588,6 +598,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -656,10 +671,11 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 353,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
-          "Validate CL able to add to cart from pdp"
+          "Open the product listing and choose the configured PDP variant",
+          "Add the selected variant and verify its SKU in the cart"
         ],
         "observedMethodCalls": [
           "current.validateProductInCart"
@@ -737,6 +753,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -802,7 +823,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 360,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -883,6 +904,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -948,7 +974,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 368,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -1029,6 +1055,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -1094,7 +1125,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 375,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1175,6 +1206,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -1242,7 +1278,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 385,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1332,6 +1368,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -1398,7 +1439,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 415,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1475,6 +1516,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -1540,7 +1586,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 431,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1631,6 +1677,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -1697,7 +1748,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 456,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1778,6 +1829,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -1845,7 +1901,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 149,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1962,6 +2018,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2028,7 +2089,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 471,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -2109,6 +2170,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2175,7 +2241,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 479,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -2265,6 +2331,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2331,7 +2402,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2439,6 +2510,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2506,7 +2582,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 576,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2591,6 +2667,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2658,7 +2739,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 588,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2740,6 +2821,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2807,7 +2893,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 599,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2898,6 +2984,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -2965,7 +3056,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 623,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -3047,6 +3138,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -3113,7 +3209,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 659,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -3200,6 +3296,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -3266,7 +3367,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 631,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -3351,6 +3452,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -3417,7 +3523,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 647,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -3499,6 +3605,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -3565,7 +3676,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 614,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3651,6 +3762,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -3718,7 +3834,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 689,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3805,6 +3921,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -3871,7 +3992,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -3948,6 +4069,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -4016,7 +4142,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4093,6 +4219,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -4160,7 +4291,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4237,6 +4368,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -4305,7 +4441,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 775,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4382,6 +4518,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -4450,7 +4591,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 759,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -4529,6 +4670,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -4596,7 +4742,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 712,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4689,6 +4835,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -4758,7 +4909,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 739,
-        "sourceSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4845,6 +4996,11 @@
             "previousSha256": "0a7e828b989b0a173f7228f0fbb8c0024f0217d6d79d623907f7ece58b8a7c07",
             "currentSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
+            "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -15582,11 +15738,11 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 74,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
-          "Prepare PE cart with controlled product",
-          "Validate configured product is present in cart"
+          "Open the product listing and choose the configured PDP variant",
+          "Add the selected variant and verify its SKU in the cart"
         ],
         "observedMethodCalls": [
           "cart.validateProductInCart",
@@ -15619,6 +15775,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -15683,7 +15844,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 92,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15725,6 +15886,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -15789,7 +15955,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 125,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -15826,6 +15992,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -16451,7 +16622,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 44,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open PE storefront in desktop context",
@@ -16488,6 +16659,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -16553,7 +16729,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 155,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16594,6 +16770,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -16659,7 +16840,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 143,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16697,6 +16878,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -17182,7 +17368,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 178,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -17216,6 +17402,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -17280,7 +17471,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 192,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -17319,6 +17510,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },
@@ -17383,7 +17579,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 221,
-        "sourceSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+        "sourceSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -17425,6 +17621,11 @@
             "previousSha256": "2cf5993bea10b002a4c35d67cf9c0d0b024ef7aa0ee5e47f8481fdf791257c4d",
             "currentSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "13dbb4a3eb286c33d64a2773c74c47ee2f65aa1e91e5d1d70983f1df7499a8ff",
+            "currentSha256": "4cb30d37ef28baa51091b5e1c50b7d27f390d98716bce8e1fc52116b6f9b461b",
+            "reason": "Shared spec updated for SAM-25061 PLP, variant and cart steps. Other consumers unchanged."
           }
         ]
       },

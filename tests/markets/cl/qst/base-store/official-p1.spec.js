@@ -1,3 +1,4 @@
+import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
@@ -353,10 +354,7 @@ test.describe("CL QST - Base Store Official P1", () => {
   });
 
   test("SAM-24790 @qst @cl @base-store - Able to add to Cart from PDP", async ({ page }) => {
-    await test.step("Validate CL able to add to cart from pdp", async () => {
-      const { cart: current } = await cart(page);
-      await current.validateProductInCart();
-    });
+    await addListedVariantToCart(page, config());
   });
 
   test("SAM-24791 @qst @cl @base-store - Cart page UI", async ({ page }) => {

@@ -1773,10 +1773,8 @@
       "sourcePriority": "Critical",
       "title": "Able to add to Cart from PDP",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official PLP-to-PDP navigation and explicit variant selection are not implemented by the current direct-PDP consumer."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
@@ -1801,12 +1799,21 @@
           "clauseGaps": [],
           "reason": "Targeted consumer review found mandatory official PLP-to-PDP and explicit variant steps absent from the direct-PDP helper.",
           "at": "2026-12-15T22:48:57.286Z"
+        },
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Official PLP-to-PDP navigation and explicit variant selection are not implemented by the current direct-PDP consumer."
+          ],
+          "reason": "Zephyr 3300669 implemented by linking the PLP to the selected PDP option and verifying that SKU in the cart. No SKU change required.",
+          "at": "2026-12-16T01:31:07.547Z"
         }
       ],
       "runtimePrerequisites": [
         {
-          "requirement": "Approved compatible PE PLP and SKU, plus observed native PDP variant controls before Add to Cart",
-          "status": "NOT_AVAILABLE",
+          "requirement": "Base Store listing offering the configured SKU and a selectable PDP variant",
+          "configurationField": "PE_QST_PLP_URL",
+          "status": "NOT_CONFIGURED",
           "canonicalRuntimeNotExecuted": true
         }
       ]
@@ -4915,25 +4922,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "PASS",
-        "evidence": "test-results/qst-priority/continuation-20261215/cl-1797337089958/runtime-summary.json",
-        "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
-        "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
-        "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "passed",
-        "workingTreeExecution": true,
-        "rawEvidenceAvailable": true,
-        "at": "2026-12-15T12:18:11.891Z",
-        "implementationStatusUnchanged": true,
-        "autonomousExecution": true,
-        "humanInterventionDuringScenario": false
+        "status": "NOT_RUN",
+        "evidence": null,
+        "commit": null,
+        "reason": "Corrected PLP to PDP to cart journey has not run. Direct PDP result remains in runtimeHistory."
       },
       "runtimeHistory": [
         {
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "PASS",
+          "evidence": "test-results/qst-priority/continuation-20261215/cl-1797337089958/runtime-summary.json",
+          "commit": "f0bf94d950f69e83fd8d495a23a8694469d179e4",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T12:18:11.891Z",
+          "implementationStatusUnchanged": true,
+          "autonomousExecution": true,
+          "humanInterventionDuringScenario": false,
+          "review": "Raw direct-PDP PASS preserved. The original run did not perform the PLP click and PDP option choice of step 3300379."
+        }
+      ],
+      "runtimePrerequisites": [
+        {
+          "requirement": "Base Store listing offering the configured SKU and a selectable PDP variant",
+          "configurationField": "CL_QST_PLP_URL",
+          "status": "NOT_CONFIGURED",
+          "canonicalRuntimeNotExecuted": true
         }
       ]
     },

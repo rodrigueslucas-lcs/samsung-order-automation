@@ -166,7 +166,7 @@ PE owned-save cleanup was reconciled before canonical rerun; SAM-25086 passed wi
 
 Focused native-selection/completeness tests: 9 PASS. Official scope and business-step gates PASS. Full publication validation will be recorded separately; the unrelated AddressJourney WIP and five MX WIP files remain local. No P2 expansion, payment, order submission, auth renewal or CronJob was performed in this block.
 
-## Published continuation and functional checkpoint
+## Historical checkpoint before the PDP evidence review
 
 QST only: 102/143 IMPLEMENTED (71.33%); 80 unique functional PASS, 6 FAIL, 5 BLOCKED and 52 NOT_RUN. There are 63 remaining SAMs before 143 functional PASS. DST/P2 remains frozen at 83/218. Compared with b94f818: implementation 99→102 and functional PASS 50→80. Four Summary cases were completed (SAM-24989, SAM-25064, SAM-24899, SAM-24793); PE SAM-25061 was honestly downgraded to PARTIAL for the missing official PLP/variant path.
 
@@ -188,3 +188,13 @@ PE SAM-25068 retains its original raw FAIL. Native trace proves a clean cart fol
 The exact b2957d6 publication tree passed the complete static/discovery gate: 2346 governance tests, four Executive and 39 MX reporting tests. A detached checkout was used to preserve unrelated working-tree AddressJourney changes; it contains no copied credentials or sessions. The Desktop attach tool could not register it; review path: C:/Users/lucas.afonso/.codex/worktrees/qst-publication-20261215/samsung-order-automation. No full campaign was run.
 
 Published functional implementation: b2957d6. Targeted authentication corrections: 855f942, validated separately by 153 focused tests. PE FIRST completed fresh real verification, automatic dedicated-browser closure and a subsequent HEALTHY/READY Jenkins publication cycle. CO SECOND became HEALTHY in the subsequent regional cycle. MX EPP is not declared healthy; its latest recovery remains under investigation. The PayPal original approved PASS/order remains intact, while its later PROVIDER_PENDING intent stays protected: the read-only existing-token visit still returned generic-error without terminal unpaid proof. No additional PayPal purchase was generated.
+
+## Current QST checkpoint after the PDP evidence review
+
+QST has 103/143 implemented (72.03%), 39 partial and one local exclusion. There are 79 current functional passes (68 autonomous, four assisted, seven controlled), six failures, five blocked and 53 not run. There are 64 remaining to 143. PE Base Store now has 18 implemented. CL Base Store has 17 current passes and ten not run. The other counts in the previous table are unchanged. DST/P2 remains at 83/218.
+
+Use the individual Zephyr step, preconditions and expected result together. A prerequisite that a page is accessible does not itself require navigation. Direct PDP setup remains valid when the case allows it. Do not infer mandatory detours from the title or a shared helper.
+
+For SAM-25061, the PE workbook (PE_QST_34, H32 through J32) and the 30 November Zephyr export (step 3300669) both specify selecting a product from the PLP, choosing the PDP variant and adding it to the cart. The result requires the product in the cart. Neither requires changing to a different SKU. The historical Jenkins PE build 14 at c812a8757 opened the PDP directly. Its raw pass is retained. The corrected implementation has no full live result yet.
+
+SAM-24790 has the same step (3300379). Its direct PDP pass in cl-1797337089958 is preserved in runtimeHistory and excluded from current homologation. The corrected Base Store journeys require a listing containing the configured SKU in PE_QST_PLP_URL or CL_QST_PLP_URL. Neither was configured during review. The same choice applies to the four EPP cases SAM-25021, SAM-25113, SAM-24930 and SAM-24840 using their existing programme PLPs. No new live pass was inferred from local fixtures or discovery.

@@ -1,3 +1,4 @@
+import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {cartDetails} from '../../../../../flows/smb/dstSummaryScenarios';
 import {assertPeBilling} from '../../../../../flows/smb/dstPeAddresses';
@@ -73,23 +74,12 @@ test("SAM-25079 @qst @pe @base-store @safe @reuse - UI validation in desktop vie
   });
 });
 
-test("SAM-25061 @partial @qst @pe @base-store @safe @reuse - Direct PDP prefix; official PLP and variant path pending", async ({ page }, testInfo) => {
+test("SAM-25061 @qst @pe @base-store @safe @reuse - Able to add to Cart from PDP", async ({ page }, testInfo) => {
   test.setTimeout(180000);
   const config = requirePeProductConfig();
   recordOfficialEvidence(testInfo, "SAM-25061");
 
-  const cart = await test.step("Prepare PE cart with controlled product", () =>
-    addConfiguredProductToPeCart(page, config)
-  );
-  await test.step("Validate configured product is present in cart", () =>
-    cart.validateProductInCart()
-  );
-
-  testInfo.annotations.push({
-    type: "qst-reuse-note",
-    description: "Uses the proven PE ST2 QST SKU by default and exercises the configured PE PDP add-to-cart path; live target-environment proof is still required before coverage promotion.",
-  });
-  throw new Error('QST_OFFICIAL_GAP: SAM-25061 direct PDP-to-cart prefix is proven only. Official PLP-to-PDP navigation and explicit variant selection require an approved compatible PLP/SKU and observed native variant contract; this prefix cannot produce an official PASS.');
+  await addListedVariantToCart(page, config);
 });
 
 test("SAM-25062 @qst @pe @base-store @safe @reuse - Cart page UI baseline", async ({ page }, testInfo) => {
