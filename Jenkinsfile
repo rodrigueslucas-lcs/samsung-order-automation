@@ -52,7 +52,7 @@ pipeline {
           def targetedIds = params.P1_TARGET_IDS?.trim()
             ? params.P1_TARGET_IDS.split(/[\\s,;]+/).findAll { it?.trim() }
             : []
-          def p1Count = params.MARKET == 'MX' ? '29' : params.MARKET == 'PE' ? '28' : params.MARKET == 'CO' ? '29' : params.MARKET == 'CL' ? '31' : '—'
+          def p1Count = params.MARKET == 'MX' ? '29' : params.MARKET == 'PE' ? '28' : params.MARKET == 'CO' ? '28' : params.MARKET == 'CL' ? '31' : '—'
           def suiteLabel = [
             'fast-guest': 'FAST',
             'authenticated-safe': 'AUTH SAFE',

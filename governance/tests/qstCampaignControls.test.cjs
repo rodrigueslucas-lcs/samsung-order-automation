@@ -27,3 +27,13 @@ test('a fresh workspace cannot resubmit or confirm an ambiguous order', t => {
   assert.throws(() => first.confirmed('CO261216-00000001'), /OWNERSHIP/);
   assert.throws(() => submissionHold('CO', 'S2', '../file', env), /SCOPE/);
 });
+
+test('Jenkins full P1 labels match the active Base Store IDs in each market', () => {
+  const { currentQstIds } = require('../../utils/qstImplementationInventory.cjs');
+  const pipeline = fs.readFileSync(path.resolve(__dirname, '../../Jenkinsfile'), 'utf8');
+  const counts = pipeline.split('def p1Count = ')[1].split('\n')[0];
+  for (const market of ['MX', 'PE', 'CO', 'CL']) {
+    const expected = currentQstIds(market, 'BASE_STORE').length;
+    assert.ok(counts.includes("params.MARKET == '" + market + "' ? '" + expected + "'"), market);
+  }
+});
