@@ -1,5 +1,5 @@
 const fs = require('node:fs'); const path = require('node:path');
-const { runKeepAliveCycle } = require('../utils/authKeepAliveRunner.cjs');
+const { runKeepAliveCycle, MARKET_SLOTS } = require('../utils/authKeepAliveRunner.cjs');
 const { publisherEnvironment } = require('../utils/jenkinsPublisherConfig.cjs');
 const { jenkinsBuildsIdle } = require('../utils/authJenkinsActivity.cjs');
 const { beginCycle } = require('../utils/authOperationsStore.cjs');
@@ -34,11 +34,32 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
   try { activityResult = await activity(runtimeEnv, { markets: args.markets }); }
   catch (error) { bestEffort(() => observation?.finish(null, 'FAILED')); throw error; }
   bestEffort(() => observation?.event({kind:'activity',...activityResult}));
-  if (!activityResult.idle) { log('[auth:keepalive] BUSY: Samsung builds are running/queued; no auth operation was started.'); bestEffort(() => observation?.finish(null,'BUSY')); return 3; }
+  let available = args.markets;
+  if (!activityResult.idle) {
+    // Regional jobs and incomplete activity cannot safely be narrowed.
+    const jobs = Array.isArray(activityResult.active) && Array.isArray(activityResult.queued)
+      ? [...activityResult.active, ...activityResult.queued] : [];
+    const known = jobs.length > 0 && jobs.every(name => typeof name === 'string' && /^Samsung-SMB-(MX|CO|PE|CL)$/i.test(name));
+    const occupied = new Set(jobs.filter(name => typeof name === 'string').map(name => name.slice(-2).toLowerCase()));
+    available = known ? args.markets.filter(m => !occupied.has(m)) : [];
+    if (!available.length || available.length === args.markets.length) {
+      log('[auth:keepalive] BUSY: no independently available market confirmed.');
+      bestEffort(() => observation?.finish(null,'BUSY'));
+      return 3;
+    }
+  }
   const cycleStartedAt = now();
   let summary;
-  try { summary = await cycle({ environment: args.environment, markets: args.markets, publish: args.publish, retrySecurityBlocked:args.retrySecurityBlocked===true, env: runtimeEnv, onEvent:event=>bestEffort(()=>observation?.event(event)) },{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers}); }
+  try { summary = await cycle({ environment: args.environment, markets: available, publish: args.publish, retrySecurityBlocked:args.retrySecurityBlocked===true, env: runtimeEnv, onEvent:event=>bestEffort(()=>observation?.event(event)) },{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers}); }
   catch (error) { bestEffort(() => observation?.finish(null,'FAILED')); throw error; }
+  for (const market of args.markets.filter(m => !available.includes(m))) {
+    const rows = MARKET_SLOTS[market].map(slot => ({market, slot, environment:args.environment, status:'BUSY', attempts:0}));
+    summary.identities.push(...rows);
+    summary.busy.push(...rows);
+    summary.finalized.push({market,status:'BUSY',published:false});
+    summary.ok = false;
+    log('[auth:keepalive] '+market.toUpperCase()+' BUSY: running or queued Jenkins job. No session change.');
+  }
   log('[auth:keepalive] Owned verifier cleanup: '+JSON.stringify(summary.processCleanup||{}));
   if (save) {
     const output = path.resolve('test-results/auth-keepalive', `last-cycle-${args.environment.toLowerCase()}${args.markets.length === 4 ? '' : '-' + [...args.markets].sort().join('-')}.json`);
@@ -53,7 +74,8 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
   }
   if (summary.ok) return 0;
   if (summary.blocking?.some(r => r.status === 'HUMAN_REQUIRED')) return 2;
-  return summary.busy?.length && !summary.blocking?.length ? 3 : 1;
+  const failure = summary.processCleanup?.unproven || summary.finalized?.some(r => !['READY','BUSY'].includes(r.status));
+  return summary.busy?.length && !summary.blocking?.length && !failure ? 3 : 1;
 }
 if (require.main === module) main().then(code => { process.exitCode = code; }).catch(() => { console.error('[auth:keepalive] FAILED: no READY was emitted; inspect the safe phase/status summary.'); process.exitCode = 1; });
 module.exports = { parseArgs, main };
