@@ -765,14 +765,19 @@ test.describe("CL QST - Base Store Official P1", () => {
     await search.fill("CL");
     await backOffice.waitForZkUpdate(() => search.locator("xpath=../..")
       .locator('button[title="Search"]').click());
-    const row = page.getByRole("row", { name: /Order Nr\.: CL\d{6}-\d{8}/i }).first();
-    await expect(row).toBeVisible({ timeout: 30000 });
-    const orderCode = (await row.innerText()).match(/\bCL\d{6}-\d{8}(?:_\d+)?\b/i)?.[0];
-    expect(orderCode).toBeTruthy();
+    // CL #23 returned two versions of the first order with different totals.
+    // Use an unambiguous code from the basic results for the exact lookup.
+    const codes = (await backOffice.readVisibleAdminOrders()).map(order => order.orderCode);
+    const orderCode = codes.find(code => /^CL\d{6}-\d{8}(?:_\d+)?$/.test(code) &&
+      codes.filter(other => other === code).length === 1);
+    expect(orderCode, "Expected a unique CL order in basic search results").toBeTruthy();
+    const row = page.getByRole("row", { name: new RegExp(`Order Nr\\.: ${orderCode}(?:,|$)`) });
+    await expect(row).toBeVisible();
+    await expect(row.getByText(orderCode, { exact: true }).first()).toBeVisible();
     await backOffice.openAdminOrders();
-    await expect(await backOffice.searchAdminOrderAdvanced(orderCode)).toBeVisible();
-    await backOffice.openAdminOrders();
-    await backOffice.openAdminOrderByCode(orderCode);
+    const exact = await backOffice.searchAdminOrderAdvanced(orderCode);
+    await expect(exact).toHaveCount(1);
+    await backOffice.openAdminOrderByCode(orderCode, exact);
     expect(await backOffice.readOpenAdminOrderStatus(orderCode)).toBeTruthy();
     await backOffice.validateProductBasicAndAdvancedSearch(cfg.sku);
     console.log(`[cl-qst] ${cfg.environment} BackOffice order and product search validated: ${orderCode}`);
