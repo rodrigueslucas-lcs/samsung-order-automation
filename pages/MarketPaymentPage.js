@@ -21,6 +21,13 @@ export default class MarketPaymentPage extends PaymentPage {
         }).filter({ visible: true }).first();
     }
     if (this.marketProfile.code === "CL") {
+      // CL #23 returns decomposed acute accents in the native UPP label.
+      if (page.url().split("?")[0] === "https://stg2.shop.samsung.com/cl/checkout/one") {
+        this.clBaseS2 = true;
+        this.creditCardOption = page.getByRole("button", {
+          name: /^Tarjeta de Cr(?:é|e\u0301)dito\s*\/\s*D(?:é|e\u0301)bito\b/i,
+        }).filter({ visible: true });
+      }
       this.installmentsCombobox = page.getByRole("combobox", { name: /Intereses/i })
         .filter({ visible: true });
     }
@@ -69,7 +76,9 @@ export default class MarketPaymentPage extends PaymentPage {
     if (this.externalMercadoPago) return this.placeExternalMercadoPagoOrder(options);
     const { orderCodePattern } = this.marketProfile;
     const clCapture = this.marketProfile.code === "CL" ? {
-      submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-mercadoCC\/submitOrder$/i,
+      submitResponsePathPattern: this.clUppCredit
+        ? /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-UPPMercadoCC\/submitOrder$/i
+        : /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-mercadoCC\/submitOrder$/i,
       orderResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/orders(?:\/|$)/i,
     } : {};
     const url = this.marketProfile.code === "MX" ? new URL(this.page.url()) : null;
@@ -122,6 +131,14 @@ export default class MarketPaymentPage extends PaymentPage {
       // Native card accordions render asynchronously. Never route them through
       // a digital-wallet redirect while payment methods are loading.
       await directCard.waitFor({ state: "visible", timeout: 90000 });
+      if (this.clBaseS2) {
+        const label = (await this.creditCardOption.innerText()).normalize('NFC');
+        if (/through UPP/i.test(label)) {
+          const upp = this.creditCardOption.locator('img.payment-image.cl-UPPMercadoCC');
+          if (await upp.count() !== 1) throw new Error("CL_UPP_CREDIT_MODE_UNPROVEN");
+          this.clUppCredit = true;
+        }
+      }
       if (this.mxBaseCredit) {
         const heading = await directCard.getByRole("heading", { name: /^Tarjeta de Cr[eé]dito(?: through UPP)?$/i }).innerText();
         const modes = await directCard.locator('img.payment-image').evaluateAll(images =>
