@@ -13,6 +13,7 @@ import OrderConfirmationPage from "../../../../../pages/OrderConfirmationPage";
 import { testData } from "../../../../../utils/testData";
 import safetyPaySandbox from "../../../../../flows/pe/safetyPaySandbox.cjs";
 import cardAttempt from "../../../../../utils/peCardOrderAttempt.cjs";
+import orderHolds from "../../../../../utils/qstSubmissionHold.cjs";
 import peBogoEvidence from "../../../../../flows/pe/bogoEvidence.cjs";
 import { addConfiguredProductToPeCart, reachPeGuestPayment } from "./peQstFlows";
 
@@ -211,6 +212,8 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     const cfg = config();
     const useCard = cfg.confirmationMethod === "card";
     cardAttempt.scope(cfg, "SAM-25099");
+    const hold = orderHolds.submissionHold("PE", cfg.environment, "SAM-25099");
+    hold.assertClear();
     if (useCard) cardAttempt.assertAvailable(cfg, { id: "SAM-25099" });
     const { payment } = await reachPeGuestPayment(page, cfg, {
       expectedPaymentMode: useCard ? /Tarjeta de Crédito \/ Débito/i : /^Banca por Internet\b/i,
@@ -223,7 +226,8 @@ test.describe("PE QST - official safe gap reconciliation", () => {
         await payment.fillCardData(testData.card);
         await payment.validateCreditCardReady(testData.card);
       });
-        journal = cardAttempt.begin(page, cfg, { id: "SAM-25099" });
+      hold.begin();
+      journal = cardAttempt.begin(page, cfg, { id: "SAM-25099" });
         result = await test.step("Submit the authorized PE card payment once", () =>
         captureBusinessExchange(page, testInfo, "Order Submit", () =>
           payment.placeOrderAndCapture({
@@ -236,6 +240,7 @@ test.describe("PE QST - official safe gap reconciliation", () => {
       );
     } else {
       await test.step("Select Internet Banking", () => payment.selectBancaPorInternet());
+      hold.begin();
       result = await test.step("Submit authorized payment once", () =>
         captureBusinessExchange(page, testInfo, "Order Submit", () =>
           payment.submitSelectedPaymentMode(),
@@ -268,6 +273,7 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     });
 
     if (journal) { journal.observe(result.orderCode); journal.confirm(result.orderCode); }
+    hold.confirmed(result.orderCode.toUpperCase());
     const paymentMode = useCard ? "Tarjeta de Crédito / Débito" : "Banca por Internet";
     const actualFinalUrl = `${new URL(outcomePage.url()).origin}${new URL(outcomePage.url()).pathname}`;
     await attachOrderEvidence(testInfo, {
