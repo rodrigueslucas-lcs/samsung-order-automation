@@ -2144,10 +2144,8 @@
       "sourcePriority": "Critical",
       "title": "SC+ on cart page",
       "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Full native service origin/application/linkage/price/delete contract is incomplete; visible service or opened modal is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
@@ -2162,9 +2160,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-followup/PE25074-1797434842570/result.json",
+        "commit": "9fdde17abcaec9a1b1cf29b6a728b6cef6d89bfc",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T15:27:24.593Z",
+        "reason": "Guest Flip6 cart. Sole native SC+ offer P-RE-NMXPR10C added and linked after reload, PEN 5499 + 389 = 5888. Verified service delete icon. French Door catalogue description tracked separately."
       }
     },
     {

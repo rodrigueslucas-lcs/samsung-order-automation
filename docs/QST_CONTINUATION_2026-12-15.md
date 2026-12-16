@@ -281,3 +281,36 @@ Evidence lives under each job's archived test-results/jenkins/<market>-qst/runti
 - CL SAM-24803 was synchronized with the persisted quantity. Its S2 recheck reached both assessments (HTTP 200) then the service call returned 400. SAM-24813 showed both addresses on the cart but only Shipping persisted independently. The native Billing save control stayed disabled. Only the owned new record was cleaned up. SAM-24825 had duplicate visible Rewards forms. No redemption was repeated. SAM-24807, SAM-24823 and SAM-24824 retained the interactive sign-in, transfer and installment blocks.
 
 P1 now has 106 IMPLEMENTED, 36 PARTIAL and 1 locally excluded out of 143. The functional ledger has 90 unique PASS (80 autonomous, 4 assisted, 6 controlled or reconciled), 5 FAIL, 7 BLOCKED and 41 NOT_RUN. There are 88 IMPLEMENTED with PASS. The controlled Rewards evidence for SAM-24915 and SAM-24825 remains valid while the canonical journeys are partial. DST/P2 is frozen at 83/218.
+
+### 2026-12-16 Jenkins rechecks and PE Care+
+
+The four complete Base Store runs selected 116 active cases. Raw counts were 90 passed, 22 failed and 4 blocked. The reports include partial scripts. They are kept separately from the 143-ID acceptance ledger.
+
+| S2 Base Store run | Selected | Passed | Failed | Blocked | Evidence |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MX #33 | 29 | 24 | 5 | 0 | mx-qst/runtime-summary.json |
+| PE #19 | 28 | 23 | 5 | 0 | pe-qst/runtime-summary.json |
+| CO #24 | 28 | 18 | 9 | 1 | co-qst/runtime-summary.json |
+| CL #22 | 31 | 25 | 3 | 3 | cl-qst/runtime-summary.json |
+| CO #25 targeted | 5 | 5 | 0 | 0 | co-qst-targeted/runtime-summary.json |
+| MX #35 targeted | 3 | 3 | 0 | 0 | mx-qst-targeted/runtime-summary.json |
+
+Archived paths are relative to test-results/jenkins in each job. Local copies are under test-results/qst-followup. Keep every original failure. The two targeted runs prove eight individual regressions recovered. They do not certify a new full run.
+
+- CO #25 covered SAM-24892, SAM-24902, SAM-24903, SAM-24904 and SAM-24910. Care+ now reconciles the original total discount across the handset and service. Registered checkout recovered after fresh verification.
+- MX #34 stopped at FIRST verification before any test. The newer local FIRST was synchronized to Jenkins and #35 passed SAM-24972, SAM-24975 and SAM-24982 on 66fef58. Full MX and SAM-24986 still require SECOND. The targeted Trade-up check only proves the current partial journey. No additional functional approval for SAM-24982.
+- PE #19 returned one S25 at PEN 3500 with no gift. Neither the S25 nor the Flip6 supported a new Savings approval. Preserve the earlier valid SAM-25064 evidence. PE SAM-25075 requires a registered account. The existing cart screenshot from a guest session alone cannot close it.
+
+PE SAM-25074 moved from PARTIAL / NOT_RUN to IMPLEMENTED / PASS. Zephyr allows a guest cart. Commit 9fdde17 selected the native SC+ quote, verified one linked service after reload and checked the service delete icon. The Flip6 at PEN 5499 plus P-RE-NMXPR10C at PEN 389 yielded PEN 5888. The S2 catalogue labels that plan French Door despite offering it for the phone. Catalogue suitability is a separate issue. The first run lost its response body during reload. The corrected run used the existing scoped read-only cart request without replaying a service mutation. See test-results/qst-followup/PE25074-1797434842570/result.json. No order.
+
+The isolated release gate for the code in 4367301 passed 2387 governance, 4 executive and 39 MX reporting tests. The shared working tree had three failures involving the existing DST address WIP and a file-level test process failure that passed independently. The later Jenkins change passed all 3 campaign control tests and executed on #35. PE Care+ passed 9 focused service checks, 10 inventory and proposal checks, official scope, business steps and architecture. Technical checks never count as functional approvals.
+
+| QST P1 | Official | Full | PASS | FAIL | BLOCKED | NOT_RUN |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MX | 37 | 25 | 23 | 2 | 0 | 12 |
+| PE | 34 | 24 | 17 | 1 | 2 | 14 |
+| CO | 34 | 29 | 26 | 1 | 2 | 5 |
+| CL | 38 | 29 | 25 | 1 | 3 | 9 |
+| Total | 143 | 107 | 91 | 5 | 7 | 40 |
+
+Since e7aeee6, four more implementations are full and four more unique approvals have runtime proof. The new approvals are SAM-24896, SAM-24930, SAM-24931 and SAM-25074. There are 81 autonomous, 4 assisted and 6 controlled or reconciled approvals, with 89 cases both full and approved. 52 still lack functional approval. DST stays frozen at 83/218 P2.
