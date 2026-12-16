@@ -112,6 +112,11 @@ for (const target of [
 
 const executionEnv = {
   ...configEnv,
+  // The registered project runs first. Only this invocation may share its
+  // actual card confirmation with the any-method confirmation scenario.
+  PE_QST_CONFIRMATION_RUN: targetEnvironment === "S2" && !process.env.PE_QST_CONFIRMATION_METHOD &&
+    executionIds.includes("SAM-25095") && executionIds.includes("SAM-25099")
+    ? require("node:crypto").randomUUID() : "",
   TEST_ENV: environmentLabel,
   TEST_MARKET: "PE",
   TEST_STORE: "BASE_STORE",

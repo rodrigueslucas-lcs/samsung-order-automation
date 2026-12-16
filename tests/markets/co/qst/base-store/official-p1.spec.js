@@ -85,6 +85,7 @@ async function authenticatedPage(browser,cfg,{desktopProfile=false}={}){
     await auth.applyAuthSessionStorage(context);
     page=await context.newPage();
   }
+  await coNotificationReminder.installCoNotificationReminder(page);
   await home(page,cfg);
   await page.keyboard.press("Escape");
   await page.mouse.move(0,0);
@@ -553,6 +554,7 @@ test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user lo
   try{
     await secondAuth.applyAuthSessionStorage(context);
     const page=await context.newPage();
+    await coNotificationReminder.installCoNotificationReminder(page);
     if(headed)await authBrowserWindow.prepareAuthBrowserWindow(page);
     await secondAuth.validateAuthenticatedSession(page);
     await page.keyboard.press("Escape");

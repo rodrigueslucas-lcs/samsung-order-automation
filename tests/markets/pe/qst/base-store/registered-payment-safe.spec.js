@@ -6,6 +6,7 @@ import peEvidenceMetadata from "../../../../../utils/qstPeEvidenceMetadata";
 import { completePeRegisteredCashOrder } from "../../../../../flows/pe/registeredCashOrder";
 import { completePeRegisteredCardOrder } from "../../../../../flows/pe/registeredCardOrder";
 import cardAttempt from "../../../../../utils/peCardOrderAttempt.cjs";
+import sharedConfirmation from "../../../../../utils/peQstConfirmation.cjs";
 
 const {
   PE_AUTH_STATE_PATH,
@@ -41,6 +42,7 @@ test.describe("PE QST - registered payment scenarios", () => {
     });
 
     const proof = await completePeRegisteredCardOrder(page, config);
+    sharedConfirmation.capture(config, proof);
     recordBusinessEvidence(testInfo, { ...proof, authorizedSubmit: true, environment: config.environment });
   });
 

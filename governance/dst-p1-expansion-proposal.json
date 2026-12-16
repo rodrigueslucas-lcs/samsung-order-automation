@@ -5870,7 +5870,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 295,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6070,7 +6070,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 296,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -6270,7 +6270,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 305,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -6616,7 +6616,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 320,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -6869,7 +6869,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 477,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7064,7 +7064,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 486,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7259,7 +7259,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 487,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7454,7 +7454,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 488,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7651,7 +7651,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 500,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7846,7 +7846,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 501,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8041,7 +8041,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8262,7 +8262,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 555,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8458,7 +8458,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 556,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8654,7 +8654,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 557,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8850,7 +8850,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 558,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9059,7 +9059,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 596,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9259,7 +9259,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 608,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9465,7 +9465,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 620,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9671,7 +9671,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 635,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9867,7 +9867,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 636,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10063,7 +10063,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 637,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -10263,7 +10263,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 646,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10459,7 +10459,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 651,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10657,7 +10657,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 750,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10855,7 +10855,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 652,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -11052,7 +11052,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 663,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -11283,7 +11283,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 748,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -11482,7 +11482,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 749,
-        "sourceSha256": "aacd7f281507f988e723563d19fefeec105cfbb06c76b6888aecea6930e904a0",
+        "sourceSha256": "ef2ba945d977feaa5bfaf2f95d7f608fc1537ebecba38928b954c04b552c07a7",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -16332,7 +16332,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 42,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16446,7 +16446,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 55,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible Galaxy S25 BOGO product to cart",
@@ -16566,7 +16566,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 112,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16672,7 +16672,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 126,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16779,7 +16779,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 160,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -17959,7 +17959,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 293,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -18066,7 +18066,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
         "line": 31,
-        "sourceSha256": "ae4fa208558b98eae3cb2d7eeb25f08aae4de4dd04049f6c23b1ac75276090da",
+        "sourceSha256": "6ba39e1a506821ecaa697159076c1fc8abce3dd76a2233d1a67b1f05d9f99607",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session"
@@ -18165,7 +18165,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
         "line": 47,
-        "sourceSha256": "ae4fa208558b98eae3cb2d7eeb25f08aae4de4dd04049f6c23b1ac75276090da",
+        "sourceSha256": "6ba39e1a506821ecaa697159076c1fc8abce3dd76a2233d1a67b1f05d9f99607",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -18351,7 +18351,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
         "line": 207,
-        "sourceSha256": "0778c56ba98cd65ad7456c50b3d9fcf536ffaf05160027e868c39afe5a72c67c",
+        "sourceSha256": "8e88d7711851cf11528be70480f31ee03dd6cb9a4f263ecf0468a7cff115d48d",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare known PE test card and validate readiness",

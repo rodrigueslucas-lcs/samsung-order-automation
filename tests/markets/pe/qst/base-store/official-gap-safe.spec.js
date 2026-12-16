@@ -14,6 +14,7 @@ import OrderConfirmationPage from "../../../../../pages/OrderConfirmationPage";
 import { testData } from "../../../../../utils/testData";
 import safetyPaySandbox from "../../../../../flows/pe/safetyPaySandbox.cjs";
 import cardAttempt from "../../../../../utils/peCardOrderAttempt.cjs";
+import sharedConfirmation from "../../../../../utils/peQstConfirmation.cjs";
 import orderHolds from "../../../../../utils/qstSubmissionHold.cjs";
 import peBogoEvidence from "../../../../../flows/pe/bogoEvidence.cjs";
 import { addConfiguredProductToPeCart, reachPeGuestPayment } from "./peQstFlows";
@@ -211,6 +212,15 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     const cfg = config(peConfigModule.getPeConfirmationConfig);
     const useCard = cfg.confirmationMethod === "card";
     cardAttempt.scope(cfg, "SAM-25099");
+    if (useCard && process.env.PE_QST_CONFIRMATION_RUN) {
+      const proof = await test.step("Match the visible confirmation number to this run's new registered card order", async () =>
+        sharedConfirmation.read(cfg));
+      await testInfo.attach("pe-current-run-order-confirmation", {
+        body: Buffer.from(JSON.stringify(proof)), contentType: "application/json",
+      });
+      recordBusinessEvidence(testInfo, { ...proof, sharedConfirmation: true, submittedByThisTest: false });
+      return;
+    }
     const hold = orderHolds.submissionHold("PE", cfg.environment, "SAM-25099");
     hold.assertClear();
     if (useCard) cardAttempt.assertAvailable(cfg, { id: "SAM-25099" });

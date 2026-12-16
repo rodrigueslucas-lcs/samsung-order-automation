@@ -57,12 +57,14 @@ export async function completePeRegisteredCardOrder(page, config) {
     const created = await test.step('Prove a new order with this execution SKU, quantity and total', () => reader.afterSubmit(baseline));
     if (!created || created.orderCode.split('_')[0] !== result.orderCode.split('_')[0]) throw Error('PE_CARD_NEW_ORDER_NOT_PROVEN_NO_RETRY');
     journal.observe(created.orderCode);
-    await test.step('Validate the successful confirmation and captured order number', async () => {
+    const visibleOrder = await test.step('Validate the successful confirmation and captured order number', async () => {
       const actual = await new OrderConfirmationPage(page).validateOrderCreated();
       expect(actual).toContain(created.orderCode.split('_')[0].replace(/^PE/, ''));
+      return actual;
     });
     journal.confirm(created.orderCode);
-    return { orderCode: created.orderCode, paymentMode: 'pe-mercadoCC', outcome: result.outcome,
+    return { orderCode: created.orderCode, visibleOrder, confirmationPath: new URL(page.url()).pathname,
+      paymentMode: 'pe-mercadoCC', outcome: result.outcome,
       confirmationValidated: true, causalOrderReadback: true, sku: config.sku, quantity: 1, total: cart.totalPrice.value };
   } finally { page.off('response', observe); }
 }

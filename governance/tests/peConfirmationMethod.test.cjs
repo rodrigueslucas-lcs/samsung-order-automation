@@ -1,5 +1,23 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {getPeQstConfig,getPeConfirmationConfig,getPeSummaryConfig}=require('../../config/markets/pe');
+const confirmation=require('../../utils/peQstConfirmation.cjs');
+test('PE confirmation uses only a matching order displayed by the current registered card run', t => {
+ const fs=require('node:fs'), path=require('node:path');
+ const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'pe-confirm-'));
+ const env={SMB_EVIDENCE_DIR:dir,PE_QST_CONFIRMATION_RUN:require('node:crypto').randomUUID()};
+ const cfg=getPeConfirmationConfig({PE_QST_ENVIRONMENT:'S2'});
+ const proof={sku:cfg.sku,quantity:1,total:1,orderCode:'PE000001-00000001',visibleOrder:'000001-00000001',
+   confirmationPath:'/pe/checkout/orderConfirmation',paymentMode:'pe-mercadoCC',causalOrderReadback:true,confirmationValidated:true};
+ t.after(()=>{for(const file of fs.readdirSync(dir))fs.unlinkSync(path.join(dir,file));fs.rmdirSync(dir);});
+ assert.throws(()=>confirmation.read(cfg,env),/BLOCKED/);
+ confirmation.capture(cfg,proof,env);
+ const record=confirmation.read(cfg,env);
+ assert.equal(record.orderCode,proof.orderCode);
+ assert.throws(()=>confirmation.capture(cfg,proof,env),/EEXIST/);
+ for(const change of [{run:'previous'},{sku:'other'},{visibleOrder:'000001-00000002'},{paymentMode:'pe-Bancapor'},
+   {confirmationPath:'/pe/checkout/one'},{environment:'S1'},{causalOrderReadback:false},{confirmationValidated:false}])
+   assert.throws(()=>confirmation.validate({...record,...change},cfg,env.PE_QST_CONFIRMATION_RUN),/MISMATCH/);
+});
 test('only the PE S2 cart summary selects the validated discount variant and honors overrides',()=>{
  const env={PE_QST_ENVIRONMENT:'S2'};
  const summary=getPeSummaryConfig(env);
