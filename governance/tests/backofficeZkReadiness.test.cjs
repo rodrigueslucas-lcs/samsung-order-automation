@@ -7,6 +7,34 @@ const source = fs.readFileSync('pages/BackOfficePage.js', 'utf8')
   .replace(/^import .*;\r?\n/gm, '').replace(/^export default /gm, '').replace(/^export /gm, '');
 const BackOfficePage = vm.runInNewContext(`${source}\nBackOfficePage;`, { BasePage: class {}, URL, URLSearchParams, process });
 
+test('MX basic order search only recovers the exact S2 ZK error page once', async () => {
+  const searchSource = fs.readFileSync('pages/BackOfficeSearchPage.js', 'utf8')
+    .replace(/^import .*;\r?\n/gm, '').replace(/^export default /gm, '');
+  const Search = vm.runInNewContext(`${searchSource}\nBackOfficeSearchPage;`, {
+    BackOfficeOrderPage: class {}, URL, test: { step: (_, fn) => fn() },
+    expect: value => ({ toBe: expected => assert.equal(value, expected) }),
+  });
+  for (const mode of ['success', 'other error', 'wrong host', 's1', 'persistent', 'recover']) {
+    const search = new Search();
+    search.url = mode === 's1' ? 'https://bo-s1-public.example/' : 'https://bo-s2-public.example/';
+    let navigations = 0, reloads = 0, checks = 0;
+    search.page = {
+      url: () => mode === 'wrong host' ? 'https://other.example/' : search.url,
+      getByText: text => ({ isVisible: async () => mode !== 'other error' && text === 'Error code 5: user error, server response.' }),
+      getByRole: (_, options) => ({ isVisible: async () => options.name === 'Reload page', click: async () => reloads++ }),
+    };
+    search.expectPerspective = async role => { assert.equal(role, 'admin'); checks++; };
+    search.openAdminOrders = async () => {
+      navigations++;
+      if (mode !== 'success' && (mode !== 'recover' || navigations === 1)) throw Error('navigation failed');
+    };
+    if (mode === 'success' || mode === 'recover') await search.openOrdersForBasicSearch();
+    else await assert.rejects(search.openOrdersForBasicSearch(), /navigation failed/);
+    const recovery = ['persistent', 'recover'].includes(mode) ? 1 : 0;
+    assert.deepEqual([navigations, reloads, checks], [1 + recovery, recovery, recovery]);
+  }
+});
+
 test('product search waits for its own delayed ZK click, ignoring thumbnail and foreign-target updates', async () => {
   const { chromium } = require('@playwright/test');
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });

@@ -3,6 +3,29 @@ import BackOfficeOrderPage from "./BackOfficeOrderPage";
 import BackOfficeCatalogPage from "./BackOfficeCatalogPage";
 
 export default class BackOfficeSearchPage extends BackOfficeOrderPage {
+  async openOrdersForBasicSearch() {
+    try {
+      await this.openAdminOrders();
+    } catch (error) {
+      // MX #38: ZK replaced the entire tree with its fatal error view.
+      // Only recover this read-only navigation, before any search or edit.
+      const origin = new URL(this.url).origin;
+      if (!new URL(this.url).hostname.includes("-s2-public.") ||
+          new URL(this.page.url()).origin !== origin ||
+          !await this.page.getByText("Error code 5: user error, server response.", { exact: true }).isVisible()) {
+        throw error;
+      }
+      const reload = this.page.getByRole("button", { name: "Reload page", exact: true });
+      if (!await reload.isVisible()) throw error;
+      await test.step("Recover the ZK error 5 view once and verify the admin perspective", async () => {
+        await reload.click();
+        await this.expectPerspective("admin");
+        expect(new URL(this.page.url()).origin).toBe(origin);
+        await this.openAdminOrders();
+      });
+    }
+  }
+
   async openAdvancedSearch() {
     const quickSearch = this.page
       .getByPlaceholder("Type to search", { exact: true })

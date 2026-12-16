@@ -61,7 +61,7 @@ test("SAM-25011 @qst @mx @base-store @backoffice @safe - BackOffice order and pr
   });
 
   const basicOrderRow = await test.step("Validate basic order search", async () => {
-    await backOffice.openAdminOrders();
+    await backOffice.openOrdersForBasicSearch();
     const row = await backOffice.searchAdminOrder(orderCode);
     await expect(row).toBeVisible();
     return row;
