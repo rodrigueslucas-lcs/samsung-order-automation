@@ -37,3 +37,13 @@ test('Jenkins full P1 labels match the active Base Store IDs in each market', ()
     assert.ok(counts.includes("params.MARKET == '" + market + "' ? '" + expected + "'"), market);
   }
 });
+
+test('MX S2 bundle always verifies FIRST and binds SECOND to full P1 or its logout case on both agents', () => {
+  const source = fs.readFileSync(path.resolve(__dirname, '../../Jenkinsfile'), 'utf8');
+  const runner = fs.readFileSync(path.resolve(__dirname, '../../scripts/run-mx-qst-safe.cjs'), 'utf8');
+  const id = runner.match(/selectedP1Set\.has\("(SAM-\d+)"\)/)[1];
+  assert.equal(id, 'SAM-24986');
+  assert.ok(source.includes("(!mxTargets || mxTargets.contains('" + id + "')) ? '1' : '0'"));
+  assert.match(source, /CI=1 npm run auth:doctor:mx\s+if \[ "\$MX_VERIFY_SECOND" = "1" \]; then\s+CI=1 MX_AUTH_SLOT=second npm run auth:doctor:mx/);
+  assert.match(source, /call npm run auth:doctor:mx \|\| exit \/b 20\s+if "%MX_VERIFY_SECOND%"=="1" \(\s+set MX_AUTH_SLOT=second\s+call npm run auth:doctor:mx/);
+});

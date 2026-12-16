@@ -505,6 +505,9 @@ pipeline {
                   }
                 }
               } else if (params.ENVIRONMENT == 'S2' && params.AUTH_SOURCE == 'session-bundle') {
+                // Match run-mx-qst-safe: full P1 and logout require both accounts.
+                def mxTargets = (env.MX_QST_TARGET_IDS ?: '').toUpperCase().split(/[\\s,;]+/).findAll { it }
+                env.MX_VERIFY_SECOND = (!mxTargets || mxTargets.contains('SAM-24986')) ? '1' : '0'
                 withCredentials([
                   file(credentialsId: 'samsung-mx-s2-session-bundle', variable: 'MX_SESSION_BUNDLE_SECRET'),
                   file(credentialsId: 'samsung-mx-test-card', variable: 'MX_TEST_CARD_SECRET'),
@@ -521,7 +524,9 @@ pipeline {
                       cp "$MX_BACKOFFICE_ADMIN_SECRET" playwright/.auth/backoffice-admin-${BACKOFFICE_ENV}.json
                       chmod 600 playwright/.auth/*.json || true
                       CI=1 npm run auth:doctor:mx
-                      CI=1 MX_AUTH_SLOT=second npm run auth:doctor:mx
+                      if [ "$MX_VERIFY_SECOND" = "1" ]; then
+                        CI=1 MX_AUTH_SLOT=second npm run auth:doctor:mx
+                      fi
                       rm -f /tmp/samsung-mx-session-bundle.json
                       npx -y node@22 scripts/run-mx-qst-safe.cjs
                     '''
@@ -535,9 +540,11 @@ pipeline {
                       copy /Y "%MX_BACKOFFICE_ADMIN_SECRET%" "playwright\\.auth\\backoffice-admin-%BACKOFFICE_ENV%.json" >nul || exit /b 2
                       set CI=1
                       call npm run auth:doctor:mx || exit /b 20
-                      set MX_AUTH_SLOT=second
-                      call npm run auth:doctor:mx || exit /b 20
-                      set MX_AUTH_SLOT=
+                      if "%MX_VERIFY_SECOND%"=="1" (
+                        set MX_AUTH_SLOT=second
+                        call npm run auth:doctor:mx || exit /b 20
+                        set MX_AUTH_SLOT=
+                      )
                       del /Q "%TEMP%\\samsung-mx-session-bundle.json" 2>nul
                       call npx -y node@22 scripts/run-mx-qst-safe.cjs
                     '''
