@@ -1307,17 +1307,35 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "http://localhost:8080/job/Samsung-SMB-MX/31/artifact/test-results/jenkins/mx-qst-targeted/runtime-summary.json",
-        "commit": "1988e38c966989ab85983675a77de138c135434a",
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/mx-guest-existing-1797391181671/result.json",
+        "commit": "b94e7d73ddd3487a595a97c6686f200523362ca5",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "at": "2026-12-16T03:00:02.797Z",
-        "reason": "Guest prerequisite stopped before payment on optional scheduled One Stop Service."
-      }
+        "orderCode": "MX261127-78923386",
+        "trackingStatus": "En proceso",
+        "newOrderCreated": false,
+        "originalOrderCreationReexecuted": false,
+        "at": "2026-12-16T03:19:43.391Z",
+        "reason": "Autonomous guest tracking on an existing confirmed MX S2 order. Email, order ID, new OTP, matching product, status and order summary verified. Fresh order setup was not executed."
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "http://localhost:8080/job/Samsung-SMB-MX/31/artifact/test-results/jenkins/mx-qst-targeted/runtime-summary.json",
+          "commit": "1988e38c966989ab85983675a77de138c135434a",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T03:00:02.797Z",
+          "reason": "Guest prerequisite stopped before payment on optional scheduled One Stop Service."
+        }
+      ]
     },
     {
       "id": "SAM-25011",

@@ -236,6 +236,7 @@ Use the archived test-results/jenkins/{market}-qst-targeted/runtime-summary.json
 - SAM-24812 passed in test-results/qst-priority/saved-s2-1797388974688/CL/runtime-summary.json. The saved ID, address lines, home mode and rendered payment panel were proven. Source published in 1988e38.
 - SAM-24819 passed in test-results/qst-priority/edit-s2-1797390498154/CL/runtime-summary.json. After editing, the old home radio remained checked. Selecting a distinct offered standard home mode triggered the native delivery update. The new address persisted and appeared on checkout. The profile save remained off. Source published in 4001358.
 - SAM-25010 now uses native standard delivery for S2 guest checkout. The mandatory product condition is handled separately from marketing. The S1 path stays unchanged. The MX 31 failure occurred before payment, on an optional service absent for the phone. The registered purchase from SAM-25002 is not a guest tracking prerequisite.
+- SAM-25010 subsequently passed using an existing confirmed S2 guest order in the official tracking spec. The automated OTP, matching product, order status and summary were proven without another purchase. See test-results/qst-priority/mx-guest-existing-1797391181671/result.json. The fresh-order delivery change still needs a separate run when another purchase is necessary.
 
 ### Outstanding findings
 
@@ -246,4 +247,4 @@ Use the archived test-results/jenkins/{market}-qst-targeted/runtime-summary.json
 
 ### Unique QST results
 
-Coverage stayed at 103 fully implemented, 39 partial and one excluded. Functional PASS increased from 79 to 85 of 143. The six additions are 25061, 24790, 24840, 24901, 24812 and 24819. The 85 include 74 autonomous, four assisted and seven controlled results. 83 have both full implementation and functional approval. The remaining two approvals are controlled Rewards results. Five are FAIL, nine BLOCKED and 44 NOT_RUN. There are 58 without a functional PASS. Failed reruns remain build observations even where prior valid approvals are retained. DST remains at 83 of 218 P2.
+Coverage stayed at 103 fully implemented, 39 partial and one excluded. Functional PASS increased from 79 to 86 of 143. The seven additions are 25061, 24790, 24840, 24901, 24812, 24819 and 25010. The 86 include 75 autonomous, four assisted and seven controlled results. 84 have both full implementation and functional approval. The remaining two approvals are controlled Rewards results. Four are FAIL, nine BLOCKED and 44 NOT_RUN. There are 57 without a functional PASS. Failed reruns remain build observations even where prior valid approvals are retained. DST remains at 83 of 218 P2.
