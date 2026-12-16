@@ -1,6 +1,29 @@
 const {test}=require('node:test'); const assert=require('node:assert/strict'); const fs=require('node:fs');const path=require('node:path');const os=require('node:os');
 const {acquireMarketLease,registerLeaseProcess}=require('../../utils/authMarketLease.cjs');
 function fixture(){const directory=fs.mkdtempSync(path.join(os.tmpdir(),'smb-auth-lease-test-'));return {directory,cleanup:()=>fs.rmdirSync(directory)};}
+test('same-boot reused child PID releases only after process start is proven newer than registration', () => {
+ const f=fixture(), options={directory:f.directory,env:{}};
+ const original=acquireMarketLease('co','S2',{...options,pid:123456789});
+ const folder=path.join(f.directory,'s2-co.lock');
+ const owner=JSON.parse(fs.readFileSync(path.join(folder,'owner.json')));
+ const file=path.join(folder,'members','child.json');
+ fs.writeFileSync(file,JSON.stringify({pid:87708,token:owner.token}));
+ const registered=fs.statSync(file).mtimeMs;
+ const acquire=startedAt=>acquireMarketLease('co','S2',{...options,alive:pid=>pid===87708,startedAt});
+ let replacement;
+ try {
+   for(const start of [()=>registered-100,()=>registered+1000,()=>null,()=>{throw Error('access denied');}])
+     assert.throws(()=>acquire(start),e=>e.code==='AUTH_BUSY');
+   assert.throws(()=>acquireMarketLease('co','S2',{...options,alive:()=>true,startedAt:()=>registered+60000}),e=>e.code==='AUTH_BUSY');
+   replacement=acquire(()=>registered+60000);
+   original();
+   assert.ok(fs.existsSync(path.join(folder,'owner.json')));
+ } finally {
+   replacement?.();
+   if(fs.existsSync(file))fs.unlinkSync(file);
+   original();f.cleanup();
+ }
+});
 test('market lease excludes competitors but permits other markets and verified inherited children',()=>{
  const f=fixture();let a,b;try{a=acquireMarketLease('mx','S2',{directory:f.directory,env:{}});assert.throws(()=>acquireMarketLease('mx','S2',{directory:f.directory,env:{}}),e=>e.code==='AUTH_BUSY');b=acquireMarketLease('co','S2',{directory:f.directory,env:{}});const inherited=acquireMarketLease('mx','S2',{directory:f.directory,env:a.env});inherited();assert.throws(()=>acquireMarketLease('mx','S2',{directory:f.directory,env:{}}),e=>e.code==='AUTH_BUSY');}finally{b?.();a?.();f.cleanup();}
 });

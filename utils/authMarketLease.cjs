@@ -1,6 +1,27 @@
 const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const crypto = require('node:crypto');
 function leaseDirectory(env = process.env) { return path.resolve(env.AUTH_COORDINATION_DIR || path.join(env.ProgramData || env.PROGRAMDATA || os.tmpdir(), 'SamsungSMB', 'AuthLeases')); }
-function ownerAlive(folder, current, alive, bootStartedAt = Date.now() - os.uptime() * 1000) {
+function windowsStartMs(pid) {
+  if (process.platform !== 'win32' || pid === process.pid) return null;
+  const shell = path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+  const value = require('node:child_process').execFileSync(shell, [
+    '-NoProfile', '-NonInteractive', '-Command',
+    `$p = Get-Process -Id ${pid} -ErrorAction Stop; if ($p.StartTime) { ([DateTimeOffset]$p.StartTime).ToUnixTimeMilliseconds() }`
+  ], { windowsHide: true, encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] });
+  return Number(value.trim());
+}
+function memberAlive(file, token, alive, startedAt) {
+  try {
+    const member = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (member.token !== token || !Number.isSafeInteger(member.pid) || member.pid <= 0) return true;
+    if (!alive(member.pid)) return false;
+    // An unrelated Windows process can inherit a dead child's PID on the same boot.
+    // Never infer death from the age of the lock or an inaccessible process.
+    const registered = fs.statSync(file).mtimeMs;
+    const start = startedAt(member.pid);
+    return !(Number.isFinite(start) && start > registered + 5000);
+  } catch { return true; }
+}
+function ownerAlive(folder, current, alive, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs) {
   // PIDs are recycled after Windows reboot. A process with today's same PID
   // cannot own yesterday's lease. Require the owner AND every registration
   // to predate the actual OS boot; any post-boot member still blocks takeover.
@@ -10,10 +31,10 @@ function ownerAlive(folder, current, alive, bootStartedAt = Date.now() - os.upti
       (!fs.existsSync(members) || fs.readdirSync(members).every(name => beforeBoot(path.join(members, name))))) return false;
   if (alive(current.pid)) return true;
   if (!fs.existsSync(members)) return false;
-  return fs.readdirSync(members).some(name => { try { const member = JSON.parse(fs.readFileSync(path.join(members, name), 'utf8')); return member.token !== current.token || alive(member.pid); } catch { return true; } });
+  return fs.readdirSync(members).some(name => memberAlive(path.join(members, name), current.token, alive, startedAt));
 }
 function busy() { const error = new Error('Auth market/profile is occupied or its owner cannot be verified.'); error.code = 'AUTH_BUSY'; return error; }
-function acquireMarketLease(market, environment, { env = process.env, directory = leaseDirectory(env), pid = process.pid, bootStartedAt = Date.now() - os.uptime() * 1000, alive = owner => { try { process.kill(owner, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } } } = {}) {
+function acquireMarketLease(market, environment, { env = process.env, directory = leaseDirectory(env), pid = process.pid, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs, alive = owner => { try { process.kill(owner, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } } } = {}) {
   if (!['mx','pe','co','cl'].includes(market) || !['S1','S2'].includes(environment)) throw new Error('Invalid auth market lease identity.');
   fs.mkdirSync(directory, { recursive: true });
   const folder = path.join(directory, `${environment.toLowerCase()}-${market}.lock`);
@@ -24,13 +45,13 @@ function acquireMarketLease(market, environment, { env = process.env, directory 
     if (env.AUTH_MARKET_LEASE === current.token && current.hostname === os.hostname() && ownerAlive(folder, current, alive, bootStartedAt)) {
       const release = () => {}; release.env = { AUTH_MARKET_LEASE: current.token, AUTH_COORDINATION_DIR: directory, AUTH_MARKET_LEASE_MARKET: market, AUTH_MARKET_LEASE_ENVIRONMENT: environment }; return release;
     }
-    if (current.hostname !== os.hostname() || !Number.isInteger(current.pid) || ownerAlive(folder, current, alive, bootStartedAt)) throw busy();
+    if (current.hostname !== os.hostname() || !Number.isInteger(current.pid) || ownerAlive(folder, current, alive, bootStartedAt, startedAt)) throw busy();
     // Exclusive reaper prevents two contenders from deleting a newly acquired lease.
     const reaper = `${folder}.reap`;
     try { fs.mkdirSync(reaper); } catch { throw busy(); }
     try {
       const latest = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (latest.token !== current.token || ownerAlive(folder, latest, alive, bootStartedAt)) throw busy();
+      if (latest.token !== current.token || ownerAlive(folder, latest, alive, bootStartedAt, startedAt)) throw busy();
       const members = path.join(folder, 'members');
       if (fs.existsSync(members)) { for (const name of fs.readdirSync(members)) fs.unlinkSync(path.join(members, name)); fs.rmdirSync(members); }
       fs.unlinkSync(file); fs.rmdirSync(folder);
@@ -47,12 +68,9 @@ function acquireMarketLease(market, environment, { env = process.env, directory 
       const members = path.join(folder, 'members');
       for (const name of fs.readdirSync(members)) {
         const memberFile = path.join(members, name);
-        let member;
-        try { member = JSON.parse(fs.readFileSync(memberFile, 'utf8')); }
-        catch { throw busy(); }
         // Fatal process exits can skip JS exit listeners. Only proven-dead
         // children of this exact lease can be removed during release.
-        if (member.token !== owner.token || !Number.isInteger(member.pid) || alive(member.pid)) throw busy();
+        if (memberAlive(memberFile, owner.token, alive, startedAt)) throw busy();
         fs.unlinkSync(memberFile);
       }
       fs.rmdirSync(members);
