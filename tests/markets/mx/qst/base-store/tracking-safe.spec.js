@@ -58,7 +58,10 @@ async function createFreshGuestOrder(page, mxConfig) {
   const email = `${inbox}@mailinator.com`;
   if (mxConfig.environment === "S2") {
     // Tracking needs a guest order, not the optional scheduled appliance service.
-    await reachMxGuestStandardPayment(page, mxConfig, email, { acceptProductConditions: true });
+    await reachMxGuestStandardPayment(page, mxConfig, email, {
+      delivery: mxConfig.sku === "SM-S936BDBMLTM" ? "NEXT_DAY" : "STANDARD",
+      acceptProductConditions: true,
+    });
     const payment = new MarketPaymentPage(page, { market: "MX", cardPanel: "credit" });
     const card = getMxTestCard();
     await payment.selectCreditCard();

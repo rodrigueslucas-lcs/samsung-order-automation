@@ -11,7 +11,9 @@ function withMxQstStock(config, title, env = process.env) {
       config.baseUrl.href !== 'https://stg2.shop.samsung.com/mx/' ||
       config.sku !== 'SM-F741BAKJLTM' || env.MX_QST_SKU || env.MX_SMOKE_SKU || env.MX_SMOKE_PDP_URL) return config;
   // Pay in Cash has a 10,001 MXN ceiling. Use the observed S25+ fixture.
-  const sku = id === '25005' ? 'SM-S936BDBMLTM' : 'SM-F956BDBMLTM';
+  // #38 Track Order only needs a guest order. Use the same verified next-day
+  // fixture instead of the Fold6 whose standard option resets during checkout.
+  const sku = id === '25005' || id === '25010' ? 'SM-S936BDBMLTM' : 'SM-F956BDBMLTM';
   return { ...config, sku, pdpUrl: new URL('/mx/p/' + sku, config.baseUrl) };
 }
 
