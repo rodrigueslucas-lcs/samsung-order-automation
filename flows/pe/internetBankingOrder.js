@@ -7,9 +7,12 @@ import safetyPay from './safetyPaySandbox.cjs';
 export async function completePeInternetBankingOrder(page,config){
   const id='SAM-25097';
   orderAttempt.assertAvailable(config,{id});
+  const hold = require('../../utils/qstSubmissionHold.cjs').submissionHold('PE', config.environment, id);
+  hold.assertClear();
   const {payment}=await reachPeGuestPayment(page,config,{expectedPaymentMode:/^Banca por Internet\b/i,requireQuantityOne:true});
   await test.step('Select the native Internet Banking payment method',()=>payment.selectBancaPorInternet());
   const journal=orderAttempt.begin(page,config,{id});
+  hold.begin();
   const result=await test.step('Submit the authorized Internet Banking order exactly once',()=>payment.submitSelectedPaymentMode());
   if(!/^PE\d{6}-\d{8}(?:_\d+)?$/.test(result.orderCode||''))throw Error('PE_BANKING_ORDER_UNCONFIRMED_RECONCILE_BEFORE_RETRY');
   journal.candidate(result.orderCode); // A provider reference alone is never confirmation.
@@ -22,5 +25,6 @@ export async function completePeInternetBankingOrder(page,config){
     expect(visible).toContain(result.orderCode.split('_')[0].replace(/^PE/,''));
   });
   journal.observe(result.orderCode);journal.confirm(result.orderCode);
+  hold.confirmed(result.orderCode);
   return{orderCode:result.orderCode,paymentMode:'Internet Banking',outcome:result.type,confirmationValidated:true,authorizedSubmit:true,environment:config.environment};
 }

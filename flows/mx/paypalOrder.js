@@ -7,6 +7,8 @@ import sandboxAuth from '../../utils/paypalSandboxAuth.cjs';
 
 export async function completeMxPaypalOrder(browser, config, testInfo) {
   paypalAttempt.assertAvailable(config);
+  const hold = require('../../utils/qstSubmissionHold.cjs').submissionHold('MX', config.environment, 'SAM-25004');
+  hold.assertClear();
   await test.step('Verify the sandbox buyer in an isolated credential-safe process',()=>sandboxAuth.ensurePaypalSandboxBuyer());
   const context = await browser.newContext({storageState:paypalAttempt.loadBuyerState(),viewport:{width:1440,height:900}});
   const page = await context.newPage();
@@ -47,6 +49,7 @@ export async function completeMxPaypalOrder(browser, config, testInfo) {
     const smartButton = frame.getByRole('link',{name:'PayPal',exact:true});
     await expect(smartButton).toBeVisible();
     const attempt = paypalAttempt.begin(page,config);
+    hold.begin();
     const opened = page.waitForEvent('popup');
     await smartButton.click();
     const popup = await opened;
@@ -97,6 +100,7 @@ export async function completeMxPaypalOrder(browser, config, testInfo) {
     attempt.observe(orderCode);
     const confirmation = await new MarketPaymentPage(page,{market:'MX'}).validateMxOrderConfirmation(orderCode);
     attempt.confirm(orderCode);
+    hold.confirmed(orderCode);
     await page.screenshot({path:testInfo.outputPath('paypal-confirmation.png'),fullPage:true});
     return {orderCode,paymentMode:'mx-paypal',sku:config.sku,quantity:1,quote,...confirmation};
   } finally {

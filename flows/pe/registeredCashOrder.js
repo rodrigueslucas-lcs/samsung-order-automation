@@ -6,6 +6,8 @@ import causal from '../../utils/causalOrderReadback.cjs';
 
 export async function completePeRegisteredCashOrder(page,config){
  const id='SAM-25096';orderAttempt.assertAvailable(config,{id});
+ const hold = require('../../utils/qstSubmissionHold.cjs').submissionHold('PE', config.environment, id);
+ hold.assertClear();
  const api=`https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/pe`;
  let native;const observe=r=>{const u=new URL(r.url());if(r.ok()&&r.request().method()==='GET'&&u.origin+u.pathname===api+'/users/current/carts/current')native=r;};
  page.on('response',observe);
@@ -21,6 +23,7 @@ export async function completePeRegisteredCashOrder(page,config){
   await test.step('Select the native Pago Efectivo method within the official amount limit',()=>payment.selectPagoEfectivo());
   const reader=causal.createCausalOrderReadback({market:'PE',site:'pe'},{read,sku:config.sku,quantity:1,expectedTotal:total});
   const baseline=await reader.beforeSubmit(),journal=orderAttempt.begin(page,config,{id});
+  hold.begin();
   const result=await test.step('Submit the authorized Cash order exactly once',()=>payment.submitSelectedPaymentMode());
   if(/^PE\d{6}-\d{8}(?:_\d+)?$/.test(result.orderCode||''))journal.candidate(result.orderCode);
   const receipt=page.context().pages().find(p=>{try{const u=new URL(p.url());return u.origin===config.baseUrl.origin&&u.pathname.startsWith('/pe/orderConfirmation');}catch{return false;}})||page;
@@ -32,6 +35,7 @@ export async function completePeRegisteredCashOrder(page,config){
   journal.observe(created.orderCode);
   expect(visible).toContain(created.orderCode.split('_')[0]);
   journal.confirm(created.orderCode);
+  hold.confirmed(created.orderCode);
   return{orderCode:created.orderCode,paymentMode:'Pago Efectivo',outcome:result.type,total,officialMaximum:10000,confirmationValidated:true,causalOrderReadback:true,authorizedSubmit:true,environment:config.environment};
  }finally{page.off('response',observe);}
 }

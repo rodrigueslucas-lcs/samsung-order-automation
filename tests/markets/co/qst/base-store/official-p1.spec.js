@@ -1,4 +1,5 @@
 import coQstSavedSelection from '../../../../../utils/coQstSavedSelection.cjs';
+import {checkMobileCheckout} from '../../../../../flows/smb/qstMobileCheckout';
 import {selectDstSavedAddress as selectCoSavedAddress,dstShippingFixture as coNewShippingFixture} from '../../../../../flows/smb/dstAddressJourney';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {runCoGuestRewards} from '../../../../../flows/co/guestRewards';
@@ -364,6 +365,8 @@ if(id==="SAM-24920"){test.setTimeout(600000);await validateDstBackOfficeSearch(p
 if(id==="SAM-24912"){
   test.setTimeout(600000);
   requirePaymentSubmitOptIn();
+  const hold=require('../../../../../utils/qstSubmissionHold.cjs').submissionHold('CO',cfg.environment,id);
+  hold.assertClear();
   test.skip(!hasCoAuthState(),"CO authenticated state is required for SAM-24912.");
   const auth=getCoAuthState();
   await auth.installPersistedBrowserState(page.context(),page);
@@ -408,10 +411,12 @@ if(id==="SAM-24912"){
   await payment.selectCreditCard();
   await payment.fillCardData(card);
   await payment.validateCreditCardReady(card);
+  hold.begin();
   const result=await payment.placeOrderAndCapture({orderResponsePathPattern:/\/users\/[^/]+\/orders(?:\/|$)/i});
   expect(result.orderCode).toMatch(/^CO\d{6}-\d{8}(?:_\d+)?$/i);
   await expect(page).toHaveURL(/confirmation|confirmacion|order-confirmation|checkout\/order|success/i,{timeout:90000});
   await expect(page.getByText(new RegExp(result.orderCode.split("_")[0])).filter({visible:true}).first()).toBeVisible({timeout:90000});
+  hold.confirmed(result.orderCode);
   console.log("CO_QST_REGISTERED_ORDER",JSON.stringify({orderCode:result.orderCode,paymentMode:"co-mercadoCC",outcome:result.outcome}));
   return;
 }
@@ -481,7 +486,6 @@ if(id==="SAM-24911"){
   await expect(cartTop).toBeInViewport({timeout:30000});
   return;
 }
-if(id==="SAM-24925"){await page.setViewportSize({width:390,height:844});await expect(page.getByRole("button",{name:/checkout|comprar|continuar/i}).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 test.skip(true,id+" is represented canonically but requires live CO checkout/auth/payment data before promotion.");
 }
 test("SAM-24880 @qst @co @base-store - Add product from BC Page",async({},i)=>{
@@ -764,7 +768,11 @@ test("SAM-24919 @destructive @qst @co @base-store - Track Order",async({page,con
   }finally{await mailPage.close();}
 });
 test("SAM-24920 @qst @co @base-store - Backoffice",async({page},i)=>runCanonicalCase("SAM-24920",page,i));
-test("SAM-24925 @qst @co @base-store - Mobile Sticky checkout",async({page},i)=>runCanonicalCase("SAM-24925",page,i));
+test("SAM-24925 @qst @co @base-store @registered - Mobile Sticky checkout",async({browser},info)=>{
+  evidence(info,'SAM-24925');
+  const cfg=getCoQstConfig();
+  await checkMobileCheckout(browser,info,'CO',getCoAuthState(),page=>cart(page,{...cfg,setupUrl:null}));
+});
 test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser},i)=>{
   evidence(i,"SAM-24914");
   const {context,page,delivery}=await coRegisteredDelivery(browser);
