@@ -79,11 +79,11 @@ export default class CartPage extends BasePage {
     for (let removed = 0; cart.entries.length && removed < 10; removed += 1) {
       // Removing the highest index avoids confusing a reindexed remaining row
       // with the entry we just removed.
-      const entryNumber = Math.max(...cart.entries.map(entry => entry.entryNumber));
+      const { entryNumber, removed: isRemoved } = peCartRemovalReadback.peRemovalTarget(cart);
       const entryUrl = new URL(apiUrl);
       entryUrl.pathname += `/entries/${entryNumber}`;
       cart = await peCartRemovalReadback.removePeEntryAndReadBack({
-        remove: () => request.delete(entryUrl.href, options), readCart, entryNumber,
+        remove: () => request.delete(entryUrl.href, options), readCart, entryNumber, removed: isRemoved,
         pause: ms => this.page.waitForTimeout(ms),
       });
     }

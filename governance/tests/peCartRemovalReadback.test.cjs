@@ -4,6 +4,25 @@ const { removePeEntryAndReadBack } = require('../../utils/peCartRemovalReadback.
 const empty = { entries: [] };
 const populated = { entries: [{ entryNumber: 0 }] };
 
+test('PE #22 removes the paid S25 once and waits for both giveaway entries to disappear', async () => {
+  const { peRemovalTarget } = require('../../utils/peCartRemovalReadback.cjs');
+  const entries = ['SM-S931BDBLLTP','SM-R630NZAALTA','SM-S931BDBLLTP'].map((code,entryNumber) => ({
+    product:{code},entryNumber,quantity:1,giveAway:entryNumber>0
+  }));
+  const target=peRemovalTarget({entries});
+  assert.equal(target.entryNumber,0);
+  assert.throws(()=>peRemovalTarget({entries:entries.slice(1)}),/orphan/);
+  let deletes=0,reads=0;
+  assert.equal(await removePeEntryAndReadBack({...target,remove:async()=>{deletes++;return {ok:()=>true};},
+    readCart:async()=>++reads===1?{entries:entries.slice(1)}:empty,pause:async()=>{}}),empty);
+  assert.equal(deletes,1);
+  assert.equal(reads,2);
+  const mixed=peRemovalTarget({entries:[...entries,{...entries[0],entryNumber:3,product:{code:'OTHER'}}]});
+  assert.equal(mixed.entryNumber,3);
+  assert.equal(mixed.removed({entries}),true);
+  assert.equal(mixed.removed({entries:[{...entries[0],quantity:2}]}),false);
+});
+
 test('a DELETE timeout can succeed only through positive cart readback without a second mutation', async () => {
   let deletes = 0, reads = 0;
   const cart = await removePeEntryAndReadBack({ remove: async () => {
