@@ -52,3 +52,27 @@ test('CL uses repository reporting without archiving auth bundles', () => {
   assert.equal(archive, 'test-results/**/*, playwright-report/**/*');
   assert.doesNotMatch(archive, /\.auth|session-packages|session-bundle/);
 });
+test('the full CL S2 lane runs all saved identities before checkout login, once per official ID', { timeout: 150000 }, () => {
+  const { execFileSync } = require('node:child_process');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '../..');
+  const output = execFileSync(process.execPath, ['scripts/run-cl-qst-p1.cjs', '--list'], {
+    cwd: root, encoding: 'utf8', timeout: 140000,
+    env: { ...process.env, CL_QST_ENVIRONMENT: 'S2', CL_QST_STORE: 'BS', CL_QST_TARGET_IDS: '',
+      ENABLE_ALLURE: '0', ALLOW_PAYMENT_SUBMIT: '0', ALLOW_PROFILE_WRITE: '0' },
+  });
+  const lines = output.split(/\r?\n/).filter(line => /\] .*SAM-\d{5} @/.test(line));
+  const ids = lines.map(line => line.match(/SAM-\d{5}/)[0]);
+  const plan = require('../cl-qst-plan.json').cases;
+  assert.deepEqual([...ids].sort(), Object.keys(plan).filter(id => plan[id].store === 'BS').sort());
+  const login = ids.indexOf('SAM-24807');
+  assert.ok(login > 0);
+  for (const id of ['SAM-24794', 'SAM-24803', 'SAM-24811', 'SAM-24826']) {
+    assert.ok(ids.includes(id) && ids.indexOf(id) < login, id);
+  }
+  lines.forEach((line, index) => {
+    const saved = ids[index] === 'SAM-24803' || (/@registered\b/.test(line) && ids[index] !== 'SAM-24807');
+    assert.equal(line.includes('[CL · Saved session]'), saved, ids[index]);
+    assert.equal(index < login, saved, ids[index]);
+  });
+});

@@ -15,7 +15,9 @@ const coOfficialP1 = process.env.TEST_MARKET === 'CO' && process.env.TEST_SUITE 
 const clOfficialP1 = process.env.TEST_MARKET === 'CL' && process.env.TEST_SUITE === 'P1/QST' && process.env.TEST_STORE === 'BASE_STORE';
 // CL #24 lost its saved session during the guest cases. Use it before the
 // independent interactive checkout login. Keep one worker and the full list.
-const clSavedSession = /SAM-(?:2478[456]|24803|2481[12349]|2482[23456])\b/;
+// Checkout login (24807) uses its own credentials. Trade-in (24803)
+// restores the saved session even though its title has no registered tag.
+const clSavedSession = /SAM-24803\b|SAM-(?!24807\b)\d{5}\b[^\n]*@registered\b/;
 const { MX_BASE_P1_IDS } = mxQstScope;
 const mxActiveP1Pattern = new RegExp(`(?:${MX_BASE_P1_IDS.join('|')})\\b`);
 
