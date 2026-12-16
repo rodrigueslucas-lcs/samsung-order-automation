@@ -1493,17 +1493,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/epp/mx/s2/2026-12-16T02-00-27-689Z-2252/results.json",
-        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "status": "PASS",
+        "evidence": "test-results/epp/mx/s2/2026-12-16T03-45-14-090Z-77284/results.json",
+        "commit": "7b0e7099cf7e39dff88dd7c4236b41a77131bfc1",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "CANONICAL_TARGETED_E2E_OPERATOR_APPROVED_EQUIVALENCE",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "at": "2026-12-16T02:00:30.902Z",
+        "at": "2026-12-16T03:45:17.894Z",
         "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
-        "reason": "ACCESS_GATE_NOT_READY before variant selection or cart proof. No order attempted. Subsequent MX EPP programme proof stopped at COMMERCE_CONTENT_NOT_RENDERED before login."
+        "reason": "Autonomous direct PDP variant selection and cart SKU proof after programme identity verification."
       },
       "runtimePrerequisites": [
         {
@@ -1512,6 +1512,21 @@
           "status": "NOT_CONFIGURED",
           "canonicalRuntimeNotExecuted": true,
           "environment": "S1"
+        }
+      ],
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/epp/mx/s2/2026-12-16T02-00-27-689Z-2252/results.json",
+          "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T02:00:30.902Z",
+          "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+          "reason": "ACCESS_GATE_NOT_READY before variant selection or cart proof. No order attempted. Subsequent MX EPP programme proof stopped at COMMERCE_CONTENT_NOT_RENDERED before login."
         }
       ]
     },

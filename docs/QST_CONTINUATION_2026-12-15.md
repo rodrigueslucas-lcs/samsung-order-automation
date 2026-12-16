@@ -208,11 +208,11 @@ This checkpoint supersedes the listing requirement above for these six S2 cases 
 | 25061 | PE Base Store | PASS | test-results/qst-priority/pdp-s2-1797386702999/PE/runtime-summary.json |
 | 24790 | CL Base Store | PASS | test-results/qst-priority/pdp-s2-1797386702999/CL/runtime-summary.json |
 | 24840 | CL EPP | PASS after verified session recovery | test-results/epp/cl/s2/2026-12-16T02-15-30-748Z-68912/results.json |
-| 25021 | MX EPP | BLOCKED at programme access, commerce content did not render in subsequent verification | test-results/epp/mx/s2/2026-12-16T02-00-27-689Z-2252/results.json |
+| 25021 | MX EPP | PASS after programme access recovered | test-results/epp/mx/s2/2026-12-16T03-45-14-090Z-77284/results.json |
 | 25113 | PE EPP | BLOCKED at programme access gate | test-results/epp/pe/s2/2026-12-16T02-05-42-096Z-75432/results.json |
 | 24930 | CO EPP | BLOCKED at activation, Samsung Account blocked subsequent recovery | test-results/epp/co/s2/2026-12-16T02-02-22-915Z-72100/results.json |
 
-The three blocked runs retain raw Playwright failures. No unsuccessful prerequisite is counted as a product test pass. The initial Base Store failures remain under test-results/qst-priority/pdp-s2-1797386425670. CL EPP manual CAPTCHA was a prerequisite to the autonomous spec.
+The three original blocked runs retain raw Playwright failures. MX EPP initially stopped at programme access (test-results/epp/mx/s2/2026-12-16T02-00-27-689Z-2252/results.json). After the scheduled verification at 03:38 UTC, SAM-25021 ran autonomously on 7b0e709 and proved variant selection and cart contents (02-cart-validation). No payment was submitted. No unsuccessful prerequisite is counted as a product test pass. The initial Base Store failures remain under test-results/qst-priority/pdp-s2-1797386425670. CL EPP manual CAPTCHA was a prerequisite to the autonomous spec.
 
 At this checkpoint QST has 103 fully implemented of 143, 39 partial and one exclusion. Unique functional results increased from 79 to 82 PASS (71 autonomous, four assisted, seven controlled), six FAIL, seven BLOCKED and 48 NOT_RUN. 61 remain without PASS. The intersection of fully implemented and functional PASS is 80. Two operator-approved Rewards results remain separate from implementation completeness. DST stays frozen at 83/218 P2.
 
@@ -247,4 +247,4 @@ Use the archived test-results/jenkins/{market}-qst-targeted/runtime-summary.json
 
 ### Unique QST results
 
-Coverage stayed at 103 fully implemented, 39 partial and one excluded. Functional PASS increased from 79 to 86 of 143. The seven additions are 25061, 24790, 24840, 24901, 24812, 24819 and 25010. The 86 include 76 autonomous, four assisted and six controlled or reconciled results. 84 have both full implementation and functional approval. The remaining two approvals are controlled Rewards results. Four are FAIL, nine BLOCKED and 44 NOT_RUN. There are 57 without a functional PASS. Failed reruns remain build observations even where prior valid approvals are retained. DST remains at 83 of 218 P2.
+Coverage stayed at 103 fully implemented, 39 partial and one excluded. Functional PASS increased from 79 to 87 of 143. The eight additions are 25061, 24790, 24840, 24901, 24812, 24819, 25010 and 25021. The 87 include 77 autonomous, four assisted and six controlled or reconciled results. 85 have both full implementation and functional approval. The remaining two approvals are controlled Rewards results. Four are FAIL, eight BLOCKED and 44 NOT_RUN. There are 56 without a functional PASS. Failed reruns remain build observations even where prior valid approvals are retained. DST remains at 83 of 218 P2.
