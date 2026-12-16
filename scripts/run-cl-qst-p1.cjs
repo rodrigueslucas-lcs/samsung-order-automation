@@ -49,10 +49,12 @@ const playwrightReportDir = path.join(artifactDir, "playwright-report");
 const outputDir = path.join(artifactDir, "playwright");
 const allureResultsDir = path.join(artifactDir, "allure-results");
 const storeLabel = normalizedStore === "BS" ? "BASE_STORE" : normalizedStore === "EPP" ? "EPP" : "SMB";
+const savedSessionFirst = normalizedStore === "BS" && targetEnvironment === "S2" && !requestedTargetIds.length;
 
 const env = {
   ...process.env,
   CL_QST_ENVIRONMENT: targetEnvironment,
+  CL_QST_AUTH_FIRST: savedSessionFirst ? "1" : "0",
   CL_STOREFRONT_URL: cfg.baseUrl.href,
   BACKOFFICE_ENV: process.env.BACKOFFICE_ENV || targetEnvironment.toLowerCase(),
   SMB_TEST_CARD_FILE: process.env.SMB_TEST_CARD_FILE || path.resolve("playwright/.auth/mx-test-card.json"),
@@ -82,7 +84,7 @@ const args = [
   cli,
   "test",
   ...specTargets,
-  "--project=chromium",
+  ...(savedSessionFirst ? [] : ["--project=chromium"]),
   "--workers=1",
   "--retries=0",
   "--grep",

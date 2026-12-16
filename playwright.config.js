@@ -13,6 +13,9 @@ const mxPreqaPattern = /SAM-(?:24964|24968|24969)\b/;
 const peOfficialP1 = process.env.TEST_MARKET === 'PE' && process.env.TEST_SUITE === 'P1/QST';
 const coOfficialP1 = process.env.TEST_MARKET === 'CO' && process.env.TEST_SUITE === 'P1/QST';
 const clOfficialP1 = process.env.TEST_MARKET === 'CL' && process.env.TEST_SUITE === 'P1/QST' && process.env.TEST_STORE === 'BASE_STORE';
+// CL #24 lost its saved session during the guest cases. Use it before the
+// independent interactive checkout login. Keep one worker and the full list.
+const clSavedSession = /SAM-(?:2478[456]|24803|2481[12349]|2482[23456])\b/;
 const { MX_BASE_P1_IDS } = mxQstScope;
 const mxActiveP1Pattern = new RegExp(`(?:${MX_BASE_P1_IDS.join('|')})\\b`);
 
@@ -119,6 +122,11 @@ export default defineConfig({
             testIgnore: peAuthenticatedPriorityFiles,
             use: peProjectUse
           }
+        ]
+      : clOfficialP1 && process.env.CL_QST_ENVIRONMENT === 'S2' && process.env.CL_QST_AUTH_FIRST === '1'
+      ? [
+          { name: 'CL · Saved session', grep: clSavedSession, use: chromiumUse },
+          { name: 'chromium', grepInvert: clSavedSession, use: chromiumUse }
         ]
       : [
           {
