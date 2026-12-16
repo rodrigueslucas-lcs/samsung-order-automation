@@ -169,7 +169,10 @@ async function fillCoGuestContact(page,{recoverStalledTransition=false,guestEmai
     await dismissReminder();
     await documentType.click();
   });
-  await coClick(page,page.getByRole("option").filter({hasText:/Pasaporte/i}).first());
+  const passport=page.getByRole('listbox').getByRole('option',{name:/Pasaporte/i});
+  await expect(passport).toHaveCount(1);
+  await coClick(page,passport,{timeout:15000});
+  await expect(documentType).toContainText(/Pasaporte/i);
   await page.getByRole("textbox",{name:"vatNumber",exact:true}).fill("AB1234567");
   const naturalPerson=page.getByRole("checkbox",{name:"Persona Natural",exact:true});
   const purchaseCompanyControl=page.locator('input[name="purchaseCompany"]');
@@ -223,11 +226,11 @@ async function coRegisteredDelivery(browser,{isolated=false,observePage}={}){
 async function coDismissReminder(page){
   await coNotificationReminder.dismissCoNotificationReminder(page);
 }
-async function coClick(page,locator){
+async function coClick(page,locator,{timeout=3000}={}){
   await expect(locator).toBeEnabled({timeout:30000});
   for(let n=0;n<4;n++){
     await coDismissReminder(page);
-    try{await locator.click({timeout:3000});return;}
+    try{await locator.click({timeout});return;}
     catch(error){if(!/intercepts pointer events/i.test(String(error)))throw error;}
   }
   throw new Error("Checkout reminder repeatedly blocked the address control.");
@@ -824,11 +827,23 @@ test("SAM-24925 @qst @co @base-store @registered - Mobile Sticky checkout",async
   const cfg=getCoQstConfig();
   await checkMobileCheckout(browser,info,'CO',getCoAuthState(),page=>cart(page,{...cfg,setupUrl:null}));
 });
-test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser},i)=>{
+test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser,page:guest},i)=>{
   evidence(i,"SAM-24914");
-  const {context,page,delivery}=await coRegisteredDelivery(browser);
+  const cfg=getCoQstConfig();
+  const s2=cfg.environment==='S2';
+  const {context,page,delivery}=s2?{page:guest,delivery:guest.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]')}:await coRegisteredDelivery(browser);
   try{
-    await test.step('Complete the existing approved shipping and billing forms without saving profile data',()=>enterCoShippingBilling(page,delivery));
+    if(s2)await test.step('Use the permitted guest checkout with one A34 and enter delivery details',async()=>{
+      const approved=getCoQstConfig({...process.env,CO_QST_SKU:'SM-A346MLVELTC',CO_QST_PDP_URL:new URL('/co/p/SM-A346MLVELTC',cfg.baseUrl).href});
+      const email=`co-qst-${Date.now()}@mailinator.com`;
+      const guestCart=await cart(page,approved);
+      await expect(page.getByRole('textbox',{name:'Quantity',exact:true})).toHaveValue('1');
+      await coGuestCheckout(page,guestCart,email);
+      await fillCoGuestContact(page,{recoverStalledTransition:true,guestEmail:email});
+      await expect(delivery).toBeVisible({timeout:60000});
+      await coFillNewShipping(page,delivery);
+    });
+    else await test.step('Complete the existing approved shipping and billing forms without saving profile data',()=>enterCoShippingBilling(page,delivery));
     const catalog=await test.step('Reach CO Payment and verify the native payment mode catalog',async()=>{
       if(getCoQstConfig().environment!=='S2'){
         await coContinueToPayment(page,delivery);
@@ -836,7 +851,7 @@ test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay"
       }
       const [response]=await Promise.all([
         page.waitForResponse(r=>r.request().method()==='GET'&&/^https:\/\/s2-smb-api-cdn\.ecom-stg\.samsung\.com\/tokocommercewebservices\/v2\/co\/users\/current\/carts\/[^/]+\/paymentmodes$/.test(r.url().split('?')[0]),{timeout:60000}),
-        coContinueToPayment(page,delivery)
+        coContinueToPayment(page,delivery,{allHomeGroups:true})
       ]);
       expect(response.status()).toBe(200);
       const data=await response.json();
@@ -845,20 +860,31 @@ test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay"
       return modes;
     });
     const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
-    const addi=payment.getByRole('button',{name:/\bADDI\b/i}).filter({visible:true});
+    const addi=payment.getByRole('button',{name:/\bADDI\b|Solicita tu pr[eé]stamo inmediato/i}).filter({visible:true});
     const pse=payment.getByRole('button',{name:/Pagar con PSE/i}).filter({visible:true});
     await test.step('Distinguish the official ADDI method from the separately available PSE method',async()=>{
       await expect(payment).toBeVisible();
       await expect(addi.or(pse).first()).toBeVisible({timeout:30000});
       const proof={market:'CO',suite:'QST',zephyrId:'SAM-24914',addiOffered:await addi.count()===1,pseOffered:await pse.count()>0,paymentSubmitted:false,
-        modeCodes:catalog.map(m=>m.code),addiListed:catalog.some(m=>/addi/i.test(m.code)||/\baddi\b/i.test(m.name||''))};
+        modeCodes:catalog.map(m=>m.code),addiListed:catalog.some(m=>m.code==='co-addipay')};
       recordBusinessEvidence(i,proof);
-      test.skip(!proof.addiListed&&await addi.count()===0&&proof.pseOffered&&catalog.some(m=>/pse/i.test(m.code)),
-        'BLOCKED: CO S2 ADDI absent in the native catalog and checkout. PSE is a separate method. No payment submitted.');
       if(!proof.addiOffered)throw Error('CO_ADDI_REQUIRED_NOT_OFFERED: official source requires ADDI; PSE availability is separate evidence and cannot substitute that method. No payment submitted.');
       await expect(addi).toBeEnabled();
+      if(s2){
+        expect(proof.addiListed,'The guest payment catalog must explicitly offer co-addipay').toBe(true);
+        await expect(addi.getByRole('heading',{name:/Solicita tu pr[eé]stamo inmediato/i})).toBeVisible();
+        if(await addi.getAttribute('aria-expanded')!=='true')await coClick(page,addi);
+        await expect(addi).toHaveAttribute('aria-expanded','true');
+        const panel=payment.getByRole('region',{name:/Solicita tu pr[eé]stamo inmediato/i});
+        await expect(panel).toBeVisible();
+        await expect(panel.getByRole('progressbar')).toHaveCount(0,{timeout:30000});
+        await i.attach('CO ADDI native panel',{body:await payment.screenshot(),contentType:'image/png'});
+        // Manual S2 reproduction on 2026-12-16. Never replay a loan/payment
+        // just to reproduce the rejection, and never count selection as PASS.
+        test.skip(true,'BLOCKED: CO S2 co-addipay selected. Manual submitOrder 601 payment generic error, no iframe. Submission suspended pending provider revalidation. No automated order.');
+      }
     });
     throw Error('QST_OFFICIAL_GAP: ADDI availability proven; provider journey, causal order confirmation and correlated callback checks remain unimplemented. No payment submitted.');
-  }finally{await context.close();}
+  }finally{await context?.close();}
 });
 });
