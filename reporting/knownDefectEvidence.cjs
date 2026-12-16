@@ -1,6 +1,16 @@
 const { defects, rejectionMessage } = require('../utils/pePaymentDefects.cjs');
 
 function matchesKnownDefectEvidence(defect, result) {
+  if (defect.jira === 'RT-806107') {
+    // The S2 test records this exact hold only after checking the native Addi panel.
+    // The provider rejection was reproduced manually. Never infer it from a new failure.
+    const reason = result.blockedReason || result.statusDetails?.message;
+    return defect.market === 'CO' && defect.environment === 'S2' &&
+      defect.store === 'BASE_STORE' && defect.samId === 'SAM-24914' &&
+      ['SKIPPED-BLOCKED', 'BLOCKED', 'SKIPPED'].includes(String(result.status).toUpperCase()) &&
+      !result.error && !result.errors?.length && !result.errorCount &&
+      reason === 'BLOCKED: CO S2 co-addipay selected. Manual submitOrder 601 payment generic error, no iframe. Submission suspended pending provider revalidation. No automated order.';
+  }
   if (defect.market === 'CL' && defect.environment === 'S2' && defect.store === 'BASE_STORE') {
     const first = String(result.error || result.blockedReason || result.statusDetails?.message || '')
       .split(/\r?\n/, 1)[0].replace(/^Error: /, '');

@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "defects": [
     {
+      "market": "CO",
+      "environment": "S2",
+      "store": "BASE_STORE",
+      "samId": "SAM-24914",
+      "jira": "RT-806107",
+      "url": "https://jira.secext.samsung.net/browse/RT-806107",
+      "title": "Unable to place order with Addi (Solicita tu préstamo inmediato) - error 601",
+      "classification": "KNOWN_DEFECT",
+      "status": "OPEN",
+      "priority": "Critical",
+      "rootCause": "TBD",
+      "notes": "Operator-confirmed CO S2 manual Addi submitOrder, code 601 payment generic error, checkout.multi.paymentMethod.addPaymentDetails.paymentError, openPaymentPageInIframe=false, no confirmation. Automation confirms co-addipay and the expanded Addi panel then stops before submission. Only that retained manual rejection is covered. Excludes PSE/Cobre, unrelated errors and missing methods. Revalidate after remediation and reconciliation."
+    },
+    {
       "market": "PE",
       "environment": "S2",
       "store": "BASE_STORE",
