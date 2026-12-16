@@ -260,3 +260,24 @@ SAM-24925 and SAM-25016 now verify Cart and Checkout in a mobile context. Both r
 The first checkpoint has 105 fully implemented cases, 37 partial and one local exclusion. The 143 unique cases include 89 approvals (79 autonomous, 4 assisted, 6 controlled), 5 failures, 7 blocked and 42 not run. 87 approvals also have full implementation. DST P2 remains frozen.
 
 A clean CI workspace cannot rely on a previous workspace's local payment journal. For CO registered card, PE cash and Internet Banking, and MX PayPal, a market/environment/SAM marker in SamsungSMB/QstSubmissionHolds beside the shared AuthLeases directory prevents a duplicate submission on this host. Only the creating attempt can automatically release it, after the matching confirmation. For an unresolved attempt, reconcile the original provider and Commerce outcome and local journal before releasing its individual marker. Never clear markers by age or delete the whole directory. Hosts without this shared directory do not share this protection.
+
+### 2026-12-16 — S2 official Base Store reruns
+
+All four jobs ran official-p1 with empty P1_TARGET_IDS. The job reports count executable results, including partial journeys. The reconciled P1 indicator counts each SAM once and keeps the last proven outcome alongside these raw build results.
+
+| Job | Revision | Active | Passed | Failed | Skipped / blocked |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MX #33 | 56f7bff | 29 | 24 | 5 | 0 |
+| PE #19 | 56f7bff | 28 | 23 | 5 | 0 |
+| CO #24 | 56f7bff | 28 | 18 | 9 | 1 |
+| CL #22 | 3b286e0 | 31 | 25 | 3 | 3 |
+| Total | | 116 | 90 | 22 | 4 |
+
+Evidence lives under each job's archived test-results/jenkins/<market>-qst/runtime-summary.json and Allure attachments. CO's old label said 29. Its report, runner and current Base Store IDs all contain 28. Commit 8ab5d26 corrects the label and checks all four counts. MX SAM-25006 remains excluded locally pending source reconciliation. No change to official priority or selection.
+
+- CO SAM-24896 moved from PARTIAL / NOT_RUN to IMPLEMENTED / PASS on #24. Two distinct registered accounts proved logout, cart isolation and the second identity's checkout email. The CO session changed from registered to anonymous during SAM-24902. Later authenticated cases reported session recovery required. SAM-24911 retains the known Back to Top block. For SAM-24892 the same order promotion was apportioned between handset and plan. The original quote, net lines, discount and total were reconciled and the approved PDP plus Cart equivalence passed again in S2.
+- MX SAM-24972 had a disabled increment at stock 1. SAM-24982 then saw sold out. Reuse the existing eligible S2 Fold fixture while respecting explicit SKU overrides. Both passed in S2. SAM-24975 met a re-rendered scheduled label on a phone with native Standard delivery. SAM-25016 still lacks sticky payment navigation. SAM-25004 remains on hold for reconciliation of a subsequent attempt. Preserve its established PayPal PASS.
+- PE SAM-25064 had zero discount on the same Flip6 whose previous screenshot showed PEN 10 savings. SAM-25068 returned one paid item and no BOGO gift. SAM-25096 and SAM-25097 retain the existing submission holds. SAM-25099 returned application code 601 without storefront confirmation. Commit 3bea6d2 protects the new attempt across workspaces. Never treat a preliminary reference as an order.
+- CL SAM-24803 was synchronized with the persisted quantity. Its S2 recheck reached both assessments (HTTP 200) then the service call returned 400. SAM-24813 showed both addresses on the cart but only Shipping persisted independently. The native Billing save control stayed disabled. Only the owned new record was cleaned up. SAM-24825 had duplicate visible Rewards forms. No redemption was repeated. SAM-24807, SAM-24823 and SAM-24824 retained the interactive sign-in, transfer and installment blocks.
+
+P1 now has 106 IMPLEMENTED, 36 PARTIAL and 1 locally excluded out of 143. The functional ledger has 90 unique PASS (80 autonomous, 4 assisted, 6 controlled or reconciled), 5 FAIL, 7 BLOCKED and 41 NOT_RUN. There are 88 IMPLEMENTED with PASS. The controlled Rewards evidence for SAM-24915 and SAM-24825 remains valid while the canonical journeys are partial. DST/P2 is frozen at 83/218.

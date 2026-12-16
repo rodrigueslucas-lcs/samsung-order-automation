@@ -3703,10 +3703,8 @@
       "sourcePriority": "Critical",
       "title": "Cart value when Reg user logs out",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Logout and empty cart are proved; login of another identity plus its checkout data remains incomplete."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
@@ -3721,10 +3719,28 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "http://localhost:8080/job/Samsung-SMB-CO/24/artifact/test-results/jenkins/co-qst/runtime-summary.json",
+        "commit": "56f7bff10cf3e19939c43d2e06572c1e4e7bc1ad",
+        "environment": "S2",
+        "verificationType": "JENKINS_OFFICIAL_QST",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T13:21:27.319Z",
+        "reason": "CO #24 full S2 Base Store run verified logout, cleared cart and checkout identity across both accounts."
+      },
+      "implementationEvidence": {
+        "component": "tests/markets/co/qst/base-store/official-p1.spec.js",
+        "validation": "Confirm a nonempty registered cart, explicit logout and empty cart. Switch to a distinct registered identity, verify cart isolation and match the prefilled checkout email to that identity."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24898",
