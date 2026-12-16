@@ -2100,19 +2100,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/qst-priority/continuation-20261215/pe-1797377304852/runtime-summary.json",
-        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826",
+        "status": "PASS",
+        "evidence": "Samsung-SMB-PE/20/artifact/test-results/jenkins/pe-qst/runtime-summary.json",
+        "commit": "616e8f00331d5a644a5918af408de0c33ee8d257",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "CANONICAL_JENKINS_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
-        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": false,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T23:28:29.403Z",
-        "implementationStatusUnchanged": true,
-        "failureType": "TEST_DATA_BLOCKED",
-        "reason": "Configured SM-S931BDBLLTP was added to a clean native cart: exactly one paid source, quantity 1, base PEN3500 and total PEN3490, but no giveAway entries. A currently BOGO-eligible PE fixture/promotion is required. Original Playwright FAIL and trace remain unchanged."
+        "at": "2026-12-16T18:39:15.652Z",
+        "implementationStatusUnchanged": true
       },
       "runtimeHistory": [
         {
@@ -2133,6 +2131,21 @@
           "at": "2026-12-15T23:28:29.403Z",
           "implementationStatusUnchanged": true,
           "failureType": "FUNCTIONAL_FAIL"
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/qst-priority/continuation-20261215/pe-1797377304852/runtime-summary.json",
+          "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T23:28:29.403Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "TEST_DATA_BLOCKED",
+          "reason": "Configured SM-S931BDBLLTP was added to a clean native cart: exactly one paid source, quantity 1, base PEN3500 and total PEN3490, but no giveAway entries. A currently BOGO-eligible PE fixture/promotion is required. Original Playwright FAIL and trace remain unchanged."
         }
       ]
     },

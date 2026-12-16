@@ -332,3 +332,22 @@ The viewport was 390 × 844. Both cart controls were fixed. The native Delivery 
 - PE SAM-25097. The previous correlated SafetyPay evidence shows a connection reset and no payment page URL. No retry.
 - MX SAM-25005. The original cash handoff probe returned application code 601 on HTTP 200. No confirmed order or provider handoff. A backend correlation is required to determine cause. Retain submission protection.
 - CL #22 SAM-24825 is separate from the five FAIL records. The trace contained two expanded Rewards forms with separate checkbox IDs and duplicate input IDs and action labels. Never select one by position. The previous controlled approval is retained.
+## 2026-12-16 · Official S2 Base Store follow-up
+
+The four full runs used an empty P1_TARGET_IDS. The Jenkins runtime summaries are retained under test-results/qst-followup/{MX36,CL23,CO26,PE20,PE21}.json. Preserve historical approvals independently of a later run.
+
+| Run | Passed | Failed | Blocked | Total | Findings |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MX 36 | 12 | 16 | 1 | 29 | Flip6 unavailable before checkout. PayPal pending reconciliation. |
+| CO 26 | 22 | 4 | 2 | 28 | Cart reminder interception, ADDI absent, Rewards preparation and mobile viewport. |
+| CL 23 | 23 | 6 | 2 | 31 | Billing persistence, three card locators, Rewards preparation and duplicate BO rows. |
+| PE 20 | 25 | 0 | 3 | 28 | SAM-25068 BOGO recovered after promotion publication. |
+| PE 21 | 26 | 0 | 2 | 28 | SAM-25095 and SAM-25099 confirmed PE261215-79072798 in one run. |
+
+PE 21 recorded SAM-25096 as non-gating [RT-806097](https://jira.secext.samsung.net/browse/RT-806097) for a retained Pago Efectivo 601. SAM-25097 retained an unresolved earlier SafetyPay submission. The build failed on that hold. [RT-806098](https://jira.secext.samsung.net/browse/RT-806098) requires 301 checksum error or 501 invalid payment mode, no iframe and no handoff. Never retry a held submission to obtain a different code.
+
+MX 33c6932 and 9cd86d7 restore S2 fixtures. Ten safe tests passed locally in MXstock-1797449037566. SAM-25005 initially skipped, then verified S25+ next-day delivery and nested mx-mercadoCash selection in MXcash-select-1797450147063. No provider submission or new approval. The local run included existing unstaged cart-recovery work. MX 37 stopped at live primary authentication before Playwright. No SAMs executed in that build.
+
+CO 617a092 reuses campaign dismissal for both cart identities. CL f10fe4f recognizes decomposed card headings and checks the UPP method. CL 09e144f selects an unambiguous order for basic and advanced search. CLbo-1797450512989 stopped at login_error before the fixed step. The controlled Rewards and PayPal results remain unchanged.
+
+QST has 107/143 fully implemented, 92 distinct functional approvals (82 autonomous, 4 assisted, 6 controlled or reconciled), 5 FAIL, 6 BLOCKED and 40 NOT_RUN. The sole added approval since the 91-PASS checkpoint is SAM-25068. 90 meet both criteria. 51 lack PASS and 53 lack at least one criterion. DST remains frozen at 83/218.
