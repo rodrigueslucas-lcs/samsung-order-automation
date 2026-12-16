@@ -38,6 +38,10 @@ const verify = spawnSync(process.execPath, ["scripts/auth-verify-mx.cjs"], {
   env: { ...process.env, MX_QST_ENVIRONMENT: environment, MX_AUTH_SLOT: slot },
   stdio: "inherit",
 });
+if (verify.status === 22) {
+  status("Browser verifier", false, `MX ${environment} ${slot} verifier could not finish. Check browser cleanup before refreshing the account.`);
+  process.exit(22);
+}
 if (verify.status !== 0) {
   status("Samsung Account", false, `MX ${environment} ${slot} live verification failed; refresh authentication`);
   process.exit(20);

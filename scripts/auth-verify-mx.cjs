@@ -33,12 +33,15 @@ async function verifyMxAuthentication() {
   // readiness gate does not reject a valid Chrome session only because bundled
   // Chromium has different Samsung session behavior.
 
-  const verifier = await require('../utils/authBrowserTermination.cjs').launchAuthVerifier(chromium,launchOptions);
-
-  const browser = verifier.browser;
+  // A headless Jenkins worker owns a single local Playwright browser. Avoid a
+  // second WebSocket transport and the interactive desktop's profile inventory.
+  const verifier = ci ? null : await require('../utils/authBrowserTermination.cjs').launchAuthVerifier(chromium,launchOptions);
+  const browser = verifier ? verifier.browser : await chromium.launch(launchOptions);
+  let context;
+  let primaryError;
   let healthAudit;
   try {
-    const context = await browser.newContext({
+    context = await browser.newContext({
       storageState: requireAuthState(),
       viewport: headless ? { width: 1440, height: 900 } : null,
     });
@@ -105,8 +108,24 @@ async function verifyMxAuthentication() {
     markAuthStateVerified();
     healthAudit.persisted();
     console.log("[auth:verify:mx] refreshed MX session state preserved and marked as verified for the target environment");
+  } catch (error) {
+    primaryError = error;
+    throw error;
   } finally {
-    try { healthAudit?.report(); } finally { await verifier.close(); }
+    try {
+      healthAudit?.report();
+    } finally {
+      try {
+        if (verifier) await verifier.close();
+        else {
+          try { await context?.close(); } finally { await browser.close(); }
+          if (browser.isConnected()) throw Error('MX verifier still connected');
+        }
+      } catch (error) {
+        console.error('[auth:verify:mx] Browser cleanup failed');
+        if (!primaryError) throw Object.assign(Error('MX verifier cleanup failed'), { code: 'MX_VERIFIER_CLEANUP' });
+      }
+    }
   }
 }
 
@@ -116,5 +135,6 @@ verifyMxAuthentication().catch((error) => {
     .replace(/([?&][^=\s]+)=([^&\s]+)/g, "$1=<redacted>");
   console.error(`[auth:verify:mx] ${error.name}: ${summary}`);
   reportVerificationIssue(error);
-  process.exitCode = verificationExitCode(error);
+  process.exitCode = error.code === 'MX_VERIFIER_CLEANUP' && process.env.AUTH_KEEPALIVE !== '1'
+    ? 22 : verificationExitCode(error);
 });
