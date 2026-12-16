@@ -58,7 +58,11 @@ function submissionHold(market, environment, id, env = process.env) {
         prior.registeredAt === '2026-12-16T12:40:24.929Z' &&
         Object.keys(prior).length === 5) source = 'PE_S2_SAFETYPAY_601';
     const defect = scoped.find(d => d.signature === source);
-    if (defect) throw Error(rejectionMessage(defect, true));
+    if (defect) {
+      const error = Error(rejectionMessage(defect, true));
+      error.retained = { signature: defect.signature, registeredAt: prior.registeredAt, source: prior.source };
+      throw error;
+    }
   }
   function hasRetainedCo22Attempt() {
     if (market !== 'CO' || environment !== 'S2' || id !== 'SAM-24912') return false;

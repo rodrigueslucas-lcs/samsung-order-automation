@@ -53,6 +53,25 @@ function attachmentKind(item) {
   if (/error-context|\.md\b|context/.test(value)) return 'context';
   return 'artifact';
 }
+function renderTestEvidence(execution, test) {
+  const files = test.attachments || [];
+  const line = String(test.blockedReason || test.error || '').split(/\r?\n/)[0].replace(/^Error: /, '');
+  const { defects, rejectionMessage } = require('../../utils/pePaymentDefects.cjs');
+  const retained = execution.market === 'PE' && /^S2(?:\/STG2)?$/.test(execution.environment) &&
+    ['BLOCKED','SKIPPED-BLOCKED'].includes(test.status) &&
+    defects.some(d => d.id === test.samId && rejectionMessage(d, true) === line);
+  if (retained) {
+    const history = files.filter(a => a.path && /^Historical (screenshot|video) · /.test(a.name));
+    const traces = files.filter(a => attachmentKind(a) === 'trace');
+    const source = history[0]?.name.split(' · ')[1];
+    const note = source ? 'Historical trace · ' + source : 'No verified historical media';
+    return '<small>No new submission · ' + esc(note) + '</small>' + renderAttachments(execution, [...history, ...traces]);
+  }
+  if (files.some(a => a.path && a.name === 'Checkout error screenshot')) {
+    return renderAttachments(execution, files.filter(a => a.name === 'Checkout error screenshot' || attachmentKind(a) !== 'screenshot'));
+  }
+  return renderAttachments(execution, files);
+}
 function renderAttachments(execution, attachments = []) {
   const safe = attachments.filter(item => item?.path && !/(^|\/)playwright\/\.auth(\/|$)/i.test(item.path));
   if (!safe.length) return '<span class="no-evidence">—</span>';
@@ -73,6 +92,7 @@ function renderAttachments(execution, attachments = []) {
     } else if (kind === 'video') {
       label = 'Video'; icon = '▶';
     }
+    if (/^Historical (screenshot|video) · /.test(item.name)) label = 'Historical ' + label;
     if (!target) continue;
     const signature = `${kind}:${target}`;
     if (seen.has(signature)) continue;
@@ -108,13 +128,13 @@ function renderAttention(execution) {
   if (!Array.isArray(execution?.tests)) return empty('No current runtime supplied.');
   const rows = execution.tests.filter(test => test.status === 'FAIL' || test.status === 'SKIPPED-BLOCKED' || test.status === 'BLOCKED');
   if (!rows.length) return '';
-  return `<div class="attention-list">${rows.map(test => `<article><div>${samLink(test.samId)}<span>${esc(test.title || '')}</span></div>${chip(test.status)}<span class="category">${esc(blockerCategory(test))}</span><p>${esc(String(test.blockedReason || test.error || '').split('\n')[0])}</p><div class="evidence">${renderAttachments(execution, test.attachments)}</div></article>`).join('')}</div>`;
+  return `<div class="attention-list">${rows.map(test => `<article><div>${samLink(test.samId)}<span>${esc(test.title || '')}</span></div>${chip(test.status)}<span class="category">${esc(blockerCategory(test))}</span><p>${esc(String(test.blockedReason || test.error || '').split('\n')[0])}</p><div class="evidence">${renderTestEvidence(execution, test)}</div></article>`).join('')}</div>`;
 }
 function renderExecution(execution) {
   if (!execution?.summary || !Array.isArray(execution.tests)) return empty('No real execution artifact was supplied.');
   const s = execution.summary;
   const reconciled = s.passed + s.failed + s.blocked + s.notRun === s.official;
-  const rows = execution.tests.map(test => `<tr><td>${samLink(test.samId)}<small>${esc(test.title || '')}</small></td><td>${chip(test.status)}</td><td>${esc(blockerCategory(test))}</td><td>${duration(test.duration)}</td><td class="evidence">${renderAttachments(execution, test.attachments)}</td><td class="evidence-text" title="${esc(test.blockedReason || test.error || '')}">${esc(String(test.blockedReason || test.error || '').split('\n')[0])}</td></tr>`).join('');
+  const rows = execution.tests.map(test => `<tr><td>${samLink(test.samId)}<small>${esc(test.title || '')}</small></td><td>${chip(test.status)}</td><td>${esc(blockerCategory(test))}</td><td>${duration(test.duration)}</td><td class="evidence">${renderTestEvidence(execution, test)}</td><td class="evidence-text" title="${esc(test.blockedReason || test.error || '')}">${esc(String(test.blockedReason || test.error || '').split('\n')[0])}</td></tr>`).join('');
   const ev = evidenceStats(execution);
   return `${executionMeta(execution,reconciled)}<div class="evidence-summary"><div><span class="section-kicker">EXECUTION EVIDENCE</span><strong>${ev.withEvidence} / ${s.official} TCs with evidence</strong><small>${ev.totalFiles} browser artifacts available in this runtime summary</small></div><div class="evidence-key"><span>▣ Screenshot</span><span>▶ Video</span><span>⌁ Playwright report / trace</span><span>Reason shown inline</span></div></div><div class="grid runtime-kpis">${kpi('Official selected',s.official,'Current build only')}${kpi('Executed',s.executed,'PASS + FAIL')}${kpi('PASS',s.passed,pct(s.passRate),'good')}${kpi('FAIL',s.failed,'Current build failures',s.failed?'bad':'')}${kpi('Blocked',s.blocked,'Known prerequisites',s.blocked?'warn':'')}${kpi('Duration',duration(s.duration),'Total runtime')}</div>${resultBar(s)}<div class="table-wrap execution-table"><table><thead><tr><th>Test case</th><th>Status</th><th>Category</th><th>Duration</th><th>Evidence</th><th>Reason</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -197,4 +217,4 @@ function main() {
   console.log(`[executive-v3] ${output}`);
 }
 if (require.main === module) main();
-module.exports = { render, evidenceHref, traceViewerHref, publishedPlaywrightHref, attachmentKind };
+module.exports = { renderTestEvidence, render, evidenceHref, traceViewerHref, publishedPlaywrightHref, attachmentKind };

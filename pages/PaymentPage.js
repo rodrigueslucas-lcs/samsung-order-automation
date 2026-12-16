@@ -1,4 +1,5 @@
-import { expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import peEvidence from "../reporting/evidence/pePaymentEvidence.cjs";
 import BasePage from "./BasePage";
 import destructiveGuards from "../utils/destructiveGuards";
 import paymentSubmitRejectionModule from "../utils/paymentSubmitRejection.cjs";
@@ -292,10 +293,17 @@ export default class PaymentPage extends BasePage {
 
     this.page.off("response", recordResponse);
     if (result?.type === "BACKEND_REJECTION") {
-      await this.screenshot("11-payment-backend-rejection");
       if (result.signature && !responseOrderCode && this.page.url() === initialUrl) {
+        // The POST resolves before the transient checkout banner paints.
+        // Never replace the rejection or interfere with the submit hold if capture fails.
+        try {
+          await peEvidence.capturePaymentAlert(this.page, test.info());
+        } catch {
+          test.info().annotations.push({ type: "evidence", description: "Payment alert capture unavailable" });
+        }
         throw Object.assign(new Error(result.signature), { code: result.signature });
       }
+      await this.screenshot("11-payment-backend-rejection");
       throw new Error(`PAYMENT_BACKEND_REJECTED: submitOrder returned business code ${result.code} (${result.reason}). HTTP 200 is not proof of payment or order creation. No submit was retried; inspect the staging payment configuration.`);
     }
     const target = result?.target || this.page;
