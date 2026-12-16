@@ -18066,7 +18066,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
         "line": 31,
-        "sourceSha256": "6ba39e1a506821ecaa697159076c1fc8abce3dd76a2233d1a67b1f05d9f99607",
+        "sourceSha256": "ed0c6dd5ece2a6a60526c45affb85e4319ed0906f64cebb2356b013d87c9fa03",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session"
@@ -18165,7 +18165,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/registered-payment-safe.spec.js",
         "line": 47,
-        "sourceSha256": "6ba39e1a506821ecaa697159076c1fc8abce3dd76a2233d1a67b1f05d9f99607",
+        "sourceSha256": "ed0c6dd5ece2a6a60526c45affb85e4319ed0906f64cebb2356b013d87c9fa03",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",
@@ -18261,7 +18261,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/payment-safe.spec.js",
         "line": 11,
-        "sourceSha256": "6ac2ebf7a49bca7621eb76be3e3f6ab507e14371f08dcfca25a67f1049860688",
+        "sourceSha256": "17884168057b5a9ef4294c1ed0d7da2645126c2f80c1019ceebc2990f696cf79",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest payment step",

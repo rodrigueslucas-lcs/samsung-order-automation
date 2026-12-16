@@ -30,6 +30,30 @@ function submissionHold(market, environment, id, env = process.env) {
     fs.unlinkSync(file);
     owner = undefined;
   }
-  return { assertClear, begin, confirmed };
+  const { defects, rejectionMessage } = require('./pePaymentDefects.cjs');
+  const scoped = defects.filter(d => market === 'PE' && environment === 'S2' && d.id === id);
+  function recordKnownRejection(error) {
+    const defect = scoped.find(d => error?.code === d.signature);
+    if (!defect) throw error;
+    if (!owner || fs.readFileSync(file, 'utf8') !== owner) throw Error('QST_REJECTION_OWNERSHIP_REQUIRED');
+    // Keep the original hold continuously present, even on a failed write.
+    const updated = JSON.stringify({ ...JSON.parse(owner), source: defect.signature });
+    const temp = file + '.' + require('node:crypto').randomUUID() + '.tmp';
+    fs.writeFileSync(temp, updated, { flag: 'wx', mode: 0o600 });
+    try { fs.renameSync(temp, file); } finally { fs.rmSync(temp, { force: true }); }
+    owner = undefined;
+    throw Error(rejectionMessage(defect));
+  }
+  function assertNoKnownRejection() {
+    if (!scoped.length) return;
+    let prior;
+    try { prior = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return; }
+    if (prior?.market !== market || prior.environment !== environment || prior.id !== id) return;
+    // PE #17 was independently verified against the archived Cash POST.
+    const source = prior.source === 'PE17-business-601-no-confirmation' ? 'PE_S2_PAGO_EFECTIVO_601' : prior.source;
+    const defect = scoped.find(d => d.signature === source);
+    if (defect) throw Error(rejectionMessage(defect, true));
+  }
+  return { assertClear, begin, confirmed, recordKnownRejection, assertNoKnownRejection };
 }
 module.exports = { submissionHold };

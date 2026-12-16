@@ -7,6 +7,7 @@ import { completePeRegisteredCashOrder } from "../../../../../flows/pe/registere
 import { completePeRegisteredCardOrder } from "../../../../../flows/pe/registeredCardOrder";
 import cardAttempt from "../../../../../utils/peCardOrderAttempt.cjs";
 import sharedConfirmation from "../../../../../utils/peQstConfirmation.cjs";
+import orderHolds from "../../../../../utils/qstSubmissionHold.cjs";
 
 const {
   PE_AUTH_STATE_PATH,
@@ -22,7 +23,11 @@ test.describe("PE QST - registered payment scenarios", () => {
   test.describe.configure({ timeout: 360000 });
   test.use({ storageState: hasPeAuthState() ? PE_AUTH_STATE_PATH : undefined });
 
-  test.beforeEach(async ({ context }) => {
+  test.beforeEach(async ({ context }, testInfo) => {
+    // A confirmed prior rejection prevents any new checkout or session renewal.
+    if (testInfo.title.startsWith("SAM-25096 ")) {
+      orderHolds.submissionHold("PE", getPeQstConfig().environment, "SAM-25096").assertNoKnownRejection();
+    }
     test.skip(!process.env.PE_STOREFRONT_URL, "PE_STOREFRONT_URL is required.");
     test.skip(!hasPeAuthState(), "Authenticated PE state is required.");
     const auth = getPeAuthState();

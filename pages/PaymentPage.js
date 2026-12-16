@@ -256,7 +256,7 @@ export default class PaymentPage extends BasePage {
           if (response.request().method() === "POST" && /\/paymentmodes\/[^/]+\/submitOrder$/.test(new URL(response.url()).pathname)) {
             let data;
             try { data = JSON.parse(text); } catch {}
-            const rejected = paymentSubmitRejectionModule.paymentSubmitRejection(data);
+            const rejected = paymentSubmitRejectionModule.paymentSubmitRejection(data, response);
             if (rejected) reportRejection({ type: "BACKEND_REJECTION", ...rejected, target: this.page });
           }
           responseOrderCode ||= text.match(/\bPE\d{6}-\d{8}(?:_\d+)?\b/i)?.[0] || null;
@@ -293,6 +293,9 @@ export default class PaymentPage extends BasePage {
     this.page.off("response", recordResponse);
     if (result?.type === "BACKEND_REJECTION") {
       await this.screenshot("11-payment-backend-rejection");
+      if (result.signature && !responseOrderCode && this.page.url() === initialUrl) {
+        throw Object.assign(new Error(result.signature), { code: result.signature });
+      }
       throw new Error(`PAYMENT_BACKEND_REJECTED: submitOrder returned business code ${result.code} (${result.reason}). HTTP 200 is not proof of payment or order creation. No submit was retried; inspect the staging payment configuration.`);
     }
     const target = result?.target || this.page;

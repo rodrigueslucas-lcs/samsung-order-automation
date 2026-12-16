@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "defects": [
     {
+      "market": "PE",
+      "environment": "S2",
+      "store": "BASE_STORE",
+      "samId": "SAM-25097",
+      "jira": "RT-806098",
+      "url": "https://jira.secext.samsung.net/browse/RT-806098",
+      "title": "Unable to place order with SafetyPay (Banca por Internet) - error 301",
+      "classification": "KNOWN_DEFECT",
+      "status": "OPEN",
+      "priority": "Critical",
+      "rootCause": "TBD",
+      "notes": "Manual reproduction on 2026-12-16. Only SafetyPay submitOrder 301 checksum error, 501 Invalid Payment mode code (additional operator evidence), or their verified retained hold is non-gating. A 601 or an unreconciled order remains actionable."
+    },
+    {
+      "market": "PE",
+      "environment": "S2",
+      "store": "BASE_STORE",
+      "samId": "SAM-25096",
+      "jira": "RT-806097",
+      "url": "https://jira.secext.samsung.net/browse/RT-806097",
+      "title": "Unable to place order with Cash payment (Pago Efectivo) - error 601",
+      "classification": "KNOWN_DEFECT",
+      "status": "OPEN",
+      "priority": "Critical",
+      "rootCause": "TBD",
+      "notes": "PE S2 build 17 and manual reproduction on 2026-12-16. Only the exact Pago Efectivo submitOrder 601 payment generic error or its verified retained hold is non-gating. No automatic retry."
+    },
+    {
       "market": "CO", "environment": "S2", "store": "EPP", "samId": "SAM-24952",
       "jira": "RT-746043", "url": "https://jira.secext.samsung.net/browse/RT-746043",
       "title": "Back to Top / tooltip stacking defect",

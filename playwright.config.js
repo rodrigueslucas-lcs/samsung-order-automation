@@ -55,7 +55,7 @@ export default defineConfig({
       ? [['json', { outputFile: process.env.PLAYWRIGHT_JSON_OUTPUT_FILE }]]
       : []),
     ...(allureEnabled
-      ? [['allure-playwright', {
+      ? [[process.platform === 'win32' ? './reporting/WindowsAllureReporter.cjs' : 'allure-playwright', {
           resultsDir: process.env.ALLURE_RESULTS_DIR || 'allure-results',
           // Keep the report business-readable. Our explicit test.step(...) nodes,
           // curated evidence and attachments remain visible, while low-level

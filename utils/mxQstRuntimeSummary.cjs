@@ -1,3 +1,4 @@
+const { defects: peDefects, rejectionMessage } = require('./pePaymentDefects.cjs');
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
@@ -99,7 +100,11 @@ function buildMxQstRuntimeSummary(report, {
         results.length === 1 && statuses[0] === "failed" && errors.length === 1 &&
         errors[0].split(/\r?\n/, 1)[0] ===
           `Error: BLOCKED: ${market} ${samIds[0]} prior submission requires reconciliation before another order`;
-      const blocked = heldSubmission || (statuses.length > 0 && statuses.every((status) => status === "skipped")) || (failed && BLOCKED_PATTERN.test(reason)) || preqaAuthBlocked;
+      const retainedPeRejection = market === 'PE' && store === 'BASE_STORE' && /^S2(?:\/STG2)?$/.test(environment) &&
+        samIds.length === 1 && results.length === 1 && statuses[0] === 'failed' &&
+        errors.length === 1 && peDefects.some(d => d.id === samIds[0] &&
+          errors[0].split(/\r?\n/, 1)[0] === 'Error: ' + rejectionMessage(d, true));
+      const blocked = heldSubmission || retainedPeRejection || (statuses.length > 0 && statuses.every((status) => status === "skipped")) || (failed && BLOCKED_PATTERN.test(reason)) || preqaAuthBlocked;
       const status = !statuses.length ? "NOT_RUN" : blocked ? "SKIPPED-BLOCKED" : failed ? "FAIL" : "PASS";
       const last = results.at(-1) || {};
       const attachments = results.flatMap((result) => result.attachments || []).map((attachment) => ({
@@ -109,6 +114,8 @@ function buildMxQstRuntimeSummary(report, {
       })).filter((attachment) => attachment.path);
       for (const samId of samIds) found.set(samId, sanitize({
         samId, title: spec.title, market, store, suite, environment, status,
+        // Playwright code frames contain " | " too. Preserve the actual count instead of parsing joined messages.
+        ...(market === 'PE' && peDefects.some(d => d.id === samId) && failed ? { errorCount: errors.length } : {}),
         failureType: heldSubmission ? "PAYMENT_OUTCOME_UNCONFIRMED" : classifyFailure(status, reason),
         duration: results.reduce((sum, result) => sum + (result.duration || 0), 0),
         error: status === "FAIL" ? errors.join(" | ") || null : null,

@@ -24,7 +24,10 @@ export async function completePeRegisteredCashOrder(page,config){
   const reader=causal.createCausalOrderReadback({market:'PE',site:'pe'},{read,sku:config.sku,quantity:1,expectedTotal:total});
   const baseline=await reader.beforeSubmit(),journal=orderAttempt.begin(page,config,{id});
   hold.begin();
-  const result=await test.step('Submit the authorized Cash order exactly once',()=>payment.submitSelectedPaymentMode());
+  const result=await test.step('Submit the authorized Cash order exactly once',async()=>{
+    try { return await payment.submitSelectedPaymentMode(); }
+    catch(error) { hold.recordKnownRejection(error); }
+  });
   if(/^PE\d{6}-\d{8}(?:_\d+)?$/.test(result.orderCode||''))journal.candidate(result.orderCode);
   const receipt=page.context().pages().find(p=>{try{const u=new URL(p.url());return u.origin===config.baseUrl.origin&&u.pathname.startsWith('/pe/orderConfirmation');}catch{return false;}})||page;
   const visible=await test.step('Validate the Samsung Cash receipt before reconciling its exact new order',()=>new OrderConfirmationPage(receipt).validateOrderCreated());

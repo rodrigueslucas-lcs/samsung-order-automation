@@ -13,7 +13,10 @@ export async function completePeInternetBankingOrder(page,config){
   await test.step('Select the native Internet Banking payment method',()=>payment.selectBancaPorInternet());
   const journal=orderAttempt.begin(page,config,{id});
   hold.begin();
-  const result=await test.step('Submit the authorized Internet Banking order exactly once',()=>payment.submitSelectedPaymentMode());
+  const result=await test.step('Submit the authorized Internet Banking order exactly once',async()=>{
+    try { return await payment.submitSelectedPaymentMode(); }
+    catch(error) { hold.recordKnownRejection(error); }
+  });
   if(!/^PE\d{6}-\d{8}(?:_\d+)?$/.test(result.orderCode||''))throw Error('PE_BANKING_ORDER_UNCONFIRMED_RECONCILE_BEFORE_RETRY');
   journal.candidate(result.orderCode); // A provider reference alone is never confirmation.
   const outcome=await safetyPay.resolvePePaymentOutcomePage(page,result);

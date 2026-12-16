@@ -1,4 +1,15 @@
+const { defects, rejectionMessage } = require('../utils/pePaymentDefects.cjs');
+
 function matchesKnownDefectEvidence(defect, result) {
+  if (defects.some(d => d.jira === defect.jira)) {
+    if (defect.market !== 'PE' || defect.environment !== 'S2' ||
+        defect.store !== 'BASE_STORE') return false;
+    const reason = result.error || result.blockedReason || result.statusDetails?.message || '';
+    if (typeof reason !== 'string' || result.errors?.length > 1 || result.errorCount > 1) return false;
+    const first = reason.split(/\r?\n/, 1)[0].replace(/^Error: /, '');
+    return defects.some(d => d.id === defect.samId && d.jira === defect.jira &&
+      (first === rejectionMessage(d) || first === rejectionMessage(d, true)));
+  }
   if(defect.store==='EPP'&&((defect.jira==='RT-746043'&&defect.samId==='SAM-24952')||(defect.jira==='SAM-25161'&&defect.samId==='SAM-24865'))){
     const text=[result.error,result.message,result.blockedReason,result.statusDetails?.message,...(result.errors||[]).map(e=>e.message),...(result.annotations||[]).map(a=>a.description)].filter(x=>typeof x==='string').join('\n');
     if(/AUTH_OR_ENTITLEMENT|SERVER_IDENTITY|AMBIGUOUS_EPP_ORDER_ATTEMPT|SINGLE_SUBMIT_UNCONFIRMED|MASS_REQUIRED|EPP_TOOLTIP_TRIGGER_NOT_AVAILABLE|TimeoutError/i.test(text))return false;
