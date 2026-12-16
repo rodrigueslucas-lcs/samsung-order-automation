@@ -83,4 +83,28 @@ async function closeEndedAuthBrowser(browser,{market,environment,rootUrl,profile
   await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir,canClose:allowed});
   return true;
 }
-module.exports = { closeIdleAuthBrowser, closeBlockedEppAuthBrowser, closeEndedAuthBrowser };
+async function closeUnprovenPasswordAuthBrowser(browser,{market,environment,rootUrl,profileDir,attemptState,passwordAttempted,reason,humanRequired=false}={}, {close=require('./authBrowserTermination.cjs').closeOwnedAuthBrowser}={}) {
+  if(attemptState!=='ENDED'||passwordAttempted!==true||reason!=='AUTH_PASSWORD_OUTCOME_UNPROVEN'||humanRequired||!browser?.isConnected())return false;
+  if(!['mx','pe','co','cl'].includes(market)||!['S1','S2'].includes(environment))throw Error('Invalid ended password identity.');
+  const origin=environment==='S2'?'https://stg2.shop.samsung.com':'https://stg.shop.samsung.com',root=new URL(rootUrl);
+  if(root.origin!==origin||!root.pathname.startsWith('/'+market+'/multistore/')||root.search||root.hash)throw Error('Ended password cleanup requires exact EPP root.');
+  const initial=new Map(browser.contexts().flatMap(context=>context.pages()).filter(page=>!page.isClosed()).map(page=>[page,page.url()]));
+  const allowed=async()=>{
+    const pages=browser.contexts().flatMap(context=>context.pages()).filter(page=>!page.isClosed());let passwordPage=false;
+    if(!pages.length||pages.length!==initial.size||pages.some(page=>initial.get(page)!==page.url()))return false;
+    for(const page of pages){
+      if(page.url()==='about:blank')continue;
+      const url=new URL(page.url());
+      if(url.origin===origin&&['/getcookie.html',root.pathname].includes(url.pathname)&&!url.search&&!url.hash)continue;
+      if(url.origin!=='https://account.samsung.com'||url.pathname!=='/iam/sign-in/password')return false;
+      if(!await page.locator('input[type="password"], #iptLgnPlnPD').filter({visible:true}).first().isVisible())return false;
+      if(await page.locator('iframe[title="reCAPTCHA" i]:not(.grecaptcha-badge iframe):not([src*="size=invisible"]), iframe[src*="bframe"], iframe[title*="challenge" i], iframe[title*="desaf" i]').filter({visible:true}).count())return false;
+      if(await page.getByText(/Two-step verification|Verification code|c[oó]digo de verificaci[oó]n|Verificaci[oó]n en dos pasos/i).first().isVisible())return false;
+      passwordPage=true;
+    }
+    return passwordPage;
+  };
+  if(!await allowed())return false;
+  await close(browser,{profileDir,canClose:allowed});return true;
+}
+module.exports = { closeIdleAuthBrowser, closeBlockedEppAuthBrowser, closeEndedAuthBrowser, closeUnprovenPasswordAuthBrowser };

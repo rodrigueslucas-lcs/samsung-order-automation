@@ -13,6 +13,12 @@ const { completeAccountLogin, discardRejectedAccountPages, closeRejectedAccountW
 const { writeJsonAtomically } = require("../utils/atomicJson");
 const { proveEppAccess: observe, findEppVerifiedContinue, eppAccountLoginAction, configuredEppAuthEntry } = require("../utils/eppAccessState.cjs");
 const { installEppNavigationGuard } = require('../utils/eppNavigationGuard.cjs');
+function assertEppPasswordOutcome(handoff,passwordVisible) {
+  if(handoff.passwordAttempted===true&&passwordVisible)throw Object.assign(new Error('Previous password submission outcome is unproven; end this attempt without repeating credentials.'),{code:'AUTH_PASSWORD_OUTCOME_UNPROVEN',eppReason:'AUTH_PASSWORD_OUTCOME_UNPROVEN',exitCode:1});
+}
+function isProvenEppRenderBlock(error) {
+  return error?.eppStage==='PROGRAM_PROOF'&&error.eppReason==='COMMERCE_CONTENT_NOT_RENDERED';
+}
 
 async function completeEppAccountLogin(page, {
   handoff = {}, startedNewAccountFlow = false, restrictedToExistingFlow = false, ...options
@@ -272,7 +278,7 @@ async function refresh(market, environment) {
       stage = "SAMSUNG_ACCOUNT";
       const handoff = readHandoff(files);
       if (resumeOnly && config.authSlot !== 'second' && typeof handoff.passwordAttempted !== 'boolean') throw Object.assign(new Error('Retained EPP credential outcome is unknown; no replay.'),{exitCode:79,eppReason:'HANDOFF_STATE_UNKNOWN'});
-      if (handoff.passwordAttempted && await page.locator('input[type="password"]:visible').count()) throw Object.assign(new Error("Previous password outcome requires manual review; no repeat submit."), { exitCode: 79 });
+      assertEppPasswordOutcome(handoff,await page.locator('input[type="password"]:visible').count()>0);
       await prepareAuthBrowserWindow(page);
       report("Samsung Account opened; human CAPTCHA/MFA only");
       assertEppAuthContinuation(page,guard);
@@ -379,6 +385,7 @@ async function refresh(market, environment) {
       error.eppReason = denied.reason; error.exitCode = 78;
     }
     error.eppStage = error.eppStage || stage;
+    if(isProvenEppRenderBlock(error))error.exitCode=78;
     // Exit 79 alone means a resumable human handoff. A terminal activation
     // denial (78) must not strand the owned Chrome indefinitely.
     humanRequired = error.exitCode === 79;
@@ -401,6 +408,7 @@ async function refresh(market, environment) {
       if (success && browser) await require('../utils/authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir:files.profile});
       if (!success && browser) try {
         const cleanup = require('../utils/authIdleBrowser.cjs');
+        if(await cleanup.closeUnprovenPasswordAuthBrowser(browser,{market:config.market.toLowerCase(),environment:config.environment,rootUrl:config.rootUrl.href,profileDir:files.profile,attemptState:readHandoff(files).attemptState,passwordAttempted:readHandoff(files).passwordAttempted,reason:endedReason,humanRequired}))report('Ended unproven password attempt: owned browser closed; no credential replay.');
         if(await closeRecordedEppProviderDenial(browser,{reason:endedReason,recordedReason:readHandoff(files).blockedReason,humanRequired,profileDir:files.profile}))report('Recorded provider security denial closed; no login retry.');
         const blockedClosed = await cleanup.closeBlockedEppAuthBrowser(browser, {
           market: config.market.toLowerCase(), environment: config.environment, rootUrl: config.rootUrl.href,
@@ -425,4 +433,4 @@ if (require.main === module) refresh(process.argv[2], process.argv[3] || "S2").c
   console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · inspect the preceding cleanup outcome; no raw provider error or credential printed.`);
   process.exitCode = error.exitCode || 1;
 });
-module.exports = { closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
+module.exports = { isProvenEppRenderBlock, assertEppPasswordOutcome, closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
