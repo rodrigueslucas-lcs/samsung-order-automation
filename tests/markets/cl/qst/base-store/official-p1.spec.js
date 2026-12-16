@@ -7,7 +7,7 @@ import {enterClBilling} from '../../../../../flows/smb/dstClBilling';
 import {runDstSaveAddresses} from '../../../../../flows/smb/dstSaveAddresses';
 import rewardsPayment from '../../../../../flows/smb/rewardsPayment.cjs';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
-import {completeSavedAddressCheckout,runDstAddressJourney} from '../../../../../flows/smb/dstAddressJourney';
+import {completeSavedAddressCheckout,runDstAddressJourney,enterDstUnsavedShipping,continueDstPayment} from '../../../../../flows/smb/dstAddressJourney';
 import clRecycle from '../../../../../flows/cl/recycleFlows.cjs';
 import cartServices from '../../../../../flows/smb/cartServices.cjs';
 import evidenceContext from '../../../../../reporting/evidence/evidenceContext';
@@ -621,7 +621,14 @@ test.describe("CL QST - Base Store Official P1", () => {
     const cfg=config(),destinationProof=clQstAddressProof.createClQstDestinationProof();let context,reads;
     try{
       const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});context=prepared.context;
-      await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24819',action:'switch'},reads,async()=>null,{proveDstDestination:destinationProof.prove,editDstDelivery:destinationProof.edit,openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+      await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24819',action:'switch'},reads,async()=>null,{proveDstDestination:destinationProof.prove,editDstDelivery:destinationProof.edit,
+        continueDstPayment: async (page, config, entry, options) => {
+          if (!options?.fresh || new URL(page.url()).origin !== 'https://stg2.shop.samsung.com') {
+            return continueDstPayment(page, config, entry, options);
+          }
+          await continueClRegisteredDeliveryToPayment(page, {addressReady:true,editedHomeAddress:true});
+        },
+        enterDstUnsavedShipping:destinationProof.withDeliveryRefresh(enterDstUnsavedShipping),openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
       destinationProof.assertCompleted();evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24819',savedToNewRoundtripProven:true,paymentSubmitted:false});
     }finally{reads?.stop();await context?.close();}
   });

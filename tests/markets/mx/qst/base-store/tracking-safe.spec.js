@@ -9,6 +9,7 @@ import destructiveGuards from "../../../../../utils/destructiveGuards";
 import mxTestCard from "../../../../../utils/mxTestCard.js";
 import mxTrackingPrerequisite from "../../../../../utils/mxTrackingPrerequisite.cjs";
 import { reachMxGuestPayment } from "../../dst/base-store/mxFlows";
+import { reachMxGuestStandardPayment } from "../../../../../flows/mx/guestStandardPayment";
 import { test, expect } from "./mxQst.fixture";
 
 const { recordBusinessEvidence } = evidenceContext;
@@ -55,8 +56,9 @@ async function createFreshGuestOrder(page, mxConfig) {
   requirePaymentSubmitOptIn();
   const inbox = `mx-qst-${Date.now()}`;
   const email = `${inbox}@mailinator.com`;
-  const { checkout } = await reachMxGuestPayment(page, mxConfig, email);
   if (mxConfig.environment === "S2") {
+    // Tracking needs a guest order, not the optional scheduled appliance service.
+    await reachMxGuestStandardPayment(page, mxConfig, email, { acceptProductConditions: true });
     const payment = new MarketPaymentPage(page, { market: "MX", cardPanel: "credit" });
     const card = getMxTestCard();
     await payment.selectCreditCard();
@@ -77,6 +79,7 @@ async function createFreshGuestOrder(page, mxConfig) {
     }, null, 2));
     return { orderNumber: result.orderCode, email, inbox, fresh: true };
   }
+  const { checkout } = await reachMxGuestPayment(page, mxConfig, email);
   await checkout.selectPaymentMode(/^SPEI/i);
 
   let responseOrderCode = null;

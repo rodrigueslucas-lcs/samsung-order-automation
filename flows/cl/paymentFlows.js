@@ -74,7 +74,7 @@ export async function completeClRegisteredContact(page,customer={}) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i,{timeout:60000});
 }
 
-export async function continueClRegisteredDeliveryToPayment(page,{addressReady=false,diagnose=false,storefront=null,receipt='BOLETA'}={}) {
+export async function continueClRegisteredDeliveryToPayment(page,{addressReady=false,diagnose=false,storefront=null,receipt='BOLETA',editedHomeAddress=false}={}) {
   if (!['BOLETA','FACTURA'].includes(receipt) || receipt === 'FACTURA' && !addressReady) throw new Error('CL_INVOICE_REQUIRES_READY_ADDRESS');
   const exchanges=[];
   const observe=response=>{const u=new URL(response.url());if(response.request().method()==='POST'&&/^s[12]-smb-api-cdn\.ecom-stg\.samsung\.com$/.test(u.hostname))exchanges.push({path:u.pathname.replace(/\/users\/[^/]+\//,'/users/[identity]/'),status:response.status()});};
@@ -88,7 +88,7 @@ export async function continueClRegisteredDeliveryToPayment(page,{addressReady=f
   const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
   // The operator-proven CL S2 EPP route uses standard 2–4 day shipping.
   // Keep Base Store selection unchanged; do not silently switch services.
-  const delivery = storefront?.market==='CL' && storefront.environment==='S2'
+  let delivery = storefront?.market==='CL' && storefront.environment==='S2'
     ? shipping.getByRole('listitem').filter({hasText:/Despacho est[aá]ndar/})
       .filter({hasText:/2\s*-\s*4\s*d[ií]as/i}).filter({visible:true})
     : shipping.getByText(/Entrega d[ií]a siguiente|Despacho est[aá]ndar/i)
@@ -96,6 +96,21 @@ export async function continueClRegisteredDeliveryToPayment(page,{addressReady=f
   await expect(delivery).toBeVisible({ timeout: 30000 });
   const nativeTarget=storefront?null:new URL(page.url());
   const nativeClS2=nativeTarget?.origin==='https://stg2.shop.samsung.com'&&nativeTarget.pathname==='/cl/checkout/one';
+  if (editedHomeAddress) {
+    if (!nativeClS2 || !addressReady || receipt !== 'BOLETA') throw Error('CL_EDITED_HOME_SCOPE_INVALID');
+    // After Edit the previous home mode may still be checked. A click on
+    // that radio is a no-op. Select a distinct offered home mode so the
+    // new destination gets the same native persistence proof as the first.
+    const previous = delivery.locator('xpath=ancestor::label[1]').locator('input[type="radio"]');
+    await expect(previous).toHaveCount(1);
+    if (await previous.isChecked()) {
+      delivery = shipping.locator('label.delivery-mode-tab-label')
+        .filter({ hasText: /Despacho est[aá]ndar/i })
+        .filter({ hasText: /1\s*-\s*3\s*d[ií]as/i }).filter({ visible: true });
+      await expect(delivery).toHaveCount(1);
+      await expect(delivery.locator('input[type="radio"]')).not.toBeChecked();
+    }
+  }
   if(storefront||nativeClS2){
     const site=storefront?(storefront.apiSite||storefront.rootUrl.pathname.split('/').filter(Boolean)[2]):'cl';
     const origin=storefront?`https://${storefront.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com`:'https://s2-smb-api-cdn.ecom-stg.samsung.com';

@@ -5,10 +5,16 @@ const create=vm.runInNewContext(fs.readFileSync('utils/clQstAddressProof.cjs','u
 test('native CL address Edit is distinct from delivery-mode and saved-profile Edit, with no first-match fallback',async()=>{
  const browser=await chromium.launch({headless:true});try{
   const page=await browser.newPage();
-  const link=(kind)=>`<div class="delivery-item-actions"><a class="actions__edit" href="#" onclick="event.preventDefault();sessionStorage.edit='${kind}';history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY')">Editar</a></div>`;
-  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:`<section data-activestepname="CHECKOUT_STEP_DELIVERY"><div class="address-details">${link('address')}</div><div class="delivery-item-wrapper">${link('mode')}</div><div class="saved-address__actions">${link('profile')}</div></section>`}));
+  const endpoint='https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/current/deliverymodes/options';
+  let requests=0;
+  const link=(kind)=>`<div class="delivery-item-actions"><a class="actions__edit" href="#" onclick="event.preventDefault();sessionStorage.edit='${kind}';history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY');fetch('${endpoint}')">Editar</a></div>`;
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:`<section data-activestepname="CHECKOUT_STEP_DELIVERY"><div class="address-details">${link('address')}</div><div class="delivery-item-wrapper">${link('mode')}</div><div class="saved-address__actions">${link('profile')}</div><app-customer-address-v2><mat-radio-button><label><input type="radio">Anadir nueva direccion</label></mat-radio-button><mat-checkbox><label><input name="saveInAddressBook" type="checkbox" checked>Guardar direccion para una proxima compra</label></mat-checkbox></app-customer-address-v2></section>`}));
   await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
-  await create().edit(page);assert.equal(await page.evaluate(()=>sessionStorage.edit),'address');
+  await page.route(endpoint, r=>r.fulfill({status:++requests===1?200:503,headers:{'Access-Control-Allow-Origin':'*'},body:'{}'}));
+  await create().edit(page);assert.equal(await page.getByRole('checkbox').isChecked(),false);assert.equal(requests,1);assert.equal(await page.evaluate(()=>sessionStorage.edit),'address');
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  await assert.rejects(create().edit(page),/CL_DELIVERY_OPTIONS_RELOAD_FAILED/);
+  assert.equal(requests,2);
   await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');await page.evaluate(()=>{sessionStorage.removeItem('edit');document.querySelector('.address-details').append(document.querySelector('.address-details .delivery-item-actions').cloneNode(true))});
   await assert.rejects(create().edit(page));assert.equal(await page.evaluate(()=>sessionStorage.getItem('edit')),null);
  }finally{await browser.close()}
