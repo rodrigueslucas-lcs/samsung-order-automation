@@ -59,7 +59,7 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
     environment: mxConfig.environment,
     sku,
     pdpUrl: config.pdpUrl.href,
-    paymentMode: "mx-mercadoCC",
+    requestedPaymentPanel: "credit",
   });
   await testInfo.attach("MX Product Context", {
     body: Buffer.from(JSON.stringify({
@@ -102,7 +102,7 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
 
   recordBusinessEvidence(testInfo, {
     orderCode: result.orderCode,
-    paymentMode: "mx-mercadoCC",
+    paymentMode: payment.selectedMxCreditMode || "mx-mercadoCC",
     outcome: result.outcome,
     authorizedSubmit: true,
   });
@@ -112,7 +112,7 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
       environment: mxConfig.environment,
       sku,
       orderId: result.orderCode,
-      paymentMode: "mx-mercadoCC",
+      paymentMode: payment.selectedMxCreditMode || "mx-mercadoCC",
       outcome: result.outcome,
       finalUrl: confirmation.finalUrl,
       responses: result.responses || [],
@@ -121,5 +121,5 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
     }, null, 2)),
     contentType: "application/json",
   });
-  console.log("MX_QST_REGISTERED_ORDER", JSON.stringify({ orderCode: result.orderCode, paymentMode: "mx-mercadoCC", outcome: result.outcome }));
+  console.log("MX_QST_REGISTERED_ORDER", JSON.stringify({ orderCode: result.orderCode, paymentMode: payment.selectedMxCreditMode || "mx-mercadoCC", outcome: result.outcome }));
 });

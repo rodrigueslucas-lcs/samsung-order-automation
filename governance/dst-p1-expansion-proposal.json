@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 259,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -266,6 +266,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -333,7 +338,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -438,6 +443,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -505,7 +515,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 331,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -603,6 +613,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -671,7 +686,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 353,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the product listing and choose the configured PDP variant",
@@ -758,6 +773,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -823,7 +843,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 360,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -909,6 +929,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -974,7 +999,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 368,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -1060,6 +1085,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -1125,7 +1155,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 375,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1211,6 +1241,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -1278,7 +1313,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 385,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1373,6 +1408,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -1439,7 +1479,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 415,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1521,6 +1561,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -1586,7 +1631,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 431,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1682,6 +1727,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -1748,7 +1798,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 456,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1834,6 +1884,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -1901,7 +1956,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 149,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2023,6 +2078,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -2089,7 +2149,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 471,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -2175,6 +2235,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -2241,7 +2306,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 479,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -2336,6 +2401,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -2402,7 +2472,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2515,6 +2585,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -2582,7 +2657,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 576,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2672,6 +2747,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -2739,7 +2819,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 588,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2826,6 +2906,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -2893,7 +2978,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 599,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -2989,6 +3074,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3056,7 +3146,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 623,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -3143,6 +3233,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3209,7 +3304,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 659,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -3301,6 +3396,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3367,7 +3467,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 631,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -3457,6 +3557,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3523,7 +3628,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 647,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -3610,6 +3715,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3676,7 +3786,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 614,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3767,6 +3877,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3834,7 +3949,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 689,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -3926,6 +4041,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -3992,7 +4112,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4074,6 +4194,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -4142,7 +4267,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4224,6 +4349,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -4291,7 +4421,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4373,6 +4503,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -4441,7 +4576,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 775,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4523,6 +4658,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -4591,7 +4731,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 759,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -4675,6 +4815,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -4742,7 +4887,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 712,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -4840,6 +4985,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -4909,7 +5059,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 739,
-        "sourceSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+        "sourceSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5001,6 +5151,11 @@
             "previousSha256": "6bf40b7f1b52ca1069c5112e502fecb563cdab9f195b01764970ccf36805ff94",
             "currentSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
             "reason": "Shared spec updated for SAM-24790 PLP, variant and cart steps. Other consumers unchanged."
+          },
+          {
+            "previousSha256": "7a57af1234d0e99c43f71719174ef721c60d9d8ca1ceb37c9fb1711c4a6848f4",
+            "currentSha256": "b2347f8c473238693b7f25b3ca797f361cbca52f71a9444f99e52279990ccf3f",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
           }
         ]
       },
@@ -14254,7 +14409,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-order.spec.js",
         "line": 51,
-        "sourceSha256": "31d65aa55393a923c2ab81f4c3b78f8b8b3df647ea0729024a79772b9a6df334",
+        "sourceSha256": "0b6568d7733481eefecdab848229822e8791ae431343e44899cb205b59b45a1b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered-user Payment with bounded Delivery recovery",
@@ -14286,6 +14441,13 @@
           "tests/markets/mx/dst/base-store/mx.auth.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js",
           "tests/markets/mx/dst/base-store/mxFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "31d65aa55393a923c2ab81f4c3b78f8b8b3df647ea0729024a79772b9a6df334",
+            "currentSha256": "0b6568d7733481eefecdab848229822e8791ae431343e44899cb205b59b45a1b",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
+          }
         ]
       },
       "family": "PAYMENT_ORDER",
@@ -14601,7 +14763,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/tracking-safe.spec.js",
         "line": 109,
-        "sourceSha256": "ba7cfe4c294b8a97988daa39402d28f65184a1c89b93ab1d31ac163ef41f89c9",
+        "sourceSha256": "90a9ac8b728d81e03f18ce2372bf97be6aec8c133c17315a42c7b0f15d25c175",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Resolve a valid guest order prerequisite for Track Order",
@@ -14647,6 +14809,13 @@
           "utils/mxTrackingPrerequisite.cjs",
           "tests/markets/mx/dst/base-store/mxFlows.js",
           "tests/markets/mx/qst/base-store/mxQst.fixture.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "ba7cfe4c294b8a97988daa39402d28f65184a1c89b93ab1d31ac163ef41f89c9",
+            "currentSha256": "90a9ac8b728d81e03f18ce2372bf97be6aec8c133c17315a42c7b0f15d25c175",
+            "reason": "Base Store QST owner updated for isolated CL cart setup or MX card method evidence. Other scenarios unchanged."
+          }
         ]
       },
       "family": "STOREFRONT",

@@ -11,8 +11,10 @@ export default class MarketPaymentPage extends PaymentPage {
     this.marketProfile = getPaymentMarketProfile(market);
     if (this.marketProfile.code === "MX") {
       if (!["credit", "debit"].includes(cardPanel)) throw new Error("MX cardPanel must be credit or debit.");
+      const mxBaseCredit = cardPanel === "credit" && page.url().split("?")[0] === "https://stg2.shop.samsung.com/mx/checkout/one";
+      this.mxBaseCredit = mxBaseCredit;
       this.creditCardOption = cardPanel === "credit"
-        ? page.getByRole("button").filter({ has: page.getByRole("heading", { name: /^Tarjeta de Cr[eé]dito$/i }) })
+        ? page.getByRole("button").filter({ has: page.getByRole("heading", { name: mxBaseCredit ? /^Tarjeta de Cr[eé]dito(?: through UPP)?$/i : /^Tarjeta de Cr[eé]dito$/i }) })
           .filter({ visible: true }).first()
         : page.getByRole("button", {
           name: /Tarjeta de (?:D[eé]bito\s*\/\s*Cr[eé]dito|Cr[eé]dito\s*\/\s*D[eé]bito)/i,
@@ -76,7 +78,7 @@ export default class MarketPaymentPage extends PaymentPage {
         // Card details can reference saved-card orders. Only the actual order
         // detail response may establish the identity of this submission.
         orderResponsePathPattern: /^\/tokocommercewebservices\/v2\/mx\/users\/[^/]+\/orders\/[^/]+$/i,
-        submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/mx\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/mx-mercadoCC(?:-noMSI)?\/submitOrder$/i,
+        submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/mx\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/mx-(?:mercadoCC|UPPMercadoCC)(?:-noMSI)?\/submitOrder$/i,
       } : {};
     return super.placeOrderAndCapture({
       ...clCapture,
@@ -120,6 +122,15 @@ export default class MarketPaymentPage extends PaymentPage {
       // Native card accordions render asynchronously. Never route them through
       // a digital-wallet redirect while payment methods are loading.
       await directCard.waitFor({ state: "visible", timeout: 90000 });
+      if (this.mxBaseCredit) {
+        const heading = await directCard.getByRole("heading", { name: /^Tarjeta de Cr[eé]dito(?: through UPP)?$/i }).innerText();
+        const modes = await directCard.locator('img.payment-image').evaluateAll(images =>
+          images.flatMap(image => [...image.classList].filter(name => /^mx-(?:UPP)?mercadoCC(?:-noMSI)?$/i.test(name))));
+        if (/through UPP/i.test(heading) && (modes.length !== 1 || !/^mx-UPPMercadoCC(?:-noMSI)?$/i.test(modes[0]))) {
+          throw new Error("MX_UPP_CREDIT_MODE_UNPROVEN");
+        }
+        this.selectedMxCreditMode = modes[0] || "mx-mercadoCC";
+      }
       return super.selectCreditCard();
     }
 

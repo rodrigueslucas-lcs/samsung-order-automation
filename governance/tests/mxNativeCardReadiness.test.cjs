@@ -18,8 +18,8 @@ test('MX S2 Base capture excludes saved-card details and order history while pre
   const payment = new Page(page, { market: 'MX' });
   const options = await payment.placeOrderAndCapture();
   const submit='/tokocommercewebservices/v2/mx/users/current/carts/current/paymentmodes/';
-  for(const mode of ['mx-mercadoCC','mx-mercadoCC-noMSI'])assert.equal(options.submitResponsePathPattern.test(submit+mode+'/submitOrder'),true);
-  for(const mode of ['mx-cash','mx-mercadoCC-other','cl-mercadoCC'])assert.equal(options.submitResponsePathPattern.test(submit+mode+'/submitOrder'),false);
+  for(const mode of ['mx-mercadoCC','mx-mercadoCC-noMSI','mx-UPPMercadoCC-noMSI','mx-UPPMercadoCC'])assert.equal(options.submitResponsePathPattern.test(submit+mode+'/submitOrder'),true);
+  for(const mode of ['mx-cash','mx-UPPMercadoDC','mx-mercadoCC-other','cl-mercadoCC'])assert.equal(options.submitResponsePathPattern.test(submit+mode+'/submitOrder'),false);
   assert.equal(options.submitResponsePathPattern.test((submit+'mx-mercadoCC-noMSI/submitOrder').replace('/mx/','/pymesmx/')),false);
   assert.equal(options.orderResponsePathPattern.test('/tokocommercewebservices/v2/mx/users/current/orders/MX261119-78896156_261119223444729'), true);
   for (const path of ['/tokocommercewebservices/v2/mx/users/current/carts/current/paymentmodes/mx-mercadoCc/details',
@@ -121,6 +121,13 @@ test('MX credit-card scenario selects the offered credit panel rather than debit
     });
     await new Page(page, { market: 'MX', cardPanel: 'credit' }).selectCreditCard();
     assert.equal(await page.locator('body').getAttribute('data-selected'), 'credit');
+    await page.route('https://stg2.shop.samsung.com/mx/checkout/one', r => r.fulfill({contentType:'text/html; charset=utf-8',body:'<button><h2>Tarjeta de Crédito / Débito through UPP</h2></button><button id="upp"><h2>Tarjeta de Crédito through UPP</h2><img class="payment-image UPPMercadoPagoCc mx-UPPMercadoCC-noMSI"></button>'}));
+    await page.goto('https://stg2.shop.samsung.com/mx/checkout/one');
+    const upp = new Page(page, { market: 'MX', cardPanel: 'credit' });
+    await upp.selectCreditCard();
+    assert.equal(upp.selectedMxCreditMode,'mx-UPPMercadoCC-noMSI');
+    await page.locator('#upp img').evaluate(img=>img.className='payment-image mx-UPPMercadoDC');
+    await assert.rejects(upp.selectCreditCard(),/MX_UPP_CREDIT_MODE_UNPROVEN/);
     assert.throws(() => new Page(page, { market: 'MX', cardPanel: 'wallet' }), /must be credit or debit/);
   } finally { await browser.close(); }
 });

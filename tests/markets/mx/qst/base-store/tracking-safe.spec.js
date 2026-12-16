@@ -71,7 +71,7 @@ async function createFreshGuestOrder(page, mxConfig) {
       inbox,
       market: "mx",
       environment: mxConfig.environment,
-      paymentMode: "mx-mercadoCC",
+      paymentMode: payment.selectedMxCreditMode,
       confirmed: true,
       createdAt: new Date().toISOString(),
     }, null, 2));
