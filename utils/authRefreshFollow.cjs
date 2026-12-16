@@ -32,15 +32,15 @@ async function followActiveRecovery(market,environment,slot,env=process.env,{fin
  while(now()-started<limit){
   const cycle=tracked.read();if(!cycle||cycle.startedAt!==tracked.startedAt)return null;
   const identity=cycle.identities.find(i=>i.market===market&&i.slot===slot);
-  const primaryPending=slot==='second'&&cycle.identities.some(i=>i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.status==='REFRESHING'||i.status==='NEEDS_REFRESH'));
+  const primaryPending=slot==='second'&&cycle.identities.some(i=>i.market===market&&i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.status==='REFRESHING'||i.status==='NEEDS_REFRESH'));
   const phase=primaryPending?'WAITING_FIRST':identity?.status||'WAITING_EXISTING_CYCLE';
-  human=phase==='HUMAN_REQUIRED'||primaryPending&&cycle.identities.some(i=>i.slot==='primary'&&i.status==='HUMAN_REQUIRED');
+  human=phase==='HUMAN_REQUIRED'||primaryPending&&cycle.identities.some(i=>i.market===market&&i.slot==='primary'&&i.status==='HUMAN_REQUIRED');
   const reason=VERIFICATION_ISSUES.includes(identity?.reason)?identity.reason:null;
   if(phase!==last){last=phase;log(`[${market.toUpperCase()}] ${slot.toUpperCase()} ${phase}${reason?' · '+reason:''}${phase==='WAITING_FIRST'?' · complete the existing FIRST windows; SECOND remains queued.':phase==='HUMAN_REQUIRED'?' · complete the existing dedicated window.':''}`);}
   if(['FAILED','UNPROVEN','TRANSIENT_ERROR'].includes(identity?.status)&&!primaryPending)return{market,environment,slot,status:'FAILED',code:1,signal:null,elapsedMs:now()-started,followedExisting:true,...(reason?{reason}:{})};
   const bundle=cycle.finalized.find(b=>b.market===market);
   if(['HEALTHY','RECOVERED'].includes(identity?.status)&&bundle?.status==='READY'&&(env.JENKINS_AUTH_PUBLISH!=='1'||bundle.synchronized===true))return{market,environment,slot,status:'READY',code:0,signal:null,elapsedMs:now()-started,followedExisting:true};
-  if(cycle.state!=='RUNNING')return{market,environment,slot,status:human?'HUMAN_REQUIRED':'FAILED',code:human?2:1,signal:null,elapsedMs:now()-started,followedExisting:true};
+  if(cycle.state!=='RUNNING')return{market,environment,slot,status:human?'HUMAN_REQUIRED':identity?.status==='WAITING_PRIMARY'?'BUSY':'FAILED',code:human?2:identity?.status==='WAITING_PRIMARY'?3:1,signal:null,elapsedMs:now()-started,followedExisting:true};
   await pause(3000);
  }
  return{market,environment,slot,status:human?'HUMAN_REQUIRED':'BUSY',code:human?2:3,signal:null,elapsedMs:now()-started,followedExisting:true};

@@ -23,6 +23,15 @@ test('healthy identity alone does not complete a requested Jenkins refresh',asyn
 test('publication failure stays failed; previous successful cycles cannot supply READY',async()=>{const f=fixture([cycle('RECOVERED',{status:'PUBLISH_FAILED'},{state:'COMPLETE'})]);assert.equal((await followActiveRecovery('mx','S2','second',{},f.deps)).status,'FAILED');f.deps.find=()=>({startedAt:'new',read:()=>cycle('HEALTHY',{status:'READY'})});assert.equal(await followActiveRecovery('mx','S2','second',{},f.deps),null);});
 test('unknown ownership is not taken over and human timeout remains explicit',async()=>{assert.equal(await followActiveRecovery('mx','S2','second',{}, {find:()=>null}),null);const f=fixture([cycle('HUMAN_REQUIRED')]);assert.equal((await followActiveRecovery('mx','S2','second',{AUTH_REFRESH_FOLLOW_TIMEOUT_MS:'1000'},f.deps)).status,'HUMAN_REQUIRED');});
 test('regional SECOND joins existing recovery without spawning another login',async()=>{const s=await refreshAll({markets:['mx','co'],slot:'second',env:{}},{runMarket:()=>assert.fail('no duplicate login'),followActive:async(market,environment,slot)=>({market,environment,slot,status:'READY',code:0,elapsedMs:1,followedExisting:true}),log(){},error(){}});assert.equal(s.ready,2);});
+test('a foreign FIRST challenge cannot delay a healthy SECOND or its acknowledged bundle',async()=>{
+ const f=fixture([cycle('HEALTHY',{status:'READY',synchronized:true},{identities:[{market:'pe',slot:'primary',status:'HUMAN_REQUIRED'},{market:'mx',slot:'primary',status:'HEALTHY'},{market:'mx',slot:'second',status:'HEALTHY'}]})]);
+ const r=await followActiveRecovery('mx','S2','second',{JENKINS_AUTH_PUBLISH:'1'},f.deps);
+ assert.equal(r.status,'READY');assert.equal(r.elapsedMs,0);assert.ok(!f.logs.some(s=>s.includes('WAITING_FIRST')));
+});
+test('a completed cycle with queued SECOND reports BUSY rather than a failed login',async()=>{
+ const f=fixture([cycle('WAITING_PRIMARY',null,{state:'COMPLETE'})]);const r=await followActiveRecovery('mx','S2','second',{},f.deps);
+ assert.equal(r.status,'BUSY');assert.equal(r.code,3);assert.equal(r.elapsedMs,0);
+});
 test('owner appearing during launch is followed after BUSY rather than retried',async()=>{let calls=0,launched=0;const s=await refreshAll({markets:['mx'],slot:'second',env:{}},{runMarket:async()=>{launched++;return{status:'BUSY',elapsedMs:1};},followActive:async(market,environment,slot)=>++calls===1?null:{market,environment,slot,status:'READY',code:0,elapsedMs:1},log(){},error(){}});assert.equal(launched,1);assert.equal(s.ready,1);});
 
 test('terminal failure reports its typed cause immediately without waiting for unrelated markets',async()=>{const f=fixture([cycle('FAILED',null,{identities:[{market:'mx',slot:'second',status:'FAILED',reason:'VERIFICATION_TIMEOUT'}]})]);const r=await followActiveRecovery('mx','S2','second',{},f.deps);assert.equal(r.status,'FAILED');assert.equal(r.elapsedMs,0);assert.equal(r.reason,'VERIFICATION_TIMEOUT');assert.ok(f.logs.some(s=>s.includes('VERIFICATION_TIMEOUT')));});

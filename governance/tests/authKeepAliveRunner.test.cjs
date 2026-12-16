@@ -29,15 +29,37 @@ test('startup opens all four FIRST recoveries before any SECOND verification or 
   }finally{release();}
   assert.equal((await running).ok,true);
 });
-test('a failed FIRST with a retained browser defers visible SECOND recovery', async () => {
+test('a failed FIRST with a retained browser defers only its own SECOND recovery', async () => {
   const s = cycleFixture('NEEDS_REFRESH');
   s.deps.recover = async identity => { s.calls.push(`refresh:${identity.market}:${identity.slot}`); return {...identity, status: identity.market === 'mx' ? 'FAILED' : 'RECOVERED'}; };
   s.deps.captureBrowser = async ({market,slot}) => market === 'mx' && slot === 'primary' ? {fingerprint:'fixture-owned-first'} : null;
   const result = await runKeepAliveCycle({}, s.deps);
-  assert.equal(result.identities.filter(i => i.slot === 'second' && i.status === 'WAITING_PRIMARY').length, 2);
-  assert.ok(!s.calls.some(c => c.startsWith('refresh:') && c.endsWith(':second')));
+  assert.equal(result.identities.filter(i => i.slot === 'second' && i.status === 'WAITING_PRIMARY').length, 1);
+  assert.ok(!s.calls.includes('refresh:mx:second'));
+  assert.ok(s.calls.includes('refresh:co:second'));
   assert.equal(s.saved.get('mx').pendingClose.primary, 'fixture-owned-first');
-  assert.equal(result.finalized.filter(r => r.status === 'READY').length, 2);
+  assert.equal(result.finalized.filter(r => r.status === 'READY').length, 3);
+});
+test('PE FIRST human verification cannot defer CO SECOND with a healthy CO FIRST',async()=>{
+  const s=cycleFixture();
+  s.deps.verify=async identity=>({...identity,status:identity.market==='pe'||identity.market==='co'&&identity.slot==='second'?'NEEDS_REFRESH':'HEALTHY'});
+  s.deps.recover=async identity=>{s.calls.push(`refresh:${identity.market}:${identity.slot}`);return{...identity,status:identity.market==='pe'?'HUMAN_REQUIRED':'RECOVERED'};};
+  const result=await runKeepAliveCycle({},s.deps);
+  assert.equal(result.identities.find(i=>i.market==='pe').status,'HUMAN_REQUIRED');
+  assert.equal(result.identities.find(i=>i.market==='co'&&i.slot==='second').status,'RECOVERED');
+  assert.ok(s.calls.includes('refresh:co:second'));
+  assert.equal(result.finalized.find(i=>i.market==='co').status,'READY');
+});
+test('verified FIRST closes before its SECOND human wait without publishing an incomplete bundle',async()=>{
+  const s=cycleFixture();let visible=true,release;
+  const waiting=new Promise(resolve=>{release=resolve;});
+  s.deps.verify=async identity=>({...identity,status:identity.market==='co'&&identity.slot==='second'?'NEEDS_REFRESH':'HEALTHY'});
+  s.deps.captureBrowser=async({market,slot})=>market==='co'&&slot==='primary'&&visible?{fingerprint:'owned-co-first',closeVerified:async()=>{visible=false;s.calls.push('close:co:first');},dispose:async()=>{}}:null;
+  s.deps.recover=async identity=>{s.calls.push(`refresh:${identity.market}:${identity.slot}`);assert.equal(visible,false);await waiting;return{...identity,status:'HUMAN_REQUIRED'};};
+  const running=runKeepAliveCycle({},s.deps);
+  try{for(let n=0;n<50&&!s.calls.includes('refresh:co:second');n++)await new Promise(resolve=>setImmediate(resolve));assert.equal(visible,false);assert.ok(!s.calls.includes('finalize:co'));}
+  finally{release();}
+  const result=await running;assert.equal(result.identities.find(i=>i.market==='co'&&i.slot==='second').status,'HUMAN_REQUIRED');assert.equal(result.finalized.find(i=>i.market==='co').status,'SKIPPED');assert.equal(s.saved.get('co').pendingClose.primary,undefined);
 });
 const id = { market: 'mx', environment: 'S2', slot: 'primary', env: {} };
 function cycleFixture(status = 'HEALTHY') {

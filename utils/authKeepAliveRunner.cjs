@@ -228,18 +228,21 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         }
       }
 
-      const waiting=records.filter(r=>!r.failed).flatMap(record=>record.checked.map((identity,index)=>({record,identity,index}))).filter(({identity})=>identity.slot===slot&&identity.status==='NEEDS_REFRESH');
+      const primaryPending=record=>!record.state?.securityBlocks?.primary&&record.checked.some(i=>i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.humanPending||((record.state?.human?.primary||record.state?.pendingClose?.primary)&&!['HEALTHY','RECOVERED'].includes(i.status))));
+      let waiting=records.filter(r=>!r.failed).flatMap(record=>record.checked.map((identity,index)=>({record,identity,index}))).filter(({identity})=>identity.slot===slot&&identity.status==='NEEDS_REFRESH');
       if(!waiting.length)return;
-      if(slot==='second'&&records.some(r=>!r.state?.securityBlocks?.primary&&r.checked.some(i=>i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.humanPending||((r.state?.human?.primary||r.state?.pendingClose?.primary)&&!['HEALTHY','RECOVERED'].includes(i.status)))))) {
-        log('[auth:keepalive] FIRST requires human verification; SECOND renewal remains deferred.');
-        for(const {record,identity,index} of waiting){record.checked[index]={...identity,status:'WAITING_PRIMARY'};notify(record.checked[index]);}
-        return;
+      if(slot==='second') {
+        const deferred=waiting.filter(({record})=>primaryPending(record));
+        for(const {record,identity,index} of deferred){record.checked[index]={...identity,status:'WAITING_PRIMARY'};notify(record.checked[index]);}
+        waiting=waiting.filter(({record})=>!primaryPending(record));
+        if(deferred.length)log('[auth:keepalive] FIRST requires human verification; only its own market SECOND renewal remains deferred.');
+        if(!waiting.length)return;
       }
       if(slot==='second') log('[auth:keepalive] FIRST phase finished. Starting SECOND renewal only.');
       else log('[auth:keepalive] Starting FIRST renewal only; SECOND login windows are deferred.');
       await Promise.all(waiting.map(({record,identity,index})=>refreshLane(async()=>{
         const {market,environment,slot}=identity;
-        if(slot==='second' && records.some(r=>!r.state?.securityBlocks?.primary&&r.checked.some(i=>i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.humanPending||((r.state?.human?.primary||r.state?.pendingClose?.primary)&&!['HEALTHY','RECOVERED'].includes(i.status)))))) {record.checked[index]={market,environment,slot,status:'WAITING_PRIMARY'};notify(record.checked[index]);return;}
+        if(slot==='second' && primaryPending(record)) {record.checked[index]={market,environment,slot,status:'WAITING_PRIMARY'};notify(record.checked[index]);return;}
         if(record.state.human?.[slot]) {
           const started=now();
           let ended=false;
@@ -316,10 +319,11 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         const allHealthy=record.checked.every(r=>['HEALTHY','RECOVERED'].includes(r.status));
         let cleanupFailed=!!record.cleanupUnproven;
         // Exported verified state is independent of package/publication outcome.
-        if(allHealthy&&Object.keys(record.state.pendingClose||{}).length) {
+        if(Object.keys(record.state.pendingClose||{}).length) {
           try {
           const pendingClose={...record.state.pendingClose};
           for(const [slot,fingerprint] of Object.entries(pendingClose)) {
+            if(!record.checked.some(result=>result.slot===slot&&['HEALTHY','RECOVERED'].includes(result.status)))continue;
             let handle=record.resumeHandles?.[slot];
             if(!handle)handle=await captureBrowser({market:record.market,environment:target,slot});
             try {if(handle){if(handle.fingerprint!==fingerprint)throw new Error('Retained browser identity changed; preserve pending closure.');await handle.closeVerified();}if(!handle&&!await browserClosed({market:record.market,environment:target,slot}))throw new Error('Retained browser closure is unproven.');delete pendingClose[slot];}
@@ -327,7 +331,8 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
           }
           // The publisher may have acknowledged a new digest. Preserve that
           // checkpoint instead of overwriting it with the pre-publication copy.
-          saveState(record.market,target,{...readState(record.market,target),pendingClose});
+          record.state={...readState(record.market,target),pendingClose};
+          saveState(record.market,target,record.state);
           } catch {cleanupFailed=true;}
         }
         if(allHealthy)record.final=await finalize({market:record.market,environment:target,publish,env:record.env,state:readState(record.market,target),beforeHash:record.beforeHash});
@@ -349,6 +354,9 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
       }
     };
     await verifySlot('primary');
+    // A verified FIRST window is finished even while its independent SECOND
+    // account still needs a human. Bundle publication continues to require both.
+    await Promise.all(records.filter(record=>!record.failed&&MARKET_SLOTS[record.market].includes('second')&&record.checked.some(result=>result.slot==='primary'&&['HEALTHY','RECOVERED'].includes(result.status))).map(record=>finalizeRecords([record])));
     // Healthy single-account markets finish independently of a different
     // country's FIRST human gate. The global FIRST-before-SECOND rule remains.
     const readyPrimaryOnly=records.filter(r=>!MARKET_SLOTS[r.market].includes('second')&&r.checked.every(x=>['HEALTHY','RECOVERED'].includes(x.status)));
