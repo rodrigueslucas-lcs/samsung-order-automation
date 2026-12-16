@@ -597,7 +597,29 @@ test.describe("CL QST - Base Store Official P1", () => {
     try{
       const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});
       context=prepared.context;
-      await test.step('Save independent Shipping and Billing records, prove both in Hybris and clean only owned records',()=>runDstSaveAddresses(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24813'},reads,async()=>null,{openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
+      await test.step('Save independent Shipping and Billing records, prove both in Hybris and clean only owned records',()=>runDstSaveAddresses(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24813'},reads,async()=>null,{
+        openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);},
+        async fillDstSavedFixtures(page,current,entry,fixtures) {
+          const step=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+          await enterDstUnsavedShipping(page,current,entry,fixtures.shipping);
+          await enterClBilling(page,step,fixtures.billing);
+          for(const component of ['app-customer-address-v2','app-billing-address-v2']){
+            const save=step.locator(component).locator('input[name="saveInAddressBook"]');
+            await expect(save).toHaveCount(1);
+            const control=save.locator('xpath=ancestor::mat-checkbox[1]');
+            // CL can hide the disabled secondary toggle. The native Cart and
+            // two independent address records must still both be proven.
+            if(component==='app-billing-address-v2' && await save.isDisabled() && await control.isHidden()){
+              info.annotations.push({type:'CL billing',description:'Only the shipping save option was offered. Both records must persist.'});
+              continue;
+            }
+            await expect(control).toBeVisible();
+            await expect(save).toBeEnabled();
+            if(!await save.isChecked())await control.locator('.mdc-checkbox').click();
+            await expect(save).toBeChecked();
+          }
+        },
+      }));
       evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24813',shippingAndBillingPersisted:true,ownedAddressCleanup:true,paymentSubmitted:false});
     }finally{reads?.stop();await context?.close();}
   });

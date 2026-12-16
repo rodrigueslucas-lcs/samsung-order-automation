@@ -513,10 +513,24 @@ test("SAM-24886 @qst @co @base-store @guest - Verify rewards text as Guest User"
 });
 test("SAM-24892 @qst @co @base-store - Add SC+ from BC PDP Page",async({page},i)=>runCanonicalCase("SAM-24892",page,i));
 test("SAM-24893 @qst @co @base-store - Verify trade-up cart page",async({page},i)=>runCanonicalCase("SAM-24893",page,i));
+async function coCartIdentity(page,cfg){
+  const url=new URL('/tokocommercewebservices/v2/co/users/current',
+    'https://'+cfg.environment.toLowerCase()+'-smb-api-cdn.ecom-stg.samsung.com');
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>r.request().method()==='GET' && r.url().split('?')[0]===url.href,{timeout:60000}),
+    page.goto(cfg.cartUrl.href,{waitUntil:'domcontentloaded',timeout:60000}),
+  ]);
+  expect(response.status()).toBe(200);
+  const {uid,email}=await response.json();
+  if(!uid || uid==='anonymous' || !email || !email.includes('@'))throw Error('CO_CART_REGISTERED_IDENTITY_REQUIRED');
+  return {uid:uid.trim().toLowerCase(),email:email.trim().toLowerCase()};
+}
+
 test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user logs out",async({browser},i)=>{
   evidence(i,"SAM-24896");
   const cfg=getCoQstConfig();
   const suffix=cfg.environment.toLowerCase();
+  getCoAuthState().requireAuthState();
   const statePath=path.resolve(`playwright/.auth/co-${suffix}-second-user.json`);
   const sessionPath=path.resolve(`playwright/.auth/co-${suffix}-second-session-storage.json`);
   test.skip(!fs.existsSync(statePath)||!fs.existsSync(sessionPath),"A dedicated CO second-account session is required for the logout test.");
@@ -542,6 +556,14 @@ test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user lo
     if(headed)await authBrowserWindow.prepareAuthBrowserWindow(page);
     await secondAuth.validateAuthenticatedSession(page);
     await page.keyboard.press("Escape");
+    const outgoing=await coCartIdentity(page,cfg);
+    const baseline=await authenticatedPage(browser,cfg,{desktopProfile:true});
+    let expected;
+    try{
+      expected=await coCartIdentity(baseline.page,cfg);
+      expect(expected.uid!==outgoing.uid && expected.email!==outgoing.email,'CO requires two distinct QA identities').toBe(true);
+      await clearCoCartForPayment(baseline.page,cfg);
+    }finally{await baseline.context.close();}
     await clearCoCartForPayment(page,cfg);
     const registeredCart=await cart(page,cfg);
     await registeredCart.validateProductInCart();
@@ -564,6 +586,26 @@ test("SAM-24896 @qst @co @base-store @registered - Cart cleared when Reg user lo
     await expect(page.getByRole("textbox",{name:"Quantity",exact:true}),"No cart quantity control should remain after logout.").toHaveCount(0);
     recordBusinessEvidence(i,{sku:cfg.sku,registeredCartTotal:registeredTotal,cartClearedAfterLogout:true,expectedBehavior:"CART_CLEARED_AFTER_REGISTERED_USER_LOGOUT"});
     await i.attach("co-logout-empty-cart",{body:await page.screenshot({fullPage:true}),contentType:"image/png"});
+    await test.step('Switch to the other verified account and match its checkout details after logout',async()=>{
+      // Reuse the dedicated FIRST session after logging out SECOND. A single
+      // browser context would replay SECOND's storage init script on navigation.
+      const incoming=await authenticatedPage(browser,cfg,{desktopProfile:true});
+      try{
+        const other=incoming.page;
+        const identity=await coCartIdentity(other,cfg);
+        expect(identity.uid===expected.uid && identity.email===expected.email,'CO incoming QA identity changed').toBe(true);
+        await expect(other.getByRole('main').getByText(/carrito.*vac[ií]o|no hay productos/i).first()).toBeVisible({timeout:30000});
+        await expect(other.getByRole('textbox',{name:'Quantity',exact:true})).toHaveCount(0);
+        const ownCart=await cart(other,{...cfg,setupUrl:null});
+        await ownCart.proceedToAuthenticatedCheckout();
+        await expect(other).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/,{timeout:60000});
+        const email=other.getByRole('textbox',{name:'email',exact:true}).filter({visible:true});
+        await expect(email).toBeVisible({timeout:30000});
+        await expect.poll(async()=>(await email.inputValue()).trim().toLowerCase()===identity.email,
+          {message:'Only the incoming registered account email may be prefilled'}).toBe(true);
+        recordBusinessEvidence(i,{distinctAccounts:true,checkoutIdentityMatched:true,cartClearedAfterLogout:true});
+      }finally{await incoming.context.close();}
+    });
   }finally{await context.close();}
 });
 test("SAM-24898 @qst @co @base-store - Checkout button on cart page",async({page},i)=>runCanonicalCase("SAM-24898",page,i));
