@@ -1409,10 +1409,8 @@
       "sourcePriority": "Critical",
       "title": "Mobile Sticky checkout",
       "spec": "tests/markets/mx/qst/base-store/mobile-sticky.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official sticky behavior on both Cart and Checkout is not fully proved; visibility alone is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
@@ -1427,10 +1425,28 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "FAIL",
+        "evidence": "test-results/qst-followup/MX25016-1797424814471/result.json",
+        "commit": "03624cb79d4a9bed1ab822dcc619f07a7c88e49b",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T12:40:18.732Z",
+        "reason": "Cart proven at three scroll positions. Delivery Continuar visible after native delivery initialisation but no sticky or fixed ancestor on mobile."
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
+        "validation": "Real mobile touch context. Verify the Cart CTA and the Checkout payment navigation inside a sticky/fixed container and in viewport at top, middle and bottom."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-25020",
@@ -4624,10 +4640,8 @@
       "sourcePriority": "Critical",
       "title": "Mobile Sticky checkout",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Official sticky behavior on both Cart and Checkout is not fully proved; visibility alone is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "0682e5f0d327d3b1538beac5abc4dff94c126522b436842bb3f23f909dd5b840",
@@ -4642,10 +4656,30 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "FAIL",
+        "evidence": "test-results/qst-followup/CO24925-1797424074933/result.json",
+        "commit": "03624cb79d4a9bed1ab822dcc619f07a7c88e49b",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T12:28:01.293Z",
+        "reason": "Cart proven at three scroll positions. Delivery payment CTA visible but no sticky or fixed ancestor on mobile.",
+        "workingSourceIncluded": true,
+        "sourceNote": "CO ran before adding MX-specific contact handling and an explicit wait for the visible CTA. CO had already reached the visible CTA. Unchanged failing placement assertion."
+      },
+      "implementationEvidence": {
+        "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
+        "validation": "Real mobile touch context. Verify the Cart CTA and the Checkout payment navigation inside a sticky/fixed container and in viewport at top, middle and bottom."
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24929",
@@ -4708,17 +4742,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/epp/co/s2/2026-12-16T02-02-22-915Z-72100/results.json",
-        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "status": "PASS",
+        "evidence": "test-results/epp/co/s2/2026-12-16T12-32-06-364Z-84876/results.json",
+        "commit": "3b286e09d6428618437d70cc602bd843acbbf911",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "at": "2026-12-16T02:02:26.262Z",
-        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
-        "reason": "CORPORATE_ACTIVATION_REQUIRED before variant selection or cart proof. No order attempted. Subsequent CO EPP identity recovery returned SAMSUNG_ACCOUNT_SECURITY_BLOCKED. No repeated sign-in."
+        "at": "2026-12-16T12:32:10.345Z",
+        "reason": "Approved S2 direct PDP adaptation. CO co_epp_agre RT53DG6220S9CO variant selected on PDP and exact product verified in Cart. TV QN85QN85DBKXZL had no matching offered variant."
       },
       "runtimePrerequisites": [
         {
@@ -4727,6 +4760,21 @@
           "status": "NOT_CONFIGURED",
           "canonicalRuntimeNotExecuted": true,
           "environment": "S1"
+        }
+      ],
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/epp/co/s2/2026-12-16T02-02-22-915Z-72100/results.json",
+          "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T02:02:26.262Z",
+          "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+          "reason": "CORPORATE_ACTIVATION_REQUIRED before variant selection or cart proof. No order attempted. Subsequent CO EPP identity recovery returned SAMSUNG_ACCOUNT_SECURITY_BLOCKED. No repeated sign-in."
         }
       ]
     },
@@ -4754,15 +4802,16 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/epp/co/s2/2026-12-09T17-14-47-566Z-49624/results.json",
-        "commit": "9f488857cd103dd74a7ce18f7ae5ae1ab6961512",
-        "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
-        "sourceDigests": {
-          "flows/eppStorefront.js": "5148a507a32e7a342150fd70a7ad3128c6cfd2cc0158062a7765813a58caccd1",
-          "tests/markets/co/qst/epp/official-safe.spec.js": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df"
-        },
-        "cause": "Bootstrap access marker passed. Native EPP page remained an empty header/main/footer shell; EPP_COMMERCE_RENDER_FAILED before Cart. Screenshot/DOM preserved; product reads requested/completed/failed/pending all zero. No proof yet of expired authentication, entitlement failure or product/environment root cause. No further retry or authentication renewal."
+        "status": "PASS",
+        "evidence": "test-results/epp/co/s2/2026-12-16T12-23-23-284Z-86700/results.json",
+        "commit": "3b286e09d6428618437d70cc602bd843acbbf911",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T12:23:27.368Z",
+        "reason": "CO co_epp_agre Cart UI verified with QN85QN85DBKXZL after authenticated programme recovery."
       },
       "implementationEvidence": {
         "component": "flows/eppStorefront.js#validateEppCartUi -> flows/smb/cartUi.cjs#cartUi",
@@ -4782,6 +4831,17 @@
           },
           "cause": "Bootstrap GET /getcookie.html did not expose its access marker; the following Contact case succeeded. No HTTP/status/DOM evidence proves an environment, identity or footer cause. No automatic retry or auth renewal.",
           "phase": "Previous bootstrap marker failure; preserved before single diagnostic rerun"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/epp/co/s2/2026-12-09T17-14-47-566Z-49624/results.json",
+          "commit": "9f488857cd103dd74a7ce18f7ae5ae1ab6961512",
+          "verificationType": "TARGETED_E2E_WITH_WORKTREE_SOURCE_DIGEST",
+          "sourceDigests": {
+            "flows/eppStorefront.js": "5148a507a32e7a342150fd70a7ad3128c6cfd2cc0158062a7765813a58caccd1",
+            "tests/markets/co/qst/epp/official-safe.spec.js": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df"
+          },
+          "cause": "Bootstrap access marker passed. Native EPP page remained an empty header/main/footer shell; EPP_COMMERCE_RENDER_FAILED before Cart. Screenshot/DOM preserved; product reads requested/completed/failed/pending all zero. No proof yet of expired authentication, entitlement failure or product/environment root cause. No further retry or authentication renewal."
         }
       ]
     },

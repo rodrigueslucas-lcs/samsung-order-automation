@@ -248,3 +248,15 @@ Use the archived test-results/jenkins/{market}-qst-targeted/runtime-summary.json
 ### Unique QST results
 
 Coverage stayed at 103 fully implemented, 39 partial and one excluded. Functional PASS increased from 79 to 87 of 143. The eight additions are 25061, 24790, 24840, 24901, 24812, 24819, 25010 and 25021. The 87 include 77 autonomous, four assisted and six controlled or reconciled results. 85 have both full implementation and functional approval. The remaining two approvals are controlled Rewards results. Four are FAIL, eight BLOCKED and 44 NOT_RUN. There are 56 without a functional PASS. Failed reruns remain build observations even where prior valid approvals are retained. DST remains at 83 of 218 P2.
+
+## 2026-12-16 S2 follow-up
+
+The selected regressions passed in CL #21 (24812 and 24819) and MX #32 (24969 and 25010). The latter used a fresh confirmed guest order and verified its tracking. Those four approvals were already in the baseline.
+
+CO EPP added two autonomous approvals. SAM-24931 validated Cart UI with QN85QN85DBKXZL. SAM-24930 used the approved direct S2 PDP route instead of the PLP entry step. The TV offered other model codes on its colour controls. The approved RT53DG6220S9CO offered a matching variant and passed the subsequent Cart check. Run this single case with CO_QST_TARGET_IDS=SAM-24930, CO_EPP_QST_SKU=RT53DG6220S9CO and CO_EPP_QST_PDP_URL set to the programme PDP for that SKU. No cross-programme fallback.
+
+SAM-24925 and SAM-25016 now verify Cart and Checkout in a mobile context. Both reached the payment navigation button on Delivery. Neither button had a fixed or sticky ancestor. These are functional failures under the two-page requirement.
+
+The first checkpoint has 105 fully implemented cases, 37 partial and one local exclusion. The 143 unique cases include 89 approvals (79 autonomous, 4 assisted, 6 controlled), 5 failures, 7 blocked and 42 not run. 87 approvals also have full implementation. DST P2 remains frozen.
+
+A clean CI workspace cannot rely on a previous workspace's local payment journal. For CO registered card, PE cash and Internet Banking, and MX PayPal, a market/environment/SAM marker in SamsungSMB/QstSubmissionHolds beside the shared AuthLeases directory prevents a duplicate submission on this host. Only the creating attempt can automatically release it, after the matching confirmation. For an unresolved attempt, reconcile the original provider and Commerce outcome and local journal before releasing its individual marker. Never clear markers by age or delete the whole directory. Hosts without this shared directory do not share this protection.
