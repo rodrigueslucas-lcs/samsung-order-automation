@@ -320,11 +320,17 @@ test("SAM-24874 @qst @co @base-store @registered - Validate My account menu",asy
   try {
     await test.step("Open the authenticated desktop account menu and validate all four actions",async()=>{
       await getCoAuthState().validateCurrentPageAuthenticated(page);
-      const menu=page.locator('[role="menu"]').filter({visible:true}).last();
-      await expect(menu).toBeVisible();
-      for(const action of [/My page|Mi p[aá]gina/i,/My Orders|Mis pedidos/i,/Wishlist|Lista de deseos/i,/Cerrar Sesi[oó]n/i]) {
-        await expect(menu.getByText(action).first()).toBeVisible({timeout:30000});
-      }
+      const menu=page.locator('[role="menu"].profile-menu').filter({visible:true});
+      const profile=page.getByRole("button",{name:"My Profile",exact:true});
+      // Dismissing the opt-in reminder can move the pointer off the hover menu.
+      // Reopen it and verify the complete set of actions in the same menu.
+      await expect(async()=>{
+        if(!await menu.isVisible())await profile.hover({timeout:5000});
+        await expect(menu).toBeVisible({timeout:2500});
+        for(const action of [/My page|Mi p[aá]gina/i,/My Orders|Mis pedidos/i,/Wishlist|Lista de deseos/i,/Cerrar Sesi[oó]n/i]) {
+          await expect(menu.getByText(action).first()).toBeVisible({timeout:2500});
+        }
+      }).toPass({timeout:30000});
     });
   } finally {await context.close();}
 });
