@@ -19,6 +19,30 @@ function servicePrice(text){
  const price=Number(matches[0][1].replace(/[.,]/g,''));
  if(!Number.isSafeInteger(price)||price<=0)throw Error('CART_SERVICE_QUOTE_INVALID');return price;
 }
+// CO #24: Commerce proportionally reallocates the same order discount
+// between the phone and Care+. Require both line totals to reconcile exactly.
+function coDiscountReallocated(before, after, config, service, quote) {
+ if(config.market!=='CO'||config.environment!=='S2'||before.entries.length!==1||after.entries.length!==2)return false;
+ const original=before.entries[0], phone=after.entries.find(e=>!e.isServiceEntry&&e.product?.code===config.sku);
+ if(!phone||!Number.isSafeInteger(quote)||quote<=0)return false;
+ const cop=money=>money?.currencyIso==='COP'&&Number.isSafeInteger(money.value)&&money.value>=0;
+ const promotion=cart=>cart.appliedOrderPromotions?.length===1&&cart.appliedOrderPromotions[0]?.promotion?.code;
+ const code=promotion(before);
+ if(typeof code!=='string'||!code||code!==promotion(after))return false;
+ // The discount aggregate omits currencyIso on CO. All priced lines and
+ // both cart totals carry it; reject an explicit contradictory currency.
+ if(![before.totalDiscounts,after.totalDiscounts].every(d=>Number.isSafeInteger(d?.value)&&
+    (d.currencyIso==null||d.currencyIso==='COP'))||before.totalDiscounts.value!==after.totalDiscounts.value)return false;
+ for(const row of [original,phone,service]){
+  if(!cop(row.totalBasePrice)||!cop(row.totalPrice)||!Number.isSafeInteger(row.discountValue)||row.discountValue<0||
+     row.totalBasePrice.value-row.discountValue!==row.totalPrice.value)return false;
+ }
+ return original.totalBasePrice.value===phone.totalBasePrice.value&&service.totalBasePrice.value===quote&&
+  service.discountValue>0&&original.discountValue===before.totalDiscounts.value&&
+  phone.discountValue+service.discountValue===original.discountValue&&
+  phone.totalPrice.value-original.totalPrice.value===service.discountValue&&
+  before.totalPrice.value===original.totalPrice.value&&after.totalPrice.value===phone.totalPrice.value+service.totalPrice.value;
+}
 function serviceEvidence(before,after,config,quote){
  const scope=serviceScope(config),source=before.entries?.filter(e=>!e.isServiceEntry&&e.product?.code===config.sku);
  if(source?.length!==1||source[0].quantity!==1||source[0].selectedAddedServices?.length||before.entries.some(e=>e.isServiceEntry))throw Error('CART_SERVICE_CLEAN_SOURCE_REQUIRED');
@@ -26,8 +50,10 @@ function serviceEvidence(before,after,config,quote){
  if(JSON.stringify(companions(before))!==JSON.stringify(companions(after)))throw Error('CART_SERVICE_UNRELATED_PRODUCT_CHANGED');
  const proof=clCareEvidence(after,{sku:config.sku,planSku:config.scPlusPlanSku});
  const entry=after.entries.find(e=>e.isServiceEntry&&e.product?.code===config.scPlusPlanSku);
- if(entry.totalPrice.currencyIso!==scope.currency||before.totalPrice?.currencyIso!==scope.currency||after.totalPrice?.currencyIso!==scope.currency||proof.servicePrice!==quote||!Number.isFinite(before.totalPrice.value)||!Number.isFinite(proof.total)||Math.abs(proof.total-before.totalPrice.value-quote)>0.01)throw Error('CART_SERVICE_PRICE_COMPOSITION_MISMATCH');
- return {...proof,market:scope.market,currency:scope.currency};
+ if(entry.totalPrice.currencyIso!==scope.currency||before.totalPrice?.currencyIso!==scope.currency||after.totalPrice?.currencyIso!==scope.currency||
+    !Number.isFinite(before.totalPrice.value)||!Number.isFinite(proof.total)||!Number.isFinite(quote)||Math.abs(proof.total-before.totalPrice.value-quote)>0.01||
+    (proof.servicePrice!==quote&&!coDiscountReallocated(before,after,config,entry,quote)))throw Error('CART_SERVICE_PRICE_COMPOSITION_MISMATCH');
+ return {...proof,market:scope.market,currency:scope.currency,quotedPrice:quote,allocatedDiscount:quote-proof.servicePrice};
 }
 async function readServiceCart(page,config){
  serviceScope(config);

@@ -8,6 +8,28 @@ function carts(){
  const after={entries:[{product:{code:config.sku},quantity:1,selectedAddedServices:[{serviceProduct:{code:config.scPlusPlanSku},quantity:1}]},{product:{code:config.scPlusPlanSku},quantity:1,isServiceEntry:true,totalPrice:money(200000)}],totalPrice:money(1200000)};
  return {before,after};
 }
+test('CO Care+ accepts only fully reconciled redistribution of the same order discount',()=>{
+ const {before,after}=carts();
+ for(const cart of [before,after]){
+  cart.appliedOrderPromotions=[{promotion:{code:'cart-discount'}}];
+  cart.totalDiscounts={value:219992};
+ }
+ before.totalPrice=money(1979928);
+ after.totalPrice=money(2179928);
+ Object.assign(before.entries[0],{totalBasePrice:money(2199920),discountValue:219992,totalPrice:money(1979928)});
+ Object.assign(after.entries[0],{totalBasePrice:money(2199920),discountValue:201659,totalPrice:money(1998261)});
+ Object.assign(after.entries[1],{totalBasePrice:money(200000),discountValue:18333,totalPrice:money(181667)});
+ const proof=service.serviceEvidence(before,after,config,200000);
+ assert.equal(proof.allocatedDiscount,18333);
+ assert.equal(proof.servicePrice,181667);
+ for(const mutate of [a=>a.entries[0].discountValue++,a=>a.entries[1].totalBasePrice.value++,
+  a=>a.entries[0].totalPrice.value--,a=>a.totalDiscounts.value--,a=>a.totalPrice.value--,
+  a=>a.totalDiscounts.currencyIso='CLP',a=>a.appliedOrderPromotions=[],a=>a.entries[1].totalBasePrice.currencyIso='CLP',
+  a=>a.appliedOrderPromotions[0].promotion.code='different']){
+  const changed=structuredClone(after);mutate(changed);
+  assert.throws(()=>service.serviceEvidence(before,changed,config,200000),/PRICE_COMPOSITION/);
+ }
+});
 test('Care quote uses observed COP amount rather than a fixed fixture price',()=>{
  assert.equal(service.servicePrice('$ 200.000'),200000);
  assert.equal(service.servicePrice('$ 175.000'),175000);
