@@ -16,7 +16,8 @@ import {enterCoShippingBilling} from '../../../../../flows/smb/dstCoAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
 import coCarePdpJourney from '../../../../../flows/co/carePdpJourney.cjs';
 import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
-import { test as base, expect, chromium } from "@playwright/test";
+import coSearch from "../../../../../flows/co/searchFacets.cjs";
+import { test as base, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import HomePage from "../../../../../pages/HomePage";
@@ -337,35 +338,32 @@ test("SAM-24874 @qst @co @base-store @registered - Validate My account menu",asy
 
 test("SAM-24879 @qst @co @base-store @safe - Facets Filter on PLP",async({},i)=>{
   evidence(i,"SAM-24879");
-  const browser=await chromium.connectOverCDP(process.env.PREQA2_CDP_URL||"http://127.0.0.1:9223");
-  const page=await browser.contexts()[0].newPage();
-  try{
-    let initialCount;
-    const results=page.getByText(/^\d+\s+resultados?$/i).filter({visible:true}).first();
-    await test.step("Open CO PreQA PLP and prove the unfiltered catalog",async()=>{
-      await page.goto("https://p6-pre-qa2.samsung.com/co/refrigerators/all-refrigerators/",{waitUntil:"domcontentloaded",timeout:60000});
-      await expect(page).toHaveURL(/p6-pre-qa2\.samsung\.com\/co\/refrigerators\/all-refrigerators\//);
-      const product=page.locator(`a.pd21-product-card__name[data-modelcode="${getCoQstConfig().sku}"]`).first();
-      await product.scrollIntoViewIfNeeded({timeout:60000});
-      await expect(product).toBeVisible({timeout:60000});
-      await expect(results).toBeVisible({timeout:60000});
-      initialCount=Number((await results.innerText()).match(/\d+/)?.[0]);
-      expect(initialCount).toBeGreaterThan(0);
+  await coSearch.withSearchTab(async tab => {
+    const current = () => tab.read(coSearch.listing);
+    let initial;
+    await test.step("Search for refrigerador with the CO PreQA magnifier and verify the unfiltered listing", async () => {
+      await coSearch.search(tab);
+      await expect.poll(current, { timeout: 60000 }).toMatchObject({ left: true, checked: false });
+      initial = await current();
+      expect(initial.count).toBeGreaterThan(1);
+      await i.attach("co-plp-unfiltered", { body: await tab.screenshot(), contentType: "image/png" });
     });
-    await test.step("Apply the refrigerator type facet and prove fewer matching products",async()=>{
-      await page.getByRole("button",{name:"Tipo",exact:true}).click();
-      const facet=page.locator('input.checkbox-v3__input[data-reg-name="french-door"]');
-      const id=await facet.getAttribute("id");
-      await page.locator(`label[for="${id}"]`).click();
-      await expect(facet).toBeChecked();
-      await expect(page).toHaveURL(/\/co\/refrigerators\/all-refrigerators\/\?[^#]*french-door/i);
-      await expect.poll(async()=>Number((await results.innerText()).match(/\d+/)?.[0]),{timeout:60000}).toBeLessThan(initialCount);
-      const filteredCount=Number((await results.innerText()).match(/\d+/)?.[0]);
+    await test.step("Apply the left capacity facet and verify every matching product", async () => {
+      await coSearch.filter(tab);
+      await expect.poll(async () => (await current())?.count, { timeout: 60000 }).toBeLessThan(initial.count);
+      const filteredCount = (await current()).count;
       expect(filteredCount).toBeGreaterThan(0);
-      recordBusinessEvidence(i,{source:"PreQA CO refrigerator PLP",facet:"french-door",initialCount,filteredCount});
-      await i.attach("co-plp-filtered",{body:await page.screenshot({fullPage:false}),contentType:"image/png"});
+      await expect.poll(current, { timeout: 30000 }).toMatchObject({
+        checked: true, capacity: initial.capacity, count: filteredCount,
+        capacities: Array(filteredCount).fill(initial.capacity),
+      });
+      const proof = { source: "PreQA CO search PLP", query: "refrigerador", capacity: initial.capacity,
+        initialCount: initial.count, filteredCount };
+      recordBusinessEvidence(i, proof);
+      await i.attach("co-plp-filtered", { body: await tab.screenshot(), contentType: "image/png" });
+      await i.attach("co-filter-counts", { body: JSON.stringify(proof), contentType: "application/json" });
     });
-  }finally{await page.close();await browser.close();}
+  });
 });
 async function runCanonicalCase(id,page,info){evidence(info,id);const cfg=getCoQstConfig();
 if(id==="SAM-24920"){test.setTimeout(600000);await validateDstBackOfficeSearch(page,info,{market:"CO",id,suite:"QST"});return;}

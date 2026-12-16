@@ -353,3 +353,13 @@ MX 33c6932 and 9cd86d7 restore S2 fixtures. Ten safe tests passed locally in MXs
 CO 617a092 reuses campaign dismissal for both cart identities. CL f10fe4f recognizes decomposed card headings and checks the UPP method. CL 09e144f selects an unambiguous order for basic and advanced search. CLbo-1797450512989 stopped at login_error before the fixed step. The controlled Rewards and PayPal results remain unchanged.
 
 QST has 107/143 fully implemented, 92 distinct functional approvals (82 autonomous, 4 assisted, 6 controlled or reconciled), 5 FAIL, 6 BLOCKED and 40 NOT_RUN. The sole added approval since the 91-PASS checkpoint is SAM-25068. 90 meet both criteria. 51 lack PASS and 53 lack at least one criterion. DST remains frozen at 83/218.
+
+### S2 Base Store follow-up on 2026-12-16
+
+| Full Jenkins build | PASS | FAIL | BLOCKED | Total | Follow-up |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MX 38 | 25 | 3 | 1 | 29 | SAM-25002 confirmed MX261216-79085940. SAM-25010 and SAM-25011 have fixes in 1529c66 and e53c311 for MX 39. Mobile sticky navigation failed. PayPal is held. |
+| CL 24 | 19 | 9 | 3 | 31 | Both BackOffice checks passed. Registered cases lost the session. 4ad6622 prioritizes those cases in the full S2 run. The provider denied FIRST renewal. |
+| CO 28 | 22 | 4 | 2 | 28 | SAM-24919 confirmed CO261216-79088418. BackOffice and the GNB check passed. The report retains its original results. |
+
+SAM-24879 failed before the filter in CO 28 because the test waited for a fixed model on a category page. The official step permits an available facet. The corrected canonical test opened a separate tab on the authenticated PreQA CO home page, used the magnifier to search for refrigerador and selected the left capacity facet. The results fell from 43 to 1 and the only product displayed 892 L, matching the selection. See test-results/qst-followup/COsearch-1797456525972/results.json and the co-plp-unfiltered, co-plp-filtered and co-filter-counts attachments. The original user tab was preserved. This restores an existing functional approval locally and does not increment the distinct total. CI verification remains separate.
