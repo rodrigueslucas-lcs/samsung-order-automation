@@ -38,4 +38,12 @@ function createClQstDestinationProof(){
   assertCompleted(){expect(completed,'Saved and changed destinations must both be proved').toBe(2)},
  };
 }
-module.exports={createClQstDestinationProof};
+// SAM-24812 ends at checkout with the selected saved address. CL can
+// collapse Delivery to its heading. Require a real payment panel plus
+// the exact persisted address ID, lines and home delivery after selection.
+async function proveClSavedCheckout(page, reads, expected) {
+  if (!expected?.id) throw Error('CL_SAVED_ADDRESS_ID_REQUIRED');
+  await expect(page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"] app-payment-modes')).toBeVisible();
+  return createClQstDestinationProof().prove(page, reads, expected);
+}
+module.exports={createClQstDestinationProof,proveClSavedCheckout};

@@ -37,3 +37,21 @@ test('wrong persisted ID, pickup, missing final summary and other-market routes 
   await assert.rejects(create().prove(page,{read:async()=>{throw Error('MUST_NOT_READ')}},saved),/CL_QST_NATIVE_PAYMENT_CHECKPOINT_REQUIRED/);
  }finally{await browser.close()}
 });
+
+test('CL saved checkout requires a rendered payment panel and matching saved ID even with identical address lines',async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  const page=await browser.newPage();
+  const saved={id:'saved',line1:'123',line2:'QA'};
+  const cart={deliveryAddress:saved,deliveryMode:{code:'cl-NORMAL'}};
+  const reads={read:async()=>cart};
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_DELIVERY">Delivery</section><section data-activestepname="CHECKOUT_STEP_PAYMENT"><app-payment-modes>Payment</app-payment-modes></section>'}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  const {proveClSavedCheckout:prove}=require('../../utils/clQstAddressProof.cjs');
+  await prove(page,reads,saved);
+  await assert.rejects(prove(page,reads,{...saved,id:'other'}),/NOT_PERSISTED/);
+  await assert.rejects(prove(page,reads,{...saved,id:null}),/ID_REQUIRED/);
+  await page.locator('app-payment-modes').evaluate(el=>el.remove());
+  await assert.rejects(prove(page,reads,saved),/toBeVisible/);
+ } finally {await browser.close()}
+});

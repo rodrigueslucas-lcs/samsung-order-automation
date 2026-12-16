@@ -586,7 +586,7 @@ test.describe("CL QST - Base Store Official P1", () => {
       const cfg=config();
       const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});
       context=prepared.context;
-      const proof=await test.step('Select the native saved address, complete checkout transition and prove persisted destination',()=>completeSavedAddressCheckout(prepared.page,cfg,{market:'CL',store:'BASE_STORE'},reads));
+      const proof=await test.step('Select the native saved address, complete checkout transition and prove persisted destination',()=>completeSavedAddressCheckout(prepared.page,cfg,{market:'CL',store:'BASE_STORE'},reads,{proveDstDestination:clQstAddressProof.proveClSavedCheckout}));
       evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24812',...proof});
     } finally {reads?.stop();await context?.close();}
   });
