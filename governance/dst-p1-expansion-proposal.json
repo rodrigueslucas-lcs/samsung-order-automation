@@ -12620,7 +12620,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/bc-add-safe.spec.js",
         "line": 8,
-        "sourceSha256": "c95b2d2e30537c603ff640161f6c885413643b144c1aa3721864ee261f1f2e55",
+        "sourceSha256": "7b203fcae196faf9872bc3f9b743da133b7f14a66e3871a3194101e2d605f65b",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add the configured BC product and verify its persisted cart quantity"
@@ -12640,7 +12640,7 @@
           {
             "previousCommit": "db0ecb24bd40ff154c69f7381754687278049480",
             "previousSha256": "7a37f7804654e99f9462e18a00dc990a07da7dabdbe36932a9e52addf48056f6",
-            "currentSha256": "c95b2d2e30537c603ff640161f6c885413643b144c1aa3721864ee261f1f2e55",
+            "currentSha256": "7b203fcae196faf9872bc3f9b743da133b7f14a66e3871a3194101e2d605f65b",
             "reason": "Official source permits any PLP product with variant, price and colour. Observed Fold6 buy404; use catalog-listed A06 native buy200 with exact colour/storage/price and native Add+1/reload. No DST runtime result changed."
           }
         ]

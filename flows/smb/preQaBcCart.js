@@ -91,7 +91,9 @@ export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pd
         const response = await page.goto(buyingUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
         expect(response?.ok(), 'The observed native buying page must load successfully.').toBe(true);
         pdpPath = buyingUrl.pathname;
-        pdp = await mxClassicPdp.prepareMxClassicBcPdp(page, sku);
+        pdp = sku === 'SM-S938BZBMLTM'
+          ? await mxClassicPdp.prepareMxUltraBcPdp(page, sku)
+          : await mxClassicPdp.prepareMxClassicBcPdp(page, sku);
       }
     });
     let mutation;
@@ -106,6 +108,14 @@ export async function addProductFromPreQaBc({ market, sku, plpPath, testInfo, pd
       await add.click();
       mutation = await pending;
       expect(mutation.ok(), "BC Add to Cart mutation must succeed.").toBe(true);
+      if (pdp?.evidence?.modelCode === 'SM-S938BZBMLTM') {
+        // This buying tool presents accessories after a successful cart
+        // mutation. Continue once without selecting extras or repeating Add.
+        const extras = page.getByRole('heading', { name: 'Increíbles complementos', exact: true });
+        await expect(extras).toBeVisible();
+        await expect(page).toHaveURL(PREQA_ORIGIN + pdpPath);
+        await page.getByRole('link', { name: 'Continuar con la compra', exact: true }).click();
+      }
       await expect(page, "BC Add to Cart must reach the real cart, not SystemParking.").toHaveURL(cartUrl, { timeout: 60000 });
       await expect(quantity(), "The selected BC SKU must increase by one in the cart.")
         .toHaveValue(String(before + 1), { timeout: 60000 });

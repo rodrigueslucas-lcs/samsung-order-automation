@@ -23,4 +23,42 @@ async function prepareMxClassicBcPdp(page,sku){
  await expect(add).toBeVisible({timeout:30000});await expect(add).toBeEnabled();await expect(add).toHaveAttribute('data-modelprice',String(price));await expect(color).toBeChecked();await expect(memory).toBeChecked();
  return{add,evidence:{colorText,storageText,price,modelCode:sku}};
 }
-module.exports={prepareMxClassicBcPdp,classicBcAddControl};
+async function prepareMxUltraBcPdp(page, sku) {
+  const url = new URL(page.url());
+  if (sku !== 'SM-S938BZBMLTM' || url.origin !== 'https://p6-pre-qa2.samsung.com' ||
+      url.pathname !== '/mx/smartphones/galaxy-s25-ultra/buy/') throw Error('MX_BC_ULTRA_SCOPE_INVALID');
+  const bySku = '[data-modelcode="' + sku + '"]';
+  const device = page.locator('input[name="device-rdo"]' + bySku);
+  const memory = page.locator('input[name^="memory-rdo"]' + bySku);
+  const color = page.locator('input[name="basic-color"]' + bySku);
+  async function labelFor(input) {
+    await expect(input).toHaveCount(1, {timeout:30000});
+    const id = await input.getAttribute('id');
+    if (!/^[a-z0-9_-]+$/i.test(id || '')) throw Error('MX_BC_VARIANT_LABEL_REQUIRED');
+    const label = page.locator('label[for="' + id + '"]');
+    await expect(label).toBeVisible();
+    return label;
+  }
+  const colorLabel = await labelFor(color);
+  await colorLabel.click();
+  await expect(colorLabel).toHaveText(/Azul Titanio/i);
+  const memoryLabel = await labelFor(memory);
+  await expect(memoryLabel).toContainText(/512\s*GB/i);
+  const add = classicBcAddControl(page, sku).and(page.locator('[canaddtocart="true"]'));
+  await expect(add).toBeVisible({timeout:30000});
+  await expect(add).toBeEnabled();
+  const price = Number(await memory.getAttribute('data-modelprice'));
+  const displayed = page.locator('.hubble-product__summary-product-price.device-price-info').filter({visible:true});
+  await expect(displayed).toBeVisible();
+  const amount = (await displayed.innerText()).trim().match(/^\$\s*([\d,]+\.\d{2})$/);
+  if (!amount || !Number.isFinite(price) || price <= 0 || Number(amount[1].replace(/,/g,'')) !== price)
+    throw Error('MX_BC_ULTRA_DISPLAY_PRICE_MISMATCH');
+  for (const control of [device, memory, color]) {
+    await expect(control).toBeChecked();
+    await expect(control).toHaveAttribute('data-modelprice', String(price));
+  }
+  await expect(add).toHaveAttribute('data-modelprice', String(price));
+  return { add, evidence:{ colorText:(await colorLabel.innerText()).trim(),
+    storageText:(await memoryLabel.innerText()).trim(), price, modelCode:sku } };
+}
+module.exports={prepareMxClassicBcPdp,classicBcAddControl,prepareMxUltraBcPdp};
