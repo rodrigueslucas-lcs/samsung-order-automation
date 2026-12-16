@@ -1,4 +1,5 @@
 import { reachMxGuestStandardPayment } from "../../../../../flows/mx/guestStandardPayment";
+import PaymentPage from "../../../../../pages/PaymentPage";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import { test, expect } from "./mxQst.fixture";
@@ -12,16 +13,37 @@ test.describe.configure({ timeout: 420000 });
 async function validatePaymentMode({ page, mxConfig, testInfo, id, label, nestedLabel, title }) {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata(id));
 
-  const { checkout } = await test.step("Reach MX guest payment step", async () =>
-    mxConfig.environment === "S2" && mxConfig.sku === "SM-F956BDBMLTM"
-      ? reachMxGuestStandardPayment(page, mxConfig, "mx.qst.sam-25005@example.com", { acceptProductConditions: true })
-      : reachMxGuestPayment(page, mxConfig, `mx.qst.${id.toLowerCase()}@example.com`)
-  );
+  if (mxConfig.environment === "S2" && mxConfig.sku === "SM-S936BDBMLTM") {
+    await test.step("Reach MX guest payment step with next-day delivery", async () => {
+      await reachMxGuestStandardPayment(page, mxConfig, "mx.qst.sam-25005@example.com", {
+        delivery: "NEXT_DAY", acceptProductConditions: true,
+      });
+    });
+    await test.step("Select Paga en efectivo and verify Mercado Pago without submitting", async () => {
+      const payment = new PaymentPage(page);
+      const parent = page.locator("mat-expansion-panel-header.sub-type-title").filter({ hasText: /Paga en efectivo/i });
+      await expect(parent).toBeVisible({ timeout: 60000 });
+      const group = await payment.selectPaymentMode(/^Paga en efectivo/i, "cash-group", { option: parent });
+      await payment.validateControlledPaymentPanel(group, "cash group");
+      const [details, child] = await Promise.all([
+        page.waitForResponse(r => r.request().method() === "GET" &&
+          new URL(r.url()).pathname === "/tokocommercewebservices/v2/mx/users/current/carts/current/paymentmodes/mx-mercadoCash/details"),
+        payment.selectPaymentMode(/^Paga en efectivo/i, "cash-provider", { within: payment.selectedPaymentPanel }),
+      ]);
+      await payment.validateControlledPaymentPanel(child, "cash provider");
+      expect(details.ok()).toBe(true);
+      await expect(payment.selectedPaymentPanel.getByRole("button", { name: /Ir a Mercado Pago/i })).toBeEnabled({ timeout: 30000 });
+      await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/i);
+      recordBusinessEvidence(testInfo, { paymentMode: title, selectedWithoutSubmit: true, sku: mxConfig.sku });
+    });
+    return;
+  }
+  const { checkout } = await test.step("Reach MX guest payment step", () =>
+    reachMxGuestPayment(page, mxConfig, `mx.qst.${id.toLowerCase()}@example.com`));
 
   const button = page.getByRole("button", { name: label }).filter({ visible: true }).first();
   await test.step(`Validate ${title} payment option is available`, async () => {
-    test.skip(!(await button.isVisible().catch(() => false)), `${title} is not offered for the current MX guest checkout context; do not fabricate payment availability.`);
-    await expect(button).toBeVisible();
+    await expect(button).toBeVisible({ timeout: 60000 });
   });
 
   const { panel } = await test.step(`Select ${title} payment option`, async () =>

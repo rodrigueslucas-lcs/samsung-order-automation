@@ -10,7 +10,8 @@ function withMxQstStock(config, title, env = process.env) {
   if (!affected.has(id) || config.environment !== 'S2' || config.country !== 'MX' ||
       config.baseUrl.href !== 'https://stg2.shop.samsung.com/mx/' ||
       config.sku !== 'SM-F741BAKJLTM' || env.MX_QST_SKU || env.MX_SMOKE_SKU || env.MX_SMOKE_PDP_URL) return config;
-  const sku = 'SM-F956BDBMLTM';
+  // Pay in Cash has a 10,001 MXN ceiling. Use the observed S25+ fixture.
+  const sku = id === '25005' ? 'SM-S936BDBMLTM' : 'SM-F956BDBMLTM';
   return { ...config, sku, pdpUrl: new URL('/mx/p/' + sku, config.baseUrl) };
 }
 
