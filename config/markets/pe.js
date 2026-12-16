@@ -90,4 +90,28 @@ function getPeQstConfig(environment = process.env) {
   });
 }
 
-module.exports = { PROVEN_PE_QST_ST2_SKU, getPeQstConfig, targetEnvironment };
+// SAM-25099 accepts any successful method. Keep the validated S2 card and
+// delivery pair local to this case. SAM-25097 still exercises Internet Banking.
+function getPeConfirmationConfig(environment = process.env) {
+  const config = getPeQstConfig(environment);
+  if (config.environment !== "S2") return config;
+  const method = environment.PE_QST_CONFIRMATION_METHOD || "card";
+  const preferred = method === "card" && config.sku === PROVEN_PE_QST_ST2_SKU &&
+    !environment.PE_QST_PDP_URL ? "pe-NORMAL2-0to1KG" : null;
+  return Object.freeze({
+    ...config,
+    confirmationMethod: method,
+    guestDeliveryModeCode: config.guestDeliveryModeCode || preferred,
+  });
+}
+
+// SAM-25064 requires a real Savings row. Only this guest cart uses the
+// discounted S2 variant verified on the native PDP and cart.
+function getPeSummaryConfig(environment = process.env) {
+  if (targetEnvironment(environment) !== "S2" || environment.PE_QST_SKU || environment.PE_QST_PDP_URL) {
+    return getPeQstConfig(environment);
+  }
+  return getPeQstConfig({ ...environment, PE_QST_SKU: "SM-S931BDBMLTP" });
+}
+
+module.exports = { PROVEN_PE_QST_ST2_SKU, getPeQstConfig, getPeConfirmationConfig, getPeSummaryConfig, targetEnvironment };

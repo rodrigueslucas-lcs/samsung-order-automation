@@ -2,6 +2,25 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { buildMxQstRuntimeSummary, safeArtifact } = require("../../utils/mxQstRuntimeSummary.cjs");
 
+test('submission holds block only the exact market and case, leaving actual failures intact', () => {
+  const id = 'SAM-25096';
+  const message = 'Error: BLOCKED: PE SAM-25096 prior submission requires reconciliation before another order\n    at hold.assertClear';
+  const result = { status: 'failed', errors: [{ message }] };
+  const report = { suites: [{ specs: [{ title: id, tests: [{ results: [result] }] }] }] };
+  const read = (market = 'PE') => buildMxQstRuntimeSummary(report, { officialIds: [id], market }).tests[0];
+  assert.equal(read().status, 'SKIPPED-BLOCKED');
+  assert.equal(read().failureType, 'PAYMENT_OUTCOME_UNCONFIRMED');
+  assert.match(read().blockedReason, /prior submission/);
+  assert.equal(result.status, 'failed');
+  assert.equal(read('CO').status, 'FAIL');
+  result.errors.push({ message: 'HTTP 601' });
+  assert.equal(read().status, 'FAIL');
+  result.errors = [{ message: message.replace(id, 'SAM-25097') }];
+  assert.equal(read().status, 'FAIL');
+  result.errors = [{ message: 'PAYMENT_OUTCOME_UNCONFIRMED: submission returned 601' }];
+  assert.equal(read().status, 'FAIL');
+});
+
 test('late WMC expiration blocks only the three PreQA cases and preserves raw failed evidence', () => {
   const cases = ['SAM-24964', 'SAM-24968', 'SAM-24969', 'SAM-24995'];
   const report = { suites: [{ specs: cases.map(id => ({ title: id, tests: [{ results: [{ status: 'failed', errors: [{ message: 'PREQA_AUTH_REQUIRED: The Chrome attached at http://127.0.0.1:9223 is not authenticated for PreQA2.' }] }] }] })) }] };

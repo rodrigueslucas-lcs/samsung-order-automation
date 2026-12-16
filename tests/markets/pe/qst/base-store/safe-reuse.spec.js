@@ -23,16 +23,16 @@ const { inspectAvailableServices, validateCartItemPresentation } = cartPresentat
 const { recordBusinessEvidence } = evidenceContext;
 const { getPeQstEvidenceMetadata } = peEvidenceMetadata;
 
-function requirePeStorefront() {
+function requirePeStorefront(resolve = getPeQstConfig) {
   test.skip(
     !process.env.PE_STOREFRONT_URL,
     "Set PE_STOREFRONT_URL to the verified PE storefront root, for example an https URL ending in /pe/."
   );
-  return getPeQstConfig();
+  return resolve();
 }
 
-function requirePeProductConfig() {
-  const config = requirePeStorefront();
+function requirePeProductConfig(resolve = getPeQstConfig) {
+  const config = requirePeStorefront(resolve);
   test.skip(
     !config.sku || !config.pdpUrl,
     "A verified PE product is required before running product/cart reuse tests."
@@ -117,7 +117,7 @@ test("SAM-25062 @qst @pe @base-store @safe @reuse - Cart page UI baseline", asyn
 
 test("SAM-25064 @qst @pe @base-store @safe @reuse - Order Summary on cart page", async ({ page }, testInfo) => {
   test.setTimeout(180000);
-  const config = requirePeProductConfig();
+  const config = requirePeProductConfig(peConfigModule.getPeSummaryConfig);
   recordOfficialEvidence(testInfo, "SAM-25064");
 
   const readback=observeCart(page,'PE',config.environment);

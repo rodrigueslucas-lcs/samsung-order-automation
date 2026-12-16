@@ -24,9 +24,9 @@ const { getPeQstEvidenceMetadata } = peEvidenceMetadata;
 const { requirePaymentSubmitOptIn } = destructiveGuards;
 const { captureBusinessExchange, attachOrderEvidence } = peBusinessEvidence;
 
-function config() {
+function config(resolve = getPeQstConfig) {
   test.skip(!process.env.PE_STOREFRONT_URL, "PE_STOREFRONT_URL is required.");
-  return getPeQstConfig();
+  return resolve();
 }
 function evidence(testInfo, id) {
   recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata(id));
@@ -208,7 +208,7 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     test.setTimeout(420000);
     requirePaymentSubmitOptIn();
     evidence(testInfo, "SAM-25099");
-    const cfg = config();
+    const cfg = config(peConfigModule.getPeConfirmationConfig);
     const useCard = cfg.confirmationMethod === "card";
     cardAttempt.scope(cfg, "SAM-25099");
     const hold = orderHolds.submissionHold("PE", cfg.environment, "SAM-25099");

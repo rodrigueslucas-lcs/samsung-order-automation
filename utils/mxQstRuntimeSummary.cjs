@@ -93,7 +93,13 @@ function buildMxQstRuntimeSummary(report, {
       const failed = statuses.some((status) => TERMINAL_FAILURES.has(status));
       const preqaAuthBlocked = failed && market === 'MX' && samIds.every(id => PREQA_CASES.has(id)) &&
         errors.length > 0 && errors.every(error => PREQA_AUTH_REQUIRED.test(error));
-      const blocked = (statuses.length > 0 && statuses.every((status) => status === "skipped")) || (failed && BLOCKED_PATTERN.test(reason)) || preqaAuthBlocked;
+      // An existing exclusive submission marker stops the case before checkout.
+      // Keep it gating, and never reclassify a failed or ambiguous submit itself.
+      const heldSubmission = store === "BASE_STORE" && samIds.length === 1 &&
+        results.length === 1 && statuses[0] === "failed" && errors.length === 1 &&
+        errors[0].split(/\r?\n/, 1)[0] ===
+          `Error: BLOCKED: ${market} ${samIds[0]} prior submission requires reconciliation before another order`;
+      const blocked = heldSubmission || (statuses.length > 0 && statuses.every((status) => status === "skipped")) || (failed && BLOCKED_PATTERN.test(reason)) || preqaAuthBlocked;
       const status = !statuses.length ? "NOT_RUN" : blocked ? "SKIPPED-BLOCKED" : failed ? "FAIL" : "PASS";
       const last = results.at(-1) || {};
       const attachments = results.flatMap((result) => result.attachments || []).map((attachment) => ({
@@ -103,7 +109,7 @@ function buildMxQstRuntimeSummary(report, {
       })).filter((attachment) => attachment.path);
       for (const samId of samIds) found.set(samId, sanitize({
         samId, title: spec.title, market, store, suite, environment, status,
-        failureType: classifyFailure(status, reason),
+        failureType: heldSubmission ? "PAYMENT_OUTCOME_UNCONFIRMED" : classifyFailure(status, reason),
         duration: results.reduce((sum, result) => sum + (result.duration || 0), 0),
         error: status === "FAIL" ? errors.join(" | ") || null : null,
         blockedReason: status === "SKIPPED-BLOCKED" ? preferredBlockedReason(annotations, errors, reason) : null,
