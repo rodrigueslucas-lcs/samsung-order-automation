@@ -29,6 +29,27 @@ test('a blocked fresh refresh recaptures its newly opened programme window and c
  const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(result.status,'BLOCKED');assert.equal(result.browserClosed,true);assert.equal(visible,false);assert.equal(f.state.human,false);
 });
 test('healthy EPP reuses one verification and never launches login',async()=>{const f=fixture();const r=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(r.status,'KEEP_ALIVE_OK');assert.equal(r.action,'SESSION_REUSED');assert.equal(f.calls.filter(c=>c==='verify').length,1);assert.ok(!f.calls.includes('refresh'));assert.equal(f.calls.at(-1),'release');});
+test('ended EPP callback cleanup precedes network verification and does not authorize login',async()=>{
+ const f=fixture(['UNPROVEN']);let visible=true;f.state={cleanupPending:true,human:false};
+ f.d.capture=async()=>visible?{closeEnded:async()=>{visible=false;f.calls.push('ended-close');return true},dispose:async()=>{}}:null;
+ const verify=f.d.verify;f.d.verify=async(...args)=>{assert.equal(visible,false);assert.ok(f.calls.includes('ended-close'));return verify(...args)};
+ await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(visible,false);assert.equal(f.state.cleanupPending,false);assert.ok(!f.calls.includes('refresh'));
+});
+test('a newer human checkpoint prevents pre-verification terminal cleanup',async()=>{
+ const f=fixture();f.state={cleanupPending:true,human:true};f.d.capture=async()=>({closeEnded:()=>assert.fail('human gate must remain open'),readEppSnapshot:async()=>null,dispose:async()=>{}});
+ const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(result.humanPending,true);assert.equal(f.state.human,true);assert.ok(!f.calls.includes('refresh'));
+});
+test('real Chromium ended callback closes through maintenance before a failed network verification',async()=>{
+ const browser=await require('@playwright/test').chromium.launch({channel:'chrome',headless:true});
+ try{
+  const page=await browser.newPage();await page.route('**/*',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><p>Ended callback fixture</p>'}));await page.goto('https://stg2.shop.samsung.com/mx/login/authorize?code=synthetic&state=synthetic');
+  const f=fixture(['UNPROVEN']);f.state={cleanupPending:true,human:false};
+  f.d.capture=async()=>browser.isConnected()?{closeEnded:options=>require('../../utils/authIdleBrowser.cjs').closeEndedAuthBrowser(browser,{market:'mx',environment:'S2',...options}),dispose:async()=>{}}:null;
+  const verify=f.d.verify;f.d.verify=async(...args)=>{assert.equal(browser.isConnected(),false);return verify(...args)};
+  const result=await maintainIdentity(cfg,{allowRefresh:true},f.d);assert.equal(result.status,'UNPROVEN');assert.equal(result.browserClosed,true);assert.ok(!f.calls.includes('refresh'));assert.ok(!f.calls.includes('publish'));
+  console.log('EPP_PREVERIFY_TERMINAL_CYCLE '+JSON.stringify({providerFixture:true,closed:true,loginStarted:false,published:false}));
+ }finally{await browser.close().catch(()=>{})}
+});
 
 
 test('a browser opened by fresh recovery is recaptured, independently proven and closed after export',async()=>{

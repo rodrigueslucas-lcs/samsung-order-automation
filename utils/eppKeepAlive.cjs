@@ -94,15 +94,21 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
     const runtimeEnv={...env,...lease.env};
     const existing=d.load(config);
     base.session=existing.storageState.cookies.length||existing.storageState.origins.length?'FOUND':'NOT_FOUND';
+    // A positively ended window must not wait behind slow network verification.
+    // Read-only checks and any newer human handoff remain non-destructive.
+    if(allowRefresh&&checkpoint.cleanupPending&&!checkpoint.human){
+      owned=await d.capture(config);
+      if(await owned?.closeEnded?.({rootUrl:config.rootUrl.href,attemptState:'ENDED',humanRequired:false})){
+        base.browserClosed=true;await owned.dispose();owned=null;d.clearHandoff(config);
+        checkpoint={...checkpoint,cleanupPending:false,human:false};d.save(config,checkpoint);
+      }
+    }
     let outcome=await d.verify(config,existing),recovered=false,nativeVerified=false;
     // Retry only the read-only snapshot check once. An unavailable storefront
     // is never itself permission to launch Account or replace a session.
     if(!checkpoint.human&&outcome.status==='UNPROVEN'&&TRANSIENT_VERIFY.has(outcome.reason))outcome=await d.verify(config,existing);
     if(outcome.status!=='HEALTHY'||checkpoint.human||allowRefresh) {
-      owned=await d.capture(config);
-      if(allowRefresh&&checkpoint.cleanupPending&&await owned?.closeEnded?.({rootUrl:config.rootUrl.href,attemptState:'ENDED',humanRequired:false})) {
-        await owned.dispose();owned=null;d.clearHandoff(config);checkpoint={...checkpoint,cleanupPending:false,human:false};d.save(config,checkpoint);
-      }
+      owned ||= await d.capture(config);
       if(allowRefresh&&await owned?.closeSecurityBlocked?.(()=>{checkpoint={...checkpoint,human:false,blockedReason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',blockerObservedAt:new Date().toISOString()};d.save(config,checkpoint);d.clearHandoff(config);})){base.browserClosed=true;await owned.dispose();owned=null;if(outcome.status!=='HEALTHY'&&!retrySecurityBlocked)return finish('BLOCKED','SAMSUNG_ACCOUNT_SECURITY_BLOCKED',{proof:outcome.proof});}
       if(allowRefresh&&await owned?.closeRejected?.()){await owned.dispose();owned=null;checkpoint={...checkpoint,human:false};d.clearHandoff(config);d.save(config,checkpoint);}
 

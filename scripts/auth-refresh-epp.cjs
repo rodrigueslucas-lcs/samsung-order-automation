@@ -20,6 +20,20 @@ function assertEppPasswordOutcome(handoff,passwordVisible,{humanRequired=false}=
 function isProvenEppRenderBlock(error) {
   return error?.eppStage==='PROGRAM_PROOF'&&error.eppReason==='COMMERCE_CONTENT_NOT_RENDERED';
 }
+function freshEppAccountPage(context) {
+  const pages=context.pages().filter(page=>{try{return !page.isClosed()&&new URL(page.url()).origin==='https://account.samsung.com';}catch{return false;}});
+  if(pages.length>1)throw Object.assign(new Error('Multiple Account handoffs require review; no credentials repeated.'),{eppReason:'MULTIPLE_ACCOUNT_HANDOFFS',exitCode:1});
+  return pages[0]||null;
+}
+async function navigateFreshEppProgrammeEntry(page,config,{retainedAccount=true,onFreshAccount=()=>{}}={}) {
+  const origin=config.environment==='S2'?'https://stg2.shop.samsung.com':config.environment==='S1'?'https://stg.shop.samsung.com':null;
+  if(!origin||config.rootUrl.origin!==origin||!config.rootUrl.pathname.startsWith('/'+config.market.toLowerCase()+'/multistore/')||config.rootUrl.username||config.rootUrl.password)throw Error('Invalid staging EPP entry.');
+  try{await page.goto(config.rootUrl.href,{waitUntil:'commit',timeout:60000});}
+  catch(error){if(error.name!=='TimeoutError'||retainedAccount||!freshEppAccountPage(page.context()))throw error;}
+  const account=!retainedAccount&&freshEppAccountPage(page.context());
+  if(account){onFreshAccount();return account;}
+  return page;
+}
 
 async function completeEppAccountLogin(page, {
   handoff = {}, startedNewAccountFlow = false, restrictedToExistingFlow = false, ...options
@@ -197,6 +211,13 @@ async function refresh(market, environment) {
     await discardRejectedAccountPages(context);
     let page = context.pages().find(candidate => { try { return new URL(candidate.url()).hostname === "account.samsung.com"; } catch { return false; } });
     if (!page) {
+      const recordFreshAccount=()=>{
+        if(resumeOnly||startedNewAccountFlow)return;
+        const prior=readHandoff(files);
+        writeJsonAtomically(files.handoff,{...(prior.corporateLinkRequestedAt?{corporateLinkRequestedAt:prior.corporateLinkRequestedAt}:{}),emailPhase:'NONE',passwordAttempted:false});
+        startedNewAccountFlow=true;
+        report('new automatic Account entry observed; starting its own credential audit');
+      };
       stage = "STAGING_BOOTSTRAP";
       page = context.pages().find(candidate => isEppPage(candidate, config)) || context.pages()[0] || await context.newPage();
       await guard.protectPage(page);
@@ -206,17 +227,23 @@ async function refresh(market, environment) {
       // would discard its successful code confirmation and could repeat work.
       if (await needsEppBootstrap(page, config)) {
         await prepareEppCookie(page,config);
-        await page.goto(config.rootUrl.href, { waitUntil: "commit", timeout: 60000 });
+        page=await navigateFreshEppProgrammeEntry(page,config,{retainedAccount:false,onFreshAccount:recordFreshAccount});
       } else if (new URL(page.url()).pathname !== config.rootUrl.pathname && !/\/auth\/multistore\/?$|\/registration\/?$/.test(new URL(page.url()).pathname)) {
         // Auth is proven on the EPP home, independently of a particular SKU.
         // Resume verification dialogs in place; never lose their positive result.
-        await page.goto(config.rootUrl.href, { waitUntil: "commit", timeout: 60000 });
+        page=await navigateFreshEppProgrammeEntry(page,config,{retainedAccount:false,onFreshAccount:recordFreshAccount});
       } else if (config.accessMode === "corporate-email-link" && readHandoff(files).corporateLinkRequestedAt) {
-        await page.goto(config.rootUrl.href, { waitUntil: "commit", timeout: 60000 });
+        page=await navigateFreshEppProgrammeEntry(page,config,{retainedAccount:false,onFreshAccount:recordFreshAccount});
       }
+      let automaticAccount=freshEppAccountPage(context);
+      if(automaticAccount){recordFreshAccount();page=automaticAccount;}
+      if(!automaticAccount){
       const login = eppAccountLoginAction(page);
       const entryWait=config.identityEntryUrl?15000:60000;
-      await Promise.any([login.waitFor({ timeout: entryWait }), page.locator('input[type="email"]:visible').first().waitFor({ timeout: entryWait }), page.getByRole("textbox", { name: /c[oó]digo|verification/i }).first().waitFor({ timeout: entryWait }), authProfileControl(page).waitFor({ state: "visible", timeout: entryWait })]).catch(() => {});
+      await Promise.any([login.waitFor({ timeout: entryWait }), page.locator('input[type="email"]:visible').first().waitFor({ timeout: entryWait }), page.getByRole("textbox", { name: /c[oó]digo|verification/i }).first().waitFor({ timeout: entryWait }), authProfileControl(page).waitFor({ state: "visible", timeout: entryWait }),page.waitForURL(url=>url.origin==='https://account.samsung.com',{waitUntil:'commit',timeout:entryWait})]).catch(() => {});
+      automaticAccount=freshEppAccountPage(context);
+      if(automaticAccount){recordFreshAccount();page=automaticAccount;}
+      if(!automaticAccount){
       const officialEntry=configuredEppAuthEntry(config,{url:page.url(),loginVisible:await login.isVisible(),profileVisible:await authProfileControl(page).isVisible(),emailVisible:await page.locator('input[type="email"]:visible').first().isVisible(),codeVisible:await page.getByRole('textbox',{name:/c[oó]digo|verification/i}).or(page.getByPlaceholder(/c[oó]digo|verification/i)).first().isVisible(),pendingVerification:Boolean(await findEppVerifiedContinue(page))});
       if(officialEntry){
         report('opening the configured programme auth entry once; homepage has no login action');
@@ -273,6 +300,8 @@ async function refresh(market, environment) {
           } else if(identity?.state==='authenticated') await page.goto(config.rootUrl.href,{waitUntil:'commit',timeout:60000});
         }
         } finally {context.off('request',observeAccount);}
+      }
+      }
       }
     }
     if (new URL(page.url()).hostname === "account.samsung.com") {
@@ -436,4 +465,4 @@ if (require.main === module) refresh(process.argv[2], process.argv[3] || "S2").c
   console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · inspect the preceding cleanup outcome; no raw provider error or credential printed.`);
   process.exitCode = error.exitCode || 1;
 });
-module.exports = { isProvenEppRenderBlock, assertEppPasswordOutcome, closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
+module.exports = { freshEppAccountPage, navigateFreshEppProgrammeEntry, isProvenEppRenderBlock, assertEppPasswordOutcome, closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
