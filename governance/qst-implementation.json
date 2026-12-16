@@ -1427,16 +1427,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/epp/mx/s2/2026-12-16T02-00-27-689Z-2252/results.json",
+        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:00:30.902Z",
+        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+        "reason": "ACCESS_GATE_NOT_READY before variant selection or cart proof. No order attempted. Subsequent MX EPP programme proof stopped at COMMERCE_CONTENT_NOT_RENDERED before login."
       },
       "runtimePrerequisites": [
         {
           "requirement": "Approved same-programme PLP URL exposing the configured product/variant",
           "configurationField": "MX_EPP_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
-          "canonicalRuntimeNotExecuted": true
+          "canonicalRuntimeNotExecuted": true,
+          "environment": "S1"
         }
       ]
     },
@@ -1789,9 +1798,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/pdp-s2-1797386702999/PE/runtime-summary.json",
+        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E_OPERATOR_APPROVED_EQUIVALENCE",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:05:13.283Z",
+        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+        "reason": "Autonomous variant selection, Add to Cart and intended SKU confirmed in cart."
       },
       "implementationHistory": [
         {
@@ -1814,7 +1831,8 @@
           "requirement": "Base Store listing offering the configured SKU and a selectable PDP variant",
           "configurationField": "PE_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
-          "canonicalRuntimeNotExecuted": true
+          "canonicalRuntimeNotExecuted": true,
+          "environment": "S1"
         }
       ]
     },
@@ -2980,16 +2998,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/epp/pe/s2/2026-12-16T02-05-42-096Z-75432/results.json",
+        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:05:45.724Z",
+        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+        "reason": "ACCESS_GATE_NOT_READY before variant selection or cart proof. No order attempted."
       },
       "runtimePrerequisites": [
         {
           "requirement": "Approved same-programme PLP URL exposing the configured product/variant",
           "configurationField": "PE_EPP_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
-          "canonicalRuntimeNotExecuted": true
+          "canonicalRuntimeNotExecuted": true,
+          "environment": "S1"
         }
       ]
     },
@@ -4593,16 +4620,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/epp/co/s2/2026-12-16T02-02-22-915Z-72100/results.json",
+        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:02:26.262Z",
+        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+        "reason": "CORPORATE_ACTIVATION_REQUIRED before variant selection or cart proof. No order attempted. Subsequent CO EPP identity recovery returned SAMSUNG_ACCOUNT_SECURITY_BLOCKED. No repeated sign-in."
       },
       "runtimePrerequisites": [
         {
           "requirement": "Approved same-programme PLP URL exposing the configured product/variant",
           "configurationField": "CO_EPP_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
-          "canonicalRuntimeNotExecuted": true
+          "canonicalRuntimeNotExecuted": true,
+          "environment": "S1"
         }
       ]
     },
@@ -4922,10 +4958,17 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null,
-        "reason": "Corrected PLP to PDP to cart journey has not run. Direct PDP result remains in runtimeHistory."
+        "status": "PASS",
+        "evidence": "test-results/qst-priority/pdp-s2-1797386702999/CL/runtime-summary.json",
+        "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E_OPERATOR_APPROVED_EQUIVALENCE",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-16T02:06:35.104Z",
+        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+        "reason": "Autonomous variant selection, Add to Cart and intended SKU confirmed in cart."
       },
       "runtimeHistory": [
         {
@@ -4955,7 +4998,8 @@
           "requirement": "Base Store listing offering the configured SKU and a selectable PDP variant",
           "configurationField": "CL_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
-          "canonicalRuntimeNotExecuted": true
+          "canonicalRuntimeNotExecuted": true,
+          "environment": "S1"
         }
       ]
     },
@@ -6330,23 +6374,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/epp/cl/s2/2026-12-15T23-16-31-718Z-60164/results.json",
+        "status": "PASS",
+        "evidence": "test-results/epp/cl/s2/2026-12-16T02-15-30-748Z-68912/results.json",
+        "commit": "e626d8045e6d5c0ffbf5455a977330c6e031b20e",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "CANONICAL_TARGETED_E2E_OPERATOR_APPROVED_EQUIVALENCE",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "reason": "Approved CL S2 EPP PLP configuration is absent. Official PLP-to-PDP prerequisite fails before cart mutation. Read-only navigation discovery timed out at getcookie bootstrap; no authentication invalidity inferred.",
-        "at": "2026-12-15T23:16:36.145Z",
-        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826"
+        "at": "2026-12-16T02:15:38.635Z",
+        "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+        "reason": "Autonomous direct PDP variant selection and cart SKU proof after programme identity verification."
       },
       "runtimePrerequisites": [
         {
           "requirement": "Approved same-programme PLP URL exposing the configured product/variant",
           "configurationField": "CL_EPP_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
-          "canonicalRuntimeNotExecuted": true
+          "canonicalRuntimeNotExecuted": true,
+          "environment": "S1"
         }
       ],
       "runtimeHistory": [
@@ -6354,6 +6400,31 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/epp/cl/s2/2026-12-15T23-16-31-718Z-60164/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "reason": "Approved CL S2 EPP PLP configuration is absent. Official PLP-to-PDP prerequisite fails before cart mutation. Read-only navigation discovery timed out at getcookie bootstrap; no authentication invalidity inferred.",
+          "at": "2026-12-15T23:16:36.145Z",
+          "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826"
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/epp/cl/s2/2026-12-16T02-03-49-205Z-38248/results.json",
+          "commit": "c0dadf0a6eb67b3cc1830f4478e88797993eb768",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T02:03:54.335Z",
+          "entryPolicy": "Operator-approved S2 direct PDP in place of initial listing navigation. PLP-specific tests unchanged.",
+          "reason": "COMMERCE_CONTENT_NOT_RENDERED before variant selection or cart proof. No order attempted."
         }
       ]
     },

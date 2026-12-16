@@ -198,3 +198,22 @@ Use the individual Zephyr step, preconditions and expected result together. A pr
 For SAM-25061, the PE workbook (PE_QST_34, H32 through J32) and the 30 November Zephyr export (step 3300669) both specify selecting a product from the PLP, choosing the PDP variant and adding it to the cart. The result requires the product in the cart. Neither requires changing to a different SKU. The historical Jenkins PE build 14 at c812a8757 opened the PDP directly. Its raw pass is retained. The corrected implementation has no full live result yet.
 
 SAM-24790 has the same step (3300379). Its direct PDP pass in cl-1797337089958 is preserved in runtimeHistory and excluded from current homologation. The corrected Base Store journeys require a listing containing the configured SKU in PE_QST_PLP_URL or CL_QST_PLP_URL. Neither was configured during review. The same choice applies to the four EPP cases SAM-25021, SAM-25113, SAM-24930 and SAM-24840 using their existing programme PLPs. No new live pass was inferred from local fixtures or discovery.
+
+## S2 PDP and cart verification after operator approval
+
+This checkpoint supersedes the listing requirement above for these six S2 cases only. The operator approved direct PDP entry in place of the initial listing click. The flow checks product identity before explicitly selecting a variant, using native Add and checking the intended SKU in the cart. Cases testing the listing itself still require that listing. S1 retains the original navigation. These six cases do not require order submission.
+
+| SAM | S2 store | Functional outcome | Local evidence |
+| --- | --- | --- | --- |
+| 25061 | PE Base Store | PASS | test-results/qst-priority/pdp-s2-1797386702999/PE/runtime-summary.json |
+| 24790 | CL Base Store | PASS | test-results/qst-priority/pdp-s2-1797386702999/CL/runtime-summary.json |
+| 24840 | CL EPP | PASS after verified session recovery | test-results/epp/cl/s2/2026-12-16T02-15-30-748Z-68912/results.json |
+| 25021 | MX EPP | BLOCKED at programme access, commerce content did not render in subsequent verification | test-results/epp/mx/s2/2026-12-16T02-00-27-689Z-2252/results.json |
+| 25113 | PE EPP | BLOCKED at programme access gate | test-results/epp/pe/s2/2026-12-16T02-05-42-096Z-75432/results.json |
+| 24930 | CO EPP | BLOCKED at activation, Samsung Account blocked subsequent recovery | test-results/epp/co/s2/2026-12-16T02-02-22-915Z-72100/results.json |
+
+The three blocked runs retain raw Playwright failures. No unsuccessful prerequisite is counted as a product test pass. The initial Base Store failures remain under test-results/qst-priority/pdp-s2-1797386425670. CL EPP manual CAPTCHA was a prerequisite to the autonomous spec.
+
+At this checkpoint QST has 103 fully implemented of 143, 39 partial and one exclusion. Unique functional results increased from 79 to 82 PASS (71 autonomous, four assisted, seven controlled), six FAIL, seven BLOCKED and 48 NOT_RUN. 61 remain without PASS. The intersection of fully implemented and functional PASS is 80. Two operator-approved Rewards results remain separate from implementation completeness. DST stays frozen at 83/218 P2.
+
+Jenkins Base Store S2 runs before c0dadf0 and e626d80 were MX #30 (25 passed, four failed), PE #17 (21 passed, seven failed), CO #22 (19 passed, eight failed, one blocked) and CL #19 (22 passed, six failed, three blocked). These build results count executions and do not replace historical SAM evidence. The fixes cover S2 PDP readiness, native MX credit-only UPP selection and CL cart isolation. Unreconciled payment submissions must not be repeated.
