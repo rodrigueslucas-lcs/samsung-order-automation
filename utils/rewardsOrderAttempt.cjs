@@ -46,4 +46,21 @@ function resumeRedeemedRewardsAttempt(page,market,proof,{io=fs,env=process.env,n
   !['balanceAfter','remainingAfter'].every(k=>Number.isSafeInteger(proof[k])&&proof[k]===prior[k]))throw Error('REWARDS_REDEEMED_RESUME_PROOF_REQUIRED_NO_RETRY');
  return controlAttempt(s,file,record,{io,now});
 }
-module.exports={assertRewardsOrderAvailable,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};
+// A confirmed local journal consumes the one-shot authorization before cart
+// preparation. A fresh CI workspace has no journal and can still run preflight.
+function confirmedAttempt(market,environment,options){
+ try {assertRewardsOrderAvailable(market,environment,options);return false;}
+ catch(error){
+  if(error.message==='REWARDS_ORDER_AUTHORIZATION_ALREADY_CONSUMED')return true;
+  throw error;
+ }
+}
+function previousControlledOrder(market,environment,env=process.env){
+ const s=scope(market,environment);
+ if(env.ALLOW_REWARDS_REDEEM==='1')return null;
+ const row=require('../governance/qst-implementation.json').cases.find(c=>c.id===s.id&&c.market===market);
+ const run=row?.currentRuntime;
+ if(run?.status!=='PASS'||!/^AUTHORIZED_CONTROLLED_E2E(?:_PLUS_READONLY_API_RECONCILIATION)?$/.test(run.verificationType))return null;
+ return new RegExp('^'+market+'[0-9]{6}-[0-9]{8}(?:_[0-9]+)?$').test(run.orderCode)?run.orderCode:null;
+}
+module.exports={assertRewardsOrderAvailable,confirmedAttempt,previousControlledOrder,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};

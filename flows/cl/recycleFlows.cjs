@@ -88,7 +88,14 @@ async function runClRecycleJourney(page,config,{serial='QATESTCL0001',read=cartS
  // must prove the new exact linked service, and a separate reload persistence.
  const proof=recycleEvidence(before,await read(page,config));
  const service=page.getByRole('main').locator('.service-item__trade-in');
- await expect(service).toContainText(APPROVED_MODEL);await expect(service).toContainText('Otro GB');
+ await expect(service).toHaveCount(1);
+ await expect(service).toBeVisible();
+ await expect(service).toContainText('Otro GB');
+ await expect(service).toContainText(APPROVED_MODEL).catch(async error=>{
+  if(error.matcherResult?.name!=='toContainText'||!await service.isVisible()||
+     !(await service.innerText()).includes('Otro GB')||(await service.innerText()).includes(APPROVED_MODEL))throw error;
+  throw Error('CL_RECYCLE_CART_MODEL_MISSING_AFTER_APPLICATION',{cause:error});
+ });
  const remove=page.getByRole('main').getByRole('button',{name:'Eliminar Recicla y Ahorra',exact:true});
  await expect(remove).toBeVisible();
  recycleEvidence(before,await read(page,config));await expect(remove).toBeVisible();

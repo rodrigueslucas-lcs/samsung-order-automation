@@ -1,12 +1,33 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {chromium}=require('@playwright/test');
 const rewards=require('../../flows/smb/rewardsPayment.cjs');
+test('CO waits for the balance before the native form resets and never clicks redemption', async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  const page=await browser.newPage();
+  await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:`
+   <section data-activestepname="CHECKOUT_STEP_PAYMENT"><app-payment-mode-rewards>
+   <span class="rewards-amount"><b class="bold-text"></b></span>
+   <input id="rewards-input-field" aria-invalid="false">
+   <button disabled onclick="window.clicked=true">Redime tus puntos &amp; Paga</button>
+   </app-payment-mode-rewards></section>
+   <script>
+    const input=document.querySelector('input'), action=document.querySelector('button');
+    input.oninput=()=>{action.disabled=input.value!=='1'};
+    setTimeout(()=>{window.early=input.value;input.value='';action.disabled=true;
+      document.querySelector('.bold-text').textContent='99,999.00 de puntos'},600);
+   </script>`}));
+  await page.goto('https://stg2.shop.samsung.com/co/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  assert.equal((await rewards.prepareRewardsPayment(page,'CO')).amount,1);
+  assert.deepEqual(await page.evaluate(()=>[window.early,window.clicked]),['',undefined]);
+ } finally {await browser.close();}
+});
 test('Rewards preflight rejects other markets, environments, stores and checkout stages',()=>{
  for(const url of ['https://www.samsung.com/co/checkout/one?step=CHECKOUT_STEP_PAYMENT','https://stg.shop.samsung.com/co/checkout/one?step=CHECKOUT_STEP_PAYMENT','https://stg2.shop.samsung.com/co/cart','https://stg2.shop.samsung.com/co/multistore/program/checkout/one?step=CHECKOUT_STEP_PAYMENT','https://stg2.shop.samsung.com/pe/checkout/one?step=CHECKOUT_STEP_PAYMENT'])assert.throws(()=>rewards.rewardsPaymentScope({url:()=>url},'CO'),/APPROVED_S2/);
 });
 for(const market of ['CO','CL'])test(market+' prepares the approved minimum, disables maximum balance and never clicks financial action',async()=>{
  const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();
- await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:`<section data-activestepname="CHECKOUT_STEP_PAYMENT"><button onclick="document.querySelector('app-payment-mode-rewards').hidden=false">Samsung Rewards</button><app-payment-mode-rewards hidden><mat-checkbox class="useRewards"><input type="checkbox" checked></mat-checkbox><input id="rewards-input-field" aria-invalid="false"><input type="checkbox" name="rewards-tnc"><button onclick="window.financial=(window.financial||0)+1">${market==='CO'?'Redime tus puntos &amp; Paga':'Canjear Puntos Rewards'}</button></app-payment-mode-rewards></section>`}));
+ await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:`<section data-activestepname="CHECKOUT_STEP_PAYMENT"><button onclick="document.querySelector('app-payment-mode-rewards').hidden=false">Samsung Rewards</button><app-payment-mode-rewards hidden><div class="rewards-amount"><span class="bold-text">100</span></div><mat-checkbox class="useRewards"><input type="checkbox" checked></mat-checkbox><input id="rewards-input-field" aria-invalid="false"><input type="checkbox" name="rewards-tnc"><button onclick="window.financial=(window.financial||0)+1">${market==='CO'?'Redime tus puntos &amp; Paga':'Canjear Puntos Rewards'}</button></app-payment-mode-rewards></section>`}));
  await page.goto(`https://stg2.shop.samsung.com/${market.toLowerCase()}/checkout/one?step=CHECKOUT_STEP_PAYMENT`);
  const proof=await rewards.prepareRewardsPayment(page,market);assert.equal(proof.amount,market==='CO'?1:50);assert.equal(proof.rewardsSubmitted,false);assert.equal(await page.evaluate(()=>window.financial),undefined);assert.equal(await page.locator('#rewards-input-field').inputValue(),String(proof.amount));
  await page.locator('#rewards-input-field').evaluate(n=>n.onblur=()=>n.value='1000');await assert.rejects(rewards.prepareRewardsPayment(page,market));assert.equal(await page.evaluate(()=>window.financial),undefined);

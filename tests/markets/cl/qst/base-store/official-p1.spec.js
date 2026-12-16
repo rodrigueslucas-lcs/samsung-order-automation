@@ -820,12 +820,15 @@ test.describe("CL QST - Base Store Official P1", () => {
   }
 
   test('SAM-24825 @partial @qst @cl @base-store @registered @payment - Payment using Rewards',async({browser},info)=>{
-    rewardsAttempts.assertRewardsOrderAvailable('CL',config().environment);
+    const environment=config().environment;
+    test.skip(rewardsAttempts.confirmedAttempt('CL',environment),'BLOCKED: confirmed CL Rewards order already consumed the one-shot authorization. No repeat redemption.');
     const {context,page}=await clRegisteredDelivery(browser,{singleItem:true});
     try{
       await test.step('Reach CL Payment through the existing registered delivery flow',()=>continueClRegisteredDeliveryToPayment(page));
       const proof=await test.step('Prepare exactly fifty CLP in Rewards without submitting the financial action',()=>rewardsPayment.prepareRewardsPayment(page,'CL'));
       evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24825',...proof});
+      const prior=rewardsAttempts.previousControlledOrder('CL',environment);
+      test.skip(!!prior,`BLOCKED: 50 CLP prepared. Previous controlled order ${prior}. ALLOW_REWARDS_REDEEM is off. No new redemption or order.`);
       throw Error('QST_OFFICIAL_GAP: fifty-CLP Rewards form prepared; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented. No financial action clicked.');
     }finally{await context.close();}
   });

@@ -20,6 +20,9 @@ async function prepareRewardsPayment(page,market){
  // CL renders an informational Rewards component beside the actual form.
  // Bind only the component owning the visible native input, never an arbitrary first.
  await expect(rewards).toHaveCount(1,{timeout:30000});await expect(rewards).toBeVisible({timeout:30000});await expect(input).toHaveCount(1);await expect(input).toBeVisible({timeout:30000});
+ // CO rebuilds the pristine form when the balance arrives. A visible input
+ // alone can still lose the entered point and reset the maximum checkbox.
+ if(market==='CO')await expect(rewards.locator('.rewards-amount .bold-text')).toContainText(/\d/,{timeout:30000});
  const maximum=rewards.locator('mat-checkbox.useRewards input[type="checkbox"]');
  if(await maximum.count()>1)throw Error('REWARDS_MAXIMUM_CONTROL_AMBIGUOUS');
  if(await maximum.count()&&await maximum.isChecked()){await maximum.uncheck();await expect(maximum).not.toBeChecked();}
@@ -33,6 +36,8 @@ async function prepareRewardsPayment(page,market){
  if(await terms.count()){await terms.check();await expect(terms).toBeChecked();}
  const submit=rewards.getByRole('button').filter({visible:true});
  await expect(submit).toHaveCount(1);await expect(submit).toBeEnabled();
+ await expect.poll(async()=>Number((await input.inputValue()).replace(/[^\d]/g,''))).toBe(scope.amount);
+ if(await maximum.count())await expect(maximum).not.toBeChecked();
  const action=(await submit.innerText()).replace(/\s+/g,' ').trim();
  if(!/^(?:Redime tus puntos\s*&\s*Paga|Canjear Puntos Rewards)$/i.test(action))throw Error('REWARDS_FINANCIAL_ACTION_UNREVIEWED');
  // This button emits trySubmitPayload with submitOrderEnabled in the native

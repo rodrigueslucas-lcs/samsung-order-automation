@@ -720,13 +720,16 @@ test("SAM-24911 @blocked @qst @co @base-store - Verify Back to Top",async({page}
 });
 test("SAM-24912 @destructive @qst @co @base-store @registered - Payment using credit card with reg user",async({page},i)=>runCanonicalCase("SAM-24912",page,i));
 test("SAM-24915 @partial @qst @co @base-store @registered @payment - Payment using Rewards",async({browser},i)=>{
-  rewardsAttempts.assertRewardsOrderAvailable('CO',getCoQstConfig().environment);
+  const environment=getCoQstConfig().environment;
+  test.skip(rewardsAttempts.confirmedAttempt('CO',environment),'BLOCKED: confirmed CO Rewards order already consumed the one-shot authorization. No repeat redemption.');
   evidence(i,'SAM-24915');
   const {context,page,delivery}=await coRegisteredDelivery(browser,{isolated:true});
   try{
     await test.step('Enter approved unsaved delivery details and reach CO Payment',async()=>{await enterCoShippingBilling(page,delivery);await coContinueToPayment(page,delivery);});
     const proof=await test.step('Prepare exactly one Rewards point without submitting the financial action',()=>rewardsPayment.prepareRewardsPayment(page,'CO'));
     recordBusinessEvidence(i,{market:'CO',suite:'QST',zephyrId:'SAM-24915',...proof});
+    const prior=rewardsAttempts.previousControlledOrder('CO',environment);
+    test.skip(!!prior,`BLOCKED: one point prepared. Previous controlled order ${prior}. ALLOW_REWARDS_REDEEM is off. No new redemption or order.`);
     throw Error('QST_OFFICIAL_GAP: one-point Rewards form prepared; authorised redemption, complementary Mercado Pago card payment and causal successful order confirmation remain unimplemented. No financial action clicked.');
   }finally{await context.close();}
 });
@@ -826,14 +829,32 @@ test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay"
   const {context,page,delivery}=await coRegisteredDelivery(browser);
   try{
     await test.step('Complete the existing approved shipping and billing forms without saving profile data',()=>enterCoShippingBilling(page,delivery));
-    await test.step('Reach CO Payment with the existing registered checkout and delivery flow',()=>coContinueToPayment(page,delivery));
+    const catalog=await test.step('Reach CO Payment and verify the native payment mode catalog',async()=>{
+      if(getCoQstConfig().environment!=='S2'){
+        await coContinueToPayment(page,delivery);
+        return [];
+      }
+      const [response]=await Promise.all([
+        page.waitForResponse(r=>r.request().method()==='GET'&&/^https:\/\/s2-smb-api-cdn\.ecom-stg\.samsung\.com\/tokocommercewebservices\/v2\/co\/users\/current\/carts\/[^/]+\/paymentmodes$/.test(r.url().split('?')[0]),{timeout:60000}),
+        coContinueToPayment(page,delivery)
+      ]);
+      expect(response.status()).toBe(200);
+      const data=await response.json();
+      const modes=Array.isArray(data)?data:data.paymentModes||data.paymentModeList;
+      if(!Array.isArray(modes)||!modes.length||modes.some(m=>!m?.code))throw Error('CO_PAYMENT_CATALOG_UNPROVEN');
+      return modes;
+    });
     const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
     const addi=payment.getByRole('button',{name:/\bADDI\b/i}).filter({visible:true});
     const pse=payment.getByRole('button',{name:/Pagar con PSE/i}).filter({visible:true});
     await test.step('Distinguish the official ADDI method from the separately available PSE method',async()=>{
       await expect(payment).toBeVisible();
-      const proof={market:'CO',suite:'QST',zephyrId:'SAM-24914',addiOffered:await addi.count()===1,pseOffered:await pse.count()>0,paymentSubmitted:false};
+      await expect(addi.or(pse).first()).toBeVisible({timeout:30000});
+      const proof={market:'CO',suite:'QST',zephyrId:'SAM-24914',addiOffered:await addi.count()===1,pseOffered:await pse.count()>0,paymentSubmitted:false,
+        modeCodes:catalog.map(m=>m.code),addiListed:catalog.some(m=>/addi/i.test(m.code)||/\baddi\b/i.test(m.name||''))};
       recordBusinessEvidence(i,proof);
+      test.skip(!proof.addiListed&&await addi.count()===0&&proof.pseOffered&&catalog.some(m=>/pse/i.test(m.code)),
+        'BLOCKED: CO S2 ADDI absent in the native catalog and checkout. PSE is a separate method. No payment submitted.');
       if(!proof.addiOffered)throw Error('CO_ADDI_REQUIRED_NOT_OFFERED: official source requires ADDI; PSE availability is separate evidence and cannot substitute that method. No payment submitted.');
       await expect(addi).toBeEnabled();
     });

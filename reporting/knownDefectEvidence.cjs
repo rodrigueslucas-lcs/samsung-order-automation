@@ -1,6 +1,18 @@
 const { defects, rejectionMessage } = require('../utils/pePaymentDefects.cjs');
 
 function matchesKnownDefectEvidence(defect, result) {
+  if (defect.market === 'CL' && defect.environment === 'S2' && defect.store === 'BASE_STORE') {
+    const first = String(result.error || result.blockedReason || result.statusDetails?.message || '')
+      .split(/\r?\n/, 1)[0].replace(/^Error: /, '');
+    const single = !(result.errors?.length > 1 || result.errorCount > 1);
+    if (defect.jira === 'RT-751761') {
+      return single && defect.samId === 'SAM-24823' &&
+        first.startsWith('KNOWN DEFECT RT-751761: CL S2 cannot currently complete order creation/confirmation');
+    }
+    if (defect.jira === 'SAM-25150' && defect.samId === 'SAM-24803') {
+      return single && first === 'CL_RECYCLE_CART_MODEL_MISSING_AFTER_APPLICATION';
+    }
+  }
   if (defects.some(d => d.jira === defect.jira)) {
     if (defect.market !== 'PE' || defect.environment !== 'S2' ||
         defect.store !== 'BASE_STORE') return false;

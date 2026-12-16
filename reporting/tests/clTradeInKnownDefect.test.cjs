@@ -27,10 +27,6 @@ test("CL S2 SAM-24803 is mapped to SAM-25150", () => {
   assert.match(defect.url, /SAM-25150$/);
 });
 
-test("CL SAM-24803 remains an explicit blocked/non-gating official scenario", () => {
-  assert.match(
-    clSpec,
-    /SAM-24803 @blocked @qst @cl @base-store - Verify Recycle & Save Trade-in on cart page/
-  );
-  assert.match(clSpec, /SAM-24803[\s\S]{0,300}blocked\(/);
+test("CL SAM-24803 runs the real recycle flow", () => {
+  assert.match(clSpec, /SAM-24803 @qst @cl @base-store[\s\S]+clRecycle\.runClRecycleJourney/);
 });

@@ -8,7 +8,7 @@ const { activeKnownDefects } = require('../../scripts/annotate-known-defects-das
 
 const root = path.resolve(__dirname, '../..');
 
-test('CL S2 SAM-24803 is tracked as SAM-25150 when runtime is blocked', () => {
+test('CL S2 SAM-24803 is linked only to the proven post-application model failure', () => {
   const defect = registry.defects.find(item =>
     item.market === 'CL'
     && item.environment === 'S2'
@@ -37,17 +37,13 @@ test('CL S2 SAM-24803 is tracked as SAM-25150 when runtime is blocked', () => {
   };
 
   const active = activeKnownDefects(runtime, registry);
-  assert.equal(active.length, 1);
-  assert.equal(active[0].defect.jira, 'SAM-25150');
-  assert.equal(active[0].test.samId, 'SAM-24803');
-});
-
-test('CL S2 SAM-24803 reporting keeps raw prerequisite truth while surfacing the mapped Jira defect', () => {
-  const spec = fs.readFileSync(path.join(root, 'tests/markets/cl/qst/base-store/official-p1.spec.js'), 'utf8');
-  const allure = fs.readFileSync(path.join(root, 'scripts/dedupe-allure-evidence.cjs'), 'utf8');
-
-  assert.match(spec, /SAM-24803 @blocked @qst @cl @base-store/);
-  assert.match(spec, /eligible CL Trade-in PDP SKU\/test data is required/);
-  assert.match(allure, /upsertParameter\(result, "Known Defect Title", defect.title \|\| defect.jira\)/);
-  assert.match(allure, /Known Defect \$\{defectSummary\}/);
+  assert.equal(active.length, 0);
+  for (const [samId, error] of [['SAM-24803','Error: The saved S2 CL storefront session is signed out.'],['SAM-24824','Error: AUTH RECOVERY REQUIRED'],['SAM-24824','Error: TimeoutError']]) {
+    assert.deepEqual(activeKnownDefects({...runtime,tests:[{samId,status:'FAIL',error}]},registry),[]);
+  }
+  runtime.tests=[{samId:'SAM-24803',status:'FAIL',error:'Error: CL_RECYCLE_CART_MODEL_MISSING_AFTER_APPLICATION'}];
+  const matched=activeKnownDefects(runtime,registry);
+  assert.equal(matched.length, 1);
+  assert.equal(matched[0].defect.jira, 'SAM-25150');
+  assert.equal(matched[0].test.samId, 'SAM-24803');
 });

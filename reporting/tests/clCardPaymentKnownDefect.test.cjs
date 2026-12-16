@@ -29,9 +29,9 @@ test("CL S2 order-dependent official TCs are mapped to RT-751761", () => {
   }
 });
 
-test("CL S2 order-dependent TCs hard-skip before payment execution while RT-751761 is active", () => {
+test("CL S2 order-dependent TCs skip only bank transfer before payment execution", () => {
   for (const samId of blockedIds) {
-    assert.ok(paymentFlow.includes(`"${samId}"`), `${samId} must be included in the CL S2 RT-751761 blocker set`);
+    if(samId === "SAM-24823") assert.ok(paymentFlow.includes(`"${samId}"`));
     assert.match(clSpec, new RegExp(`${samId}[\\s\\S]{0,220}`), `${samId} must remain in the official CL Base Store spec`);
   }
   assert.match(paymentFlow, /CL_S2_RT_751761_BLOCKED_IDS/);
@@ -46,13 +46,13 @@ test("CL S2 order-dependent TCs hard-skip before payment execution while RT-7517
 });
 
 test("SAM-24825 keeps its independent Rewards prerequisite blocker", () => {
-  assert.match(clSpec, /\["SAM-24825", "Payment using Rewards", "Missing Rewards test data:/);
-  assert.match(clSpec, /test\(`\$\{id\} @blocked @qst @cl @base-store - \$\{title\}`,[\s\S]{0,80}blocked\(reason\)/);
+  assert.match(clSpec, /SAM-24825 @partial[\s\S]{0,300}confirmedAttempt/);
   assert.doesNotMatch(paymentFlow, /CL_S2_RT_751761_BLOCKED_IDS[\s\S]{0,200}"SAM-24825"/);
 });
 
-test("normal CL card and confirmation execute while installments and transfer stay blocked", () => {
+test("normal CL card and confirmation execute alongside installments while transfer stays blocked", () => {
   const blockerSet = paymentFlow.match(/CL_S2_RT_751761_BLOCKED_IDS = new Set\(\[([\s\S]*?)\]\)/)[1];
+  assert.doesNotMatch(blockerSet, /SAM-24824/);
   for (const id of ["SAM-24822", "SAM-24826"]) {
     assert.doesNotMatch(blockerSet, new RegExp(id));
     assert.equal(findDefect(id), undefined, 'new failures in reactivated scenarios must not be masked by the old blanket defect');
