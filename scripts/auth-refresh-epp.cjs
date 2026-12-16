@@ -90,13 +90,15 @@ async function needsEppBootstrap(page,config) {
   catch{return false;}
 }
 
-async function prepareEppCookie(page,config){
+async function prepareEppCookie(page,config,{onSetupCommit}={}){
   const target=new URL('/getcookie.html',config.rootUrl);
   const ready=page.getByText(/You can access pages now/i).filter({visible:true}).first();
   const alreadyReady=async()=>{try{const u=new URL(page.url());return u.origin===target.origin&&u.pathname===target.pathname&&await ready.isVisible();}catch{return false;}};
   if(!(await alreadyReady())){
     try{await page.goto(target.href,{waitUntil:'commit',timeout:60000});}
     catch(error){if(!(await alreadyReady()))throw error;}
+    // A docked frontend can appear after the initial about:blank window check.
+    if(onSetupCommit)await onSetupCommit(page);
   }
   await ready.waitFor({timeout:15000});
 }
@@ -226,7 +228,7 @@ async function refresh(market, environment) {
       // Resume an owned registration/verification dialog in place. Navigation
       // would discard its successful code confirmation and could repeat work.
       if (await needsEppBootstrap(page, config)) {
-        await prepareEppCookie(page,config);
+        await prepareEppCookie(page,config,{onSetupCommit:prepareAuthBrowserWindow});
         page=await navigateFreshEppProgrammeEntry(page,config,{retainedAccount:false,onFreshAccount:recordFreshAccount});
       } else if (new URL(page.url()).pathname !== config.rootUrl.pathname && !/\/auth\/multistore\/?$|\/registration\/?$/.test(new URL(page.url()).pathname)) {
         // Auth is proven on the EPP home, independently of a particular SKU.

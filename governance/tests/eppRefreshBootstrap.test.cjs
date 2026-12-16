@@ -57,6 +57,25 @@ test('an already rendered staging setup is reused instead of repeating its navig
  assert.equal(navigations,0);
 });
 
+test('dedicated EPP startup checks the window after setup commits, before waiting for content', async () => {
+  const calls = [];
+  let url = 'about:blank';
+  const ready = { isVisible: async () => true, waitFor: async () => calls.push('ready') };
+  const page = {
+    url: () => url,
+    goto: async (target, options) => { url = target; calls.push(options.waitUntil); },
+    getByText: () => ({ filter: () => ({ first: () => ready }) }),
+  };
+  const onSetupCommit = async target => {
+    assert.equal(target, page);
+    assert.equal(new URL(target.url()).pathname, '/getcookie.html');
+    calls.push('window');
+  };
+  await prepareEppCookie(page, config, { onSetupCommit });
+  await prepareEppCookie(page, config, { onSetupCommit });
+  assert.deepEqual(calls, ['commit', 'window', 'ready', 'ready']);
+});
+
 test('late committed setup can complete without retrying navigation; an unproven timeout still fails',async()=>{
  for(const visible of [true,false]){let url='about:blank',calls=0;const page={url:()=>url,goto:async target=>{url=target;calls++;throw Object.assign(Error('late navigation'),{name:'TimeoutError'});},getByText:()=>({filter:()=>({first:()=>({isVisible:async()=>visible,waitFor:async()=>{}})})})};
  if(visible)await prepareEppCookie(page,config);else await assert.rejects(prepareEppCookie(page,config),{name:'TimeoutError'});
