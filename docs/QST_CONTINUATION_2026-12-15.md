@@ -344,7 +344,9 @@ The four full runs used an empty P1_TARGET_IDS. The Jenkins runtime summaries ar
 | PE 20 | 25 | 0 | 3 | 28 | SAM-25068 BOGO recovered after promotion publication. |
 | PE 21 | 26 | 0 | 2 | 28 | SAM-25095 and SAM-25099 confirmed PE261215-79072798 in one run. |
 
-PE 21 recorded SAM-25096 as non-gating [RT-806097](https://jira.secext.samsung.net/browse/RT-806097) for a retained Pago Efectivo 601. SAM-25097 retained an unresolved earlier SafetyPay submission. The build failed on that hold. [RT-806098](https://jira.secext.samsung.net/browse/RT-806098) requires 301 checksum error or 501 invalid payment mode, no iframe and no handoff. Never retry a held submission to obtain a different code.
+PE 21 recorded SAM-25096 as non-gating [RT-806097](https://jira.secext.samsung.net/browse/RT-806097) for a retained Pago Efectivo 601. SAM-25097 retained an unresolved earlier SafetyPay submission. The build failed on that hold. [RT-806098](https://jira.secext.samsung.net/browse/RT-806098) at the time required 301 checksum error or 501 invalid payment mode, no iframe and no handoff. Never retry a held submission to obtain a different code.
+
+After PE 21, the operator confirmed SafetyPay 601 payment generic error under RT-806098 as well. The archived pe-Bancapor submitOrder trace in pe-card-1797282157369 confirms this rejection without a redirect. PE-both-1797453934569 verified both retained rejections with payments disabled. Executive and Allure link the two separate issues and the runner exited 0. Neither case gained a functional PASS. A generic unconfirmed submission still blocks execution.
 
 MX 33c6932 and 9cd86d7 restore S2 fixtures. Ten safe tests passed locally in MXstock-1797449037566. SAM-25005 initially skipped, then verified S25+ next-day delivery and nested mx-mercadoCash selection in MXcash-select-1797450147063. No provider submission or new approval. The local run included existing unstaged cart-recovery work. MX 37 stopped at live primary authentication before Playwright. No SAMs executed in that build.
 

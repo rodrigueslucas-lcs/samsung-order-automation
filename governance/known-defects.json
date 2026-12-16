@@ -8,12 +8,12 @@
       "samId": "SAM-25097",
       "jira": "RT-806098",
       "url": "https://jira.secext.samsung.net/browse/RT-806098",
-      "title": "Unable to place order with SafetyPay (Banca por Internet) - error 301",
+      "title": "Unable to place order with SafetyPay (Banca por Internet) - errors 301, 501 or 601",
       "classification": "KNOWN_DEFECT",
       "status": "OPEN",
       "priority": "Critical",
       "rootCause": "TBD",
-      "notes": "Manual reproduction on 2026-12-16. Only SafetyPay submitOrder 301 checksum error, 501 Invalid Payment mode code (additional operator evidence), or their verified retained hold is non-gating. A 601 or an unreconciled order remains actionable."
+      "notes": "PE S2 SafetyPay submitOrder without a provider handoff. 301 checksum error, 501 Invalid Payment mode code, or 601 payment generic error. Operator confirmed all three on 2026-12-16. The archived pe-Bancapor POST proves 601 for the historical hold seen in PE #21. Unidentified attempts remain gating. No automatic retry."
     },
     {
       "market": "PE",

@@ -1,6 +1,22 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { retryBusyRename } = require('../WindowsAllureReporter.cjs');
+const { retryBusyRename, protectWriter } = require('../WindowsAllureReporter.cjs');
+
+test('result JSON publication retries the same result without repeating a test', () => {
+  const result = { uuid: 'same-result', status: 'failed' };
+  let calls = 0;
+  const writer = {
+    writeAttachment: assert.fail, writeGroup: assert.fail, writeAttachmentFromPath: assert.fail,
+    writeResult(value) {
+      assert.equal(this, writer);
+      assert.equal(value, result);
+      if (++calls === 1) throw Object.assign(new Error('locked'), { code: 'EBUSY', syscall: 'rename' });
+    },
+  };
+  protectWriter(writer);
+  writer.writeResult(result);
+  assert.equal(calls, 2);
+});
 
 test('only a busy rename is retried, with a bounded delay and the original fatal error', () => {
   const busy = Object.assign(new Error('locked'), { code: 'EBUSY', syscall: 'rename' });

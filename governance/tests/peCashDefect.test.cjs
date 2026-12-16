@@ -12,6 +12,7 @@ for (const [id, jira, mode, code, reason, signature, otherMode, otherSignature] 
   ['SAM-25096','RT-806097','pe-pagoEfectivo',601,'payment generic error','PE_S2_PAGO_EFECTIVO_601','pe-Bancapor','PE_S2_SAFETYPAY_301'],
   ['SAM-25097','RT-806098','pe-Bancapor',301,'checksum error','PE_S2_SAFETYPAY_301','pe-pagoEfectivo','PE_S2_PAGO_EFECTIVO_601'],
   ['SAM-25097','RT-806098','pe-Bancapor',501,'Invalid Payment mode code','PE_S2_SAFETYPAY_501','pe-pagoEfectivo','PE_S2_PAGO_EFECTIVO_601'],
+  ['SAM-25097','RT-806098','pe-Bancapor',601,'payment generic error','PE_S2_SAFETYPAY_601','pe-pagoEfectivo','PE_S2_PAGO_EFECTIVO_601'],
 ]) {
   test(id+' '+code+' accepts only the matching PE S2 payment POST for '+jira, () => {
     const body = { type: 'submitOrderDataWsDto', code, details: reason, openPaymentPageInIframe: false };
@@ -20,8 +21,10 @@ for (const [id, jira, mode, code, reason, signature, otherMode, otherSignature] 
     assert.equal(paymentSubmitRejection(body, response).signature, signature);
     for (const change of [{code:code===601?301:601}, {code:101}, {details:'different'}, {type:'other'}, {openPaymentPageInIframe:true}, {orderCode:'PE000001-00000001'}])
       assert.equal(paymentSubmitRejection({...body, ...change}, response)?.signature, undefined);
+    const other = paymentSubmitRejection(body, {...response,url:()=>url.replace(mode,otherMode)});
+    assert.equal(other?.signature, code === 601 ? (id === 'SAM-25096' ? 'PE_S2_SAFETYPAY_601' : 'PE_S2_PAGO_EFECTIVO_601') : undefined);
     for (const change of [{status:()=>500}, {request:()=>({method:()=>'GET'})}, {url:()=>url.replace('s2-', 's1-')},
-      {url:()=>url.replace(mode,otherMode)}, {url:()=>url.replace('/pe/', '/co/')}])
+      {url:()=>url.replace(mode,'pe-unrelated')}, {url:()=>url.replace('/pe/', '/co/')}])
       assert.equal(paymentSubmitRejection(body, {...response, ...change})?.signature, undefined);
   });
 
@@ -45,6 +48,16 @@ for (const [id, jira, mode, code, reason, signature, otherMode, otherSignature] 
     fs.writeFileSync(file, JSON.stringify({market:'PE',environment:'S2',id,source:'observed-order-unreconciled'}));
     assert.doesNotThrow(() => hold().assertNoKnownRejection());
     assert.throws(() => hold().assertClear(), /BLOCKED/);
+    const archived = {market:'PE',environment:'S2',id,source:'observed-order-unreconciled',registeredAt:'2026-12-16T12:40:24.929Z'};
+    fs.writeFileSync(file, JSON.stringify(archived));
+    if (id === 'SAM-25097') assert.throws(() => hold().assertNoKnownRejection(), /PE_S2_SAFETYPAY_601 retained/);
+    else assert.doesNotThrow(() => hold().assertNoKnownRejection());
+    assert.throws(() => hold().begin(), /BLOCKED/);
+    assert.deepEqual(JSON.parse(fs.readFileSync(file)), archived);
+    for (const change of [{registeredAt:'2026-12-16T12:40:24.930Z'}, {attempt:'different'}]) {
+      fs.writeFileSync(file, JSON.stringify({...archived, ...change}));
+      assert.doesNotThrow(() => hold().assertNoKnownRejection());
+    }
     fs.writeFileSync(file, JSON.stringify({market:'PE',environment:'S2',id,source:'PE17-business-601-no-confirmation'}));
     if (id === 'SAM-25097') return assert.doesNotThrow(() => hold().assertNoKnownRejection());
     assert.throws(() => hold().assertNoKnownRejection(), new RegExp('BLOCKED: '+signature+' retained'));

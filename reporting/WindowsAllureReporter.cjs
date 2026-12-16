@@ -1,6 +1,6 @@
 const { default: AllureReporter } = require('allure-playwright');
 
-// Allure publishes a temporary attachment by rename. A Windows file lock may
+// Allure publishes attachments and result JSON by rename. A Windows lock may
 // outlive its close. Only retry this writer operation, never the test.
 function retryBusyRename(write, wait = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)) {
   for (let attempt = 0; ; attempt++) {
@@ -12,14 +12,20 @@ function retryBusyRename(write, wait = ms => Atomics.wait(new Int32Array(new Sha
   }
 }
 
+function protectWriter(writer) {
+  for (const method of ['writeAttachmentFromPath', 'writeAttachment', 'writeResult', 'writeGroup']) {
+    const publish = writer[method].bind(writer);
+    writer[method] = (...args) => retryBusyRename(() => publish(...args));
+  }
+}
+
 class WindowsAllureReporter extends AllureReporter {
   onBegin(suite) {
     super.onBegin(suite);
-    const writer = this.allureRuntime.writer;
-    const publish = writer.writeAttachmentFromPath.bind(writer);
-    writer.writeAttachmentFromPath = (...args) => retryBusyRename(() => publish(...args));
+    protectWriter(this.allureRuntime.writer);
   }
 }
 
 module.exports = WindowsAllureReporter;
 module.exports.retryBusyRename = retryBusyRename;
+module.exports.protectWriter = protectWriter;

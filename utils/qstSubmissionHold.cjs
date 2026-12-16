@@ -50,7 +50,13 @@ function submissionHold(market, environment, id, env = process.env) {
     try { prior = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return; }
     if (prior?.market !== market || prior.environment !== environment || prior.id !== id) return;
     // PE #17 was independently verified against the archived Cash POST.
-    const source = prior.source === 'PE17-business-601-no-confirmation' ? 'PE_S2_PAGO_EFECTIVO_601' : prior.source;
+    let source = prior.source === 'PE17-business-601-no-confirmation' ? 'PE_S2_PAGO_EFECTIVO_601' : prior.source;
+    // The pre-signature SAM-25097 marker retained in PE #21 is single-use
+    // evidence. Its original pe-card-1797282157369 trace proves pe-Bancapor
+    // POST 601 without a handoff. Never infer this from a generic hold alone.
+    if (id === 'SAM-25097' && prior.source === 'observed-order-unreconciled' &&
+        prior.registeredAt === '2026-12-16T12:40:24.929Z' &&
+        Object.keys(prior).length === 5) source = 'PE_S2_SAFETYPAY_601';
     const defect = scoped.find(d => d.signature === source);
     if (defect) throw Error(rejectionMessage(defect, true));
   }
