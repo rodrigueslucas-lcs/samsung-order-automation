@@ -314,3 +314,21 @@ The isolated release gate for the code in 4367301 passed 2387 governance, 4 exec
 | Total | 143 | 107 | 91 | 5 | 7 | 40 |
 
 Since e7aeee6, four more implementations are full and four more unique approvals have runtime proof. The new approvals are SAM-24896, SAM-24930, SAM-24931 and SAM-25074. There are 81 autonomous, 4 assisted and 6 controlled or reconciled approvals, with 89 cases both full and approved. 52 still lack functional approval. DST stays frozen at 83/218 P2.
+
+### S2 failure triage after c3006f0
+
+The five functional FAIL records include two newly reproduced storefront failures. Both mobile cases reached Delivery with the registered account. The measurement now records all positions before evaluating the assertion. A CSS check previously stopped the test at the first sample.
+
+| SAM | Screen | Top, middle and end of document, button top in CSS px | Visible fractions |
+| --- | --- | --- | --- |
+| CO SAM-24925 | Cart | 784, 784, 784 | 1, 1, 1 |
+| CO SAM-24925 | Checkout | 930.65, 110.65, -709.35 | 0, 1, 0 |
+| MX SAM-25016 | Cart | 784, 784, 784 | 1, 1, 1 |
+| MX SAM-25016 | Checkout | 2136.15, 846.65, -442.85 | 0, 0, 0 |
+
+The viewport was 390 × 844. Both cart controls were fixed. The native Delivery button moved with the page and had no fixed or sticky ancestor. See the Cart checkout and Checkout payment navigation attachments in test-results/qst-followup/CO24925-1797435936354/result.json and MX25016-1797436105212/result.json. The MX run used the verified S2 Fold6 fixture.
+
+- CL SAM-24813. The saved-address run CL24813-1797428278385 shows separate valid Billing with sameAsShipping false. Its checkbox stayed disabled. The native checkout update sent saveInAddressBook false for Billing and true for Shipping. Only Shipping was independently persisted. This is a storefront restriction or configuration issue. No direct API override.
+- PE SAM-25097. The previous correlated SafetyPay evidence shows a connection reset and no payment page URL. No retry.
+- MX SAM-25005. The original cash handoff probe returned application code 601 on HTTP 200. No confirmed order or provider handoff. A backend correlation is required to determine cause. Retain submission protection.
+- CL #22 SAM-24825 is separate from the five FAIL records. The trace contained two expanded Rewards forms with separate checkbox IDs and duplicate input IDs and action labels. Never select one by position. The previous controlled approval is retained.

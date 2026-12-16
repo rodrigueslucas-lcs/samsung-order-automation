@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { dstContextOptions, validateDstRegisteredIdentity, reachDelivery } from './dstQuickWins';
 import reminder from '../co/notificationReminder.cjs';
-import presentation from './cartPresentation';
 import MxCheckoutPage from '../../pages/MxCheckoutPage';
 
 async function proveSticky(page, button, label, info) {
@@ -14,16 +13,33 @@ async function proveSticky(page, button, label, info) {
       window.scrollTo({ top: f * (root.scrollHeight - root.clientHeight), behavior: 'instant' });
       return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     }, fraction);
-    const container = await presentation.validateStickyControl(button, label);
-    await expect(button).toBeInViewport({ ratio: 0.99 });
-    const point = await button.evaluate(element => {
-      const box = element.getBoundingClientRect();
-      return { scroll: window.scrollY, top: box.top, bottom: box.bottom };
-    });
-    samples.push({ ...point, position: container.position });
+    // Record geometry even when CSS is wrong. Never scroll the CTA into view.
+    samples.push(await button.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      let anchor = element;
+      while (anchor && !['fixed', 'sticky'].includes(getComputedStyle(anchor).position)) {
+        anchor = anchor.parentElement;
+      }
+      const box = anchor?.getBoundingClientRect();
+      const visibleWidth = Math.max(0, Math.min(innerWidth, rect.right) - Math.max(0, rect.left));
+      const visibleHeight = Math.max(0, Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top));
+      return {
+        scroll: scrollY, viewportHeight: innerHeight, top: rect.top, bottom: rect.bottom,
+        position: anchor ? getComputedStyle(anchor).position : null,
+        anchorVisible: !!box && box.bottom >= 0 && box.top <= innerHeight,
+        ratio: rect.width && rect.height ? visibleWidth * visibleHeight / (rect.width * rect.height) : 0,
+      };
+    }));
   }
   await info.attach(label, { body: JSON.stringify(samples), contentType: 'application/json' });
   expect(samples[2].scroll, label + ' requires a scrollable document').toBeGreaterThan(samples[0].scroll);
+  for (const sample of samples) {
+    const where = label + ' at scroll ' + sample.scroll;
+    expect(sample.ratio, where + ' must stay in the mobile viewport').toBeGreaterThanOrEqual(0.99);
+    expect(sample.position, where + ' must have a fixed or sticky container').toMatch(/^(sticky|fixed)$/);
+    expect(sample.anchorVisible, where + ' container must remain in view').toBe(true);
+  }
+  await expect(button).toBeInViewport({ ratio: 0.99 });
 }
 
 export async function checkMobileCheckout(browser, info, market, auth, addCart) {
