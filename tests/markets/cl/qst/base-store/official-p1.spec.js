@@ -601,7 +601,7 @@ test.describe("CL QST - Base Store Official P1", () => {
     addressContracts.requireProfileWrite();
     const cfg=config();let reads,context;
     try{
-      const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE'});}});
+      const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE',suite:'QST',id:'SAM-24813'});}});
       context=prepared.context;
       await test.step('Save independent Shipping and Billing records, prove both in Hybris and clean only owned records',()=>runDstSaveAddresses(prepared.page,cfg,{market:'CL',store:'BASE_STORE',id:'SAM-24813'},reads,async()=>null,{
         openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);},

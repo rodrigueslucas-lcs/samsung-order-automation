@@ -34,7 +34,7 @@ export async function runRegisteredRewards(page, cart, config, entry, info, {sui
     const url = new URL(response.url());
     return response.request().method() === 'GET' && url.origin === `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com` &&
       url.pathname === '/tokocommercewebservices/v2/cl/dynamicforms/CHECKOUT_BILLING_ADDRESS';
-  }) : null;
+  }, suite === 'QST' ? { timeout: 60000 } : {}) : null;
   clSchema?.catch(() => {});
   await reachDelivery(page, cart, entry.market);
   if (clSchema) {

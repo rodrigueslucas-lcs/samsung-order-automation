@@ -42,7 +42,18 @@ async function prepareClRecycleConfirmation(page,config,{read=cartServices.readS
  await chooseFiltered(page,dialog,APPROVED_MODEL,'model');
  const capacity=dialog.getByText('Otro GB',{exact:true}).filter({visible:true});
  await expect(capacity).toBeVisible({timeout:30000});await capacity.click();
- const proceed=dialog.getByRole('button',{name:'Continuar',exact:true});await expect(proceed).toBeEnabled();await proceed.click();
+ const proceed=dialog.getByRole('button',{name:'Continuar',exact:true});await expect(proceed).toBeEnabled();
+ // CL #25 exposed the serial form before the first valuation finished. Adding
+ // at that point started a second assessment while the first was still pending.
+ const [valuation]=await Promise.all([
+  page.waitForResponse(r=>r.request().method()==='POST'&&
+    r.url().split('?')[0]==='https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/current/assessment/TRADE_IN/json',
+    {timeout:30000}),
+  proceed.click()
+ ]);
+ if(!valuation.ok()||await valuation.finished())throw Error('CL_RECYCLE_ASSESSMENT_FAILED');
+ const assessment=await valuation.json();
+ if(!assessment?.product?.code||!assessment?.result?.code||assessment.result.errorMessages?.length)throw Error('CL_RECYCLE_ASSESSMENT_UNPROVEN');
  await expect(dialog.getByRole('heading',{name:'¡Casi listo! Confirma Recicla y Ahorra',exact:true})).toBeVisible({timeout:30000});
  await expect(dialog.getByText('Samsung | Galaxy Book 3 Ultra 16" | Otro GB',{exact:true})).toBeVisible();
  const serial=dialog.getByPlaceholder('Número de Serie',{exact:true});

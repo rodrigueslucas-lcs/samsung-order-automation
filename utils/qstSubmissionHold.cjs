@@ -60,6 +60,15 @@ function submissionHold(market, environment, id, env = process.env) {
     const defect = scoped.find(d => d.signature === source);
     if (defect) throw Error(rejectionMessage(defect, true));
   }
-  return { assertClear, begin, confirmed, recordKnownRejection, assertNoKnownRejection };
+  function hasRetainedCo22Attempt() {
+    if (market !== 'CO' || environment !== 'S2' || id !== 'SAM-24912') return false;
+    let prior;
+    try { prior = JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (error) { if (error.code === 'ENOENT') return false; throw error; }
+    return prior?.market === market && prior.environment === environment && prior.id === id &&
+      prior.source === 'CO22-response-lost' && prior.registeredAt === '2026-12-16T12:40:24.920Z' &&
+      Object.keys(prior).length === 5;
+  }
+  return { assertClear, begin, confirmed, recordKnownRejection, assertNoKnownRejection, hasRetainedCo22Attempt };
 }
 module.exports = { submissionHold };

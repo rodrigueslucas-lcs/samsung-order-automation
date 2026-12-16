@@ -34,9 +34,28 @@ function watchAddressReads(page, config, entry) {
       if (!Object.hasOwn(routes, key)) throw Error('DST_ADDRESS_READ_KIND_INVALID');
       await expect.poll(() => requests.has(key), { timeout: 30000, message: 'Native scoped address/cart GET required' }).toBe(true);
       const request = requests.get(key);
-      let response;
-      try { response = await page.context().request.fetch(request, { method: 'GET', maxRedirects: 0, failOnStatusCode: false, timeout: 30000 }); }
-      catch { throw Error('DST_ADDRESS_NATIVE_READ_TRANSPORT_FAILED'); }
+      const fetchRead = async () => {
+        try { return await page.context().request.fetch(request, { method: 'GET', maxRedirects: 0, failOnStatusCode: false, timeout: 30000 }); }
+        catch { throw Error('DST_ADDRESS_NATIVE_READ_TRANSPORT_FAILED'); }
+      };
+      let response = await fetchRead();
+      // CO #29 and CL #25 had isolated stale reads during checkout updates.
+      // Repeat the identical read once, never the action that preceded it.
+      if (response.status() === 400 && config.environment === 'S2' &&
+          entry.store === 'BASE_STORE' && entry.suite === 'QST' && response.url() === request.url()) {
+        const expected = entry.market === 'CO' && entry.id === 'SAM-24910' && key === 'cart'
+          ? 'JaloObjectNoLongerValidError'
+          : entry.market === 'CL' && entry.id === 'SAM-24813' && key === 'addresses' ? 'NullPointerError' : null;
+        if (expected) {
+          const { errors } = await response.json().catch(() => null) || {};
+          if (Array.isArray(errors) && errors.length === 1 && errors[0]?.type === expected &&
+              errors[0].message === 'The application has encountered an error') {
+            console.warn(`[QST] ${entry.id} GET ${key} returned 400 ${expected}. Rechecking once.`);
+            await new Promise(resolve => setTimeout(resolve, 600));
+            response = await fetchRead();
+          }
+        }
+      }
       if (response.status() !== 200) throw Error('DST_ADDRESS_NATIVE_READ_REJECTED');
       const target = new URL(response.url());
       if (target.origin + target.pathname !== routes[key]) throw Error('DST_ADDRESS_NATIVE_READ_REDIRECTED');

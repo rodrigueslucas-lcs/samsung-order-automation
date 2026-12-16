@@ -374,6 +374,7 @@ if(id==="SAM-24912"){
   test.setTimeout(600000);
   requirePaymentSubmitOptIn();
   const hold=require('../../../../../utils/qstSubmissionHold.cjs').submissionHold('CO',cfg.environment,id);
+  test.skip(hold.hasRetainedCo22Attempt(), 'BLOCKED: CO S2 SAM-24912 response lost in CO #22. Reconcile the retained attempt before a new submission.');
   hold.assertClear();
   test.skip(!hasCoAuthState(),"CO authenticated state is required for SAM-24912.");
   const auth=getCoAuthState();
@@ -710,7 +711,7 @@ test("SAM-24909 @qst @co @base-store - Validate Invalid address details",async({
 test("SAM-24910 @qst @co @base-store @registered - Validate switching delivery modes address",async({browser},info)=>{
   evidence(info,'SAM-24910');const cfg=getCoQstConfig();let context,reads;
   try{
-    const prepared=await coRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CO',store:'BASE_STORE'});}});context=prepared.context;
+    const prepared=await coRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CO',store:'BASE_STORE',suite:'QST',id:'SAM-24910'});}});context=prepared.context;
     await test.step('Prove saved destination, Payment to Edit, changed native address and final persisted summary',()=>runDstAddressJourney(prepared.page,cfg,{market:'CO',store:'BASE_STORE',id:'SAM-24910',action:'switch'},reads,async()=>null,{selectDstSavedAddress:(page,reads)=>coQstSavedSelection.selectDistinctSavedAddress(page,reads,coNewShippingFixture(cfg,{market:'CO',store:'BASE_STORE'}),selectCoSavedAddress),editDstDelivery:coQstSavedSelection.editSavedDestination,continueDstPayment:(page)=>coContinueToPayment(page,page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]'),{allHomeGroups:true}),openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);}}));
     recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:'SAM-24910',savedToNewRoundtripProven:true,paymentSubmitted:false});
   }finally{reads?.stop();await context?.close();}

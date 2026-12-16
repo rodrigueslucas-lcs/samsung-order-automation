@@ -18,7 +18,13 @@ test('Native notebook wizard reaches serial gate without applying a service or i
  const browser=await chromium.launch({headless:true});
  try{
   const page=await browser.newPage();
-  await page.route('https://s2-smb-api-cdn.ecom-stg.samsung.com/**',r=>r.fulfill({json:[]}));
+  let valued=false;
+  await page.route('https://s2-smb-api-cdn.ecom-stg.samsung.com/**',async r=>{
+   if(r.request().method()!=='POST')return r.fulfill({json:[]});
+   await new Promise(resolve=>setTimeout(resolve,200));
+   valued=true;
+   return r.fulfill({json:{product:{code:'T-DEFAULT-TRADEIN'},result:{code:'cl-grade-a',errorMessages:[]}}});
+  });
   await page.setContent(`<main><button data-an-la="add service:trade-in" onclick="show(0)">Agregar Recicla y Ahorra</button></main><section role="dialog" hidden></section><script>
    const d=document.querySelector('section'),api='https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/tradeIn/services/filterDevices?mainProductCode=SM-S918BZKILTL&provider=PRODUCT-CL&';
    function show(n){d.hidden=false;d.innerHTML=[
@@ -26,12 +32,14 @@ test('Native notebook wizard reaches serial gate without applying a service or i
     '<h1>Evalúa tu dispositivo</h1><button onclick="this.nextElementSibling.disabled=false">SI</button><button disabled onclick="show(2)">Continuar</button>',
     '<mat-radio-button data-an-la="trade-in:select device:NOTEBOOK"><input type="radio" checked></mat-radio-button><span onclick="load(&#39;brand&#39;,3)">Samsung</span>',
     '<span onclick="load(&#39;model&#39;,4)">Galaxy Book 3 Ultra 16&quot;</span>',
-    '<span onclick="this.nextElementSibling.disabled=false">Otro GB</span><button disabled onclick="show(5)">Continuar</button>',
+    '<span onclick="this.nextElementSibling.disabled=false">Otro GB</span><button disabled onclick="assess()">Continuar</button>',
     '<h1>¡Casi listo! Confirma Recicla y Ahorra</h1><p>Samsung | Galaxy Book 3 Ultra 16&quot; | Otro GB</p><input placeholder="Número de Serie" minlength="8" maxlength="15" required><input type="checkbox"><p>pagarás el precio total de tu nuevo producto</p><button disabled onclick="window.wrong=true">Agregar</button>'
    ][n]}
+   function assess(){show(5);fetch('https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/current/assessment/TRADE_IN/json',{method:'POST'})}
    async function load(step,n){await fetch(api+step);show(n)}
   </script>`);
   const proof=await recycle.prepareClRecycleConfirmation(page,cfg,{read:async()=>({entries:[{product:{code:cfg.sku},quantity:1}]})});
+  assert.equal(valued,true);
   assert.equal(proof.serialRequired,true);assert.equal(proof.serviceApplied,false);assert.equal(proof.model,recycle.APPROVED_MODEL);assert.equal(await page.evaluate(()=>window.wrong),undefined);assert.equal('refund' in proof,false);
  }finally{await browser.close();}
 });
