@@ -1,6 +1,14 @@
 const test=require('node:test'),assert=require('node:assert/strict');const guard=require('../../utils/mxPaypalOrderAttempt.cjs');
 const config={environment:'S2',baseUrl:new URL('https://stg2.shop.samsung.com/mx/')},env={ALLOW_PAYMENT_SUBMIT:'1'};
 
+test('only the exact PayPal shared submission hold is a blocked attempt',()=>{
+ const message='BLOCKED: MX SAM-25004 prior submission requires reconciliation before another order';
+ assert.equal(guard.isAttemptBlocked(Error(message)),true);
+ for(const other of [message.replace('MX','CO'),message.replace('25004','25002'),message+' timeout','BLOCKED: MX','MX_PAYPAL_S2_BASE_SCOPE_REQUIRED']){
+  assert.equal(guard.isAttemptBlocked(Error(other)),false);
+ }
+});
+
 test('provider generic-error and an unexpected login never count as ready or authorize another purchase',()=>{
  assert.equal(guard.checkoutPhase('https://www.sandbox.paypal.com/pay/generic-error',{planVisible:true}),'PROVIDER_ERROR');
  assert.equal(guard.checkoutPhase('https://www.sandbox.paypal.com/checkoutnow',{emailVisible:true,planVisible:true}),'LOGIN_REQUIRED');

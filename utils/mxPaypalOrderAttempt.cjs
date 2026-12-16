@@ -18,7 +18,11 @@ function assertAvailable(config,{io=fs,env=process.env}={}){
  const record=readAttempt(attemptPath(config),io);
  if(record&&!confirmed(record))throw Error(BLOCKED);
 }
-function isAttemptBlocked(error){return [BLOCKED,BUSY].includes(error?.message);}
+// The shared Jenkins hold is checked before the local journal. Both must
+// prevent a second submission and reach Playwright as a blocked attempt.
+function isAttemptBlocked(error){
+ return [BLOCKED,BUSY,'BLOCKED: MX SAM-25004 prior submission requires reconciliation before another order'].includes(error?.message);
+}
 function withJournalLock(file,io,action){
  io.mkdirSync(path.dirname(file),{recursive:true});
  const lock=file+'.lock';
