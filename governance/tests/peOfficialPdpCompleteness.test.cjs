@@ -19,16 +19,16 @@ for (const [market, id, next, file] of [
       assert.throws(() => choice.listing(cfg, url));
     }
   });
-  test(id + ' selects the listed SKU without requiring a different variant and propagates missing cart proof', async () => {
+  test(id + ' uses direct S2 entry and selects the SKU without requiring a different variant and propagates missing cart proof', async () => {
     const browser = await chromium.launch({ headless: true });
     try {
       const page = await browser.newPage();
-      const actions = [];
+      const actions = [], visited = [];
       let code = 'QA-A', present = true, callback;
       await page.exposeFunction('chosen', () => { actions.push('chosen'); });
       await page.route('**/*', route => {
         const url = route.request().url();
-        if (url === cfg.plpUrl.href) return route.fulfill({ contentType: 'text/html', body: '<a href="' + cfg.pdpUrl.href + '">Listed</a>' });
+        visited.push(url);
         if (url === cfg.pdpUrl.href) return route.fulfill({ contentType: 'text/html', body:
           '<main><span>QA-A</span><div class="product-variant"><button class="bttn selected" data-modelcode="' + code + '" onclick="chosen()">Black</button></div></main>' });
         return route.abort();
@@ -52,8 +52,9 @@ for (const [market, id, next, file] of [
       const body = source.slice(source.indexOf('test("' + id + ' '), source.indexOf('test("' + next + ' '));
       vm.runInNewContext(flow + '\n' + body, { URL, ProductPage, CartPage, business, choice, storefront, test: register,
         config: () => cfg, requirePeProductConfig: () => cfg, recordOfficialEvidence() {},
-        process: { env: { [market + '_QST_PLP_URL']: cfg.plpUrl.href } } });
+        process: { env: {} } });
       await callback({ page }, {});
+      assert.deepEqual(visited, [cfg.pdpUrl.href]);
       assert.deepEqual(actions, ['chosen', 'add', 'cart']);
       present = false;
       await assert.rejects(callback({ page }, {}), /SKU absent/);

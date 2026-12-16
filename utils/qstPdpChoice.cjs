@@ -12,14 +12,23 @@ function listing(config, value) {
 }
 
 async function chooseListedVariant(page, config) {
-  const expected = listing(config, config.plpUrl);
-  const actual = listing(config, page.url());
-  if (actual.pathname.replace(/\/$/, '') !== expected.pathname.replace(/\/$/, '')) {
-    throw new Error('QST_PLP_REDIRECT');
+  const target = assertStoreRoute(config.pdpUrl, config, /^p\//);
+  if (config.environment === 'S2') {
+    // Approved direct S2 entry for Add from PDP. PLP facet cases remain separate.
+    const actual = assertStoreRoute(page.url(), config, /^p\//);
+    if (actual.pathname !== target.pathname) throw new Error('QST_PDP_VARIANT_ROUTE_MISMATCH');
+  } else {
+    const expected = listing(config, config.plpUrl);
+    const actual = listing(config, page.url());
+    if (actual.pathname.replace(/\/$/, '') !== expected.pathname.replace(/\/$/, '')) {
+      throw new Error('QST_PLP_REDIRECT');
+    }
+    await expect(page.locator('a[href]').filter({ visible: true }).first()).toBeVisible();
+    await chooseConfiguredPdpFromPlp(page, config);
   }
-  assertStoreRoute(config.pdpUrl, config, /^p\//);
-  await expect(page.locator('a[href]').filter({ visible: true }).first()).toBeVisible();
-  await chooseConfiguredPdpFromPlp(page, config);
+  // DOMContentLoaded precedes the product GET. Wait for the native product identity first.
+  const sku = page.getByRole('main').getByText(config.sku, { exact: true }).filter({ visible: true }).first();
+  await sku.waitFor({ state: 'visible' });
   // The step says choose a variant. Re-selecting the listed variant is valid.
   // Only use the product's own option controls, never a carousel or an Add CTA.
   const selected = page.locator('main .product-variant button.bttn.selected:enabled, main .product-variant [role="radio"][aria-checked="true"]:not([aria-disabled="true"])')
@@ -32,7 +41,7 @@ async function chooseListedVariant(page, config) {
   await selected.click();
   if (code) await expect(selected).toHaveAttribute('data-modelcode', config.sku);
   else await expect(selected).toHaveText(label);
-  await expect(page.getByRole('main').getByText(config.sku, { exact: true }).first()).toBeVisible();
+  await expect(sku).toBeVisible();
   const pdp = assertStoreRoute(page.url(), config, /^p\//);
   if (pdp.pathname !== config.pdpUrl.pathname) throw new Error('QST_PDP_VARIANT_ROUTE_MISMATCH');
   return pdp;

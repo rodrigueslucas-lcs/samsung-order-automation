@@ -14,9 +14,11 @@ export async function addListedVariantToCart(page, config) {
   }
   const rootUrl = new URL(`/${market.toLowerCase()}/`, host);
   const scoped = { ...config, rootUrl };
-  scoped.plpUrl = choice.listing(scoped, process.env[`${market}_QST_PLP_URL`]);
-  const pdp = await test.step('Open the product listing and choose the configured PDP variant', async () => {
-    await storefront.openStorefront(page, { baseUrl: scoped.plpUrl, setupUrl, expectedMarket: market });
+  const direct = environment === 'S2';
+  const entry = direct ? business.assertStoreRoute(scoped.pdpUrl, scoped, /^p\//) : choice.listing(scoped, process.env[`${market}_QST_PLP_URL`]);
+  if (!direct) scoped.plpUrl = entry;
+  const pdp = await test.step(direct ? 'Choose the configured variant on the S2 PDP' : 'Open the product listing and choose the configured PDP variant', async () => {
+    await storefront.openStorefront(page, { baseUrl: entry, setupUrl, expectedMarket: market });
     return choice.chooseListedVariant(page, scoped);
   });
   await test.step('Add the selected variant and verify its SKU in the cart', async () => {

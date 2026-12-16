@@ -5068,7 +5068,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 17,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the official CL EPP storefront and complete the supplied JET85 verification gate when present"
@@ -5087,6 +5087,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -5154,7 +5159,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 24,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add the configured CL EPP product from PDP"
@@ -5175,6 +5180,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Official PLP-to-configured-variant PDP step now explicitly uses the existing shared flow. No runtime PASS inferred."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -5241,7 +5251,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 33,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL EPP cart product, summary and footer"
@@ -5260,6 +5270,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -5326,7 +5341,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 42,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL EPP cart checkout navigation"
@@ -5348,6 +5363,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -5415,7 +5435,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 53,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create a new CL EPP card order and validate its public confirmation"
@@ -5434,6 +5454,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -5503,7 +5528,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 59,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create a new CL EPP bank order and validate its causal confirmation"
@@ -5524,6 +5549,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -5593,7 +5623,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/epp/official-p1.spec.js",
         "line": 68,
-        "sourceSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+        "sourceSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate this campaign"
@@ -5612,6 +5642,11 @@
             "previousSha256": "16b9e4c1ae9aab33d03e0ad9fd5c597b04df587672abee54a00cdfc5b458dfff",
             "currentSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "bd4c5118bf3b374527e0edaf4db54a0544a4f171794dd2f8e4a5b4daaf353709",
+            "currentSha256": "47b5e4937c06ca6825e67e65f72f7ad4549b10c5beb40a09bca0714d360a6d64",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -11488,7 +11523,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/epp/official-safe.spec.js",
         "line": 17,
-        "sourceSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+        "sourceSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select an official PLP facet and prove the changed product results"
@@ -11512,6 +11547,11 @@
             "previousSha256": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df",
             "currentSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
             "reason": "Official PLP filtering uses actual selected-facet and changed-products proof; PDP variant substitution removed."
+          },
+          {
+            "previousSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+            "currentSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -11578,7 +11618,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/epp/official-safe.spec.js",
         "line": 24,
-        "sourceSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+        "sourceSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add the configured CO EPP product from PDP"
@@ -11604,6 +11644,11 @@
             "previousSha256": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df",
             "currentSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
             "reason": "Official PLP-to-configured-variant PDP step now explicitly uses the existing shared flow. No runtime PASS inferred."
+          },
+          {
+            "previousSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+            "currentSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -11670,7 +11715,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/epp/official-safe.spec.js",
         "line": 33,
-        "sourceSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+        "sourceSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CO EPP cart product, summary and footer"
@@ -11694,6 +11739,11 @@
             "previousSha256": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df",
             "currentSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+            "currentSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -11760,7 +11810,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/epp/official-safe.spec.js",
         "line": 42,
-        "sourceSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+        "sourceSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach CO EPP checkout and validate contact details"
@@ -11786,6 +11836,11 @@
             "previousSha256": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df",
             "currentSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+            "currentSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -11854,7 +11909,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/epp/official-safe.spec.js",
         "line": 54,
-        "sourceSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+        "sourceSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate Back to Top on the official CO EPP cart"
@@ -11883,6 +11938,11 @@
             "previousSha256": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df",
             "currentSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+            "currentSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -11950,7 +12010,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/epp/official-safe.spec.js",
         "line": 72,
-        "sourceSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+        "sourceSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Inspect authenticated EPP cart, checkout and payment prerequisites"
@@ -11974,6 +12034,11 @@
             "previousSha256": "9bf52439d05e84be87873bac02e82a03c0b6314e85b063b6299d934201b830df",
             "currentSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "9390ef48c946dfb26d02680c4bc55b711da368bf50fa0f8630adc2496db8f56a",
+            "currentSha256": "2c2ee02cecebbfc7e5dac6e3f4d50a86f337325599b3c775441907bb6771b283",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -14825,7 +14890,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 17,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select an official PLP facet and prove the changed product results"
@@ -14850,6 +14915,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Official PLP filtering uses actual selected-facet and changed-products proof; PDP variant substitution removed."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -14915,7 +14985,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 24,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add the configured official MX EPP product from PDP to cart"
@@ -14942,6 +15012,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Official PLP-to-configured-variant PDP step now explicitly uses the existing shared flow. No runtime PASS inferred."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -15007,7 +15082,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 33,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate official MX EPP cart product, summary and footer"
@@ -15032,6 +15107,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -15097,7 +15177,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 42,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach MX EPP checkout and validate the contact-information section"
@@ -15124,6 +15204,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -15191,7 +15276,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 54,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate Back to Top on the official MX EPP cart"
@@ -15216,6 +15301,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -15283,7 +15373,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 63,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create one causal MX EPP card order and validate its confirmation"
@@ -15308,6 +15398,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -15377,7 +15472,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/epp/official-safe.spec.js",
         "line": 69,
-        "sourceSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+        "sourceSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Inspect authenticated EPP cart, checkout and payment prerequisites"
@@ -15404,6 +15499,11 @@
             "previousSha256": "eace8250952b9e68df9a5d256a06d98a5891c31627d6230733762158854039f8",
             "currentSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "b967bf1763a5a954f9321eb7650fe5eb884b9d50617eeb2ca65db42ed016759d",
+            "currentSha256": "66bdfee9ea14e05fd4e82fc06f3698eefe50423efde4efc78046807436645b92",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -18383,7 +18483,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/epp/official-safe.spec.js",
         "line": 18,
-        "sourceSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+        "sourceSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the official PE EPP storefront and complete the supplied verification-code gate when present"
@@ -18402,6 +18502,11 @@
             "previousSha256": "a5f727212ce3422c8539daa742bb9f58b58fa280e8a85ca6680a5c9c141cd752",
             "currentSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+            "currentSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -18468,7 +18573,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/epp/official-safe.spec.js",
         "line": 25,
-        "sourceSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+        "sourceSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add the configured PE EPP product from PDP"
@@ -18489,6 +18594,11 @@
             "previousSha256": "a5f727212ce3422c8539daa742bb9f58b58fa280e8a85ca6680a5c9c141cd752",
             "currentSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
             "reason": "Official PLP-to-configured-variant PDP step now explicitly uses the existing shared flow. No runtime PASS inferred."
+          },
+          {
+            "previousSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+            "currentSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -18554,7 +18664,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/epp/official-safe.spec.js",
         "line": 34,
-        "sourceSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+        "sourceSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate PE EPP cart product, summary and footer"
@@ -18573,6 +18683,11 @@
             "previousSha256": "a5f727212ce3422c8539daa742bb9f58b58fa280e8a85ca6680a5c9c141cd752",
             "currentSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+            "currentSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -18638,7 +18753,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/epp/official-safe.spec.js",
         "line": 43,
-        "sourceSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+        "sourceSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate PE EPP cart checkout navigation"
@@ -18662,6 +18777,11 @@
             "previousSha256": "a5f727212ce3422c8539daa742bb9f58b58fa280e8a85ca6680a5c9c141cd752",
             "currentSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+            "currentSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -18728,7 +18848,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/epp/official-safe.spec.js",
         "line": 57,
-        "sourceSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+        "sourceSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create a new PE EPP card order and validate its causal confirmation"
@@ -18747,6 +18867,11 @@
             "previousSha256": "a5f727212ce3422c8539daa742bb9f58b58fa280e8a85ca6680a5c9c141cd752",
             "currentSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+            "currentSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },
@@ -18815,7 +18940,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/epp/official-safe.spec.js",
         "line": 63,
-        "sourceSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+        "sourceSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate the causal PE EPP order confirmation without duplicate submit"
@@ -18834,6 +18959,11 @@
             "previousSha256": "a5f727212ce3422c8539daa742bb9f58b58fa280e8a85ca6680a5c9c141cd752",
             "currentSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
             "reason": "Shared owner file changed for separate PLP/PDP consumers; this case contract unchanged."
+          },
+          {
+            "previousSha256": "f5be46f3296dce6148b0485b44a7a0bb6fe39a9acfcfaafd94c4d2be60623a6b",
+            "currentSha256": "423b51965af2317a2f3fd3fda2dcc801d86f67243cb25e513ff8a40ba45a88ea",
+            "reason": "P1 EPP Add from PDP uses approved direct S2 entry with explicit variant selection. Other cases unchanged."
           }
         ]
       },

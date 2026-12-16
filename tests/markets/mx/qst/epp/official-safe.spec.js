@@ -25,7 +25,7 @@ test.describe("MX QST - Official EPP", () => {
     await test.step("Add the configured official MX EPP product from PDP to cart", async () => {
       const current = cfg();
       requireProductConfig(current);
-      const cart = await addConfiguredEppProduct(page, current, { fromPlp: true, currencyPattern: /\$\s*[\d.,]+/, resetMxCart: true });
+      const cart = await addConfiguredEppProduct(page, current, { selectVariant: true, currencyPattern: /\$\s*[\d.,]+/, resetMxCart: true });
       await cart.validateProductInCart();
     });
   });

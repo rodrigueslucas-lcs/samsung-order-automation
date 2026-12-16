@@ -195,10 +195,12 @@ export async function inspectEppAccess(page, cfg) {
   return accessState.proveEppAccess(page, cfg);
 }
 
-export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$S/]\s*[\d.,]+/, fromPlp = false, resetMxCart = cfg.market==='MX', normalizeQuantity = true } = {}) {
+export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$S/]\s*[\d.,]+/, selectVariant = false, resetMxCart = cfg.market==='MX', normalizeQuantity = true } = {}) {
   if (!cfg.pdpUrl || !cfg.sku) {
     throw new Error(`${cfg.market} ${cfg.environment} EPP needs ${cfg.market}_EPP_QST_PDP_URL and ${cfg.market}_EPP_QST_SKU for product/cart scenarios.`);
   }
+  const fromPlp = selectVariant && cfg.environment !== "S2";
+  if (selectVariant) business.assertStoreRoute(cfg.pdpUrl, cfg, /^p\//);
   if(fromPlp)enforceEppQst(!cfg.plpUrl, `BLOCKED: ${cfg.market} ${cfg.environment} EPP PLP is required for the official PLP-to-PDP step.`,cfg);
   if (fromPlp) choice.listing(cfg, cfg.plpUrl);
   if(resetMxCart){
@@ -207,11 +209,11 @@ export async function addConfiguredEppProduct(page, cfg, { currencyPattern = /[$
     const cart=new CartPage(page,{cartUrl:cfg.cartUrl.href,storefront:cfg});cart.screenshot=name=>businessScreenshot(page,name);
     await cart.clearMxCartAndConfirmEmpty();
   }
-  if (fromPlp) {
-    await openEppStore(page, { ...cfg, entryUrl: cfg.plpUrl });
+  await openEppStore(page, { ...cfg, entryUrl: fromPlp ? cfg.plpUrl : cfg.pdpUrl });
+  if (selectVariant) {
     const pdpUrl = await choice.chooseListedVariant(page, cfg);
     cfg = { ...cfg, pdpUrl };
-  } else await openEppStore(page, { ...cfg, entryUrl: cfg.pdpUrl });
+  }
   const product = new ProductPage(page, {
     setupUrl: null,
     sku: cfg.sku,
