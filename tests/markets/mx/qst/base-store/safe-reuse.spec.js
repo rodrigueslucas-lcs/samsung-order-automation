@@ -49,7 +49,7 @@ test("SAM-24971 @qst @mx @base-store @safe - Cart page UI", async ({ page, mxCar
   });
 });
 
-test("SAM-24972 @qst @mx @base-store @safe - Increase decrease and delete cart quantity", async ({ page, mxConfig }, testInfo) => {
+test("SAM-24972 @qst @mx @base-store @safe - Increase decrease and delete cart quantity", async ({ page, mxCareConfig: mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24972"));
 
   let cart;

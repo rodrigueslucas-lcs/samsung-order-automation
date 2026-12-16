@@ -1,3 +1,4 @@
+import { selectMxStandardDeliveryAndContinue } from '../../../../../flows/mx/guestStandardPayment';
 import rewardsAssertions from "../../../../../flows/smb/dstCartAssertions.js";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
@@ -44,7 +45,7 @@ async function validatePaymentPageWithRecovery(checkout, page, postalCode, testI
   }
 }
 
-test("SAM-24975 @qst @mx @base-store @safe - Rewards text on cart checkout and payment", async ({ page, mxConfig }, testInfo) => {
+test("SAM-24975 @qst @mx @base-store @safe - Rewards text on cart checkout and payment", async ({ page, mxCareConfig: mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24975"));
 
   let cart;
@@ -81,7 +82,11 @@ test("SAM-24975 @qst @mx @base-store @safe - Rewards text on cart checkout and p
   });
 
   await test.step("Continue from Delivery and wait for a stable Payment render", async () => {
-    await checkout.selectDeliveryAndContinue();
+    if (mxConfig.environment === 'S2') {
+      await selectMxStandardDeliveryAndContinue(page, checkout, { acceptProductConditions: mxConfig.sku === 'SM-F956BDBMLTM' });
+    } else {
+      await checkout.selectDeliveryAndContinue();
+    }
     await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/i, { timeout: 120000 });
     await validatePaymentPageWithRecovery(checkout, page, "01000", testInfo);
   });

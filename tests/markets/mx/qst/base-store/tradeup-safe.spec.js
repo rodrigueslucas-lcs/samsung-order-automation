@@ -8,7 +8,7 @@ const { getMxQstEvidenceMetadata } = qstEvidenceMetadata;
 
 test.describe.configure({ timeout: 420000 });
 
-test("SAM-24982 @qst @mx @base-store @safe - Trade-up interaction preserves controlled cart", async ({ page, mxConfig }, testInfo) => {
+test("SAM-24982 @qst @mx @base-store @safe - Trade-up interaction preserves controlled cart", async ({ page, mxCareConfig: mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24982"));
 
   let cart;
