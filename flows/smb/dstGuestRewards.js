@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import mxConfig from '../../utils/mxConfig';
 import peConfig from '../../config/markets/pe';
+import clConfig from '../../config/markets/cl';
 import { reachMxGuestPayment } from '../../tests/markets/mx/dst/base-store/mxFlows';
 import { reachPeGuestPayment } from '../pe/storefrontCheckout';
 import { assertDstCommerceAvailable } from './dstQuickWins';
@@ -52,11 +53,17 @@ export async function withDstGuestRewards(browser, info, market, id) {
 }
 
 export async function withDstGuestScenario(browser, info, market, id, run) {
-  const selected = targets[market];
+  const selected = market === 'CL' ? { config: clConfig.getClQstConfig } : targets[market];
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
-  const cartIds = { MX: ['SAM-24976','SAM-24977'], PE: ['SAM-25067','SAM-25078'] }[market] || [];
-  if (!selected || ![selected.id, saveId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
-  const config = selected.config();
+  const cartIds = { MX: ['SAM-24976','SAM-24977'], PE: ['SAM-25067','SAM-25078','SAM-25060'], CL: ['SAM-24789'] }[market] || [];
+  if (!selected || !id || ![selected.id, saveId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  // On S2 the Flip6 guest cart offers two normal delivery modes. The first
+  // one returned HTTP 500 on both native updates. Use the confirmed second
+  // mode for this journey only, respecting SKU and delivery overrides.
+  const base = selected.config();
+  const config = id === 'SAM-25066' && base.environment === 'S2' &&
+    base.sku === peConfig.PROVEN_PE_QST_ST2_SKU && !process.env.PE_QST_PDP_URL && !base.guestDeliveryModeCode
+    ? { ...base, guestDeliveryModeCode: 'pe-NORMAL2-0to1KG' } : base;
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
   await assertDstCommerceAvailable(config);
   // No stored identity, refresh, session export or borrowed account/cart.

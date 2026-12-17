@@ -2732,6 +2732,36 @@
         "Switch requires an approved new-address fixture distinct from the current saved address. All Payment readbacks are causal; financial submissions remain forbidden."
       ],
       "spec": "tests/markets/co/dst/epp/address-transitions.spec.js"
+    },
+    {
+      "id": "SAM-25060",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/pe/dst/base-store/bc-variant.spec.js",
+      "kind": "bc-variant",
+      "title": "Add product from BC Page",
+      "block": "bc-variant",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "08fd2ba6809a8cf10bcda3e86b90a95b195d80dc61f547599943bd4a5e97fd8c",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+    },
+    {
+      "id": "SAM-24789",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/bc-variant.spec.js",
+      "kind": "bc-variant",
+      "title": "Add product from BC Page",
+      "block": "bc-variant",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "08fd2ba6809a8cf10bcda3e86b90a95b195d80dc61f547599943bd4a5e97fd8c",
+      "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     }
   ]
 }
