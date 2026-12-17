@@ -538,3 +538,11 @@ Command (POSIX environment syntax) `CO_QST_SKU=UN65DU8200KXZL ALLOW_ORDER_SUBMIT
 S1 is separate. UN65DU8200KXZL was sold out. The S1 feed supplied QN65QN85BAKXZL. Its cart had an empty service list and no Trade-up button. [SAM-25148](https://jira.secext.samsung.net/browse/SAM-25148) applies only after this condition is observed. Evidence `test-results/sam/co/s1/bd2d148f-ba3f-403c-8d9b-e9527f9fc06c/results.json`. Use the same command with QN65QN85BAKXZL and --env=S1.
 
 117/143 implemented, 25 partial, 0 missing and 1 locally excluded. 102 functional approvals (92 autonomous, 4 assisted, 6 controlled), 6 FAIL, 8 BLOCKED, 27 NOT_RUN. 100 both implemented and approved. 41 functional approvals remain.
+
+### December 17 · MX TV Trade-up
+
+SAM-24982 passed on S2 at 2026-12-17T07:27:17.017Z. The guest added a single QN85QN85BAFXZX and entered through the direct PDP. Zephyr requires the cart action and its removal icon. Selecting the size and brand and accepting the terms produced one services POST (HTTP 200). The cart retained the link to the same TV after a reload. The enabled control was labelled **Remove ECO RENUEVA**. No checkout or profile change occurred. The S2 run used the working tree published as df89f8f. The final code also scopes S1 separately.
+
+Command (POSIX environment syntax) `ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24982 --env=S2 --headless`. Evidence `test-results/sam/mx/s2/756587be-6887-4677-8cc6-917f527fb43c/results.json`.
+
+QST has 118 implementations, 24 partial cases and one local exclusion. There are 103 approvals (93 autonomous, 4 assisted and 6 controlled), 6 FAIL, 8 BLOCKED and 26 NOT_RUN. 101 are both implemented and approved, leaving 40 functional approvals.

@@ -435,10 +435,8 @@
       "sourcePriority": "Critical",
       "title": "Verify trade-up cart page",
       "spec": "tests/markets/mx/qst/base-store/tradeup-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "2cef097d16bef981885fd32afd24c2e1a455012d18d0e7077b1ff6f321058772",
@@ -453,10 +451,47 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "evidence": "test-results/sam/mx/s2/756587be-6887-4677-8cc6-917f527fb43c/results.json",
+        "commit": "df89f8f0119e7a72fe3a1a7210200e8da9d1d7ea",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T07:27:17.017Z",
+        "command": "ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24982 --env=S2 --headless",
+        "resultSha256": "2821b487ff3b75c49172191b593abbb6a1a4a2dfad6341196150d046027756a4",
+        "reason": "MX guest S2. One accepted service POST (200), Trade-up linked to the original TV after reload and enabled Remove ECO RENUEVA control."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+          ],
+          "reason": "Before native TV Trade-up submission, persistence and delete control verification"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/mx/tradeUp.js",
+        "assertions": [
+          "One eligible TV, native Trade-up offer, size, brand and consent",
+          "Single service POST and matching parent entry after a cart reload",
+          "Visible and enabled removal control for Eco Renueva"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": false
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24985",
