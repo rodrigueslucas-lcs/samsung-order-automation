@@ -1,6 +1,25 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {chromium,expect}=require('@playwright/test');
 const contracts=require('../../utils/dstAddressContracts.cjs');
+test('CL delivery closes only the native cart reminder covering Save and leaves unrelated actions alone',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+  const page=await browser.newPage();
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:`
+    <input type="checkbox" checked name="saveInAddressBook">
+    <div class="ins-custom-cart-reminder-container-c4605" style="position:fixed;inset:0">
+     Aún tienes productos en tu carrito
+     <button class="ins-close-button-c4605" onclick="this.parentElement.remove()">x</button>
+     <button onclick="window.sent=true">Finalizar compra</button>
+    </div>
+    <button class="ins-close-button-c4008" onclick="window.sent=true">x</button>`}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_DELIVERY');
+  await require('../../utils/clQstAddressProof.cjs').watchClDeliveryReminder(page);
+  await page.getByRole('checkbox').uncheck({timeout:5000});
+  await expect(page.getByRole('checkbox')).not.toBeChecked();
+  assert.equal(await page.evaluate(()=>window.sent),undefined);
+  assert.equal(await page.locator('.ins-close-button-c4008').count(),1);
+ }finally{await browser.close()}
+});
 const create=vm.runInNewContext(fs.readFileSync('utils/clQstAddressProof.cjs','utf8')+'\ncreateClQstDestinationProof;',{URL,module:{exports:{}},require:id=>id==='@playwright/test'?{expect:expect.configure({timeout:300})}:contracts});
 test('native CL address Edit is distinct from delivery-mode and saved-profile Edit, with no first-match fallback',async()=>{
  const browser=await chromium.launch({headless:true});try{

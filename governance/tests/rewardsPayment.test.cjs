@@ -1,24 +1,26 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {chromium}=require('@playwright/test');
 const rewards=require('../../flows/smb/rewardsPayment.cjs');
-test('CO waits for the balance before the native form resets and never clicks redemption', async()=>{
+for (const market of ['CO','CL']) test(market+' waits for the balance of the active form and never clicks redemption', async()=>{
  const browser=await chromium.launch({headless:true});
  try {
   const page=await browser.newPage();
   await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:`
-   <section data-activestepname="CHECKOUT_STEP_PAYMENT"><app-payment-mode-rewards>
-   <span class="rewards-amount"><b class="bold-text"></b></span>
+   <section data-activestepname="CHECKOUT_STEP_PAYMENT">
+   <app-payment-mode-rewards><span class="rewards-amount"><b class="bold-text">49.900</b></span></app-payment-mode-rewards>
+   <app-payment-mode-rewards>
+   <span class="rewards-amount"><b class="bold-text" id="active-balance">NaN</b></span>
    <input id="rewards-input-field" aria-invalid="false">
-   <button disabled onclick="window.clicked=true">Redime tus puntos &amp; Paga</button>
+   <button disabled onclick="window.clicked=true">${market==='CO'?'Redime tus puntos &amp; Paga':'Canjear Puntos Rewards'}</button>
    </app-payment-mode-rewards></section>
    <script>
     const input=document.querySelector('input'), action=document.querySelector('button');
-    input.oninput=()=>{action.disabled=input.value!=='1'};
+    input.oninput=()=>{action.disabled=input.value!=='${market==='CO'?1:50}'};
     setTimeout(()=>{window.early=input.value;input.value='';action.disabled=true;
-      document.querySelector('.bold-text').textContent='99,999.00 de puntos'},600);
+      document.querySelector('#active-balance').textContent='14.840'},600);
    </script>`}));
-  await page.goto('https://stg2.shop.samsung.com/co/checkout/one?step=CHECKOUT_STEP_PAYMENT');
-  assert.equal((await rewards.prepareRewardsPayment(page,'CO')).amount,1);
+  await page.goto('https://stg2.shop.samsung.com/'+market.toLowerCase()+'/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  assert.equal((await rewards.prepareRewardsPayment(page,market)).amount,market==='CL'?50:1);
   assert.deepEqual(await page.evaluate(()=>[window.early,window.clicked]),['',undefined]);
  } finally {await browser.close();}
 });
@@ -36,7 +38,7 @@ for(const market of ['CO','CL'])test(market+' prepares the approved minimum, dis
 
 for(const ambiguous of [false,true])test('CL informational component cannot substitute for the unique native redemption form; ambiguous='+ambiguous,async()=>{
  const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();
- const form='<app-payment-mode-rewards><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>';
+ const form='<app-payment-mode-rewards><div class="rewards-amount"><b class="bold-text">14.840</b></div><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>';
  await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"><app-payment-mode-rewards><p>Samsung Rewards totales ($ )</p></app-payment-mode-rewards>'+form+(ambiguous?form:'')+'</section>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
  if(ambiguous){await assert.rejects(rewards.prepareRewardsPayment(page,'CL'));assert.deepEqual(await page.locator('input').evaluateAll(ns=>ns.map(n=>n.value)),['','']);}
  else{const proof=await rewards.prepareRewardsPayment(page,'CL');assert.equal(proof.amount,50);assert.equal(proof.rewardsSubmitted,false);assert.equal(await page.locator('#rewards-input-field').inputValue(),'50');}
@@ -45,5 +47,5 @@ for(const ambiguous of [false,true])test('CL informational component cannot subs
 });
 
 test('Payment URL alone is insufficient: await the native controls before choosing the Rewards form',async()=>{
- const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"></section><script>setTimeout(()=>{document.querySelector("section").innerHTML=\'<app-payment-mode-rewards><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>\'},200)</script>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');assert.equal((await rewards.prepareRewardsPayment(page,'CL')).amount,50);assert.equal(await page.evaluate(()=>window.financial),undefined);}finally{await browser.close();}
+ const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"></section><script>setTimeout(()=>{document.querySelector("section").innerHTML=\'<app-payment-mode-rewards><div class="rewards-amount"><b class="bold-text">14.840</b></div><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>\'},200)</script>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');assert.equal((await rewards.prepareRewardsPayment(page,'CL')).amount,50);assert.equal(await page.evaluate(()=>window.financial),undefined);}finally{await browser.close();}
 });

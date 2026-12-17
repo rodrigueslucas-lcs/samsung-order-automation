@@ -54,9 +54,9 @@ export async function enterClShipping(page, shipping, address) {
     const field = shipping.locator(`input[name="${name}"]:visible`).first();
     await field.fill(value); await expect(field).toHaveValue(value);
   }
-  const save = shipping.locator('input[name="saveInAddressBook"]:visible').first();
+  const save = shipping.locator('app-customer-address-v2 input[name="saveInAddressBook"]:visible');
   await expect(save).toBeVisible();
-  if (await save.isChecked()) await save.uncheck({ force: true });
+  if (await save.isChecked()) await save.uncheck();
   await expect(save).not.toBeChecked();
 }
 

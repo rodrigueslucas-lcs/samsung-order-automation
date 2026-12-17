@@ -1,6 +1,19 @@
 const {expect}=require('@playwright/test');
 const contracts=require('./dstAddressContracts.cjs');
 
+// CL #26 showed a second cart campaign over the shipping Save checkbox
+// after Cart had already dismissed the first one. Only close the reminder.
+async function watchClDeliveryReminder(page) {
+  const target = new URL(page.url());
+  if (target.origin !== 'https://stg2.shop.samsung.com' || target.pathname !== '/cl/checkout/one') return;
+  const close = page.locator('[class*="ins-custom-cart-reminder-container"]')
+    .filter({hasText:/tienes productos en tu carrito/i})
+    .locator('[class*="ins-close-button-"]').filter({visible:true}).first();
+  await page.addLocatorHandler(close, async button => {
+    await button.click({timeout:5000});
+  }, {noWaitAfter:true,times:2});
+}
+
 // SAM-24819 requires the changed details on checkout AFTER Edit. Native CL
 // renders only its Delivery heading on the initial saved-address Payment view.
 // Keep exact persisted identity/Home proof at both checkpoints and the full
@@ -87,4 +100,4 @@ async function proveClSavedCheckout(page, reads, expected) {
   await expect(page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"] app-payment-modes')).toBeVisible();
   return createClQstDestinationProof().prove(page, reads, expected);
 }
-module.exports={createClQstDestinationProof,proveClSavedCheckout};
+module.exports={createClQstDestinationProof,proveClSavedCheckout,watchClDeliveryReminder};

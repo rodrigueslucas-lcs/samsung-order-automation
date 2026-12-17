@@ -117,6 +117,7 @@ test.describe("CL QST - Base Store Official P1", () => {
     await current.proceedToAuthenticatedCheckout();
     await completeClRegisteredContact(page);
     await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i, { timeout: 60000 });
+    await clQstAddressProof.watchClDeliveryReminder(page);
     await page.getByText(/Direcci[oó]n de despacho/i).filter({ visible: true }).first()
       .waitFor({ state: "visible", timeout: 60000 });
     return { context, page };
