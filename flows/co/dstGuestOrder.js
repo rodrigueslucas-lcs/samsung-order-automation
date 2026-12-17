@@ -11,7 +11,7 @@ import submission from '../../utils/qstSubmissionHold.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
 export async function placeCoDstGuestOrder(browser, info, id) {
-  if (!['SAM-24916','SAM-24907'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
+  if (!['SAM-24916','SAM-24907','SAM-24918'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
   const config = coConfig.getCoQstConfig();
   if (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/co/' ||
@@ -65,7 +65,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     }, { validateHome: id === 'SAM-24907' });
     await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/co\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT/);
     const payment = new MarketPaymentPage(page, { market: 'CO' });
-    if (id === 'SAM-24907') {
+    if (id === 'SAM-24907' || id === 'SAM-24918') {
       // Hosted UPP fields can arrive after the generic 30s payment-mode
       // race. Expand once and wait for the guest field, never reselect it.
       const panel = payment.creditCardOption;
@@ -96,6 +96,22 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     await info.attach('public-order-number', { body: await visibleCode.screenshot(), contentType: 'image/png' });
     evidence.recordBusinessEvidence(info, { suite: 'DST', market: 'CO', store: 'BASE_STORE', environment: 'S2',
       zephyrId: id, orderCode: publicCode, createdInThisExecution: true });
+    if (id === 'SAM-24918') {
+      const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los )?(?:pedidos?|[oó]rdenes|orden)$|^Review (?:the )?orders?$/i;
+      const main = page.getByRole('main');
+      const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
+      try {
+        await expect(review).toBeVisible({ timeout: 30000 });
+        await expect(visibleCode).toBeVisible();
+        await info.attach('CO review order', { body: await review.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+        evidence.recordBusinessEvidence(info, { zephyrId: id, orderCode: publicCode, reviewOrderVisible: true });
+      } finally {
+        const controls = page.locator('main a:visible, main button:visible');
+        const labels = (await controls.allTextContents()).map(text => text.trim()).filter(text =>
+          /^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,45}$/.test(text) && /orden|pedido|order|compra/i.test(text));
+        await info.attach('CO receipt actions', { body: JSON.stringify(labels), contentType: 'application/json' });
+      }
+    }
     hold.confirmed(created.orderCode);
   } finally {
     await context.close();

@@ -29,6 +29,21 @@ test('CO S2 home delivery needs an exact individual match and both explicit gran
   check(false, ['--ids', home + ',' + id], env, home);
 });
 
+test('CO S2 review receipt needs an exact individual match and both explicit grants', () => {
+  const review = 'SAM-24918';
+  check(true, ['--ids', review], env, review);
+  for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'DST_ENVIRONMENT']) {
+    check(false, ['--ids', review], { ...env, [key]: undefined }, review);
+  }
+  check(false, ['--ids', review], { ...env, DST_ENVIRONMENT: 'S1' }, review);
+  check(false, ['--ids', review], env, id);
+  check(false, ['--ids', review], env, null);
+  check(false, ['--ids', review, '--list'], env, review);
+  check(false, [], { ...env, DST_TARGET_IDS: review }, review);
+  check(false, ['--ids', review + ',' + review], env, review);
+  check(false, ['--ids', review + ',' + id], env, review);
+});
+
 test('CO S2 order confirmation can submit with both explicit grants', () => {
   check(true, ['--ids', id]);
   for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'DST_ENVIRONMENT']) {

@@ -8,7 +8,7 @@ import guards from '../../utils/destructiveGuards';
 import evidence from '../../utils/peBusinessEvidence.cjs';
 import business from '../../reporting/evidence/evidenceContext';
 
-const id = 'SAM-25090';
+const reviewId = 'SAM-25101';
 
 async function selectedDelivery(page, checkout) {
   await checkout.validateAddressValues(testData.address);
@@ -26,11 +26,20 @@ async function selectedDelivery(page, checkout) {
   }
 }
 
-export async function verifyPeHomeOrder(page, config, info) {
+export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
+  if (id !== 'SAM-25090' && id !== reviewId) throw Error('PE_HOME_ORDER_SCOPE');
+  if (id === reviewId && (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
+      process.env.TEST_SUITE !== 'DST' || process.env.TEST_MARKET !== 'PE' || process.env.TEST_STORE !== 'BASE_STORE')) {
+    throw Error('BLOCKED: PE_REVIEW_DIRECT_S2_REQUIRED');
+  }
   if (config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/pe/' ||
       !info.title.startsWith(id+' ') || info.retry || info.repeatEachIndex) throw Error('PE_HOME_SINGLE_S2_REQUIRED');
   const hold = submission.submissionHold('PE', config.environment, id);
   hold.assertClear();
+  if (id === reviewId) {
+    guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE review order');
+    attempts.assertAvailable(config, { id });
+  }
   const {payment} = await reachPeGuestPayment(page, config, {
     requireQuantityOne:true, verifyDelivery:selectedDelivery,
     expectedPaymentMode:/Tarjeta de Cr[eé]dito \/ D[eé]bito/i,
@@ -72,6 +81,17 @@ export async function verifyPeHomeOrder(page, config, info) {
     paymentMode:'pe-mercadoCC', authorizedSubmit:true, confirmationValidated:true};
   await evidence.attachOrderEvidence(info, proof);
   business.recordBusinessEvidence(info, proof);
+  if (id === reviewId) {
+    await test.step('Review the Order is visible on the same receipt', async () => {
+      const name = /^Revisar pedidos$/i;
+      const review = page.getByRole('button', { name }).or(page.getByRole('link', { name }));
+      await expect(review).toBeVisible({ timeout: 30000 });
+      await expect(page.getByText(result.orderCode, { exact: true }).first()).toBeVisible();
+      await info.attach('PE Revisar pedidos', { body: await review.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+      business.recordBusinessEvidence(info, { suite:'DST', zephyrId:id, market:'PE', store:'BASE_STORE',
+        orderCode:result.orderCode, reviewOrderVisible:true, confirmationValidated:true });
+    });
+  }
   journal.confirm(result.orderCode);
   hold.confirmed(result.orderCode);
 }

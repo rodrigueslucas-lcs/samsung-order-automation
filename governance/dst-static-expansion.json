@@ -2935,6 +2935,60 @@
       "dependencies": ["Fresh CO guest cart showing the purchased-together section and an eligible complementary product."]
     },
     {
+      "id": "SAM-25009",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/review-order.spec.js",
+      "kind": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "block": "review-order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e",
+      "dependencies": [
+        "Direct S2 only, guest sandbox card, both submit flags and no unresolved MX review order."
+      ]
+    },
+    {
+      "id": "SAM-24918",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/review-order.spec.js",
+      "kind": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "block": "review-order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e",
+      "dependencies": [
+        "Direct S2 only, guest sandbox card, both submit flags and no unresolved CO review order."
+      ]
+    },
+    {
+      "id": "SAM-25101",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/pe/dst/base-store/review-order.spec.js",
+      "kind": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "block": "review-order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e",
+      "dependencies": [
+        "Direct S2 only, guest sandbox card, both submit flags and no unresolved PE review order."
+      ]
+    },
+    {
       "id": "SAM-24907",
       "market": "CO",
       "store": "BASE_STORE",
