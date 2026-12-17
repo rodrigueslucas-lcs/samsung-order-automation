@@ -493,3 +493,15 @@ SAM-24817 passed autonomously at 2026-12-17T04:10:47.220Z on the working tree pu
 - CO #30 exhausted the 75 minute limit during reporting. The new 120 minute limit is in 352f882. Both CO accounts were verified and their bundle published before starting the full #31.
 - MX #43 checked out 3c342e1 before the separate P2 mobile change aaa60f6. SAM-24991 passed. The SAM-25000 first destination matched the default second destination. The checkout-only alternative in afa22d9 still needs runtime verification. Keep the prior autonomous result and this regression distinct. SAM-25002 confirmed MX261216-79090040. Its conditional post-order checks remain outstanding.
 - CL #26 follow-up includes SAM-24814 and SAM-24825 changes. SAM-24813 billing persistence remains unproved. Recheck FIRST before admission. The P2 case SAM-24829 created CL261217-79090127 and failed at tracking OTP. Retain the order and do not submit again.
+
+### December 17 · PE Base Store S2 guest order
+
+SAM-25090 passed autonomously at 2026-12-17T04:21:43.416Z on the working tree published in 88d4d56. One S2 card submission reached confirmation. Home delivery, terms, collapsed address, delivery promise and visible order PE261216-79090325 were verified together. The direct S2 PDP supplies the product. No listing assertion is part of this test.
+
+`PW_VIDEO=0 PE_QST_ENVIRONMENT=S2 ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-25090 --env=S2 --headless` (POSIX environment syntax). Evidence `test-results/sam/pe/s2/5dd49994-325d-463b-9c08-09bb40d966af/results.json`. Do not repeat the purchase to reproduce this receipt.
+
+115/143 implemented, 27 partial, 0 missing and 1 locally excluded. 100 functional approvals (90 autonomous, 4 assisted, 6 controlled), 6 FAIL, 8 BLOCKED, 29 NOT_RUN. 98 both implemented and approved. 43 functional approvals remain.
+
+Delivery used Envío regular. The separate Agenda probe returned HTTP 500. No calendar slot was confirmed. The exported steps call for home delivery, terms where applicable, the collapsed address and order confirmation.
+
+SAM-25076 remains partial. An Ecocanje quote of PEN 150 did not prove a persisted discount. FIRST was signed out on the last run. See [Trade-up](PE_QST_TRADE_UP.md) for the failed assertion and the subsequent cleanup.
