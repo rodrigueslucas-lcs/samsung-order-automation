@@ -2807,7 +2807,8 @@
       "sourcePriority": "High",
       "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
       "expectedSha256": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
-    },
+    }
+,
     {
       "id": "SAM-25015",
       "market": "MX",
@@ -2884,6 +2885,54 @@
       "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
       "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943",
       "dependencies": ["Fresh CL guest cart showing the purchased-together section and an eligible complementary product."]
+    },
+    {
+      "id": "SAM-25070",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/pe/dst/base-store/cart-addons.spec.js",
+      "kind": "cart-addons",
+      "title": "Verify Products purchased together product on cart page",
+      "block": "cart-addons",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
+      "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943",
+      "dependencies": ["Fresh PE guest cart showing the purchased-together section and an eligible complementary product."]
+    },
+    {
+      "id": "SAM-24979",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/cart-addons.spec.js",
+      "kind": "cart-addons",
+      "title": "Verify Products purchased together product on cart page",
+      "block": "cart-addons",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
+      "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943",
+      "dependencies": ["Fresh MX guest cart showing the purchased-together section and an eligible complementary product."]
+    },
+    {
+      "id": "SAM-24890",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/cart-addons.spec.js",
+      "kind": "cart-addons",
+      "title": "Verify Products purchased together product on cart page",
+      "block": "cart-addons",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
+      "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943",
+      "dependencies": ["Fresh CO guest cart showing the purchased-together section and an eligible complementary product."]
     },
     {
       "id": "SAM-24907",
