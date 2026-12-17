@@ -2,7 +2,7 @@ const {test,before,after}=require('node:test');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const{chromium}=require('@playwright/test');
 const source=fs.readFileSync('pages/MxCheckoutPage.js','utf8').replace(/^import .*;\r?\n/gm,'').replace('export default class MxCheckoutPage','class MxCheckoutPage');
-const Checkout=vm.runInNewContext(source+'\nMxCheckoutPage;',{BasePage:class{},URL,contactTransition:{}});
+const Checkout=vm.runInNewContext(source+'\nMxCheckoutPage;',{BasePage:class{},URL,contactTransition:require("../../utils/mxContactTransition.cjs"),readiness:require("../../utils/mxPaymentUiReadiness.cjs")});
 let browser;before(async()=>{browser=await chromium.launch({headless:true})});after(async()=>{await browser?.close()});
 async function scenario({selected=true,status=200,environment='S1'}={}){
  const context=await browser.newContext(),page=await context.newPage(),updates=[];const origin=environment==='S2'?'https://stg2.shop.samsung.com':'https://stg.shop.samsung.com';
