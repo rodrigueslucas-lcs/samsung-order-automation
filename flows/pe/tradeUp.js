@@ -8,7 +8,7 @@ export function peTradeUpConfig(env = process.env) {
   if (env.PE_QST_SKU || env.PE_QST_PDP_URL || peConfig.targetEnvironment(env) !== 'S2') {
     return peConfig.getPeQstConfig(env);
   }
-  return peConfig.getPeQstConfig({...env, PE_QST_SKU:'QN65QN800DGXPE'});
+  return peConfig.getPeQstConfig({...env, PE_QST_SKU:'UN65DU8200GXPE'});
 }
 
 async function openEcocanje(page, cfg, cart) {
@@ -20,12 +20,20 @@ async function openEcocanje(page, cfg, cart) {
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('heading', {name:'Recicla tu equipo con Ecocanje'})).toBeVisible({timeout:30000});
   for (const [name, value] of [['Selecciona el producto','OLED TVs'],['Selecciona la marca','Samsung']]) {
-    // Wait for normal pointer interaction. Keyboard activation can expand
-    // the next header while the preceding service lookup still owns the UI.
     const header = dialog.getByRole('button', {name, exact:true});
     await expect(header).toBeEnabled({timeout:30000});
     await expect(header).toHaveAttribute('aria-expanded','false');
-    await header.click({timeout:45000});
+    // Some TV variants leave the brand header behind a pointer-intercepting
+    // wrapper. Enter activates the focused Material control without forcing a click.
+    if (name === 'Selecciona la marca') {
+      await expect(dialog.getByRole('progressbar')).toHaveCount(0, {timeout:30000});
+      await header.focus();
+      await expect(header).toBeFocused();
+      await header.press('Enter');
+    } else {
+      await header.click({timeout:45000});
+    }
+    await expect(header).toHaveAttribute('aria-expanded','true');
     const region = dialog.getByRole('region',{name,exact:true});
     const option = region.getByRole('listitem').filter({hasText:new RegExp('^'+value+'$')});
     await expect(option).toBeVisible({timeout:30000});
@@ -144,6 +152,15 @@ export async function verifyPeTradeUp(page, cfg) {
     await test.step('Apply Ecocanje to the cart once', () => confirmEcocanje(dialog,next,readCart));
     return test.step('Prove the linked Trade-up and quoted PEN discount after reload',async () => {
       const main = page.getByRole('main');
+      // Capture the native applied state before the reload can clear it.
+      const serviceAdded = await readCart();
+      const persisted = serviceAdded.entries?.[0]?.selectedAddedServices || [];
+      await test.info().attach('PE Ecocanje immediate state',{body:JSON.stringify({
+        total:serviceAdded.totalPrice?.value,discount,
+        services:persisted.map(s=>({type:s.serviceType,sku:s.serviceProduct?.code,discount:s.discountAmount?.value})),
+        offersAdd:await main.locator('[data-an-la="add service:trade-up"]').isVisible(),
+      }),contentType:'application/json'});
+      await test.info().attach('PE Ecocanje before reload',{body:await main.screenshot({animations:'disabled'}),contentType:'image/png'});
       await page.reload({waitUntil:'domcontentloaded'});
       await expect(main.getByText(cfg.sku,{exact:true})).toBeVisible({timeout:30000});
       const after = await readCart();
