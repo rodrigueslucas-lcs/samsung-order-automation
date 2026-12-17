@@ -4902,7 +4902,7 @@
       },
       "implementationEvidence": {
         "component": "flows/co/coRewardsOrder.cjs#completeCoRewards",
-        "validation": "S2 single-case grant for one point. Checks repricing, true card remainder, one submission, receipt and a new own order. Confirmation logic supports the observed gross COP amount with burned points. New end-to-end verification pending."
+        "validation": "S2 single-case grant for one point. Checks repricing, true card remainder, one submission, receipt and a new own order. Confirmation logic supports the observed gross COP amount with burned points. Canonical revalidation at 9bea8ce failed after UPP card submission (test-results/sam/co/s2/3dd2c230-3b42-403b-bb79-e0e3692b730d/results.json). No new order in authenticated history. The previous controlled approval is separate."
       },
       "runtimeHistory": [
         {
