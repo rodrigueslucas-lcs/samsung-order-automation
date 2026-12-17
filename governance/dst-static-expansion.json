@@ -2870,6 +2870,22 @@
       "dependencies": ["S2 individual only, ALLOW_ORDER_SUBMIT=1 and ALLOW_PAYMENT_SUBMIT=1, CL sandbox card, verified test inbox and shared submission hold."]
     },
     {
+      "id": "SAM-24799",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/cart-addons.spec.js",
+      "kind": "cart-addons",
+      "title": "Verify Products purchased together product on cart page",
+      "block": "cart-addons",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
+      "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943",
+      "dependencies": ["Fresh CL guest cart showing the purchased-together section and an eligible complementary product."]
+    },
+    {
       "id": "SAM-24907",
       "market": "CO",
       "store": "BASE_STORE",
