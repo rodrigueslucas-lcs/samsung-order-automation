@@ -65,6 +65,16 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     }, { validateHome: id === 'SAM-24907' });
     await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/co\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT/);
     const payment = new MarketPaymentPage(page, { market: 'CO' });
+    if (id === 'SAM-24907') {
+      // Hosted UPP fields can arrive after the generic 30s payment-mode
+      // race. Expand once and wait for the guest field, never reselect it.
+      const panel = payment.creditCardOption;
+      await expect(panel).toBeVisible({ timeout: 90000 });
+      if (await panel.getAttribute('aria-expanded') !== 'true') await panel.click();
+      await expect(panel).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.frameLocator('iframe[name="cardNumber"]').locator('#cardNumber')).toBeEditable({ timeout: 60000 });
+      await expect(panel).toHaveAttribute('aria-expanded', 'true');
+    }
     await payment.selectCreditCard();
     await payment.fillCardData(card);
     await payment.validateCreditCardReady(card);

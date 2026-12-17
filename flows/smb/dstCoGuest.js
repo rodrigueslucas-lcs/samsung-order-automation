@@ -3,6 +3,7 @@ import { addConfiguredProductToCoCart } from '../../tests/markets/co/qst/base-st
 import { continueCoDstPayment } from './dstAddressJourney';
 import shipping from '../co/shippingReadiness.cjs';
 import home from '../../utils/coQstSavedSelection.cjs';
+import transition from '../co/deliveryTransition.cjs';
 import reminder from '../co/notificationReminder.cjs';
 
 async function verifyHomeAndProceed(page, delivery) {
@@ -24,7 +25,12 @@ async function verifyHomeAndProceed(page, delivery) {
     await input.check();
     await expect(input).toBeChecked();
   }
-  await dismissAndClick(page, delivery.getByRole('button', { name: /Continuar con el pago/i }));
+  const next = delivery.getByRole('button', { name: /Continuar con el pago/i });
+  if (await delivery.getByRole('listitem').filter({ hasText: /Eco Renueva/i }).first().isVisible()) {
+    await transition.advanceCoDeliveryToPayment(page, delivery, next, { click: dismissAndClick });
+  } else {
+    await dismissAndClick(page, next);
+  }
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/, { timeout: 60000 });
   // Check the collapsed delivery summary, not an editable field or the invoice.
   const address = delivery.locator('.address__formatted-address').filter({ visible: true }).first();
