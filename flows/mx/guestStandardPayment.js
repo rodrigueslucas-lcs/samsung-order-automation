@@ -3,12 +3,13 @@ import {reachMxGuestDelivery} from '../../tests/markets/mx/dst/base-store/mxFlow
 
 export async function reachMxGuestStandardPayment(page,config,email,options={}) {
   const {checkout}=await reachMxGuestDelivery(page,config,email);
-  const address=await checkout.fillDelivery({postalCode:'01000',street:'Avenida Revolucion',exteriorNumber:'1000'});
+  const entered={postalCode:'01000',street:'Avenida Revolucion',exteriorNumber:'1000'};
+  const address=await checkout.fillDelivery(entered);
   await selectMxStandardDeliveryAndContinue(page,checkout,options);
-  return {checkout,address};
+  return {checkout,address,entered};
 }
 
-export async function selectMxStandardDeliveryAndContinue(page,checkout,{delivery='STANDARD',acceptProductConditions=false}={}) {
+export async function selectMxStandardDeliveryAndContinue(page,checkout,{delivery='STANDARD',acceptProductConditions=false,verifyDelivery,waitForGroupDefaults=false}={}) {
   const scope=new URL(page.url());
   if(scope.origin!=='https://stg2.shop.samsung.com'||scope.pathname!=='/mx/checkout/one'||scope.searchParams.get('step')!=='CHECKOUT_STEP_DELIVERY')throw Error('MX_STANDARD_S2_DELIVERY_REQUIRED');
   // A phone can offer Scheduled delivery without the appliance-only One Stop
@@ -30,19 +31,34 @@ export async function selectMxStandardDeliveryAndContinue(page,checkout,{deliver
     await expect(radio).toHaveCount(1);
     const group=await radio.getAttribute('name');
     if(!group||groups.has(group))throw Error('MX_STANDARD_DELIVERY_GROUP_AMBIGUOUS');
-    groups.add(group);choices.push({label,radio});
+    groups.add(group);choices.push({label,radio,group});
+  }
+  // The S2 phone + gift cart renders enabled labels before its initial
+  // selections. Reading "unchecked" during that frame can cause a click on
+  // a choice that is already active by the time the click lands (no POST).
+  if(waitForGroupDefaults) {
+    const modes=page.locator('label.delivery-mode-tab-label:visible input[type="radio"]');
+    await expect.poll(async()=>{
+      const defaults=await modes.evaluateAll(nodes=>nodes.filter(n=>n.checked).map(n=>n.name));
+      return defaults.sort();
+    },{timeout:30000,message:'Each MX home delivery group must finish loading its own default'}).toEqual([...groups].sort());
   }
   // Native promotional gifts can form a second delivery group. Each distinct
   // group must have its own selected/acknowledged Standard option.
-  for(const {label,radio} of choices) {
+  for(const {label,radio,group} of choices) {
+   // The preceding update can temporarily block every other group's label.
+   // Wait for it to become interactive before deciding whether a click is due.
+   await expect(label).not.toHaveCSS('pointer-events','none');
+   await expect(radio).toHaveAttribute('name',group);
    if(!await radio.isChecked()) {
-    const updated=page.waitForResponse(response=>{
+    const [updated]=await Promise.all([page.waitForResponse(response=>{
       const url=new URL(response.url());
       return response.request().method()==='POST'&&url.origin==='https://s2-smb-api-cdn.ecom-stg.samsung.com'&&
         url.pathname==='/tokocommercewebservices/v2/mx/users/current/carts/current/deliverymodes/update';
-    });
-    await label.click();
-    expect((await updated).ok()).toBe(true);
+    }),label.click()]);
+    expect(updated.ok()).toBe(true);
+    expect(await updated.finished()).toBeNull();
+    await expect(label).not.toHaveCSS('pointer-events','none');
    }
    await expect(radio).toBeChecked();
   }
@@ -57,6 +73,7 @@ export async function selectMxStandardDeliveryAndContinue(page,checkout,{deliver
     }
   }
   await checkout.selectNoInvoice();
+  await verifyDelivery?.({delivery,choices,conditions});
   await Promise.all([
     page.waitForURL(/CHECKOUT_STEP_PAYMENT/,{waitUntil:'domcontentloaded',timeout:60000}),
     page.getByRole('button',{name:'Continuar',exact:true}).click(),

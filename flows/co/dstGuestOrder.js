@@ -5,13 +5,36 @@ import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import safety from '../smb/dstPilotSafety';
 import reminder from './notificationReminder.cjs';
 import MarketPaymentPage from '../../pages/MarketPaymentPage';
+import debit from '../../utils/coDebit.cjs';
 import sandbox from '../../utils/coTestCard';
 import guards from '../../utils/destructiveGuards';
 import submission from '../../utils/qstSubmissionHold.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
+// UPP exposes one combined card panel. Cuotas mensuales remains visible
+// for debit. Require the provider's own classification for this placement.
+class CoDebitPayment extends MarketPaymentPage {
+  async fillCardData(card) {
+    this.quote = this.page.waitForResponse(async response => {
+      const url = new URL(response.url());
+      if (url.origin !== 'https://api.mercadopago.com' ||
+          !url.pathname.endsWith('/payment_methods/installments') ||
+          response.request().method() !== 'GET' || response.status() !== 200) return false;
+      return debit.debitQuote(url.href, await response.json());
+    }, { timeout: 60000 }).then(() => true, () => false);
+    await super.fillCardData(card);
+  }
+
+  async selectInstallments() {
+    if (!await this.quote) throw Error('CO_PAYMENT_NOT_PROVEN_DEBIT');
+    const cuotas = this.page.getByRole('combobox', { name: /Cuotas mensuales/i });
+    await expect(cuotas).toBeVisible();
+    if (await cuotas.isEnabled()) await super.selectInstallments();
+  }
+}
+
 export async function placeCoDstGuestOrder(browser, info, id) {
-  if (!['SAM-24916','SAM-24907','SAM-24918'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
+  if (!['SAM-24916','SAM-24907','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
   const config = coConfig.getCoQstConfig();
   if (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/co/' ||
@@ -24,7 +47,8 @@ export async function placeCoDstGuestOrder(browser, info, id) {
   guards.requireOptIn('ALLOW_ORDER_SUBMIT', 'Order submit');
   const hold = submission.submissionHold('CO', 'S2', id);
   hold.assertClear();
-  const card = sandbox.getCoTestCard();
+  const isDebit = id === 'SAM-24913';
+  const card = isDebit ? debit.loadDebitFixture() : sandbox.getCoTestCard();
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
   try {
     const page = await context.newPage();
@@ -64,8 +88,9 @@ export async function placeCoDstGuestOrder(browser, info, id) {
       if (stage === 'cart') await expect(page.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
     }, { validateHome: id === 'SAM-24907' });
     await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/co\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT/);
-    const payment = new MarketPaymentPage(page, { market: 'CO' });
-    if (id === 'SAM-24907' || id === 'SAM-24918') {
+    const Payment = isDebit ? CoDebitPayment : MarketPaymentPage;
+    const payment = new Payment(page, { market: 'CO' });
+    if (isDebit || id === 'SAM-24907' || id === 'SAM-24918') {
       // Hosted UPP fields can arrive after the generic 30s payment-mode
       // race. Expand once and wait for the guest field, never reselect it.
       const panel = payment.creditCardOption;
@@ -78,6 +103,11 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     await payment.selectCreditCard();
     await payment.fillCardData(card);
     await payment.validateCreditCardReady(card);
+    if (isDebit) {
+      await info.attach('CO provider card classification', {
+        body: JSON.stringify({ paymentType: 'debit_card', installmentsControl: true }), contentType: 'application/json',
+      });
+    }
     if (!preparedPath || sent) throw Error('CO UPP preparation could not be verified. Do not submit.');
     hold.begin();
     armed = true;
@@ -95,7 +125,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     await expect(visibleCode).toBeVisible({ timeout: 90000 });
     await info.attach('public-order-number', { body: await visibleCode.screenshot(), contentType: 'image/png' });
     evidence.recordBusinessEvidence(info, { suite: 'DST', market: 'CO', store: 'BASE_STORE', environment: 'S2',
-      zephyrId: id, orderCode: publicCode, createdInThisExecution: true });
+      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, ...(isDebit ? { paymentType: 'debit_card' } : {}) });
     if (id === 'SAM-24918') {
       const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los )?(?:pedidos?|[oó]rdenes|orden)$|^Review (?:the )?orders?$/i;
       const main = page.getByRole('main');

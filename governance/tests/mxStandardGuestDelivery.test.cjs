@@ -22,6 +22,21 @@ async function fixture({groups=1,checked=false,duplicate=false,status=200,origin
  }finally{await context.close()}
 }
 test('already-selected Standard does not wait for a nonexistent update',async()=>fixture({checked:true},async(p,c,s)=>{await select(p,c);assert.equal(s.posts,0);assert.equal(s.invoices,1);assert.match(p.url(),/CHECKOUT_STEP_PAYMENT/)}));
+test('MX home delivery waits for both pending defaults before choosing Standard only once',async()=>fixture({groups:2},async(p,c,s)=>{
+  await p.evaluate(()=>{
+    const labels=document.querySelectorAll('label');
+    labels[0].insertAdjacentHTML('afterend','<label class="delivery-mode-tab-label"><input type="radio" name="group0delivery_mode_option" id="scheduled">Entrega Programada</label>');
+    setTimeout(()=>{
+      document.querySelector('#scheduled').checked=true;
+      document.querySelector('#s1').checked=true;
+    },350);
+  });
+  await select(p,c,{waitForGroupDefaults:true,verifyDelivery:async({choices})=>{
+    for(const {radio} of choices) assert.ok(await radio.isChecked());
+  }});
+  assert.equal(s.posts,1);
+  assert.equal(s.invoices,1);
+}));
 test('Cash may explicitly use observed Next Day for all groups; Standard never silently falls back',async()=>{
  await fixture({groups:2,checked:true,deliveryText:'Entrega Día Siguiente'},async(p,c,s)=>{await select(p,c,{delivery:'NEXT_DAY'});assert.equal(s.posts,0);assert.equal(s.invoices,1)});
  await fixture({checked:true,deliveryText:'Entrega Día Siguiente'},async(p,c,s)=>{await assert.rejects(select(p,c));assert.equal(s.invoices,0)});

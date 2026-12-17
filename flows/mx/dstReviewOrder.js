@@ -6,16 +6,28 @@ import evidence from '../../reporting/evidence/evidenceContext';
 import MarketPaymentPage from '../../pages/MarketPaymentPage';
 import { reachMxGuestStandardPayment } from './guestStandardPayment';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
-
-const id = 'SAM-25009';
+import { verifyMxHomeDelivery } from './dstHomeDelivery';
 
 export async function placeMxReviewOrder(browser, info) {
+  return placeGuestOrder(browser, info, 'SAM-25009');
+}
+
+export async function placeMxHomeDeliveryOrder(browser, info) {
+  return placeGuestOrder(browser, info, 'SAM-24997');
+}
+
+export async function placeMxConfirmationOrder(browser, info) {
+  return placeGuestOrder(browser, info, 'SAM-25007');
+}
+
+async function placeGuestOrder(browser, info, id) {
+  const scope = { 'SAM-24997': 'HOME', 'SAM-25007': 'CONFIRMATION', 'SAM-25009': 'REVIEW' }[id];
   const env = process.env;
-  if (env.DST_DIRECT_ORDER_ID !== id || env.DST_ENVIRONMENT !== 'S2' ||
+  if (!scope || env.DST_DIRECT_ORDER_ID !== id || env.DST_ENVIRONMENT !== 'S2' ||
       env.TEST_MARKET !== 'MX' || env.TEST_STORE !== 'BASE_STORE' || env.TEST_SUITE !== 'DST' ||
       env.ALLOW_PAYMENT_SUBMIT !== '1' || env.ALLOW_ORDER_SUBMIT !== '1' ||
       !info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex) {
-    throw Error('BLOCKED: MX_REVIEW_DIRECT_S2_REQUIRED');
+    throw Error('BLOCKED: MX_' + (scope || 'UNKNOWN') + '_DIRECT_S2_REQUIRED');
   }
   const config = mx.getMxConfig({ ...env, MX_QST_SKU: env.MX_QST_SKU || 'SM-S936BDBMLTM' });
   const origin = 'https://stg2.shop.samsung.com';
@@ -29,7 +41,8 @@ export async function placeMxReviewOrder(browser, info) {
   try {
     const page = await context.newPage();
     await verifyDstGuestIdentity(page, config, 'MX');
-    await reachMxGuestStandardPayment(page, config, 'mx.dst.review.' + Date.now() + '@example.com', {
+    const delivery = scope === 'REVIEW' ? null : await verifyMxHomeDelivery(page, config, info);
+    if (scope === 'REVIEW') await reachMxGuestStandardPayment(page, config, 'mx.dst.review.' + Date.now() + '@example.com', {
       delivery: 'STANDARD_OR_NEXT_DAY', acceptProductConditions: true,
     });
     const payment = new MarketPaymentPage(page, { market: 'MX', cardPanel: 'credit' });
@@ -47,8 +60,18 @@ export async function placeMxReviewOrder(browser, info) {
     const receipt = main.getByText(publicCode, { exact: false }).filter({ visible: true }).first();
     await expect(receipt).toBeVisible();
     const proof = { suite: 'DST', market: 'MX', store: 'BASE_STORE', environment: 'S2',
-      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, confirmationValidated: true };
+      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, confirmationValidated: true, ...delivery };
     evidence.recordBusinessEvidence(info, proof);
+    if (scope === 'CONFIRMATION') {
+      // The public number is rendered separately from any internal suffix.
+      // Reject a prefix of a different order, or a code seen only in the URL.
+      await expect(receipt).toContainText(new RegExp('\\b' + publicCode + '(?:_\\d+)?\\b'));
+      await info.attach('MX public order number', {
+        body: JSON.stringify({ orderCode:publicCode, visibleOnConfirmation:true }), contentType:'application/json',
+      });
+      evidence.recordBusinessEvidence(info, { ...proof, orderNumberVisible:true });
+    }
+    if (scope !== 'REVIEW') return hold.confirmed(orderCode);
     const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los |la |las )?(?:pedidos?|[o\u00f3]rdenes|orden)$|^Review (?:the )?orders?$/i;
     const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
     try {

@@ -2125,6 +2125,7 @@
     },
     {
       "id": "SAM-24887",
+      "guestCart": true,
       "market": "CO",
       "store": "BASE_STORE",
       "priority": "P2",
@@ -2211,6 +2212,7 @@
     },
     {
       "id": "SAM-24888",
+      "guestCart": true,
       "market": "CO",
       "store": "BASE_STORE",
       "priority": "P2",
@@ -2967,6 +2969,38 @@
       "dependencies": ["Fresh CL guest cart and a TV with native Trade-up eligibility."]
     },
     {
+      "id": "SAM-24997",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/home-delivery.spec.js",
+      "kind": "home-delivery",
+      "title": "Validate home delivery",
+      "block": "home-delivery",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+      "expectedSha256": "21b081a576cd5a026f7c6cf11a8b3f4096595651d8c5383c2ef104aec0e734e3",
+      "dependencies": ["Direct S2 only with both submit flags, guest sandbox card, verified destination and clear submission hold."]
+    },
+    {
+      "id": "SAM-25007",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/order-confirmation.spec.js",
+      "kind": "order-confirmation",
+      "title": "Order confirmation screen",
+      "block": "order-confirmation",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541",
+      "dependencies": ["Direct S2 only with both submit flags, guest sandbox card and clear confirmation submission hold."]
+    },
+    {
       "id": "SAM-25009",
       "market": "MX",
       "store": "BASE_STORE",
@@ -2982,6 +3016,24 @@
       "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e",
       "dependencies": [
         "Direct S2 only, guest sandbox card, both submit flags and no unresolved MX review order."
+      ]
+    },
+    {
+      "id": "SAM-24913",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/debit.spec.js",
+      "kind": "debit-card",
+      "title": "Payment using Debit card",
+      "block": "debit-card",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "e9650f5305167e0788ed9672f247eab894f23f59a49e30f68f5ceac42b6a2a4b",
+      "expectedSha256": "413f5a3a09368c5d7250760d096a73dbc07b805fb1b14278e46e7178e02bcfae",
+      "dependencies": [
+        "Single direct CO S2 guest, both submit grants, protected debit fixture, native debit classification and no pending submission."
       ]
     },
     {

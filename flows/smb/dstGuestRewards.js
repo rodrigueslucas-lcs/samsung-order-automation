@@ -60,7 +60,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
   const cartIds = {
     MX: ['SAM-24976', 'SAM-24977', 'SAM-24970', 'SAM-24984', 'SAM-24973', 'SAM-24978', 'SAM-24979', 'SAM-24996'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060', 'SAM-25070', 'SAM-25069'],
-    CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799', 'SAM-24802', 'SAM-24796', 'SAM-24798'], CO: ['SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889', 'SAM-24890'],
+    CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799', 'SAM-24802', 'SAM-24796', 'SAM-24798'], CO: ['SAM-24887', 'SAM-24888', 'SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889', 'SAM-24890'],
   }[market] || [];
   const mobileId = { MX: 'SAM-25015', PE: 'SAM-25107', CL: 'SAM-24834', CO: 'SAM-24924' }[market];
   const stickyId = market === 'CL' ? 'SAM-24835' : undefined;

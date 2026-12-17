@@ -29,11 +29,11 @@ test('voucher proves valid application and invalid rejection with unchanged acce
  for(const options of [{code:''},{models:[voucherModel(['EXISTING'])]},{models:[voucherModel(),voucherModel()]},{models:[voucherModel(),accepted,voucherModel(['INVALID-QA-COUPON-999'],0)]},{visible:false}])await assert.rejects(fixture({action:'voucher',...options}).run());
 });
 
-test('guest Cart reuses only the four reviewed any-guest contracts and existing market add flows',async()=>{
+test('guest Cart reuses only the six reviewed any-guest contracts and existing market add flows',async()=>{
  const text=fs.readFileSync('flows/smb/dstGuestCart.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');const calls=[];
- const run=vm.runInNewContext(text+'\nwithDstGuestCart;',{withDstGuestScenario:async(b,i,m,id,fn)=>{calls.push('anonymous-'+m);return fn({},{});},prepareMxQstCart:async()=>calls.push('mx-add'),addConfiguredProductToPeCart:async()=>calls.push('pe-add')});
- for(const [m,id] of [['MX','SAM-24976'],['PE','SAM-25078']])await run({}, {},m,id,async({addCart})=>addCart());assert.deepEqual(calls,['anonymous-MX','mx-add','anonymous-PE','pe-add']);
- for(const [m,id] of [['CO','SAM-24887'],['MX','SAM-25045'],['PE','SAM-24976']])await assert.rejects(run({}, {},m,id,()=>assert.fail('unreviewed guest journey')),/SCOPE_NOT_REVIEWED/);
+ const run=vm.runInNewContext(text+'\nwithDstGuestCart;',{withDstGuestScenario:async(b,i,m,id,fn)=>{calls.push('anonymous-'+m);return fn({},{});},prepareMxQstCart:async()=>calls.push('mx-add'),addConfiguredProductToPeCart:async()=>calls.push('pe-add'),addConfiguredProductToCoCart:async()=>calls.push('co-add')});
+ for(const [m,id] of [['MX','SAM-24976'],['PE','SAM-25078'],['CO','SAM-24887']])await run({}, {},m,id,async({addCart})=>addCart());assert.deepEqual(calls,['anonymous-MX','mx-add','anonymous-PE','pe-add','anonymous-CO','co-add']);
+ for(const [m,id] of [['CO','SAM-24934'],['MX','SAM-24887'],['MX','SAM-25045'],['PE','SAM-24976']])await assert.rejects(run({}, {},m,id,()=>assert.fail('unreviewed guest journey')),/SCOPE_NOT_REVIEWED/);
 });
 test('same-SKU gift cannot pass from the single rendered paid row',async()=>{
  const model=base('MXN');model.entries[1].product.code='SOURCE';await fixture({models:[model],giftLabelCount:2}).run();await assert.rejects(fixture({models:[model],giftLabelCount:1}).run());

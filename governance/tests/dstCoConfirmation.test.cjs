@@ -44,6 +44,21 @@ test('CO S2 review receipt needs an exact individual match and both explicit gra
   check(false, ['--ids', review + ',' + id], env, review);
 });
 
+test('CO S2 debit payment needs an exact individual match and both explicit grants', () => {
+  const debit = 'SAM-24913';
+  check(true, ['--ids', debit], env, debit);
+  for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'DST_ENVIRONMENT']) {
+    check(false, ['--ids', debit], { ...env, [key]: undefined }, debit);
+  }
+  check(false, ['--ids', debit], { ...env, DST_ENVIRONMENT: 'S1' }, debit);
+  check(false, ['--ids', debit], env, id);
+  check(false, ['--ids', debit], env, null);
+  check(false, ['--ids', debit, '--list'], env, debit);
+  check(false, [], { ...env, DST_TARGET_IDS: debit }, debit);
+  check(false, ['--ids', debit + ',' + debit], env, debit);
+  check(false, ['--ids', debit + ',' + id], env, debit);
+});
+
 test('CO S2 order confirmation can submit with both explicit grants', () => {
   check(true, ['--ids', id]);
   for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'DST_ENVIRONMENT']) {
@@ -59,4 +74,15 @@ test('Discovery, implicit selection, duplicates and multi-case launches cannot s
   check(false, ['--ids', id], env, null);
   check(false, ['--ids', id + ',' + id]);
   check(false, ['--ids', id + ',SAM-24881']);
+});
+
+test('CO debit requires a non-empty unambiguous provider quote', () => {
+  const { debitQuote } = require('../../utils/coDebit.cjs');
+  const url = 'https://api.mercadopago.com/v1/payment_methods/installments';
+  const debit = { payment_type_id: 'debit_card' };
+  const credit = { payment_type_id: 'credit_card' };
+  assert.equal(debitQuote(url, [debit]), true);
+  for (const data of [null, {}, [], [credit], [debit,credit], [{}]]) assert.equal(debitQuote(url, data), false);
+  assert.equal(debitQuote(url.replace('installments','search'), [debit]), false);
+  assert.equal(debitQuote(url.replace('.com','.com.example'), [debit]), false);
 });

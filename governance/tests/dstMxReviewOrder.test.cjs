@@ -2,11 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { plan } = require('../../utils/samRunner.cjs');
 
-const id = 'SAM-25009';
-const env = { ALLOW_ORDER_SUBMIT: '1', ALLOW_PAYMENT_SUBMIT: '1', DST_DIRECT_ORDER_ID: id };
-const direct = ['sam', id, '--env=S2', '--headless'];
-
-test('MX review receipt is a single direct S2 payment with both opt-ins', () => {
+for (const id of ['SAM-25009', 'SAM-24997', 'SAM-25007']) test('MX ' + id + ' is a single direct S2 payment with both opt-ins', () => {
+  const env = { ALLOW_ORDER_SUBMIT: '1', ALLOW_PAYMENT_SUBMIT: '1', DST_DIRECT_ORDER_ID: id };
+  const direct = ['sam', id, '--env=S2', '--headless'];
   const run = plan(direct, env);
   assert.equal(run.env.DST_DIRECT_ORDER_ID, id);
   assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '1');
