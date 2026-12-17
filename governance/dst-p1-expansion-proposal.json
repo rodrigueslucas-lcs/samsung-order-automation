@@ -13225,7 +13225,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/tradeup-safe.spec.js",
         "line": 11,
-        "sourceSha256": "1b8afe2f25a4fa1b7faf09ee646e964f8e74e44f0a06ff0422084db6f72b1ca8",
+        "sourceSha256": "476c1674ee81917daeecb1d8d091f8822b893e6565faa5e1b1d3662461de5031",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare and validate the controlled MX cart",
@@ -13247,6 +13247,13 @@
           "utils/qstEvidenceMetadata.js",
           "tests/markets/mx/qst/base-store/mxQst.fixture.js",
           "tests/markets/mx/qst/base-store/mxQstFlows.js"
+        ],
+        "sourceRevisions": [
+          {
+            "previousSha256": "1b8afe2f25a4fa1b7faf09ee646e964f8e74e44f0a06ff0422084db6f72b1ca8",
+            "currentSha256": "476c1674ee81917daeecb1d8d091f8822b893e6565faa5e1b1d3662461de5031",
+            "reason": "SAM-24982 validates the Mexican TV Trade-up cart and removal control."
+          }
         ]
       },
       "family": "CART_PROMOTION",

@@ -1,9 +1,13 @@
-// Scope TV formats and prices by storefront. Both stores link the service
+// Scope TV formats and prices by storefront. All stores link the service
 // to its parent entry as well as listing it among external services.
 function tradeUpContract(market) {
-  if (!['CL', 'CO'].includes(market)) throw Error('UNSUPPORTED_TV_TRADE_UP_MARKET');
-  const currency = market === 'CL' ? 'CLP' : 'COP';
-  const pattern = market === 'CL' ? /^(?:QN|UN)\d{2}[A-Z0-9]+XZS$/ : /^(?:QN|UN)\d{2}[A-Z0-9]+XZL$/;
+  const stores = {
+    CL: { currency:'CLP', pattern:/^(?:QN|UN)\d{2}[A-Z0-9]+XZS$/ },
+    CO: { currency:'COP', pattern:/^(?:QN|UN)\d{2}[A-Z0-9]+XZL$/ },
+    MX: { currency:'MXN', pattern:/^(?:QN|UN)\d{2}[A-Z0-9]+XZX$/ },
+  };
+  if (!Object.hasOwn(stores, market)) throw Error('UNSUPPORTED_TV_TRADE_UP_MARKET');
+  const { currency, pattern } = stores[market];
   function verifyTv(cart, sku) {
     const [tv] = cart.entries || [];
     if (!pattern.test(sku) || cart.entries?.length !== 1 ||
@@ -42,7 +46,7 @@ function tradeUpContract(market) {
     }
     return { sku, service: 'TRADE_UP', serviceSku: code, quantity: 1 };
   }
-  return { verifyOffer, verifyService };
+  return { verifyOffer, verifyService, isTvSku: sku => pattern.test(sku) };
 }
 
 module.exports = { tradeUpContract };
