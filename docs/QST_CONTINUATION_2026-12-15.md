@@ -528,3 +528,13 @@ SAM-24818 passed autonomously at 2026-12-17T05:19:55.889Z on the working tree pu
 `CL_QST_SKU=SM-S918BZKILTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24818 --env=S2 --headless` (POSIX environment syntax). Evidence `test-results/sam/cl/s2/d8abedb6-67f8-4c7b-a4f3-024363c9042c/results.json`. Do not repeat the purchase to reproduce this receipt.
 
 116/143 implemented, 26 partial, 0 missing and 1 locally excluded. 101 functional approvals (91 autonomous, 4 assisted, 6 controlled), 6 FAIL, 8 BLOCKED, 28 NOT_RUN. 99 both implemented and approved. 42 functional approvals remain.
+
+### December 17 · CO TV Trade-up
+
+SAM-24893 passed on S2 at 2026-12-17T06:37:35.460Z. The guest entered through the direct PDP. Zephyr requires the cart action and its removal icon. Selecting the size and brand and accepting the terms produced one services POST (HTTP 200). The cart retained the link to the same TV after a reload. The enabled control was labelled **Remove ECO RENUEVA**. No checkout or profile change occurred. The S2 run used the working tree published as c1fe492. The final code also scopes S1 separately.
+
+Command (POSIX environment syntax) `CO_QST_SKU=UN65DU8200KXZL ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 ALLOW_REWARDS_REDEEM=0 PW_TRACE=0 PW_VIDEO=0 npm run sam -- SAM-24893 --env=S2 --headless`. Evidence `test-results/sam/co/s2/793a192f-85da-42f6-af37-13ab7d2f0b62/results.json`.
+
+S1 is separate. UN65DU8200KXZL was sold out. The S1 feed supplied QN65QN85BAKXZL. Its cart had an empty service list and no Trade-up button. [SAM-25148](https://jira.secext.samsung.net/browse/SAM-25148) applies only after this condition is observed. Evidence `test-results/sam/co/s1/bd2d148f-ba3f-403c-8d9b-e9527f9fc06c/results.json`. Use the same command with QN65QN85BAKXZL and --env=S1.
+
+117/143 implemented, 25 partial, 0 missing and 1 locally excluded. 102 functional approvals (92 autonomous, 4 assisted, 6 controlled), 6 FAIL, 8 BLOCKED, 27 NOT_RUN. 100 both implemented and approved. 41 functional approvals remain.
