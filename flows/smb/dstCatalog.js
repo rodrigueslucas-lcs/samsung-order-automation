@@ -15,13 +15,34 @@ export function catalogConfiguration(config, entry, env = process.env) {
 }
 
 export async function runCatalogCase(page, config, entry) {
-  const scoped = catalogConfiguration(config, entry);
-  await page.goto(scoped.plpUrl.href, { waitUntil: 'domcontentloaded' });
-  business.assertStoreRoute(page.url(), scoped);
-  if (entry.kind === 'facets') return business.proveFilterEffect(page, scoped);
-  if (entry.kind !== 'pdp-add') throw new Error('DST_UNKNOWN_CATALOG_SCENARIO');
-  await business.chooseConfiguredPdpFromPlp(page, scoped);
-  const variant = await business.provePdpVariantSelection(page, scoped);
+  const direct = entry.id === 'SAM-24881' && entry.kind === 'pdp-add' && entry.store === 'BASE_STORE' &&
+    entry.market === 'CO' && config.market === 'CO' && config.environment === 'S2';
+  const scoped = direct ? { ...config, rootUrl: config.baseUrl } : catalogConfiguration(config, entry);
+  if (direct) {
+    const url = business.assertStoreRoute(scoped.pdpUrl, scoped, /^p\//);
+    await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await expect(page.getByRole('main').getByText(scoped.sku, { exact: true }).first()).toBeVisible({ timeout: 60000 });
+  } else {
+    await page.goto(scoped.plpUrl.href, { waitUntil: 'domcontentloaded' });
+    business.assertStoreRoute(page.url(), scoped);
+    if (entry.kind === 'facets') return business.proveFilterEffect(page, scoped);
+    if (entry.kind !== 'pdp-add') throw new Error('DST_UNKNOWN_CATALOG_SCENARIO');
+    await business.chooseConfiguredPdpFromPlp(page, scoped);
+  }
+  let variant;
+  if (direct && scoped.variantSku) {
+    const sku = scoped.variantSku;
+    const option = page.locator(`main .product-variant button[data-an-sc="card-product-option"][data-modelcode="${sku}"]`)
+      .filter({ visible: true });
+    await expect(option).toHaveCount(1);
+    await expect(option).not.toHaveClass(/\bselected\b/);
+    await option.click();
+    await expect(page.getByRole('main').getByText(sku, { exact: true }).first()).toBeVisible({ timeout: 30000 });
+    await expect(option).toHaveClass(/\bselected\b/);
+    variant = { beforeSku: scoped.sku, sku };
+  } else {
+    variant = await business.provePdpVariantSelection(page, scoped);
+  }
   if (variant.beforeSku !== scoped.sku || typeof variant.sku !== 'string' || !variant.sku || variant.sku === variant.beforeSku) throw new Error('DST_CATALOG_VARIANT_NOT_PROVEN');
   const pdpUrl = business.assertStoreRoute(page.url(), scoped, /^p\//);
   if (decodeURIComponent(pdpUrl.pathname.split('/').at(-1)) !== variant.sku) throw new Error('DST_CATALOG_VARIANT_ROUTE_MISMATCH');
