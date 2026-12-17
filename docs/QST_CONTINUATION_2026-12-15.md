@@ -505,3 +505,18 @@ SAM-25090 passed autonomously at 2026-12-17T04:21:43.416Z on the working tree pu
 Delivery used Envío regular. The separate Agenda probe returned HTTP 500. No calendar slot was confirmed. The exported steps call for home delivery, terms where applicable, the collapsed address and order confirmation.
 
 SAM-25076 remains partial. An Ecocanje quote of PEN 150 did not prove a persisted discount. FIRST was signed out on the last run. See [Trade-up](PE_QST_TRADE_UP.md) for the failed assertion and the subsequent cleanup.
+
+### December 17 · Full Base Store results and next verification
+
+| S2 build | PASS | FAIL | BLOCKED | Known | NOT_RUN | Evidence and action |
+|---|---:|---:|---:|---:|---:|---|
+| [CO 31](http://localhost:8080/job/Samsung-SMB-CO/31/) | 24 | 0 | 3 | 1 | 0 | SUCCESS on 1e316e4. Both accounts accepted. SAM-24919 verified CO261216-79090537. SAM-24914 retained the 601 matched to RT-806107. |
+| [MX 43](http://localhost:8080/job/Samsung-SMB-MX/43/) | 25 | 1 | 3 | 0 | 0 | FAILURE on 3c342e1. SAM-25000 selected an identical address. Fix afa22d9 needs FIRST to verify. |
+| [CL 26](http://localhost:8080/job/Samsung-SMB-CL/26/) | 25 | 3 | 3 | 0 | 0 | SAM-24814 retested locally. SAM-24825 checked to the redemption boundary. SAM-24813 failed to save billing. |
+| [PE 23](http://localhost:8080/job/Samsung-SMB-PE/23/) | 26 | 0 | 0 | 2 | 0 | SUCCESS. RT-806097 and RT-806098 cover the observed payment errors. |
+
+CO 31 completed reporting at 2026-12-17T04:59:49Z. SAM-24912 retains a prior ambiguous transaction. SAM-24915 had no new redemption authorization. The delivery CTA in SAM-24925 remained inline. MX 43 retained the submission protections on SAM-25004 and SAM-25005 and the mobile CTA issue on SAM-25016. No reclassification of the older assisted PayPal order.
+
+In CL 26, the valid independent Billing form still had a disabled, unchecked save control after Shipping was selected. The native request saved Shipping only. Billing stayed at 32 records and the owned shipping record was cleaned up. The trace provides no proof of a 32-record limit. Keep the failure open until independent Billing persistence is verified.
+
+The counters above describe each build separately. Cumulative QST approvals still require the full exported contract and attributable evidence. Use the verified session bundle before queueing the next full campaign.

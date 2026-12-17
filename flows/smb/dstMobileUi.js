@@ -4,6 +4,7 @@ import layout from './qstDesktop.cjs';
 import { reachClGuestPayment } from '../cl/qstGuestDesktop';
 import { reachPeGuestPayment } from '../pe/storefrontCheckout';
 import { reachMxGuestPayment } from '../../tests/markets/mx/dst/base-store/mxFlows';
+import { selectMxStandardDeliveryAndContinue } from '../mx/guestStandardPayment';
 import { reachCoGuestPayment } from './dstCoGuest';
 
 function reachMobileMxPayment(page, config, observeLayout) {
@@ -13,7 +14,12 @@ function reachMobileMxPayment(page, config, observeLayout) {
     !process.env.MX_QST_SKU && !process.env.MX_SMOKE_SKU && !process.env.MX_SMOKE_PDP_URL
     ? { ...config, sku: 'SM-S936BDBMLTM', pdpUrl: new URL('/mx/p/SM-S936BDBMLTM', config.baseUrl) }
     : config;
-  return reachMxGuestPayment(page, product, 'mx-dst-' + Date.now() + '@mailinator.com', { observeLayout });
+  return reachMxGuestPayment(page, product, 'mx-dst-' + Date.now() + '@mailinator.com', {
+    observeLayout,
+    selectMobileDelivery: (currentPage, checkout) => selectMxStandardDeliveryAndContinue(currentPage, checkout, {
+      acceptProductConditions: product.sku === 'SM-S936BDBMLTM',
+    }),
+  });
 }
 
 const mobileCases = {

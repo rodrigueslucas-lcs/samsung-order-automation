@@ -24,6 +24,17 @@ test('PE explicit success messages are mandatory and reaching a controlled quant
 test('mixed source, gift and invalid quantities are rejected before any UI action',()=>{const f=fixture();for(const entries of [[],[{product:{code:'OTHER'},quantity:1}],[{product:{code:'SOURCE'},quantity:0}],[{product:{code:'SOURCE'},quantity:1,giveAway:true}],[{product:{code:'SOURCE'},quantity:1},{product:{code:'OTHER'},quantity:1}]])assert.throws(()=>f.api.controlledQuantity({entries},'SOURCE'),/CLEAN_SINGLE_PRODUCT_REQUIRED/);});
 
 
+test('PE quantity can isolate two controlled rows while retaining one distinct paid unit',()=>{
+ const select=vm.runInNewContext(text+'\nquantitySource;');
+ const context={market:'PE',store:'BASE_STORE',quantityMessages:true,retainedSku:'SECOND'};
+ const unit={product:{code:'SECOND'},quantity:1}, source={product:{code:'FIRST'},quantity:2,entryNumber:3};
+ assert.equal(select({entries:[unit,source]},'FIRST',context).entries[0],source);
+ for (const entries of [[source],[source,unit,unit],[unit,unit],[source,{...unit,quantity:2}],[source,{...unit,giveAway:true}],[source,source]]) {
+   assert.throws(()=>select({entries},'FIRST',context));
+ }
+ assert.throws(()=>select({entries:[source,unit]},'FIRST',{...context,market:'CL'}));
+});
+
 test('observed MX and CO native removal dialogs require their exact title and confirmation, without touching another dialog',async()=>{
  const {chromium,expect}=require('@playwright/test');const browser=await chromium.launch({headless:true});
  try{const page=await browser.newPage();const select=vm.runInNewContext(text+'\nnativeQuantityRemovalDialog;');
@@ -31,6 +42,11 @@ test('observed MX and CO native removal dialogs require their exact title and co
   await page.setContent(`<section ${confirm==='Sí'?'role="dialog"':''}><h2>${title}</h2><button>No</button><button>${confirm}</button></section><section role="dialog"><h2>Unrelated operation</h2><button>Sí</button></section>`);
   const dialog=select(page);await expect(dialog).toHaveCount(1);await expect(dialog.getByRole('button',{name:/^S[ií](?:,\s*eliminar)?$/i})).toHaveCount(1);
  }
+ await page.setContent('<section role="dialog" aria-label="Eliminar del carrito"><h1>Eliminar del carrito</h1><p>Estás a punto de eliminar Galaxy Z Flip6. ¿Está seguro de que desea continuar?</p><button>No</button><button>Sí</button></section><section role="dialog" aria-label="Eliminar del carrito"><button>Sí</button></section>');
+ await expect(select(page,'PE')).toHaveCount(1);
+ await expect(select(page,'CO')).toHaveCount(0);
+ await page.getByRole('button',{name:'No'}).evaluate(button=>button.remove());
+ await expect(select(page,'PE')).toHaveCount(0);
  }finally{await browser.close();}
 });
 
