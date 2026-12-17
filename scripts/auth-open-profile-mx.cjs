@@ -22,7 +22,9 @@ const chromeArguments = [
   "--no-default-browser-check",
   "--hide-crash-restore-bubble",
   "--new-window",
-  setupUrl,
+  // Managed login owns the staging GET and waits for its access marker.
+  // Starting a second GET here can strand a separate getcookie tab on restore.
+  process.env.SAMSUNG_AUTH_MANAGED === "1" ? "about:blank" : setupUrl,
 ];
 
 function getChromeLaunch() {

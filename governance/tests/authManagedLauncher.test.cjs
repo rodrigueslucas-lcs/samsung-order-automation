@@ -26,11 +26,16 @@ for(const market of ['mx','pe','co'])for(const environment of ['S1','S2'])for(co
  const r=launch(market,environment,managed);
  assert.ok(r.args.includes('--start-maximized'));
  assert.ok(!r.args.some(arg=>arg.includes('auto-open-devtools')));
+ if(market==='mx') {
+   const host=environment==='S2'?'stg2.shop.samsung.com':'stg.shop.samsung.com';
+   assert.equal(r.args.at(-1),managed?'about:blank':`https://${host}/getcookie.html`);
+ }
  if(managed){assert.match(r.output,/refresh will continue automatically/);assert.doesNotMatch(r.output,/Complete these steps manually|Run:.*auth:export/);}
  else assert.match(r.output,new RegExp(`auth:export:${market}`));
 });
 for(const market of ['mx','co'])for(const environment of ['S1','S2'])test(`${market} ${environment} managed SECOND retains its dedicated identity`,()=>{
  const r=launch(market,environment,true,'second');
+ if(market==='mx')assert.equal(r.args.at(-1),'about:blank');
  assert.ok(r.args.some(arg=>arg.startsWith('--user-data-dir=')&&arg.endsWith(`${environment.toLowerCase()}-${market}-second`)));
  assert.match(r.output,/second Chrome opened/);
 });

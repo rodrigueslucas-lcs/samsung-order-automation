@@ -186,7 +186,11 @@ async function exportState(context, page) {
     const existingAccountPage = context.pages().find(candidate => {
       try { return new URL(candidate.url()).hostname === ACCOUNT_HOSTNAME; } catch { return false; }
     });
-    let page = existingAccountPage || await findRenderedMxPage(context) || require('../utils/authStorefrontReady.cjs').findAuthBootstrapPage(context, { market: 'mx', homeUrl }) || await context.newPage();
+    // Preserve a live account challenge. Otherwise reuse the launcher's tab
+    // before navigating a restored storefront through the same bootstrap.
+    let page = existingAccountPage ||
+      require('../utils/authStorefrontReady.cjs').findAuthBootstrapPage(context, { market: 'mx', homeUrl }) ||
+      await findRenderedMxPage(context) || await context.newPage();
     await prepareMxWindow(page, true);
     if (!existingAccountPage) {
       console.log(`[auth:login:mx] preparing ${ENV_NAME} ${accountSlot} storefront`);
