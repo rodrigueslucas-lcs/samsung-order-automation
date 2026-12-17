@@ -478,3 +478,18 @@ Direct S2 PDP per agreed route. The A55 changed from SM-A556EZKMLTC to SM-A556EL
 Registered PE FIRST. The owner confirmed the five pre-existing Flip6 units were disposable QA data. One verified removal before the run. Trade-in and Care+ passed together. No operator interaction during the test. No payment or order was required for either case.
 
 113 implemented, 29 partial, 0 missing and 1 locally excluded out of 143. 98 functional PASS (88 autonomous, 4 assisted, 6 controlled), 6 FAIL, 7 BLOCKED, 32 NOT_RUN. 96 implemented and passed. 45 functional approvals remain.
+
+### December 17 · CL Base Store S2 guest order
+
+SAM-24817 passed autonomously at 2026-12-17T04:10:47.220Z on the working tree published in 60a6c21. One CL sandbox payment returned HTTP 200. Home delivery, terms, collapsed address, delivery promise and visible order CL261217-79090252 were verified together. The direct S2 PDP supplies the product. No listing assertion is part of this test.
+
+`CL_QST_SKU=SM-S928BZKKLTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24817 --env=S2 --headless` (POSIX environment syntax). Evidence `test-results/sam/cl/s2/7a22bfce-9c84-444f-9bf2-611396cc634f/results.json`. Do not repeat the purchase to reproduce this receipt.
+
+114/143 implemented, 28 partial, 0 missing and 1 locally excluded. 99 functional approvals (89 autonomous, 4 assisted, 6 controlled), 6 FAIL, 7 BLOCKED, 31 NOT_RUN. 97 both implemented and approved. 44 functional approvals remain.
+
+### Jenkins follow-up · separate from cumulative approvals
+
+- PE #23 finished with 26 passed and 2 known defects. No new PE build was needed for this checkpoint.
+- CO #30 exhausted the 75 minute limit during reporting. The new 120 minute limit is in 352f882. Both CO accounts were verified and their bundle published before starting the full #31.
+- MX #43 checked out 3c342e1 before the separate P2 mobile change aaa60f6. SAM-24991 passed. The SAM-25000 first destination matched the default second destination. The checkout-only alternative in afa22d9 still needs runtime verification. Keep the prior autonomous result and this regression distinct. SAM-25002 confirmed MX261216-79090040. Its conditional post-order checks remain outstanding.
+- CL #26 follow-up includes SAM-24814 and SAM-24825 changes. SAM-24813 billing persistence remains unproved. Recheck FIRST before admission. The P2 case SAM-24829 created CL261217-79090127 and failed at tracking OTP. Retain the order and do not submit again.

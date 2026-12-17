@@ -6279,10 +6279,8 @@
       "sourcePriority": "Critical",
       "title": "Validate home delivery",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
@@ -6297,9 +6295,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/cl/s2/7a22bfce-9c84-444f-9bf2-611396cc634f/results.json",
+        "commit": "60a6c210ba0e4a432d6f5edc2b6d096a2f49a34c",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T04:10:47.220Z",
+        "command": "CL_QST_SKU=SM-S928BZKKLTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24817 --env=S2 --headless",
+        "orderCode": "CL261217-79090252",
+        "resultSha256": "3c8b72ab2ea4ffeb766adc6a8747a5be0832a5562d744bbc698cf83d86552483",
+        "reason": "Guest CL S2, one native card submission, visible receipt for CL261217-79090252 after verifying home delivery and terms."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
+          ],
+          "reason": "Before guest order and collapsed address validation"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/cl/clGuestDeliveryOrder.js",
+        "assertions": [
+          "One product and guest checkout, Envío, home delivery terms",
+          "Street, number, locality, region and country match the collapsed address and delivery promise",
+          "Single native submission with visible order confirmation"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": true
       }
     },
     {
