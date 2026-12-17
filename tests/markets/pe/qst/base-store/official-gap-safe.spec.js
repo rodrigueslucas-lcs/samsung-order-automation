@@ -1,4 +1,5 @@
 import peCare from '../../../../../flows/pe/cartCare.cjs';
+import { verifyPeTradeIn } from '../../../../../flows/pe/tradeIn';
 import {verifyExistingPeIdentity} from '../../../../../flows/pe/existingIdentity';
 import {reachPeRegisteredPayment} from '../../../../../flows/pe/storefrontCheckout';
 import rewardsAssertions from '../../../../../flows/smb/dstCartAssertions';
@@ -124,38 +125,13 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     recordBusinessEvidence(testInfo, { market: "PE", suite: "QST", zephyrId: "SAM-25074", ...proof });
   });
 
-  test("SAM-25075 @qst @pe @base-store @safe - Verify Trade-in on cart page", async ({ page }, testInfo) => {
+  test("SAM-25075 @qst @pe @base-store @safe @registered - Verify Trade-in on cart page", async ({ page }, testInfo) => {
     test.setTimeout(240000);
     evidence(testInfo, "SAM-25075");
     const cfg = config();
-    const cart = await test.step("Prepare PE cart with controlled product", () =>
-      addConfiguredProductToPeCart(page, cfg)
-    );
-
-    await test.step("Open and complete Trade-in journey with bounded recovery", async () => {
-      let lastError;
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        try {
-          await cart.openTradeInJourney();
-          await cart.completeTradeInJourney(cfg.environment === "S1"
-            ? { modelName: "GALAXY S24 ULTRA 5G", capacity: "Otros", valuation: "S/ 2,200.00" }
-            : {});
-          return;
-        } catch (error) {
-          lastError = error;
-          await page.goto(cfg.cartUrl.href, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
-          const alreadyApplied = await cart.validateTradeInAdded().then(() => true).catch(() => false);
-          if (alreadyApplied) return;
-          if (attempt < 2) await recoverPeCart(page, cfg, cart, "Trade-in journey stalled");
-        }
-      }
-      throw new Error(`AUTOMATION_RECOVERY_EXHAUSTED: Trade-in journey did not recover after one cart refresh/retry. Last error: ${lastError?.message || lastError}`);
-    });
-
-    await test.step("Validate Trade-in was added to cart", async () => {
-      await cart.validateTradeInAdded();
-      await cart.validateTradeInSummaryAmount();
-    });
+    await verifyExistingPeIdentity(page, cfg);
+    const proof = await verifyPeTradeIn(page, cfg);
+    recordBusinessEvidence(testInfo, {market:'PE',suite:'QST',zephyrId:'SAM-25075',...proof});
   });
 
   test("SAM-25076 @qst @pe @base-store @safe - Verify Trade-up on cart page", async ({ page }, testInfo) => {
