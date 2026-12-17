@@ -1,3 +1,4 @@
+import mxSwitch from '../../../../../flows/mx/addressSwitch.cjs';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
 import { continueMxDeliveryToPaymentWithRecovery } from "../../dst/base-store/mxFlows";
 import {completeSavedAddressCheckout, runDstAddressJourney, selectDstSavedAddress} from '../../../../../flows/smb/dstAddressJourney';
@@ -157,7 +158,7 @@ test("SAM-25000 @qst @mx @base-store @safe @registered - Switch saved and new ad
     const { checkout } = await test.step("Reach registered Delivery with saved/new address modes", () =>
       reachRegisteredDeliveryForSavedAddress(page, mxConfig));
     await test.step("Prove saved Home delivery, edit it from Payment and verify the new checkout destination", async () => {
-      let first;
+      let first, destination;
       await runDstAddressJourney(page, mxConfig, entry, reads, async () => null, {
         openDstDelivery: async () => expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/),
         async selectDstSavedAddress(page, reads) {
@@ -165,10 +166,14 @@ test("SAM-25000 @qst @mx @base-store @safe @registered - Switch saved and new ad
           expect(String(first.postalCode)).toMatch(/^\d{5}$/);
           return first;
         },
+        dstShippingFixture() {
+          destination = mxSwitch.unsavedDestination(first);
+          return destination;
+        },
         async continueDstPayment(page, config, entry, { fresh } = {}) {
           if (!fresh) await checkout.selectNoInvoice();
           await continueMxDeliveryToPaymentWithRecovery(page, checkout, {
-            postalCode: fresh ? '01000' : String(first.postalCode), paymentMethodsRequired: false
+            postalCode: fresh ? destination.postalCode : String(first.postalCode), paymentMethodsRequired: false
           });
         },
         async editDstDelivery(page) {

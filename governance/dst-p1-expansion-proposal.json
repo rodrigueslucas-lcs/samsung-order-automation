@@ -13759,7 +13759,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 45,
-        "sourceSha256": "3b7edb95a4306ebd8cdfb185269f3aa5a346e4128d3ce701fa35b6e2bbf91baf",
+        "sourceSha256": "1f4bfe986ace3d1deba229e5ca830ff7b5b37e55bdbde4b7d3046adf75581ebf",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery and load address modes",
@@ -13851,7 +13851,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 68,
-        "sourceSha256": "3b7edb95a4306ebd8cdfb185269f3aa5a346e4128d3ce701fa35b6e2bbf91baf",
+        "sourceSha256": "1f4bfe986ace3d1deba229e5ca830ff7b5b37e55bdbde4b7d3046adf75581ebf",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery and open New address mode",
@@ -13942,7 +13942,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 98,
-        "sourceSha256": "3b7edb95a4306ebd8cdfb185269f3aa5a346e4128d3ce701fa35b6e2bbf91baf",
+        "sourceSha256": "1f4bfe986ace3d1deba229e5ca830ff7b5b37e55bdbde4b7d3046adf75581ebf",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery with Add-to-Cart diagnostics enabled",
@@ -14220,7 +14220,7 @@
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
         "line": 161,
-        "sourceSha256": "3b7edb95a4306ebd8cdfb185269f3aa5a346e4128d3ce701fa35b6e2bbf91baf",
+        "sourceSha256": "1f4bfe986ace3d1deba229e5ca830ff7b5b37e55bdbde4b7d3046adf75581ebf",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach registered Delivery with saved/new address modes",
