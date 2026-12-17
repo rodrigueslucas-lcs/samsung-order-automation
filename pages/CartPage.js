@@ -527,7 +527,7 @@ export default class CartPage extends BasePage {
       await this.continueButton.click();
       await guestEmail.first().waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
     }
-    if (['/cl/cart', '/mx/cart'].includes(new URL(this.cartUrl).pathname) &&
+    if (['/cl/cart', '/mx/cart', '/co/cart'].includes(new URL(this.cartUrl).pathname) &&
         new URL(this.page.url()).origin === new URL(this.cartUrl).origin &&
         new URL(this.page.url()).pathname.replace(/\/$/, '') ===
           new URL(this.cartUrl).pathname.replace(/\/cart$/, '/guestlogin/checkout')) {

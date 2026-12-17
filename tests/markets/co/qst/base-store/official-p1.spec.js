@@ -1,3 +1,4 @@
+import { verifyCoTradeUp } from '../../../../../flows/co/tradeUp';
 import coQstSavedSelection from '../../../../../utils/coQstSavedSelection.cjs';
 import {checkMobileCheckout} from '../../../../../flows/smb/qstMobileCheckout';
 import {selectDstSavedAddress as selectCoSavedAddress,dstShippingFixture as coNewShippingFixture} from '../../../../../flows/smb/dstAddressJourney';
@@ -438,11 +439,15 @@ if(id==="SAM-24892"){
   recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:id,serviceCartProof:proof,officialOriginProven:false,operatorApprovedEquivalence:true,formalHomologation:false});
   return;
 }
+if(id==="SAM-24893"){
+  const proof=await verifyCoTradeUp(page,cfg,info,cart);
+  recordBusinessEvidence(info,{market:'CO',suite:'QST',zephyrId:id,serviceCartProof:proof});
+  return;
+}
 const c=await cart(page,cfg);
 if(id==="SAM-24882"){await test.step("Prove all seven official CO Cart UI clauses",()=>cartUiAssertions.cartUi(page,c,{market:"CO",store:"BASE_STORE"}));await c.validateCartPage();await validateCartItemPresentation(page,{sku:cfg.sku,currencyPattern:/\$\s*[\d.,]+/});await c.validateOrderSummary();await inspectAvailableServices(page);await c.validateCartFooter();return;}
 if(id==="SAM-24883"){await test.step("Prove native quantity increase/decrease, acknowledged deletion and persisted empty cart",()=>runCompleteQuantity(page,c,cfg,{market:"CO",store:"BASE_STORE"}));return;}
 
-if(id==="SAM-24893"){await expect(page.getByText(/Trade[- ]?up|Plan Canje|Renueva/i).filter({visible:true}).first()).toBeVisible({timeout:30000});return;}
 if(id==="SAM-24898"){await coGuestCheckout(page,c);return;}
 
 if(id==="SAM-24900"){await coGuestCheckout(page,c);await fillCoGuestContact(page,{purchaseCompany:true});return;}

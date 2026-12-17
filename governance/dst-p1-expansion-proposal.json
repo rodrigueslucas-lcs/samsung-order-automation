@@ -5870,7 +5870,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 295,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -6003,6 +6003,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -6070,7 +6075,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 296,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the desktop profile menu and prove authenticated logout"
@@ -6204,6 +6209,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -6270,7 +6280,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 305,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the authenticated desktop account menu and validate all four actions"
@@ -6406,6 +6416,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -6616,7 +6631,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 320,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open CO PreQA PLP and prove the unfiltered catalog",
@@ -6803,6 +6818,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -6869,7 +6889,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 477,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -6999,6 +7019,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -7064,7 +7089,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 486,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7194,6 +7219,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -7259,7 +7289,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 487,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7389,6 +7419,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -7454,7 +7489,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 488,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7584,6 +7619,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -7651,7 +7691,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 500,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7781,6 +7821,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -7846,7 +7891,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 501,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -7976,6 +8021,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -8041,7 +8091,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8195,6 +8245,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -8262,7 +8317,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 555,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8392,6 +8447,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -8458,7 +8518,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 556,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8588,6 +8648,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -8654,7 +8719,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 557,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -8784,6 +8849,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -8850,7 +8920,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 558,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -8992,6 +9062,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -9059,7 +9134,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 596,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9193,6 +9268,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -9259,7 +9339,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 608,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9398,6 +9478,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -9465,7 +9550,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 620,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -9605,6 +9690,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -9671,7 +9761,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 635,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9801,6 +9891,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -9867,7 +9962,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 636,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -9997,6 +10092,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -10063,7 +10163,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 637,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -10197,6 +10297,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -10263,7 +10368,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 646,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10393,6 +10498,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -10459,7 +10569,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 651,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10589,6 +10699,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -10657,7 +10772,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 750,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10787,6 +10902,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -10855,7 +10975,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 652,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -10985,6 +11105,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -11052,7 +11177,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 663,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -11217,6 +11342,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -11283,7 +11413,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 748,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -11413,6 +11543,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },
@@ -11482,7 +11617,7 @@
       "qstOwner": {
         "file": "tests/markets/co/qst/base-store/official-p1.spec.js",
         "line": 749,
-        "sourceSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+        "sourceSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -11612,6 +11747,11 @@
             "previousSha256": "7d2b3f32cc2b6fee6a1305768ccfc8c1a3336f118cadec33e9bc163d9da35606",
             "currentSha256": "282df588714f24ff8be5e1baddb8be0c2273fdb6604f1ebf73412e88da85a0c2",
             "reason": "QST functional continuation 2026-12-15: native summary clauses, CO saved-destination and Home-delivery groups, explicit PE PDP completeness gap. Runtime results tracked independently."
+          },
+          {
+            "previousSha256": "221881743f731b8541cf8384fa9223b52b2090e3c49cdc123dc19b9cbd89a635",
+            "currentSha256": "5e3f73bd38a5c1c2058d8b8bd769f728eb8bfbb6f48083453e339ee97258aed9",
+            "reason": "SAM-24893 validates the TV Trade-up attachment and removal control in CO staging."
           }
         ]
       },

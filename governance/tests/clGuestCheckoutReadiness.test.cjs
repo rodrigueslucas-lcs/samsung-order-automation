@@ -25,7 +25,7 @@ async function scenario(environment, { registered = false, render = true, market
   continueButton: page.getByRole('button', { name: 'Continuar', exact: true }), screenshot: async () => {} });
  return { context, page, cart, registered };
 }
-for (const market of ['cl', 'mx']) for (const environment of ['S1', 'S2']) {
+for (const market of ['cl', 'mx', 'co']) for (const environment of ['S1', 'S2']) {
  test(`${market.toUpperCase()} ${environment} waits for guest login hydration after route navigation without replaying checkout`, async () => {
   const f = await scenario(environment, { market });
   try {
