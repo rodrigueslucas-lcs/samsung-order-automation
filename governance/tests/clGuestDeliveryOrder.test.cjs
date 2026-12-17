@@ -7,6 +7,62 @@ const guards = require('../../utils/destructiveGuards');
 const source = fs.readFileSync('flows/cl/clGuestDeliveryOrder.js','utf8')
   .replace(/^import .*;\r?\n/gm, '').replaceAll('export async function', 'async function');
 const config = { CL_QST_ENVIRONMENT:'S2', ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1' };
+
+function orderCapture({ errors = [], url = 'https://stg2.shop.samsung.com/cl/orderConfirmation', visible = true }) {
+  const calls = [];
+  const page = {};
+  const locator = {
+    screenshot:async options => {
+      calls.push('capture');
+      assert.equal(options.animations, 'disabled');
+      const error = errors.shift();
+      if (error) throw error;
+      return Buffer.from('same-order');
+    },
+  };
+  const expect = target => ({
+    async toHaveURL(matches) {
+      calls.push('route');
+      assert.equal(target, page);
+      if (!matches(new URL(url))) throw Error('not on CL confirmation');
+    },
+    async toBeVisible() {
+      calls.push('same-order');
+      assert.equal(target, locator);
+      if (!visible) throw Error('order no longer visible');
+    },
+  });
+  const capture = vm.runInNewContext(source + '\ncaptureClOrderNumber;', { expect });
+  return { calls, run:() => capture(page, locator) };
+}
+
+test('CL order capture retries only the detached order link, after checking CL and the same locator', async () => {
+  const stable = orderCapture({});
+  assert.equal((await stable.run()).toString(), 'same-order');
+  assert.deepEqual(stable.calls, ['capture']);
+  const replaced = orderCapture({ errors:[Error('locator.screenshot: Element is not attached to the DOM')] });
+  assert.equal((await replaced.run()).toString(), 'same-order');
+  assert.deepEqual(replaced.calls, ['capture','route','same-order','capture']);
+});
+
+test('CL capture fails closed on navigation, missing order, repeated detach or unrelated screenshot errors', async () => {
+  const detached = Error('locator.screenshot: Element is not attached to the DOM');
+  for (const url of ['https://stg2.shop.samsung.com/cl/checkout/one','https://stg2.shop.samsung.com/pe/orderConfirmation']) {
+    const moved = orderCapture({ url, errors:[detached] });
+    await assert.rejects(moved.run(), /not on CL confirmation/);
+    assert.deepEqual(moved.calls, ['capture','route']);
+  }
+  const missing = orderCapture({ errors:[detached], visible:false });
+  await assert.rejects(missing.run(), /no longer visible/);
+  assert.deepEqual(missing.calls, ['capture','route','same-order']);
+  const repeated = orderCapture({ errors:[detached, detached] });
+  await assert.rejects(repeated.run(), /not attached/);
+  assert.deepEqual(repeated.calls, ['capture','route','same-order','capture']);
+  const timeout = orderCapture({ errors:[Error('locator.screenshot: Timeout')] });
+  await assert.rejects(timeout.run(), /Timeout/);
+  assert.deepEqual(timeout.calls, ['capture']);
+});
+
 function run(overrides = {}, info = {}, id = 'SAM-24817', callback) {
   const env = { ...config, ...overrides };
   const hold = {

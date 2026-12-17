@@ -17,6 +17,24 @@ import policy from './dstGuestSubmit.cjs';
 
 const base = 'https://stg2.shop.samsung.com/cl/';
 
+function isClConfirmation(url) {
+  return url.href.startsWith(base) && /confirmation|confirmacion|checkout\/order|success/i.test(url.pathname);
+}
+
+async function captureClOrderNumber(page, number) {
+  // CL replaces the initial order link when the order GET resolves. The
+  // locator can resolve the replacement, but an in-flight capture cannot.
+  const capture = () => number.screenshot({ animations:'disabled', timeout:10000 });
+  try {
+    return await capture();
+  } catch (error) {
+    if (!/locator\.screenshot: Element is not attached to the DOM/i.test(error.message)) throw error;
+    await expect(page).toHaveURL(isClConfirmation, { timeout:5000 });
+    await expect(number).toBeVisible({ timeout:10000 });
+    return capture();
+  }
+}
+
 async function verifyHomeDelivery(page, info, stage) {
   if (stage === 'delivery') {
     const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
@@ -200,13 +218,12 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
       const result = await submitOnce(page, payment, guard, info);
       expect(result.orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/);
       const orderCode = result.orderCode.split('_')[0];
-      await expect(page).toHaveURL(url => url.href.startsWith(base) &&
-        /confirmation|confirmacion|checkout\/order|success/i.test(url.pathname), { timeout: 90000 });
+      await expect(page).toHaveURL(isClConfirmation, { timeout: 90000 });
       const number = page.getByText(orderCode, { exact: false }).first();
       await expect(number).toBeVisible({ timeout: 30000 });
       evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking || opinion || receipt ? 'DST' : 'QST', store:'BASE_STORE',
         zephyrId:id, orderCode, createdInThisExecution:true });
-      await info.attach('CL-confirmed-order', { body: await number.screenshot(), contentType:'image/png' });
+      await info.attach('CL-confirmed-order', { body: await captureClOrderNumber(page, number), contentType:'image/png' });
       return result;
     });
     // Keep the hold if any required post-order check fails. Never place a
