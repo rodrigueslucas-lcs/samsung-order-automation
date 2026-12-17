@@ -4,7 +4,7 @@ const phase2 = require('../governance/dst-phase2-pilot.json');
 const expansion = require('../governance/dst-static-expansion.json');
 const { loadOfficialInventory } = require('./officialSmbInventory');
 
-function executionPlan(argv, env = process.env) {
+function executionPlan(argv, env = process.env, { directId } = {}) {
   const market = String(argv[0] || '').toUpperCase();
   if (!['MX', 'PE', 'CO', 'CL'].includes(market)) throw new Error('DST_MARKET_REQUIRED: MX, PE, CO or CL.');
   const options = {};
@@ -43,6 +43,12 @@ function executionPlan(argv, env = process.env) {
   const writeCases = cases.filter(entry => entry.writesProfile === true);
   if (env.ALLOW_PROFILE_WRITE === '1' && writeCases.length && writeCases.length !== cases.length) throw new Error('DST_PROFILE_WRITE_SELECTION_MUST_BE_EXPLICIT: do not mix profile-write and read-only cases.');
   const childEnv = { ...env };
+  // A campaign may expand to one ID, or inherit an operator's shell flags.
+  // Only an explicit, single-case CO sandbox invocation can create an order.
+  const submit = !options.list && directId === 'SAM-24916' && options['--ids'] === directId &&
+    cases.length === 1 && cases[0].kind === 'order-confirmation' &&
+    market === 'CO' && store === 'BASE_STORE' && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
+    env.ALLOW_ORDER_SUBMIT === '1' && env.ALLOW_PAYMENT_SUBMIT === '1';
   for (const candidate of ['MX', 'PE', 'CO', 'CL']) {
     delete childEnv[`${candidate}_QST_ENVIRONMENT`];
     childEnv[`${candidate}_AUTH_AUTO_RENEW`] = '0';
@@ -50,13 +56,14 @@ function executionPlan(argv, env = process.env) {
   Object.assign(childEnv, {
     TEST_MARKET: market, TEST_SUITE: 'DST', TEST_STORE: store, DST_PRIORITY: priority,
     ENVIRONMENT: environment, [`${market}_QST_ENVIRONMENT`]: environment, BACKOFFICE_ENV: environment.toLowerCase(),
-    ALLOW_PAYMENT_SUBMIT: '0', ALLOW_ORDER_SUBMIT: '0',
+    ALLOW_PAYMENT_SUBMIT: submit ? '1' : '0', ALLOW_ORDER_SUBMIT: submit ? '1' : '0',
+    DST_DIRECT_ORDER_ID: submit ? directId : '',
     ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',
     ENABLE_ALLURE: '0', MX_QST_HEADLESS: env.BROWSER_MODE === 'headed' ? '0' : '1',
     PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(artifact, 'results.json'),
     PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(artifact, 'html'), SMB_EVIDENCE_DIR: path.join(artifact, 'evidence'),
   });
-  return { market, store, priority, environment, cases, artifact, list: Boolean(options.list), childEnv,
+  return { market, store, priority, environment, cases, artifact, list: Boolean(options.list), childEnv, submit,
     command: [require.resolve('@playwright/test/cli'), 'test', ...new Set(cases.map(c => c.spec)),
       '--project=chromium', '--workers=1', '--retries=0', '--grep', `(?:${ids.join('|')})\\b`,
       '--output', path.join(artifact, 'playwright'), ...(options.list ? ['--list', '--reporter=list'] : [])] };

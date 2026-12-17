@@ -6,6 +6,34 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('DST individual order selection stays disabled for discovery, suites and incomplete gates', () => {
+  const granted = {ALLOW_ORDER_SUBMIT:'1', ALLOW_PAYMENT_SUBMIT:'1', DST_ENVIRONMENT:'S2'};
+  const selected = ['sam','SAM-24916'];
+  for (const [args, env] of [
+    [[...selected,'--list'], granted],
+    [['dst','--market=co'], granted],
+    [[...selected,'--env=S1'], granted],
+    [selected, {...granted, DST_ENVIRONMENT:undefined}],
+    [[...selected,'--env=S2'], {...granted, DST_ENVIRONMENT:'S1'}],
+    [selected, {...granted, ALLOW_ORDER_SUBMIT:'0'}],
+    [selected, {...granted, ALLOW_PAYMENT_SUBMIT:'0'}],
+  ]) {
+    const run = plan(args, env);
+    assert.equal(run.env.ALLOW_ORDER_SUBMIT, '0');
+    assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '0');
+    assert.equal(run.env.DST_DIRECT_ORDER_ID, '');
+  }
+  const direct = plan(selected, granted);
+  assert.equal(direct.suite, 'DST');
+  assert.equal(direct.market, 'CO');
+  assert.equal(direct.cases.length, 1);
+  assert.equal(direct.env.ALLOW_ORDER_SUBMIT, '1');
+  assert.equal(direct.env.ALLOW_PAYMENT_SUBMIT, '1');
+  assert.equal(direct.env.DST_DIRECT_ORDER_ID, 'SAM-24916');
+  const cli = plan([...selected,'--env=S2'], {...granted,DST_ENVIRONMENT:undefined});
+  assert.equal(cli.env.DST_DIRECT_ORDER_ID, 'SAM-24916');
+});
+
 test('one official owner and no implicit financial or profile write', () => {
   const args = ['sam', 'SAM-24914', '--pause-before-payment'];
   const run = plan(args, { MX_QST_TARGET_IDS: 'SAM-25002', P1_TARGET_IDS: 'SAM-25002', CO_AUTH_SLOT: 'second' });

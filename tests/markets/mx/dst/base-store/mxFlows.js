@@ -51,7 +51,7 @@ async function fillGuestEmailOnContactInfo(page, email) {
   await expect(contactEmail).toHaveValue(email);
 }
 
-async function startMxGuestCheckout(page, cart, email) {
+async function startMxGuestCheckout(page, cart, email, observeLayout) {
   let proceedError = null;
   try {
     await cart.proceedToCheckout();
@@ -80,6 +80,7 @@ async function startMxGuestCheckout(page, cart, email) {
     );
   }
 
+  await observeLayout?.('guest');
   await checkout.startGuest(email);
   return checkout;
 }
@@ -103,13 +104,34 @@ async function fillGuestContactWithRecovery(page, checkout, email) {
   }
 }
 
-export async function continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode = "01000", paymentMethodsRequired = true } = {}) {
+async function validateMxMobileSummary(page) {
+  // Native mobile checkout renders a collapsed price summary, not the
+  // desktop SKU list. The cart step explicitly verifies the selected SKU.
+  const toggle = page.getByText(/^Resumen de tu orden\b/i).filter({ visible: true }).first();
+  await expect(toggle).toBeVisible({ timeout: 30000 });
+  const subtotal = page.getByText(/Subtotal/i).filter({ visible: true }).first();
+  const collapsed = !await subtotal.isVisible();
+  if (collapsed) await toggle.click();
+  await expect(subtotal).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText(/^Total\b/i).filter({ visible: true }).first()).toBeVisible();
+  if (collapsed) {
+    await toggle.click();
+    await expect(subtotal).not.toBeVisible();
+  }
+}
+
+export async function continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode = "01000", paymentMethodsRequired = true, mobileLayout = false } = {}) {
   if(mxPaymentUiReadiness.isMxS2BaseCheckout(page.url())){
     if(typeof paymentMethodsRequired!=='boolean')throw new Error('MX payment readiness requirement must be explicit.');
     if(!paymentMethodsRequired)return mxPaymentUiReadiness.continueToMxBaseDeliverySummary(page,
       ()=>checkout.selectDeliveryAndContinue(),()=>checkout.validatePaymentPage({postalCode}));
     return mxPaymentUiReadiness.continueToReadyMxBasePayment(page,
-      ()=>checkout.selectDeliveryAndContinue(),()=>checkout.validatePaymentPage({postalCode}));
+      ()=>checkout.selectDeliveryAndContinue(),async () => {
+        if (!mobileLayout) return checkout.validatePaymentPage({postalCode});
+        await validateMxMobileSummary(page);
+        await expect(page.getByRole('tab', { name: new RegExp(postalCode) })).toBeVisible();
+        await expect(page.getByRole('contentinfo')).toBeVisible();
+      });
   }
   let transitionError = null;
   try {
@@ -161,18 +183,26 @@ export async function reachMxGuestDelivery(page, config, email, options = {}) {
     const product = configuredProduct(page, config);
     // Do not leave the PDP until the cart POST completes. Navigating to /cart
     // immediately after the click can abort the request and render an empty cart.
-    await product.addConfiguredPdpToCart({ waitForCartMutation: true });
+    await product.addConfiguredPdpToCart({ waitForCartMutation: true,
+      ...(options.observeLayout ? { configureProduct: () => options.observeLayout('pdp') } : {}) });
   });
 
   const cart = configuredCart(page, config);
+  if (options.observeLayout) {
+    await cart.validateProductInCart();
+    await expect(page.getByText(config.sku, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+    await options.observeLayout('cart');
+  }
   await options.observeStage?.('cart', page);
   const checkout = await test.step("Open guest checkout and reach Contact Information", async () => {
-    return startMxGuestCheckout(page, cart, email);
+    return startMxGuestCheckout(page, cart, email, options.observeLayout);
   });
 
   await test.step("Fill mandatory customer details and stabilize Contact -> Delivery", async () => {
+    await options.observeLayout?.('contact');
     await fillGuestContactWithRecovery(page, checkout, email);
-    await checkout.validateCheckoutSummary(config.sku);
+    if (options.observeLayout) await validateMxMobileSummary(page);
+    else await checkout.validateCheckoutSummary(config.sku);
   });
 
   await options.observeStage?.('checkout', page);
@@ -187,8 +217,10 @@ export async function reachMxGuestPayment(page, config, email, options = {}) {
     exteriorNumber: "1000",
   }));
   await test.step("Continue from Delivery and wait for a stable Payment UI", async () => {
-    await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: "01000" });
+    await options.observeLayout?.('delivery');
+    await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: "01000", mobileLayout: Boolean(options.observeLayout) });
   });
+  await options.observeLayout?.('payment');
   await options.observeStage?.('payment', page);
   return { checkout, address };
 }

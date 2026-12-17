@@ -82,7 +82,12 @@ function plan(argv, source = process.env) {
   let command, output, runtime;
   if (suite === 'DST') {
     env.DST_ENVIRONMENT = environment;
-    const run = executionPlan([market, '--store', store, '--priority', 'P2', '--ids', ids.join(','), ...(list ? ['--list'] : [])], env);
+    // Suite expansion also produces --ids. Only a literal individual SAM can
+    // provide the direct selection required by guarded order scenarios.
+    const explicitS2 = (selection.env === 'S2' || source.DST_ENVIRONMENT === 'S2')
+      && (!source.DST_ENVIRONMENT || source.DST_ENVIRONMENT === 'S2') && environment === 'S2';
+    const run = executionPlan([market, '--store', store, '--priority', 'P2', '--ids', ids.join(','), ...(list ? ['--list'] : [])],
+      env, id && explicitS2 ? { directId: id } : undefined);
     command = run.command;
     runtime = run.childEnv;
     output = run.artifact;

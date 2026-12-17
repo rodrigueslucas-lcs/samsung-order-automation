@@ -30,7 +30,9 @@ try { npm run sam -- SAM-25004 --pause-before-payment }
 finally { Remove-Item Env:ALLOW_PAYMENT_SUBMIT -ErrorAction SilentlyContinue }
 ```
 
-O exemplo pode gerar um pedido real em staging ao retomar. O runner preserva as travas de tentativas pendentes e os demais requisitos de massa. DST desabilita a submissão de pagamentos mesmo quando o shell contém um opt-in. A execução de um conjunto DST que mistura escrita de perfil e leitura exige retirar a permissão ou selecionar somente o caso de escrita.
+O exemplo pode gerar um pedido real em staging ao retomar. O runner preserva as travas de tentativas pendentes e os demais requisitos de massa. A execução de um conjunto DST que mistura escrita de perfil e leitura exige retirar a permissão ou selecionar somente o caso de escrita.
+
+As suítes DST e o modo `--list` sempre desabilitam pagamentos. A única exceção para execução individual DST é `npm run sam -- SAM-24916 --env=S2`, no CO Base Store. Essa execução pode criar um pedido em staging quando `ALLOW_ORDER_SUBMIT=1` e `ALLOW_PAYMENT_SUBMIT=1` estiverem autorizados e o controle de tentativas pendentes permitir o envio. O S2 precisa ser explícito no comando ou em `DST_ENVIRONMENT=S2`. Um valor conflitante de `DST_ENVIRONMENT` impede o envio.
 
 ## Pausa antes do pagamento
 

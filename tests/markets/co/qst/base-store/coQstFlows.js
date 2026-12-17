@@ -45,7 +45,7 @@ function applyCoS1KnownBlocker(config){
   }
 }
 
-export async function addConfiguredProductToCoCart(page, config) {
+export async function addConfiguredProductToCoCart(page, config, { observeLayout } = {}) {
   applyCoS1KnownBlocker(config);
   return test.step("Open the controlled CO PDP, add the configured product and reach Cart", async () => {
     const resolved=await resolveProduct(page,config);
@@ -70,7 +70,8 @@ export async function addConfiguredProductToCoCart(page, config) {
     },{timeout:60000}).catch(()=>null);
     const recovery=coPdpReadiness.createCoPdpRecovery(page,{pdpUrl:resolved.pdpUrl.href});
     try {
-      await product.addConfiguredPdpToCart({waitForCartMutation:true,recoverBlankPdp:recovery.recover});
+      await product.addConfiguredPdpToCart({waitForCartMutation:true,recoverBlankPdp:recovery.recover,
+        ...(observeLayout ? {configureProduct:()=>observeLayout('pdp')} : {})});
     } finally { recovery.dispose(); }
     const response=await addResponse;
     if(response) await attachNetworkEvidence(testInfo,"Add to Cart",{response});

@@ -312,7 +312,7 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
-        "Approved PLP: DST_PE_PLP_URL; configured product must be offered by its native link"
+        "S2 PreQA2 listing via the approved local browser, or a native staging listing configured by DST_PE_PLP_URL"
       ],
       "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
       "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
@@ -2521,7 +2521,7 @@
       "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
       "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84",
       "dependencies": [
-        "DST_MX_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant. No guessed URL or SKU."
+        "Direct S2 PDP approved when PLP is entry only. On S1, DST_MX_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant."
       ]
     },
     {
@@ -2792,6 +2792,82 @@
       "sourcePriority": "High",
       "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
       "expectedSha256": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
+    },
+    {
+      "id": "SAM-25015",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/mobile-ui.spec.js",
+      "kind": "mobile-ui",
+      "title": "UI validation in mobile view",
+      "block": "mobile-ui",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
+      "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
+    },
+    {
+      "id": "SAM-25107",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/pe/dst/base-store/mobile-ui.spec.js",
+      "kind": "mobile-ui",
+      "title": "UI validation in mobile view",
+      "block": "mobile-ui",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
+      "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
+    },
+    {
+      "id": "SAM-24924",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/mobile-ui.spec.js",
+      "kind": "mobile-ui",
+      "title": "UI validation in mobile view",
+      "block": "mobile-ui",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
+      "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
+    },
+    {
+      "id": "SAM-24916",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/order-confirmation.spec.js",
+      "kind": "order-confirmation",
+      "title": "Order confirmation screen",
+      "block": "order-confirmation",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541",
+      "dependencies": ["Individual S2 only with ALLOW_ORDER_SUBMIT=1, ALLOW_PAYMENT_SUBMIT=1, sandbox card and a clear shared submission hold."]
+    },
+    {
+      "id": "SAM-24834",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/mobile-ui.spec.js",
+      "kind": "mobile-ui",
+      "title": "UI validation in mobile view",
+      "block": "mobile-ui",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
+      "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
     }
   ]
 }
