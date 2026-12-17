@@ -9,7 +9,8 @@ function submissionHold(market, environment, id, env = process.env) {
     throw Error('QST_SUBMISSION_SCOPE_REQUIRED');
   }
   const dir = path.resolve(leaseDirectory(env), '..', 'QstSubmissionHolds');
-  const file = path.join(dir, [environment, market, id].join('-') + '.json');
+  const file = require('./localSamOrder.cjs').journal(
+    path.join(dir, [environment, market, id].join('-') + '.json'), market, environment, id, env);
   const blocked = 'BLOCKED: ' + market + ' ' + id + ' prior submission requires reconciliation before another order';
   let owner;
   function assertClear() {

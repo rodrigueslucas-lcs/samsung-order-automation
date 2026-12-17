@@ -16,9 +16,55 @@ npm run dst -- --market=cl --store=base-store --env=S1 --list
 
 Acrescente `--list` para conferir a seleção sem abrir navegador, reservar contas ou submeter pedidos. `--env=S1` usa apenas S1. A disponibilidade de massa, programas e sessões varia por ambiente. `--debug` abre o Playwright Inspector. Combinar `--headless` com qualquer modo visual é inválido.
 
+## Pagamentos locais em S2
+
+Execute **uma linha por vez**. Cada comando com `--new-order` autoriza uma nova compra de teste em S2. Selecione só o caso que pretende executar. A opção `--headed` mostra o navegador. Para conferir apenas a seleção, acrescente `--list`. O modo de listagem desliga os envios.
+
+```powershell
+# CO FIRST · Rewards de 1 ponto e cartão
+npm run sam -- SAM-24915 --env=S2 --new-order --headed
+# CL FIRST · Rewards de 50 CLP e cartão
+npm run sam -- SAM-24825 --env=S2 --new-order --headed
+# CO FIRST · crédito
+npm run sam -- SAM-24912 --env=S2 --new-order --headed
+# CO convidado · débito DST
+npm run sam -- SAM-24913 --env=S2 --new-order --headed
+# CO convidado · Addi até a resposta do checkout
+npm run sam -- SAM-24914 --env=S2 --new-order --headed
+# MX convidado · PayPal sandbox e Cash
+npm run sam -- SAM-25004 --env=S2 --new-order --headed
+npm run sam -- SAM-25005 --env=S2 --new-order --headed
+# MX FIRST · crédito
+npm run sam -- SAM-25002 --env=S2 --new-order --headed
+# PE FIRST · cartão e Pago Efectivo
+npm run sam -- SAM-25095 --env=S2 --new-order --headed
+npm run sam -- SAM-25096 --env=S2 --new-order --headed
+# PE convidado · SafetyPay
+npm run sam -- SAM-25097 --env=S2 --new-order --headed
+# CL · cartão registrado, transferência e parcelas sem juros
+npm run sam -- SAM-24822 --env=S2 --new-order --headed
+npm run sam -- SAM-24823 --env=S2 --new-order --headed
+npm run sam -- SAM-24824 --env=S2 --new-order --headed
+```
+
+O comando vale para um SAM Base Store por vez. Ele habilita os opt-ins do pedido no processo filho, mantém perfil e cron desligados e habilita resgate apenas em SAM-24915 e SAM-24825. Em CO use carrinho vazio ou uma unidade de RF32CG5910B1CO sem outro resgate ativo. O PayPal usa o comprador sandbox do runtime protegido. As sessões FIRST exigem autenticação válida. Nenhum dos comandos acima exige SECOND.
+
+Cada nova invocação explícita tem seu próprio identificador no terminal e registros independentes. O runner mantém um worker, zero retries e reserva exclusiva por mercado. Os registros antigos continuam disponíveis para conciliação. Se houver dúvida sobre um pagamento, confira o pedido antes de iniciar outra compra. A opção não muda Jenkins, S1, EPP nem as suítes. Para a execução comum sem `--new-order`, os controles anteriores continuam valendo.
+
+Addi continua parcial. O comando permite observar o resultado real de Pagar ahora na loja. Não autoriza contratar crédito no provedor. Uma rejeição ou transição sem confirmação do pedido e do callback termina sem PASS. Cash PE e SafetyPay podem reproduzir RT-806097 e RT-806098. Para conferir o erro da execução atual, abra o relatório indicado na saída.
+
+### Mobile sem pagamento
+
+```powershell
+npm run sam -- SAM-24924 --env=S2 --headed
+npm run sam -- SAM-24834 --env=S2 --headed
+npm run sam -- SAM-25107 --env=S2 --headed
+npm run sam -- SAM-25015 --env=S2 --headed
+```
+
 ## Escopo e execução
 
-- QST usa o inventário de P1 em `governance/qst-implementation.json`. A exclusão oficial MX SAM-25006 permanece explícita em `utils/mxQstScope.cjs`. O PSE citado na massa desse Rewards pertence à Colômbia. O inventário guarda o histórico.
+- QST usa o inventário de P1 em `governance/qst-implementation.json`. A exclusão oficial MX SAM-25006 permanece explícita em `utils/mxQstScope.cjs`. O export de 30/11 cita mx-mercadoCc. A combinação com Rewards ainda precisa de validação em MX. O inventário guarda o histórico.
 - DST usa os P2 registrados em `governance/dst-static-expansion.json` e o plano de `utils/dstExecution.cjs`. O comando por mercado inclui somente as definições vinculadas ao runner, inclusive as parciais. A listagem não prova homologação dos 218.
 - EPP QST usa a configuração e a reserva de conta do runner EPP. Base Store QST usa as mesmas specs e projetos Playwright da campanha, com seleção local, um worker e zero retries. As etapas de empacotamento, publicação de sessões, consolidação de defeitos e relatórios executivos do Jenkins continuam na pipeline.
 - Prepare uma sessão verificada para casos autenticados e uma segunda identidade independente quando exigida. A execução local desliga renovação automática e não publica credenciais. Feche ou conclua a execução que utiliza o perfil antes de iniciar outra. `BUSY` retorna 73.
@@ -32,7 +78,7 @@ finally { Remove-Item Env:ALLOW_PAYMENT_SUBMIT -ErrorAction SilentlyContinue }
 
 O exemplo pode gerar um pedido real em staging ao retomar. O runner preserva as travas de tentativas pendentes e os demais requisitos de massa. A execução de um conjunto DST que mistura escrita de perfil e leitura exige retirar a permissão ou selecionar somente o caso de escrita.
 
-As suítes DST e o modo `--list` sempre desabilitam pagamentos. A única exceção para execução individual DST é `npm run sam -- SAM-24916 --env=S2`, no CO Base Store. Essa execução pode criar um pedido em staging quando `ALLOW_ORDER_SUBMIT=1` e `ALLOW_PAYMENT_SUBMIT=1` estiverem autorizados e o controle de tentativas pendentes permitir o envio. O S2 precisa ser explícito no comando ou em `DST_ENVIRONMENT=S2`. Um valor conflitante de `DST_ENVIRONMENT` impede o envio.
+As suítes DST e o modo `--list` sempre desabilitam pagamentos. Os pedidos DST individuais aceitos estão em `utils/dstExecution.cjs`. Os cenários de e-mail também exigem `VALIDATE_ORDER_EMAIL=1`. Use S2 explícito e evite um valor conflitante de `DST_ENVIRONMENT`.
 
 ## Pausa antes do pagamento
 

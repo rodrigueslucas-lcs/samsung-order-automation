@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path');
 const {requirePaymentSubmitOptIn}=require('./destructiveGuards');
-function attemptPath(config){const u=new URL(config.baseUrl);if(config.environment!=='S2'||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!=='/mx/')throw Error('MX_PAYPAL_S2_BASE_SCOPE_REQUIRED');return path.resolve('playwright/.auth/mx-s2-paypal-SAM-25004.json');}
+function attemptPath(config,env=process.env){const u=new URL(config.baseUrl);if(config.environment!=='S2'||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!=='/mx/')throw Error('MX_PAYPAL_S2_BASE_SCOPE_REQUIRED');return require('./localSamOrder.cjs').journal(path.resolve('playwright/.auth/mx-s2-paypal-SAM-25004.json'),'MX','S2','SAM-25004',env);}
 const crypto=require('node:crypto');
 const BLOCKED='MX_PAYPAL_EXISTING_ATTEMPT_RECONCILE_BEFORE_ANOTHER_ORDER';
 const BUSY='MX_PAYPAL_ATTEMPT_JOURNAL_BUSY';
@@ -15,7 +15,7 @@ function confirmed(record){
 }
 function assertAvailable(config,{io=fs,env=process.env}={}){
  requirePaymentSubmitOptIn(env);
- const record=readAttempt(attemptPath(config),io);
+ const record=readAttempt(attemptPath(config,env),io);
  if(record&&!confirmed(record))throw Error(BLOCKED);
 }
 // The shared Jenkins hold is checked before the local journal. Both must
@@ -58,7 +58,7 @@ function reconcileUnapproved(config,{at,providerEvidence,commerceEvidence,noActi
 }
 function begin(page,config,{io=fs,env=process.env}={}){
  requirePaymentSubmitOptIn(env);
- const file=attemptPath(config);
+ const file=attemptPath(config,env);
  const u=new URL(page.url());if(u.origin!=='https://stg2.shop.samsung.com'||u.pathname!=='/mx/checkout/one'||u.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('MX_PAYPAL_NATIVE_PAYMENT_ROUTE_REQUIRED');
  let record;
  withJournalLock(file,io,()=>{

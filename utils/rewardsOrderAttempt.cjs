@@ -64,6 +64,16 @@ function previousControlledOrder(market,environment,env=process.env){
  return new RegExp('^'+market+'[0-9]{6}-[0-9]{8}(?:_[0-9]+)?$').test(run.orderCode)?run.orderCode:null;
 }
 
+function localRewards(s, priorCode, env, io) {
+ const orders = require('./localSamOrder.cjs');
+ if (!orders.runId(s.market,s.environment,s.id,env)) return null;
+ const known = require('../governance/qst-implementation.json').cases.find(c=>c.id===s.id).currentRuntime;
+ if (known.status!=='PASS'||known.orderCode!==priorCode||env.CO_REWARDS_RESUME_AT)
+   throw Error('LOCAL_REWARDS_BASELINE_REQUIRED');
+ const file = orders.journal(filename(s),s.market,s.environment,s.id,env);
+ if(io.existsSync(file))throw Error('LOCAL_REWARDS_ALREADY_STARTED_NO_RETRY');
+ return {file,priorCode,s};
+}
 // One explicit follow-up to a confirmed CO order. Keep both journals, including
 // an interrupted attempt. Never derive a new authorization from the latest run.
 function coFollowup({io=fs,env=process.env}={}){
@@ -74,6 +84,7 @@ function coFollowup({io=fs,env=process.env}={}){
  guards.requireOptIn('ALLOW_ORDER_SUBMIT','Order submit',env);
  guards.requirePaymentSubmitOptIn(env);
  guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
+ const local=localRewards(s,priorCode,env,io);if(local)return local;
  if(!confirmedAttempt('CO','S2',{io}))throw Error('CO_PRIOR_CONFIRMATION_REQUIRED');
  const original=filename(s);
  const prior=JSON.parse(io.readFileSync(original,'utf8'));
@@ -119,6 +130,7 @@ function clFollowup({io=fs,env=process.env}={}) {
  guards.requireOptIn('ALLOW_ORDER_SUBMIT','Order submit',env);
  guards.requirePaymentSubmitOptIn(env);
  guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
+ const local=localRewards(s,priorCode,env,io);if(local)return local;
  if(!confirmedAttempt('CL','S2',{io}))throw Error('CL_PRIOR_CONFIRMATION_REQUIRED');
  const original=filename(s), prior=JSON.parse(io.readFileSync(original,'utf8'));
  if(prior.orderCode!==priorCode||prior.status!=='CONFIRMED')throw Error('CL_PRIOR_CONFIRMATION_REQUIRED');

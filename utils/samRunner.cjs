@@ -17,7 +17,7 @@ function parse(argv) {
   }
   for (const arg of args) {
     const match = /^--(market|store|env|suite)=([a-zA-Z1-2_-]+)$/.exec(arg)
-      || /^--(headed|headless|debug|pause-before-payment|list)$/.exec(arg);
+      || /^--(headed|headless|debug|pause-before-payment|new-order|list)$/.exec(arg);
     if (!match || Object.hasOwn(opt, match[1])) throw Error('Unknown or repeated option.');
     opt[match[1]] = match[2]?.toUpperCase() || true;
   }
@@ -68,6 +68,7 @@ function plan(argv, source = process.env) {
   for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'ALLOW_REWARDS_REDEEM', 'ALLOW_PROFILE_WRITE', 'ALLOW_CRONJOB_RUN']) {
     env[key] = !list && source[key] === '1' ? '1' : '0';
   }
+  require('./localSamOrder.cjs').configure(selection, env);
   const label = environment === 'S2' ? 'stg2' : 'stg';
   Object.assign(env, {
     ENVIRONMENT: environment, BACKOFFICE_ENV: environment.toLowerCase(),
@@ -88,6 +89,8 @@ function plan(argv, source = process.env) {
       && (!source.DST_ENVIRONMENT || source.DST_ENVIRONMENT === 'S2') && environment === 'S2';
     const run = executionPlan([market, '--store', store, '--priority', 'P2', '--ids', ids.join(','), ...(list ? ['--list'] : [])],
       env, id && explicitS2 ? { directId: id } : undefined);
+    if (selection['new-order'] && !list && !run.submit)
+      throw Error('New order requires a supported direct DST case and its specific opt-ins.');
     command = run.command;
     runtime = run.childEnv;
     output = run.artifact;

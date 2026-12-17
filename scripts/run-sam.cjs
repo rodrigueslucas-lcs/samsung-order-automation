@@ -8,6 +8,7 @@ const { executeRun } = require('./run-epp-qst.cjs');
 function runPlaywright(run) {
   const { market, environment, store, suite, command, output, list } = run;
   console.log('[sam]', suite, market, store, environment, run.cases.map(c => c.id).join(', '), list ? 'DISCOVERY' : output);
+  if (run.env.LOCAL_SAM_ORDER_RUN) console.log('[sam] S2 NEW ORDER', run.id, run.env.LOCAL_SAM_ORDER_RUN);
   if (!list) fs.mkdirSync(output, { recursive: true });
   if (suite === 'QST' && store === 'EPP') return executeRun(run);
   const release = list ? null : acquireMarketLease(market.toLowerCase(), environment);
@@ -48,7 +49,7 @@ function execute(run) {
 if (require.main === module) {
   try { process.exitCode = execute(plan(process.argv.slice(2))); }
   catch (error) {
-    const safe = /^(Expected |Unknown or repeated|Suite commands|Conflicting browser|Staging only|No executable official|Ambiguous official|No pre-payment|The Addi|SAM_RESULT_SCOPE_MISMATCH|DST_PROFILE_WRITE_SELECTION_MUST_BE_EXPLICIT)/;
+    const safe = /^(New order requires|Expected |Unknown or repeated|Suite commands|Conflicting browser|Staging only|No executable official|Ambiguous official|No pre-payment|The Addi|SAM_RESULT_SCOPE_MISMATCH|DST_PROFILE_WRITE_SELECTION_MUST_BE_EXPLICIT)/;
     console.error(error.code === 'AUTH_BUSY' ? '[sam] BUSY: another operation owns the lane.'
       : '[sam] ' + (safe.test(error.message) ? error.message : 'Check official scope, staging settings and runtime files. Sensitive details suppressed.'));
     process.exitCode = error.code === 'AUTH_BUSY' ? 73 : 2;
