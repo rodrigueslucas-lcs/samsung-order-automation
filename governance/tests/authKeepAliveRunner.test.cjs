@@ -201,3 +201,36 @@ for(const status of ['PACKAGE_FAILED','PUBLISH_FAILED'])test('healthy retained B
 test('healthy PE and CL close/publish/release while another FIRST awaits human verification',async()=>{const s=cycleFixture();let release;const gate=new Promise(r=>{release=r;});s.deps.verify=async identity=>({...identity,status:identity.market==='mx'&&identity.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'});s.deps.recover=async identity=>{await gate;return{...identity,status:'RECOVERED'};};const running=runKeepAliveCycle({},s.deps);try{for(let i=0;i<50&&!s.calls.includes('release:cl');i++)await new Promise(r=>setImmediate(r));for(const m of ['pe','cl']){assert.ok(s.calls.includes('finalize:'+m));assert.ok(s.calls.includes('release:'+m));}assert.ok(!s.calls.includes('release:mx'));}finally{release();}assert.equal((await running).ok,true);for(const m of ['pe','cl'])assert.equal(s.calls.filter(x=>x==='finalize:'+m).length,1);});
 
 test('a PE disposal failure preserves proven session health and cannot abort other markets',async()=>{const s=cycleFixture();s.deps.captureBrowser=async({market})=>market==='pe'?{fingerprint:'owned-pe',closeVerified:async()=>{},dispose:async()=>{throw Error('fixture cleanup');}}:null;const r=await runKeepAliveCycle({},s.deps);assert.equal(r.identities.filter(x=>x.status==='HEALTHY').length,6);assert.equal(r.finalized.find(x=>x.market==='pe').status,'BROWSER_CLOSE_FAILED');assert.equal(r.finalized.filter(x=>x.status==='READY').length,3);assert.equal(r.ok,false);});
+
+test('a CL FIRST challenge does not hold an independently verified MX pair or start a CO SECOND login', async () => {
+  const s = cycleFixture();
+  let resume;
+  const challenge = new Promise(resolve => { resume = resolve; });
+  const checked = [];
+  s.deps.verify = async identity => {
+    checked.push(identity.market + ':' + identity.slot);
+    const needs = identity.market === 'cl' || (identity.market === 'co' && identity.slot === 'second');
+    return {...identity, status:needs ? 'NEEDS_REFRESH' : 'HEALTHY'};
+  };
+  s.deps.recover = async identity => {
+    s.calls.push('login:' + identity.market);
+    if (identity.market === 'cl') await challenge;
+    return {...identity, status:'RECOVERED'};
+  };
+  const cycle = runKeepAliveCycle({}, s.deps);
+  try {
+    for (let i=0; i<50 && !s.calls.includes('release:mx'); i++) await new Promise(resolve=>setImmediate(resolve));
+    assert.ok(s.calls.includes('login:cl'));
+    assert.ok(s.calls.includes('finalize:mx'));
+    assert.ok(s.calls.includes('release:mx'));
+    assert.ok(!s.calls.includes('login:co'));
+    assert.ok(!s.calls.includes('release:co'));
+    assert.ok(!s.calls.includes('finalize:co'));
+  } finally { resume(); }
+  assert.equal((await cycle).ok,true);
+  assert.equal(checked.length,6);
+  assert.equal(new Set(checked).size,6);
+  for (const market of ['co','mx']) {
+    for (const action of ['finalize','release']) assert.equal(s.calls.filter(v=>v===action+':'+market).length,1);
+  }
+});

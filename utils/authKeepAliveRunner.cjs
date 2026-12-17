@@ -177,7 +177,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         record.state=readState(record.market,target);
       } catch(error) {fail(record,error.code==='AUTH_BUSY'?'BUSY':'FAILED');}
     }
-    const verifySlot=async slot=>Promise.all(records.filter(r=>!r.failed).flatMap(record=>record.checked.map(async(identity,index)=>{
+    const verifySlot=async (slot, targets=records)=>Promise.all(targets.filter(r=>!r.failed).flatMap(record=>record.checked.map(async(identity,index)=>{
       if(identity.slot!==slot)return;
       try {record.checked[index]=await verifyLane(async()=>{ notify({...identity,status:'VERIFYING'}); const started=now(); const result=await verify({...identity,env:record.env}); const measured={...result,verifyDurationMs:Math.max(0,now()-started)}; notify(measured); return measured; });}
       catch {record.checked[index]={...identity,status:'FAILED'};}
@@ -197,8 +197,8 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         finally{await retained?.dispose?.().catch(()=>{});}
       }
     })));
-    const recoverSlot=async(slot)=>{
-      for(const record of records) {
+    const recoverSlot=async(slot,targets=records)=>{
+      for(const record of targets) {
         for(let index=0;index<record.checked.length;index++) {
           const identity=record.checked[index];
           if(identity.slot!==slot)continue;
@@ -229,7 +229,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
       }
 
       const primaryPending=record=>!record.state?.securityBlocks?.primary&&record.checked.some(i=>i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.humanPending||((record.state?.human?.primary||record.state?.pendingClose?.primary)&&!['HEALTHY','RECOVERED'].includes(i.status))));
-      let waiting=records.filter(r=>!r.failed).flatMap(record=>record.checked.map((identity,index)=>({record,identity,index}))).filter(({identity})=>identity.slot===slot&&identity.status==='NEEDS_REFRESH');
+      let waiting=targets.filter(r=>!r.failed).flatMap(record=>record.checked.map((identity,index)=>({record,identity,index}))).filter(({identity})=>identity.slot===slot&&identity.status==='NEEDS_REFRESH');
       if(!waiting.length)return;
       if(slot==='second') {
         const deferred=waiting.filter(({record})=>primaryPending(record));
@@ -343,9 +343,10 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
     // Startup must reach all four FIRST login windows before spending time on
     // SECOND health checks. Four independent FIRST gates must not queue behind
     // two ten-minute CAPTCHA waits while holding every market lease.
-    const finishPrimaryOnly=async record=>{
-      if(MARKET_SLOTS[record.market].includes('second')||record.primaryFinalized)return;
-      record.primaryFinalized=true;
+    const finishPrimaryOnly=record=>MARKET_SLOTS[record.market].includes('second') ? undefined : finishMarket(record);
+    const finishMarket=async record=>{
+      if(record.finished)return;
+      record.finished=true;
       try{await finalizeRecords([record]);}
       finally{
         try{for(const handle of Object.values(record.resumeHandles||{}))await handle.dispose();record.resumeHandles={};}
@@ -357,14 +358,25 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
     // A verified FIRST window is finished even while its independent SECOND
     // account still needs a human. Bundle publication continues to require both.
     await Promise.all(records.filter(record=>!record.failed&&MARKET_SLOTS[record.market].includes('second')&&record.checked.some(result=>result.slot==='primary'&&['HEALTHY','RECOVERED'].includes(result.status))).map(record=>finalizeRecords([record])));
-    // Healthy single-account markets finish independently of a different
-    // country's FIRST human gate. The global FIRST-before-SECOND rule remains.
-    const readyPrimaryOnly=records.filter(r=>!MARKET_SLOTS[r.market].includes('second')&&r.checked.every(x=>['HEALTHY','RECOVERED'].includes(x.status)));
-    await Promise.all([recoverSlot('primary'),...readyPrimaryOnly.map(finishPrimaryOnly)]);
-    await Promise.all(records.filter(r=>!MARKET_SLOTS[r.market].includes('second')&&!r.primaryFinalized).map(finishPrimaryOnly));
-    await verifySlot('second');
-    await recoverSlot('second');
-    await finalizeRecords(records.filter(record=>MARKET_SLOTS[record.market].includes('second')));
+    // A healthy FIRST can verify its own SECOND headlessly while another
+    // market waits on CAPTCHA. Interactive SECOND logins still wait for FIRST.
+    const ready = records.filter(r=>!r.failed && r.checked.some(i=>i.slot==='primary' && i.status==='HEALTHY'));
+    const verifyPair = async record => {
+      await verifySlot('second', [record]);
+      const second = record.checked.find(i=>i.slot==='second');
+      if (second.status === 'HEALTHY') {
+        // Reconcile security flags before publication. HEALTHY cannot open a login.
+        await recoverSlot('second', [record]);
+        await finishMarket(record);
+      }
+    };
+    await Promise.all([recoverSlot('primary'), ...ready.map(record=>
+      MARKET_SLOTS[record.market].includes('second') ? verifyPair(record) : finishMarket(record))]);
+    await Promise.all(records.map(finishPrimaryOnly));
+    const pending = records.filter(r=>!r.finished);
+    await verifySlot('second', pending.filter(r=>!ready.includes(r)));
+    await recoverSlot('second', pending);
+    await Promise.all(pending.map(finishMarket));
   } finally {
     for(const record of records)for(const handle of Object.values(record.resumeHandles||{}))try{await handle.dispose();}catch{}
     for(const record of records)try{record.release?.();}catch{record.final={market:record.market,status:'LEASE_RELEASE_FAILED',published:false};}
