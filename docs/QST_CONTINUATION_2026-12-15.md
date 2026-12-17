@@ -560,3 +560,40 @@ MX SAM-24982 passed again at 2026-12-17T07:43:23.490Z, after the optional campai
 - CO SAM-24912. The #22 card request for COP 13,679,910 involved one RF32CG5910B1CO. The trace in test-results/qst-followup/24912.zip contains the reference CO261215-79071984_12 returned by the provider flow. The last fraud callback lost its response. An authenticated GET for that exact order returned TEMPORARY, created on 2026-12-16T01:28:21.477Z, five seconds after submission, matching the product and quantity. The list endpoint omitted it. See test-results/qst-followup/resume-17-co22-1797504967761.json. The exact #22 marker was archived intact, with no new payment. Order creation confirmed. No settlement claim and no extra unique PASS. Build 31 remains unchanged.
 - CO SAM-24925. Cart stayed at 784 px. In Delivery the only eligible CTA moved from 918.125 to 101.125 to -714.875 px as the user scrolled. Visible fractions 0, 1, 0. The next run attaches masked viewport images in each position, without scrolling the CTA into view. The same capture applies in MX. No new RT assigned.
 - CL SAM-24813. On S2 select a new Shipping address and keep Guardar direccion checked before selecting Factura. Enter a valid independent billing address. Both billing address radios and its unchecked save box were disabled. Advancing to Payment showed the two cart addresses but failed the check for two new address-book records. The new run test-results/sam/cl/s2/66e61528-980a-47fa-b65a-ac110c8ea32a/results.json attaches sanitized control state. Cleanup completed without payment. Previous build 26 returned HTTP 200 for the update with the billing save flag false. No address limit established. Keep FAIL pending persistence or a mapped defect.
+
+## 17 December 2026 morning
+
+QST/P1 has 119 implementations, 105 distinct functional passes (95 autonomous,
+4 assisted and 6 controlled or reconciled), 103 both implemented and passing,
+6 failures, 6 blocked and 26 not run. There are 38 missing passes. These totals
+retain valid earlier evidence and are separate from individual build outcomes.
+
+- PE S2 Base Store SAM-25076 gained autonomous PASS at 11:37 UTC on
+  UN65DU8200GXPE. See [Ecocanje evidence and command](PE_QST_TRADE_UP.md)
+  and implementation 1b1ba22. The subsequent default command found a busy
+  market before setup. Only the completed run with an explicit SKU counts.
+- MX S2 #44 completed all 29 selected cases at f4f3220 with 26 passed, one
+  mobile failure and two submission holds. SAM-25016 had a partially visible
+  inline button at midpoint. Commit ebe15bc adds another measurement and
+  masked viewport before classification. It cannot turn an inline CTA into a pass.
+- SAM-25005 in MX #43 and #44 stopped before a fresh submission. The original
+  mx-mercadoCash 601 is recorded in
+  `test-results/qst-priority/continuation-20261215/mx-cash-provider-once.json`.
+  RT-806097 covers PE S2 Pago Efectivo SAM-25096 only. The common code
+  cannot establish the same cause. Retain the MX hold until reconciled.
+  SAM-25004 also stopped before submission. Keep the approved PayPal order
+  MX261214-79068806 distinct from the later pending attempt.
+- CO S2 SAM-24915, implementation 4615e24. The operator approved one
+  additional one-point order. The same cart with RF32CG5910B1CO x1 showed
+  a one-point balance change and COP 15,199,899 due. Selecting the card
+  reduced the total by 10%. The observed card remainder was COP 13,679,909.
+  Run `test-results/sam/co/s2/21cf2eb2-0670-406c-933a-ec5ec6ed39f0/results.json`
+  submitted once and ended with ERROR_MESSAGE and no confirmed Order ID.
+  Authenticated readbacks under `test-results/qst-followup/` in
+  `resume-17-co-rewards-1797507353543.json` and
+  `resume-17-co-rewards-1797507554631.json` show no matching history and
+  the same open cart with one point applied. Hold the cart and journal.
+  Do not retry, clean or reuse it until reconciled. Keep the previous controlled
+  PASS CO261210-79046072 separate. No new PASS or RT attributed.
+- CL S2 #27 accepted the verified session package, checked out ebe15bc
+  and started the full 31-case official P1 suite with no target filters.

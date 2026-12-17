@@ -2421,10 +2421,8 @@
       "sourcePriority": "Critical",
       "title": "Verfiy Trade-up on cart page",
       "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1288ce3d48539d62797febadd9a83855ee305cf6dbfb0a294d0039c4e971afde",
@@ -2439,18 +2437,45 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/sam/pe/s2/b00fc994-4a34-441f-867b-790aa25fdb2d/results.json",
-        "commit": "88d4d5639a43f1ce58fe8255da3b8acdeb7c8a77",
+        "status": "PASS",
+        "evidence": "test-results/sam/pe/s2/856db9b2-531f-4b75-a42d-2ab8129d0bfb/results.json",
+        "commit": "1b1ba221751560fc098ddcb1de47d1e37eb533e2",
         "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
         "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "at": "2026-12-17T11:37:27.141Z",
+        "autonomousExecution": true,
+        "humanInterventionDuringScenario": false,
         "manualIntervention": false,
-        "at": "2026-12-17T04:18:40.390Z",
-        "command": "npm run sam -- SAM-25076 --headless",
-        "reason": "FIRST signed out before cart setup. Earlier Ecocanje quote of PEN 150 and HTTP 200 did not prove service linkage. Latest interaction changes await verification.",
-        "priorFailedEvidence": "test-results/sam/pe/s2/1f816e4f-4fb3-4dcb-acbd-d8f198f7f090/results.json"
-      }
+        "command": "$env:PE_QST_SKU='UN65DU8200GXPE'; npm run sam -- SAM-25076 --env=S2 --headless",
+        "reason": "Registered Ecocanje linked one TRADE_UP to entry 0 on UN65DU8200GXPE. PEN 2799 to 2749 after reload, matching the 50 quote. Visible device and removal control. Empty cart after cleanup. SKU supplied at runtime became the default in the referenced commit."
+      },
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/sam/pe/s2/b00fc994-4a34-441f-867b-790aa25fdb2d/results.json",
+          "commit": "88d4d5639a43f1ce58fe8255da3b8acdeb7c8a77",
+          "environment": "S2",
+          "canonicalSpecExecuted": true,
+          "workingTreeExecution": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T04:18:40.390Z",
+          "command": "npm run sam -- SAM-25076 --headless",
+          "reason": "FIRST signed out before cart setup. Earlier Ecocanje quote of PEN 150 and HTTP 200 did not prove service linkage. Latest interaction changes await verification.",
+          "priorFailedEvidence": "test-results/sam/pe/s2/1f816e4f-4fb3-4dcb-acbd-d8f198f7f090/results.json"
+        }
+      ],
+      "implementationHistory": [
+        {
+          "implementationStatus": "PARTIAL",
+          "clauseGaps": [
+            "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+          ]
+        }
+      ]
     },
     {
       "id": "SAM-25079",
