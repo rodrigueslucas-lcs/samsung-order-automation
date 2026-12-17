@@ -69,3 +69,28 @@ test('The CL guest scenarios cannot reuse a permission or bypass tracking', asyn
   await assert.rejects(run(env, {}, 'SAM-24817', () => {}), /BLOCKED/);
   await assert.rejects(run(env, {}, 'SAM-24829', () => {}), /pending hold SAM-24829/);
 });
+
+test('CL installments require matching checkout, cash and financed totals even for rounded CLP', () => {
+  const { atCashPrice } = require('../../utils/clInstallmentOffer.cjs');
+  const cash = '1 cuota de $ 26.480 ($ 26.480)';
+  const three = '3 cuotas de $ 8.827 ($ 26.480)';
+  const total = '$26.480';
+  assert.deepEqual(atCashPrice([cash, three], total), {index:1, count:3, monthly:8827, total:26480});
+  assert.equal(atCashPrice([cash, three], '\u200b $26.480').count, 3);
+  for (const invalid of [[cash], [three], [cash,'3 cuotas de $ 8.827 ($ 26.481)'],
+    [cash,'3 cuotas de $ 9.000 ($ 26.480)'], [cash,'3 cuotas de $ 88.27 ($ 26.480)'],
+    [cash,three+' + cargo adicional'], [cash,'3 cuotas de $ 8.827']]) {
+    assert.equal(atCashPrice(invalid, total), null);
+  }
+  assert.equal(atCashPrice([cash,three], '$26.481'), null);
+  assert.equal(atCashPrice([cash,three], ''), null);
+});
+
+test('CL installments require S2, fresh single attempt, payment and order permission before the dedicated hold', async () => {
+  const runOffer = (options, info) => run(options, info, 'SAM-24824');
+  await assert.rejects(runOffer({CL_QST_ENVIRONMENT:'S1'}), /BLOCKED/);
+  await assert.rejects(runOffer({ALLOW_ORDER_SUBMIT:'0'}), /ALLOW_ORDER_SUBMIT/);
+  await assert.rejects(runOffer({ALLOW_PAYMENT_SUBMIT:'0'}), /ALLOW_PAYMENT_SUBMIT/);
+  await assert.rejects(runOffer({}, {retry:1}), /BLOCKED/);
+  await assert.rejects(runOffer({}), /pending hold SAM-24824/);
+});

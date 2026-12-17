@@ -11,6 +11,7 @@ import safety from '../smb/dstPilotSafety';
 import { reachClGuestPayment } from './qstGuestDesktop';
 import { reachClPickupPayment } from './clGuestPickup';
 import { verifyClGuestOpinion } from './dstGuestOpinion';
+import offer from '../../utils/clInstallmentOffer.cjs';
 import policy from './dstGuestSubmit.cjs';
 
 const base = 'https://stg2.shop.samsung.com/cl/';
@@ -38,6 +39,31 @@ async function verifyHomeDelivery(page, info, stage) {
     await info.attach('CL-home-delivery-service', { body:await mode.screenshot(), contentType:'image/png' });
     evidence.recordBusinessEvidence(info, { homeDelivery:true, deliveryTermsChecked:true, collapsedAddressValidated:true });
   }
+}
+
+async function chooseInstallments(page, payment, info) {
+  const total = page.locator('.summary-total__amount:visible');
+  const control = payment.installmentsCombobox;
+  await expect(total).toBeVisible({timeout:30000});
+  await expect(control).toBeVisible({timeout:30000});
+  const displayed = (await total.innerText()).trim();
+  const labels = await control.locator('option').evaluateAll(options =>
+    options.map(option => option.disabled || !option.value ? '' : option.textContent.trim()));
+  const choice = offer.atCashPrice(labels, displayed);
+  if (!choice) throw Error('BLOCKED: CL card has no multi-installment offer matching both cash and checkout totals.');
+  await control.selectOption({index:choice.index});
+  await expect(control.locator('option:checked')).toHaveText(labels[choice.index]);
+  await expect(total).toHaveText(displayed);
+  await expect(payment.placeOrderButton).toBeEnabled({ timeout:30000 });
+  const proof = { currency:'CLP', installments:choice.count, monthly:choice.monthly,
+    cashTotal:choice.total, financedTotal:choice.total, checkoutTotal:displayed };
+  await info.attach('CL-installment-totals', {body:JSON.stringify(proof), contentType:'application/json'});
+  await info.attach('CL-installment-offer', {body:await control.screenshot(), contentType:'image/png'});
+  evidence.recordBusinessEvidence(info, proof);
+  return async () => {
+    await expect(control.locator('option:checked')).toHaveText(labels[choice.index]);
+    await expect(total).toHaveText(displayed);
+  };
 }
 
 async function submitOnce(page, payment, guard, info) {
@@ -79,13 +105,14 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
     process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
   const opinion = id === 'SAM-24828' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2' &&
     process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
+  const installments = id === 'SAM-24824' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
   const homeDelivery = id === 'SAM-24817' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
   const pickup = id === 'SAM-24818' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
   const baseConfig = clConfig.getClQstConfig();
   const config = homeDelivery && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
     ? { ...baseConfig, sku:baseConfig.paymentSku, pdpUrl:baseConfig.paymentPdpUrl }
     : baseConfig;
-  if ((!tracking && !homeDelivery && !pickup && !opinion) ||
+  if ((!tracking && !homeDelivery && !pickup && !opinion && !installments) ||
       config.environment !== 'S2' || config.baseUrl.href !== base ||
       config.setupUrl.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
       !/^[A-Z0-9-]+$/.test(config.sku) || config.pdpUrl.href !== base + 'p/' + config.sku ||
@@ -96,7 +123,9 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
   guards.requireOptIn('ALLOW_ORDER_SUBMIT', 'Order submit');
   const hold = submission.submissionHold('CL', 'S2', id);
   hold.assertClear();
-  const card = sandbox.getClTestCard();
+  const card = installments && !process.env.CL_TEST_CARD_BRAND && !process.env.CL_TEST_CARD_NUMBER
+    ? sandbox.getClTestCard({ ...process.env, CL_TEST_CARD_BRAND:'amex' })
+    : sandbox.getClTestCard();
   // The CL Contact field enforces a 40-character limit after guest sign-in.
   const inbox = 'cl-' + randomBytes(10).toString('hex');
   const guestEmail = inbox + '@mailinator.com';
@@ -133,8 +162,12 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
       await method.validateCreditCardReady(card);
       return method;
     });
+    const verifySelection = installments
+      ? await test.step('Match the financed amount to the cash price and checkout total', () => chooseInstallments(page, payment, info))
+      : null;
     const created = await test.step('Submit once and confirm the public order number on the CL storefront', async () => {
       await expect(page).toHaveURL(base + 'checkout/one?step=CHECKOUT_STEP_PAYMENT');
+      if (verifySelection) await verifySelection();
       const result = await submitOnce(page, payment, guard, info);
       expect(result.orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/);
       const orderCode = result.orderCode.split('_')[0];

@@ -1,4 +1,4 @@
-import { validateClGuestHomeOrder, validateClGuestPickupOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
+import { runClGuestOrder, validateClGuestHomeOrder, validateClGuestPickupOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
@@ -850,12 +850,20 @@ test.describe("CL QST - Base Store Official P1", () => {
   for (const [id, title, kind] of [
     ["SAM-24822", "Payment using Credit / Debit card with reg user", "card"],
     ["SAM-24823", "Payment using Direct Bank Transfer", "transfer"],
-    ["SAM-24824", "Payment using Interest-free installments - Credit card / Debit Card", "installments"],
   ]) {
     test(`${id} @destructive @qst @cl @base-store @registered - ${title}`, async ({ browser }, testInfo) => {
       await executeClPaymentOrder(browser, testInfo, { reachDelivery: clRegisteredDelivery, kind });
     });
   }
+
+  test("SAM-24824 @destructive @qst @cl @base-store @guest - Payment using interest-free installments", async ({ browser }, info) => {
+    test.setTimeout(900000);
+    if (config().environment === 'S2') {
+      await runClGuestOrder(browser, info, 'SAM-24824');
+    } else {
+      await executeClPaymentOrder(browser, info, { reachDelivery: clRegisteredDelivery, kind: "installments" });
+    }
+  });
 
   test('SAM-24825 @partial @qst @cl @base-store @registered @payment - Payment using Rewards',async({browser},info)=>{
     const environment=config().environment;

@@ -59,7 +59,7 @@ its required fixture. Card data remains ignored and must never be committed.
 | --- | --- |
 | SAM-24822 credit/debit | MercadoPago rejected both official Chile Mastercard and Amex fixtures with HTTP 200, `submitOrderDataWsDto`, business code `601`, `payment generic error`. No Samsung confirmation was observed. Native Webpay is now selected with its own panel's submit button; the final rerun stopped at registered-session validation before checkout. Webpay completion remains unproven. |
 | SAM-24823 bank transfer | Native Khipu created order `CL261019-78730384` and opened the genuine Flow sandbox. Resuming that same attempt, confirming the simulator once, and returning to Samsung proved the exact order confirmation. This was a diagnostic continuation, not an uninterrupted official-test PASS. The reusable flow now handles that simulator transition. |
-| SAM-24824 interest-free installments | The inspected Chile Mastercard offered only one installment. The case reports missing eligible interest-free multi-installment data; it does not submit payment or count one installment as coverage. |
+| SAM-24824 interest-free installments | The S2 guest flow compares the displayed checkout total, the single payment and the financed total. A single installment alone is insufficient. |
 | SAM-24826 order confirmation | Uses the native bank-transfer confirmation flow. The underlying exact-order return was proven by the continuation above; this official case has not yet passed with the final implementation in one execution. |
 
 Technical artifacts are under ignored `test-results/cl-s2-mastercard`, `cl-s2-amex`,
@@ -71,18 +71,29 @@ Treat raw traces as sensitive runtime artifacts; do not publish auth or provider
 
 - **MercadoPago rejection:** both Chile test brands received the same explicit `601` business rejection. Verify merchant test configuration and compatible Chile fixtures before another attempt. The response does not identify the underlying cause, so neither a product defect nor a specific credential/configuration failure is proven.
 - **Automation fixed:** while Webpay details loaded, the global pay-button locator could still select MercadoPago's previous button. The trace showed Webpay details followed by a MercadoPago submit returning `301 checksum error`. Submit selection is now scoped to the chosen expansion panel and waits for its enabled button. That old `301` is not evidence of a Webpay backend defect.
-- **Data missing:** provide a Chile card/bank/product combination that actually offers at least two installments explicitly without interest. Current observed mass offers only one.
+- **Installments** require at least two payments and the same total in CLP as the one-payment offer. Only the monthly amount may be rounded to the nearest peso.
 - **Session prerequisite:** the last isolated rerun could not render the profile control in a fresh CL S2 context, including persisted-state recovery. Browser login alone does not prove the exported state is usable. Verify/export the correct CL S2 session before final runtime validation.
 
 ## Operator configuration
 
-Payment execution requires `ALLOW_PAYMENT_SUBMIT=1` and a verified registered CL session.
+Registered payment paths require `ALLOW_PAYMENT_SUBMIT=1` and a verified registered CL session. SAM-24824 accepts a guest in S2 and requires both payment and order opt-ins.
 Orders are normalized to quantity one. Submission is never automatically retried.
 Inspect an ambiguous result before running the case again; confirmed bank orders must not be resubmitted.
 
 S2 defaults to direct MercadoPago card entry; S1 defaults to native Webpay.
 `CL_QST_CARD_PROVIDER=webpay` or `mercado` selects an explicit provider.
-Installment validation uses the direct card form and its actual offered options.
+Installment validation uses the direct card form and its actual offered options. For SAM-24824 the ignored Chile AMEX fixture is preferred in S2 when no card override is configured. The payment details must prove a stable sandbox quote. An ambiguous submission leaves the durable hold in place.
+
+PowerShell for a single approved S2 checkout
+
+```powershell
+$env:CL_QST_SKU='SM-S918BZKILTL'
+$env:CL_TEST_CARD_BRAND='amex'
+$env:ALLOW_PAYMENT_SUBMIT='1'
+$env:ALLOW_ORDER_SUBMIT='1'
+try { npm run sam -- SAM-24824 --env=S2 --headless }
+finally { Remove-Item Env:ALLOW_PAYMENT_SUBMIT, Env:ALLOW_ORDER_SUBMIT, Env:CL_QST_SKU, Env:CL_TEST_CARD_BRAND }
+```
 
 Direct card fixtures are market-specific. Set `CL_TEST_CARD_BRAND=mastercard` or `amex`.
 Provision an ignored `playwright/.auth/cl-test-card.json` with brand objects, each containing
