@@ -9,6 +9,7 @@ import serverProof from "../utils/eppServerProof.cjs";
 import mxReadback from '../utils/mxCartReadback.cjs';
 import eppOverlays from '../utils/eppStorefrontOverlays.cjs';
 import eppProductReads from '../utils/eppPendingProductRead.cjs';
+import eppFilterListing from '../utils/eppFilterListing.cjs';
 
 function enforceEppQst(condition, reason, cfg) {
   if (!condition) return;
@@ -162,6 +163,24 @@ export async function validateEppLogin(page, cfg) {
 }
 
 export async function validateEppFilters(page, cfg) {
+  if (!cfg.plpUrl && cfg.environment==='S2' && ['MX','CO'].includes(cfg.market)) {
+    // Discover only genuine, same-programme category links. A successful
+    // login, a public PreQA search or a variant on the PDP cannot prove a facet.
+    await validateEppLogin(page,cfg);
+    let listing = await eppFilterListing.discover(page,cfg,test.info());
+    if (!listing && cfg.pdpUrl && page.url() === cfg.rootUrl.href) {
+      // Some catalogues expose a category only in a product breadcrumb.
+      // This is read-only discovery. The facet still has to run on the PLP.
+      await openEppStore(page,{...cfg,entryUrl:cfg.pdpUrl});
+      await expect(page).toHaveURL(cfg.pdpUrl.href);
+      listing = await eppFilterListing.discover(page,cfg,test.info());
+    }
+    if (!listing) {
+      await businessScreenshot(page,'epp-no-programme-listing');
+      throw Error('BLOCKED: no native category link on the verified EPP programme. Supply the approved programme PLP.');
+    }
+    cfg = {...cfg, plpUrl:listing};
+  }
   enforceEppQst(!cfg.plpUrl, 'BLOCKED: approved EPP PLP is required for official facet/filter validation.',cfg);
   await openEppStore(page, { ...cfg, entryUrl: cfg.plpUrl });
   await business.proveFilterEffect(page,cfg);
