@@ -9,6 +9,7 @@ for (const market of ['CO','CL']) test(market+' waits for the balance of the act
    <section data-activestepname="CHECKOUT_STEP_PAYMENT">
    <app-payment-mode-rewards><span class="rewards-amount"><b class="bold-text">49.900</b></span></app-payment-mode-rewards>
    <app-payment-mode-rewards>
+   <span class="rewards-amount"><b class="bold-text">49.900</b></span>
    <span class="rewards-amount"><b class="bold-text" id="active-balance">NaN</b></span>
    <input id="rewards-input-field" aria-invalid="false">
    <button disabled onclick="window.clicked=true">${market==='CO'?'Redime tus puntos &amp; Paga':'Canjear Puntos Rewards'}</button>

@@ -29,20 +29,12 @@ test("CL S2 order-dependent official TCs are mapped to RT-751761", () => {
   }
 });
 
-test("CL S2 order-dependent TCs skip only bank transfer before payment execution", () => {
-  for (const samId of blockedIds) {
-    if(samId === "SAM-24823") assert.ok(paymentFlow.includes(`"${samId}"`));
-    assert.match(clSpec, new RegExp(`${samId}[\\s\\S]{0,220}`), `${samId} must remain in the official CL Base Store spec`);
-  }
-  assert.match(paymentFlow, /CL_S2_RT_751761_BLOCKED_IDS/);
-  assert.match(paymentFlow, /environment !== "S2"/);
-  assert.match(paymentFlow, /KNOWN DEFECT RT-751761/);
-  assert.match(paymentFlow, /blockClS2OrderClosureKnownDefect\(testInfo, environment\);/);
-  assert.match(
-    paymentFlow,
-    /blockClS2OrderClosureKnownDefect\(testInfo, environment\);[\s\S]{0,200}ALLOW_PAYMENT_SUBMIT/,
-    "known-defect skip must happen before destructive payment authorization/execution"
-  );
+test("CL S2 revalidates bank transfer with the shared submission hold instead of a blanket skip", () => {
+  assert.match(clSpec, /"SAM-24823", "Payment using Direct Bank Transfer", "transfer"/);
+  assert.doesNotMatch(paymentFlow, /CL_S2_RT_751761_BLOCKED_IDS|blockClS2OrderClosureKnownDefect|KNOWN DEFECT RT-751761/);
+  assert.match(paymentFlow, /ALLOW_PAYMENT_SUBMIT[\s\S]*transferHold\?\.assertClear\(\)[\s\S]*await reachDelivery\(browser/);
+  assert.match(paymentFlow, /requirePaymentSubmitOptIn\(\)[\s\S]*transferHold\.begin\(\)[\s\S]*await payment\.placeOrderAndCapture/);
+  assert.match(paymentFlow, /await completeClFlowSandbox[\s\S]*getByText\(publicOrderCode[\s\S]*transferHold\.confirmed\(result.orderCode\)/);
 });
 
 test("SAM-24825 keeps its independent Rewards prerequisite blocker", () => {
@@ -50,11 +42,9 @@ test("SAM-24825 keeps its independent Rewards prerequisite blocker", () => {
   assert.doesNotMatch(paymentFlow, /CL_S2_RT_751761_BLOCKED_IDS[\s\S]{0,200}"SAM-24825"/);
 });
 
-test("normal CL card and confirmation execute alongside installments while transfer stays blocked", () => {
-  const blockerSet = paymentFlow.match(/CL_S2_RT_751761_BLOCKED_IDS = new Set\(\[([\s\S]*?)\]\)/)[1];
-  assert.doesNotMatch(blockerSet, /SAM-24824/);
+test("normal CL card and confirmation execute alongside installments and transfer", () => {
+  assert.match(clSpec, /"SAM-24824", .*"installments"/);
   for (const id of ["SAM-24822", "SAM-24826"]) {
-    assert.doesNotMatch(blockerSet, new RegExp(id));
     assert.equal(findDefect(id), undefined, 'new failures in reactivated scenarios must not be masked by the old blanket defect');
   }
   assert.match(clSpec, /SAM-24826[\s\S]{0,400}kind: "card"/);

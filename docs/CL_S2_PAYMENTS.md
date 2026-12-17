@@ -4,7 +4,25 @@ The official cases remain in `tests/markets/cl/qst/base-store/official-p1.spec.j
 Shared execution is in `flows/cl/paymentFlows.js`. S1/S2 remains runtime configuration.
 Runtime evidence below covers S2 only; S1 execution has not been validated by this change.
 
-## Current validation (2026-11-19)
+## CL S2 transfer and Rewards (2026-12-16)
+
+SAM-24823 now checks the live transfer path. CL #26 skipped it before checkout
+based solely on historical RT-751761. The original Khipu order below was
+confirmed during a continuation. Neither result proves a current transfer PASS.
+The historical Jira mapping remains available for older reports.
+
+Only an authorized staging run with `ALLOW_PAYMENT_SUBMIT=1` can submit an order.
+The S2 transfer checks the shared CL/SAM-24823 submission hold before the cart,
+creates it exclusively before the single payment click and releases it only
+after the correct order number is visible on the Samsung CL confirmation page.
+Reconcile any pending attempt before another order. Never resume a transfer
+against a live provider or treat a temporary order as confirmation.
+
+CL #26 showed both a total and a redemption limit inside the active Rewards
+form. SAM-24825 waits for both amounts before preparing 50 CLP. Preparing the
+form never consumes the one-shot redemption authorization or proves an order.
+
+## Earlier validation (2026-11-19)
 
 SAM-24826 passed in a new, uninterrupted S2 execution after fixing the late
 registered-cart reminder. That execution submitted once and confirmed new internal

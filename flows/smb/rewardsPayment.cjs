@@ -22,7 +22,13 @@ async function prepareRewardsPayment(page,market){
  await expect(rewards).toHaveCount(1,{timeout:30000});await expect(rewards).toBeVisible({timeout:30000});await expect(input).toHaveCount(1);await expect(input).toBeVisible({timeout:30000});
  // CL #26 displayed NaN in the active form while the informational panel
  // was loading. CO also replaces the pristine form when its balance arrives.
- await expect(rewards.locator('.rewards-amount .bold-text')).toContainText(/\d/,{timeout:30000});
+ const amounts=rewards.locator('.rewards-amount .bold-text');
+ // CL exposes both the account balance and the redemption cap. Both must
+ // settle before the form is edited, even if one is available first.
+ await expect.poll(async()=>{
+  const values=await amounts.allTextContents();
+  return values.length>0&&values.every(value=>/\d/.test(value)&&!/NaN/i.test(value));
+ },{timeout:30000,message:'Wait for all native Rewards amounts in the active form'}).toBe(true);
  const maximum=rewards.locator('mat-checkbox.useRewards input[type="checkbox"]');
  if(await maximum.count()>1)throw Error('REWARDS_MAXIMUM_CONTROL_AMBIGUOUS');
  if(await maximum.count()&&await maximum.isChecked()){await maximum.uncheck();await expect(maximum).not.toBeChecked();}

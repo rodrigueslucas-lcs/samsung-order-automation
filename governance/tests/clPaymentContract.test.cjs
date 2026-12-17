@@ -74,12 +74,33 @@ function installments(options) {
   return { selected, run: () => choose({ installmentsCombobox: control }, { attach: async () => {} }) };
 }
 
-test('proven CL S2 card recovery permits installment revalidation without removing bank quarantine',()=>{
-  const source=fs.readFileSync('flows/cl/paymentFlows.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
-  const calls=[];
-  const block=vm.runInNewContext(source+'\nblockClS2OrderClosureKnownDefect;',{evidenceContext:{recordBusinessEvidence(){}},test:{skip(condition){if(condition)calls.push('skip');}}});
-  block({title:'SAM-24824 installments',annotations:[]},'S2');assert.equal(calls.length,0);
-  block({title:'SAM-24823 bank',annotations:[]},'S2');assert.deepEqual(calls,['skip']);
+test('CL S2 transfer checks for unresolved holds before cart setup, preserving ownership until confirmation', async t => {
+  const { submissionHold } = require('../../utils/qstSubmissionHold.cjs');
+  const path = require('node:path');
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'cl-transfer-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const env = { AUTH_COORDINATION_DIR: path.join(directory, 'leases') };
+  const entry = submissionHold('CL', 'S2', 'SAM-24823', env);
+  const competing = submissionHold('CL', 'S2', 'SAM-24823', env);
+  const source = fs.readFileSync('flows/cl/paymentFlows.js', 'utf8')
+    .replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
+  const runtime = { CL_QST_ENVIRONMENT: 'S2' };
+  const run = vm.runInNewContext(source + '\nexecuteClPaymentOrder;', {
+    evidenceContext: { recordBusinessEvidence() {} }, process: { env: runtime },
+    orderHolds: { submissionHold: (...args) => submissionHold(...args, env) },
+    test: { skip(condition, reason) { if (condition) throw new Error(reason); } },
+  });
+  const invoke = () => run(null, {}, { kind: 'transfer', reachDelivery() { throw Error('cart reached'); } });
+  await assert.rejects(invoke(), /ALLOW_PAYMENT_SUBMIT/);
+  runtime.ALLOW_PAYMENT_SUBMIT = '1';
+  await assert.rejects(invoke(), /cart reached/);
+  entry.begin();
+  await assert.rejects(invoke(), /prior submission requires reconciliation/);
+  assert.throws(() => competing.begin(), /prior submission requires reconciliation/);
+  assert.throws(() => competing.confirmed('CL261019-12345678'), /OWNERSHIP_REQUIRED/);
+  assert.throws(() => entry.confirmed('MX261019-12345678'), /OWNERSHIP_REQUIRED/);
+  entry.confirmed('CL261019-12345678');
+  await assert.rejects(invoke(), /cart reached/);
 });
 
 test('CL installment scenario never accepts one installment or interest-bearing mass', async () => {

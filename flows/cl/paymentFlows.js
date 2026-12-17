@@ -4,33 +4,10 @@ import clTestCard from "../../utils/clTestCard.cjs";
 import destructiveGuards from "../../utils/destructiveGuards";
 import { installBusinessNetworkEvidence } from "../../utils/businessNetworkEvidence";
 import evidenceContext from "../../reporting/evidence/evidenceContext.js";
+import orderHolds from '../../utils/qstSubmissionHold.cjs';
 import clCausalReadback from './causalOrderReadback.cjs';
 
 const { recordBusinessEvidence } = evidenceContext;
-const CL_S2_RT_751761_BLOCKED_IDS = new Set([
-  "SAM-24823",
-]);
-// SAM-24822 now proves S2 Mercado card order creation with the same fixture.
-// Do not pre-skip installments from the historical global-outage assumption.
-// Its own offered interest-free option and final order still must be proven.
-
-function blockClS2OrderClosureKnownDefect(testInfo, environment) {
-  const samId = testInfo.title.match(/SAM-\d+/)?.[0];
-  if (environment !== "S2" || !CL_S2_RT_751761_BLOCKED_IDS.has(samId)) return;
-
-  recordBusinessEvidence(testInfo, {
-    market: "CL",
-    environment,
-    knownDefect: "RT-751761",
-    blockedReason: "CL S2 order creation/confirmation is currently unavailable.",
-    paymentFailureClassification: "KNOWN_DEFECT",
-  });
-  testInfo.annotations.push({
-    type: "known-defect",
-    description: "RT-751761 - CL S2 order creation/confirmation is currently blocked",
-  });
-  test.skip(true, "KNOWN DEFECT RT-751761: CL S2 cannot currently complete order creation/confirmation; payment/order-dependent official TCs are non-gating until the defect is resolved.");
-}
 
 export async function completeClFlowSandbox(page, { orderCode, storefrontOrigin,onConfirmationSubmitted=null }) {
   destructiveGuards.requirePaymentSubmitOptIn();
@@ -183,8 +160,10 @@ export async function selectClNativePaymentButton(page, heading) {
 
 export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, kind = "card" }) {
   const environment = String(process.env.CL_QST_ENVIRONMENT || process.env.TEST_ENV || "").toUpperCase();
-  blockClS2OrderClosureKnownDefect(testInfo, environment);
   test.skip(process.env.ALLOW_PAYMENT_SUBMIT !== "1", "Set ALLOW_PAYMENT_SUBMIT=1 to authorize a CL test order.");
+  const transferHold = kind === "transfer" && environment === "S2"
+    ? orderHolds.submissionHold("CL", environment, "SAM-24823") : null;
+  transferHold?.assertClear();
   const cardProvider = String(process.env.CL_QST_CARD_PROVIDER || (environment === "S2" ? "mercado" : "webpay")).toLowerCase();
   if (!["webpay", "mercado"].includes(cardProvider)) throw new Error("CL_QST_CARD_PROVIDER must be webpay or mercado.");
   const flowCard = kind === "card" && cardProvider === "webpay";
@@ -235,6 +214,11 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       const storefrontOrigin = new URL(page.url()).origin;
       const reader = causalCard ? await clCausalReadback.createClReadbackFromCartResponse(page, observedCart) : null;
       const baseline = reader ? await reader.beforeSubmit() : null;
+      if (transferHold) {
+        destructiveGuards.requirePaymentSubmitOptIn();
+        await expect(page).toHaveURL(url => url.origin === "https://stg2.shop.samsung.com" && url.pathname === "/cl/checkout/one" && url.searchParams.get("step") === "CHECKOUT_STEP_PAYMENT");
+        transferHold.begin();
+      }
       let result;
       try { result = await payment.placeOrderAndCapture(kind === "transfer" || flowCard ? {
         submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-[^/]+\/submitOrder$/i,
@@ -253,6 +237,10 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       await expect(page).toHaveURL(/confirmation|confirmacion|order-confirmation|checkout\/order|success/i, { timeout: 90000 });
       await expect(page.getByText(publicOrderCode, { exact: false }).first()).toBeVisible({ timeout: 30000 });
 
+      if (transferHold) {
+        await expect(page).toHaveURL(url => url.origin === storefrontOrigin && url.pathname.startsWith("/cl/") && /confirmation|confirmacion|checkout\/order|success/i.test(url.pathname));
+        transferHold.confirmed(result.orderCode);
+      }
       recordBusinessEvidence(testInfo, {
         orderCode: result.orderCode,
         publicOrderCode,
