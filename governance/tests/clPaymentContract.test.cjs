@@ -5,6 +5,17 @@ const vm = require('node:vm');
 const { getClTestCard } = require('../../utils/clTestCard.cjs');
 const { getClQstConfig } = require('../../config/markets/cl.js');
 
+test('CL transfer diagnostics only accept HTTP 400 on the CL S2 Khipu submit endpoint', () => {
+  const { isKhipuRejection } = require('../../flows/cl/transferReadback.cjs');
+  const url = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/carts/current/paymentmodes/cl-flowKhipu/submitOrder?lang=es_CL';
+  const input = { url, status: 400, method: 'POST' };
+  assert.equal(isKhipuRejection(input), true);
+  for (const overrides of [{ status: 200 }, { method: 'GET' }, { url: url.replace('s2-', 's1-') },
+    { url: url.replace('/cl/', '/co/') }, { url: url.replace('Khipu', 'Webpay') }, { url: url.replace('submitOrder', 'validate') }]) {
+    assert.equal(isKhipuRejection({ ...input, ...overrides }), false);
+  }
+});
+
 test('CL S2 order fixture uses the verified card product without changing Care/base fixtures', () => {
   const cfg = getClQstConfig({ CL_QST_ENVIRONMENT: 'S2' });
   assert.equal(cfg.paymentSku, 'SM-S928BZKKLTL');
@@ -170,7 +181,8 @@ test('CL native submit waits for and returns only the chosen panel button', asyn
   let opened = false;
   let ready = false;
   const button = { filter() { return this; } };
-  const panel = { getByRole(role) { assert.equal(role, 'button'); return button; } };
+  const panel = { getByRole(role) { assert.equal(role, 'button'); return button; },
+    locator(selector) { assert.equal(selector, 'app-payment-mode-flow-khipu'); return this; } };
   const method = { filter() { return this; }, first() { return this; },
     getAttribute: async () => 'false', click: async () => { opened = true; },
     locator(selector) { assert.equal(selector, 'xpath=ancestor::mat-expansion-panel[1]'); return panel; } };
@@ -181,8 +193,10 @@ test('CL native submit waits for and returns only the chosen panel button', asyn
   } };
   const choose = vm.runInNewContext(`${source}\nselectClNativePaymentButton;`, {
     evidenceContext: { recordBusinessEvidence() {} }, expect: target => ({ toBeVisible: async () => { if (target === button) { assert.ok(opened); ready = true; } },
+      toHaveCount: async n => { assert.equal(n, 1); assert.equal(target, button); },
       toHaveAttribute: async () => assert.ok(opened), toBeEnabled: async () => assert.ok(ready) }),
   });
   assert.equal(await choose(page, /^Transferencia Bancaria$/), button);
+  assert.equal(await choose(page, /^Transferencia Bancaria$/, { khipu: true }), button);
   assert.ok(ready);
 });

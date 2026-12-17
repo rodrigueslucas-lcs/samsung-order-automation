@@ -48,5 +48,6 @@ test("normal CL card and confirmation execute alongside installments and transfe
     assert.equal(findDefect(id), undefined, 'new failures in reactivated scenarios must not be masked by the old blanket defect');
   }
   assert.match(clSpec, /SAM-24826[\s\S]{0,400}kind: "card"/);
-  assert.match(paymentFlow, /singleItem: true, paymentProduct: true/);
+  assert.match(paymentFlow, /const paymentProduct = !transferHold \|\| Boolean\(process.env.CL_QST_PAYMENT_SKU\)/);
+  assert.match(paymentFlow, /singleItem: true, paymentProduct \}/);
 });

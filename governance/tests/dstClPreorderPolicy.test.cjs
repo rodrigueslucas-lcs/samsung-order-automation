@@ -10,7 +10,7 @@ test('native PREVENTA is accepted only through an explicit buying-action policy;
 function productFixture(){const calls=[];const cfg={environment:'S2',baseUrl:new URL('https://stg2.shop.samsung.com/cl/'),pdpUrl:new URL('https://stg2.shop.samsung.com/cl/p/SM-QATEST'),cartUrl:new URL('https://stg2.shop.samsung.com/cl/cart'),sku:'SM-QATEST'};
  const body=source.slice(source.indexOf('export async function addConfiguredProductToClCart')).replace('export async function','async function');
  const add=vm.runInNewContext(body+'\naddConfiguredProductToClCart;',{URL,Buffer,test:{step:async(name,run)=>run(),info:()=>({attach:async()=>{}})},resolveProduct:async(p,c)=>({sku:c.sku,pdpUrl:c.pdpUrl}),installBusinessNetworkEvidence(){},recordBusinessEvidence(){},bootstrapClStorefront:async()=>{},ProductPage:class{constructor(p,o){assert.equal(o.sku,cfg.sku);}async addConfiguredPdpToCart(options){calls.push(options.addButtonName);await options.configureProduct();}},waitForClPdpHydration:async(p,o)=>calls.push(o.addButtonName),attachNetworkEvidence:async()=>{},CartPage:class{constructor(p,o){this.sku=o.sku;}}});
- return{cfg,calls,add:options=>add({waitForResponse:()=>Promise.resolve(null)},cfg,options)};
+ return{cfg,calls,add:options=>add({url:()=> 'about:blank',waitForResponse:()=>Promise.resolve(null)},cfg,options)};
 }
 test('CL Cart keeps the exact configured SKU and passes the same reviewed action to hydration and Add',async()=>{
  const normal=productFixture();assert.equal((await normal.add()).sku,normal.cfg.sku);assert.equal(normal.calls[0].test('PREVENTA'),false);

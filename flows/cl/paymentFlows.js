@@ -6,6 +6,7 @@ import { installBusinessNetworkEvidence } from "../../utils/businessNetworkEvide
 import evidenceContext from "../../reporting/evidence/evidenceContext.js";
 import orderHolds from '../../utils/qstSubmissionHold.cjs';
 import clCausalReadback from './causalOrderReadback.cjs';
+import transferReadback from './transferReadback.cjs';
 
 const { recordBusinessEvidence } = evidenceContext;
 
@@ -143,7 +144,7 @@ export async function selectClInterestFreeInstallments(payment, testInfo) {
   return choice;
 }
 
-export async function selectClNativePaymentButton(page, heading) {
+export async function selectClNativePaymentButton(page, heading, { khipu = false } = {}) {
   const method = page.getByRole("button").filter({
     has: page.getByRole("heading", { name: heading }),
   }).filter({ visible: true }).first();
@@ -151,8 +152,10 @@ export async function selectClNativePaymentButton(page, heading) {
   if (await method.getAttribute("aria-expanded") !== "true") await method.click();
   await expect(method).toHaveAttribute("aria-expanded", "true");
   const panel = method.locator("xpath=ancestor::mat-expansion-panel[1]");
-  const button = panel.getByRole("button", { name: /realizar pedido|pagar ahora/i })
+  const scope = khipu ? panel.locator('app-payment-mode-flow-khipu') : panel;
+  const button = scope.getByRole("button", { name: /realizar pedido|pagar ahora/i })
     .filter({ visible: true });
+  if (khipu) await expect(button, 'A single Khipu bank transfer action must be available').toHaveCount(1, { timeout: 30000 });
   await expect(button).toBeVisible({ timeout: 60000 });
   await expect(button).toBeEnabled();
   return button;
@@ -181,7 +184,10 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
     authorizedSubmit: true,
   });
 
-  const { context, page } = await reachDelivery(browser, { singleItem: true, paymentProduct: true });
+  // S2's card SKU rendered two Khipu submit buttons in the same panel.
+  // Use the independently verified single-action CL base SKU for transfers.
+  const paymentProduct = !transferHold || Boolean(process.env.CL_QST_PAYMENT_SKU);
+  const { context, page } = await reachDelivery(browser, { singleItem: true, paymentProduct });
   let observedCart;
   const observeCart = response => { if (clCausalReadback.isClCartResponse(response)) observedCart = response; };
   if (causalCard) page.on('response', observeCart);
@@ -194,7 +200,7 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
     if (kind === "transfer" || flowCard) {
       await test.step(flowCard ? "Select native CL Webpay credit/debit card payment" : "Select the native CL bank transfer payment method", async () => {
         const heading = flowCard ? /^Tarjetas de Cr[eé]dito y D[eé]bito \(Webpay\)$/i : /^Transferencia Bancaria$/i;
-        payment.placeOrderButton = await selectClNativePaymentButton(page, heading);
+        payment.placeOrderButton = await selectClNativePaymentButton(page, heading, { khipu: Boolean(transferHold) });
         if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../../utils/samRunnerPause.cjs').beforePayment(page);
       });
     } else {
@@ -220,15 +226,19 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
         transferHold.begin();
       }
       let result;
+      const finishTransfer = transferHold && transferReadback.observeTransfer(page, testInfo);
       try { result = await payment.placeOrderAndCapture(kind === "transfer" || flowCard ? {
         submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-[^/]+\/submitOrder$/i,
       } : {}); }
       catch (error) {
+        const rejection = finishTransfer && await finishTransfer();
+        if (rejection) throw new Error(rejection);
         if (!reader) throw error;
         const reason = clCausalReadback.captureFailureReason(error);
         if (!reason) throw error;
         result = await clCausalReadback.confirmClCreatedOrder(page, reader, baseline, reason);
       }
+      if (finishTransfer) await finishTransfer();
       expect(result.orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/i);
       const publicOrderCode = result.orderCode.replace(/_\d+$/, "");
       if (new URL(page.url()).hostname === "sandbox.flow.cl") {

@@ -127,7 +127,7 @@ async function waitForClPdpHydration(page, { sku, addButtonName = /Agregar al (?
   );
 }
 
-export async function addConfiguredProductToClCart(page, config, { allowPreorder = false } = {}) {
+export async function addConfiguredProductToClCart(page, config, { allowPreorder = false, observeDesktop } = {}) {
   if (typeof allowPreorder !== 'boolean') throw new Error('CL_PREORDER_POLICY_MUST_BE_EXPLICIT');
   if (allowPreorder && (config.environment !== 'S2' || config.baseUrl.origin !== 'https://stg2.shop.samsung.com' ||
       config.pdpUrl.origin !== config.baseUrl.origin || !config.pdpUrl.pathname.startsWith('/cl/p/'))) throw new Error('CL_PREORDER_SCOPE_NOT_APPROVED');
@@ -154,7 +154,14 @@ export async function addConfiguredProductToClCart(page, config, { allowPreorder
       }, null, 2)),
       contentType: "application/json",
     });
-    await bootstrapClStorefront(page, config);
+    // A prepared S2 cart can remain on Cart after a second bootstrap, and
+    // mobile Home does not expose the desktop profile button. Reuse only
+    // these rendered CL routes. The normal bootstrap remains the fallback.
+    const current = new URL(page.url());
+    const reuse = current.origin === 'https://stg2.shop.samsung.com' && current.origin === config.baseUrl.origin &&
+      ((current.pathname === '/cl/cart' && await page.getByRole('main').isVisible()) ||
+       (observeDesktop && current.pathname === '/cl/' && await page.getByRole('banner').filter({ visible: true }).first().isVisible()));
+    if (!reuse) await bootstrapClStorefront(page, config);
     const product = new ProductPage(page, {
       setupUrl: config.setupUrl?.href || null,
       sku: resolved.sku,
@@ -169,7 +176,10 @@ export async function addConfiguredProductToClCart(page, config, { allowPreorder
     await product.addConfiguredPdpToCart({
       waitForCartMutation: true,
       addButtonName,
-      configureProduct: () => waitForClPdpHydration(page, { sku: resolved.sku, addButtonName }),
+      configureProduct: async () => {
+        await waitForClPdpHydration(page, { sku: resolved.sku, addButtonName });
+        await observeDesktop?.('pdp');
+      },
     });
     const response = await addResponse;
     if (response) await attachNetworkEvidence(testInfo, "Add to Cart", { response });
