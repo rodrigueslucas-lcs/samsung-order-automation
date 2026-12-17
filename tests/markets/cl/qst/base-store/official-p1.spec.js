@@ -321,10 +321,10 @@ test.describe("CL QST - Base Store Official P1", () => {
     const cfg = config();
     const historyPage = page => new MyOrdersPage(page, { origin: cfg.baseUrl.origin, market: "cl" });
     const controls = page => {
-      const main = page.getByRole("main");
+      const form = page.getByRole("main").locator("form.orders-search-form");
       return {
-        field: main.getByRole("textbox", { name: /N[uú]mero de (pedido|orden)/i }),
-        search: main.getByRole("button", { name: /Buscar (pedido|orden)/i }),
+        field: form.getByRole("textbox", { name: /N[uú]mero de (pedido|orden)/i }),
+        search: form.getByRole("button", { name: /^Buscar(?: (?:pedido|orden))?$/i }),
       };
     };
     const prior = await test.step("Check a pre-existing order and lookup controls before the single submission", async () => {
