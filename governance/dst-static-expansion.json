@@ -2870,6 +2870,22 @@
       "dependencies": ["S2 individual only, ALLOW_ORDER_SUBMIT=1 and ALLOW_PAYMENT_SUBMIT=1, CL sandbox card, verified test inbox and shared submission hold."]
     },
     {
+      "id": "SAM-24907",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/home-delivery.spec.js",
+      "kind": "home-delivery",
+      "title": "Validate home delivery",
+      "block": "home-delivery",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+      "expectedSha256": "4b17181cb6312c28a01f5a2a351809fd61df2f7637c3b45689c762788d83c642",
+      "dependencies": ["Individual S2 only with ALLOW_ORDER_SUBMIT=1, ALLOW_PAYMENT_SUBMIT=1, sandbox card and a clear shared submission hold."]
+    },
+    {
       "id": "SAM-24916",
       "market": "CO",
       "store": "BASE_STORE",

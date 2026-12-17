@@ -2,8 +2,40 @@ import { expect } from '@playwright/test';
 import { addConfiguredProductToCoCart } from '../../tests/markets/co/qst/base-store/coQstFlows';
 import { continueCoDstPayment } from './dstAddressJourney';
 import shipping from '../co/shippingReadiness.cjs';
+import home from '../../utils/coQstSavedSelection.cjs';
+import reminder from '../co/notificationReminder.cjs';
 
-export async function reachCoGuestPayment(page, config, observeLayout) {
+async function verifyHomeAndProceed(page, delivery) {
+  const dismissAndClick = async (target, item) => {
+    await reminder.dismissCoNotificationReminder(target);
+    await item.click();
+  };
+  await expect(delivery.locator('ul.delivery_list').filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
+  await home.selectHomeDeliveryGroups(page, delivery, dismissAndClick);
+  for (const [name, text] of [
+    ['termsAndCondition', /Acepto los.*T[eé]rminos\s*&\s*Condiciones/i],
+    ['termsAndCondition2', /Autorizo a SAMSUNG ELECTRONICS COLOMBIA.*datos personales/i],
+  ]) {
+    const input = delivery.locator(`input[name="${name}"]`);
+    const terms = input.locator('xpath=ancestor::mat-checkbox[1]');
+    await expect(terms).toBeVisible();
+    await expect(terms).toContainText(text);
+    await reminder.dismissCoNotificationReminder(page);
+    await input.check();
+    await expect(input).toBeChecked();
+  }
+  await dismissAndClick(page, delivery.getByRole('button', { name: /Continuar con el pago/i }));
+  await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/, { timeout: 60000 });
+  // Check the collapsed delivery summary, not an editable field or the invoice.
+  const address = delivery.locator('.address__formatted-address').filter({ visible: true }).first();
+  await expect(address).toBeVisible();
+  await expect(address).toContainText(/Carrera\s+7\s*#\s*113-43\b/i);
+  for (const text of [/Usaqu[eé]n/i, /Oficina/i, /Bogot[aá]/i]) await expect(address).toContainText(text);
+  await expect(delivery.locator('ul.delivery_list').filter({ visible: true })).toHaveCount(0);
+  await expect(page.locator('.cx-summary-label').filter({ hasText: /Eco Renueva|Env[ií]o regular/i, visible: true }).first()).toBeVisible();
+}
+
+export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false } = {}) {
   const cart = await addConfiguredProductToCoCart(page, config, { observeLayout });
   await cart.validateProductInCart();
   await observeLayout('cart');
@@ -43,7 +75,8 @@ export async function reachCoGuestPayment(page, config, observeLayout) {
   }
   await delivery.locator('input[name="sameAsShipping"]').check();
   await observeLayout('delivery');
-  await continueCoDstPayment(page, config, { market: 'CO', store: 'BASE_STORE' });
+  if (validateHome) await verifyHomeAndProceed(page, delivery);
+  else await continueCoDstPayment(page, config, { market: 'CO', store: 'BASE_STORE' });
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
   await observeLayout('payment');
 }

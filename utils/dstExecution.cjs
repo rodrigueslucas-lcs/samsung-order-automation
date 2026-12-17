@@ -46,6 +46,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
   // A campaign may expand to one ID, or inherit an operator's shell flags.
   // Authorize only the exact single case and sandbox market reviewed for that case.
   const orderCase = cases.length === 1 && (
+    (market === 'CO' && directId === 'SAM-24907' && cases[0].kind === 'home-delivery') ||
     (market === 'CO' && directId === 'SAM-24916' && cases[0].kind === 'order-confirmation') ||
     (market === 'CL' && directId === 'SAM-24829' && cases[0].kind === 'track-order')
   );
