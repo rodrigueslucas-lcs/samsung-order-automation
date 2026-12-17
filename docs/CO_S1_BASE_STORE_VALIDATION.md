@@ -63,7 +63,7 @@ O arquivo ignorado `playwright/.auth/co-s1-guest-tracking.json` guarda apenas o 
 
 ### BC no PreQA
 
-O SAM-24880 usa uma aba própria na sessão WMC/PreQA aberta em `PREQA2_CDP_URL` (padrão `http://127.0.0.1:9223`). Não navega nem fecha as abas existentes do operador. Abre `/co/refrigerators/all-refrigerators/`, seleciona o SKU controlado e adiciona pelo PDP. O override `CO_QST_BC_URL` deve ser uma URL/caminho CO no próprio `https://p6-pre-qa2.samsung.com`; Production e caminhos de outro mercado são rejeitados antes de abrir a conexão.
+O SAM-24880 em S2 usa a PDP direta como entrada e comprova troca de cor, preço, botão de compra e SKU no carrinho. A execução com CO_QST_BC_URL ou S1 usa o catálogo WMC/PreQA e o carrinho S2 legado. Adicionar pelo cartão da listagem não satisfaz o passo da variante, portanto esse caminho não recebe PASS. Não há homologação S1 independente nessa evidência.
 
 As evidências registram o frontend PreQA, a origem real do backend de comércio S2 e os contadores antes/depois. A captura anexada é da aba real do BC, nunca da janela de login WMC ou de uma página S1 não relacionada.
 

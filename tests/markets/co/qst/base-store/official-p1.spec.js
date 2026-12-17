@@ -36,6 +36,7 @@ import authStateModule from "../../../../../utils/authState";
 import coTrackingPrerequisite from "../../../../../utils/coTrackingPrerequisite.cjs";
 import atomicJson from "../../../../../utils/atomicJson";
 import authBrowserWindow from "../../../../../utils/authBrowserWindow.cjs";
+import { addChangedVariant } from '../../../../../flows/smb/dstCatalog';
 import { addProductFromPreQaBc } from "../../../../../flows/smb/preQaBcCart";
 import coLogoutCart from "../../../../../flows/co/logoutCart.cjs";
 import coNotificationReminder from "../../../../../flows/co/notificationReminder.cjs";
@@ -507,13 +508,46 @@ if(id==="SAM-24911"){
 }
 throw new Error("CO_QST_MISSING_CANONICAL_HANDLER: "+id);
 }
-test("SAM-24880 @qst @co @base-store - Add product from BC Page",async({},i)=>{
+test("SAM-24880 @qst @co @base-store - Add product from BC Page",async({browser},i)=>{
   test.setTimeout(240000);
   evidence(i,"SAM-24880");
   const cfg=getCoQstConfig();
+  if (cfg.environment === "S2" && !process.env.CO_QST_BC_URL) {
+    const context = await browser.newContext({storageState:{cookies:[],origins:[]}});
+    try {
+      const page = await context.newPage();
+      const override = process.env.CO_QST_SKU || process.env.CO_QST_PDP_URL;
+      const product = override ? cfg : getCoQstConfig({...process.env, CO_QST_SKU:"SM-A556EZKMLTC"});
+      const scoped = {...product, rootUrl:cfg.baseUrl, market:"CO",
+        variantSku:process.env.CO_QST_VARIANT_SKU || (override ? undefined : "SM-A556ELBMLTC")};
+      await test.step("Enter the S2 PDP directly and verify the starting SKU",async()=>{
+        const url = tooltipBusiness.assertStoreRoute(scoped.pdpUrl,scoped,/^p\//);
+        await coNotificationReminder.installCoNotificationReminder(page);
+        await bootstrapCoStorefront(page,scoped);
+        await page.goto(url.href,{waitUntil:"domcontentloaded"});
+        await expect(page.getByRole("main").getByText(scoped.sku,{exact:true}).first()).toBeVisible({timeout:60000});
+      });
+      await test.step("Change colour, verify the price and add the selected variant to Cart",async()=>{
+        await addChangedVariant(page,scoped,{market:"CO",store:"BASE_STORE"},true,async selected=>{
+          const main = page.getByRole("main");
+          const option = main.locator('.product-variant button.selected[data-modelcode="' + selected.sku + '"]').filter({visible:true});
+          await expect(option).toHaveCount(1);
+          await expect(main.getByRole("button",{name:/Agregar al (?:carrito|carro)|Añadir al carrito/i}).filter({visible:true}).first()).toBeEnabled();
+          const price = main.getByRole("heading", {name:/^\$\s*[1-9]\d{0,2}(?:\.\d{3})+$/}).filter({visible:true}).first();
+          await expect(price).toBeVisible({timeout:30000});
+          await expect(option).toHaveAccessibleName(override || process.env.CO_QST_VARIANT_SKU ? /[a-záéíóú]{3,}/i : /^Azul(?: Hielo)?$/i);
+          const colour = await option.ariaSnapshot();
+          await i.attach("CO selected variant",{body:JSON.stringify({sku:selected.sku,colour,price:await price.innerText()}),contentType:"application/json"});
+        });
+      });
+      recordBusinessEvidence(i,{campaignEnvironment:"S2",entry:"Direct native PDP",variantCartVerified:true});
+    } finally { await context.close(); }
+    return;
+  }
   const result=await addProductFromPreQaBc({market:"co",sku:cfg.sku,
     plpPath:process.env.CO_QST_BC_URL||"/co/refrigerators/all-refrigerators/",testInfo:i});
   recordBusinessEvidence(i,{...result,campaignEnvironment:cfg.environment});
+  if (!result.variantSelection) throw Error("QST_OFFICIAL_GAP: PreQA card addition alone cannot prove the required PDP colour, price and variant. Use the S2 native PDP journey.");
 });
 
 test("SAM-24882 @qst @co @base-store - Cart page UI",async({page},i)=>runCanonicalCase("SAM-24882",page,i));

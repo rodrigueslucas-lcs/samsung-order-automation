@@ -30,6 +30,10 @@ export async function runCatalogCase(page, config, entry) {
     if (entry.kind !== 'pdp-add') throw new Error('DST_UNKNOWN_CATALOG_SCENARIO');
     await business.chooseConfiguredPdpFromPlp(page, scoped);
   }
+  return addChangedVariant(page, scoped, entry, direct);
+}
+
+export async function addChangedVariant(page, scoped, entry, direct, inspectSelection) {
   let variant;
   if (direct && scoped.variantSku) {
     const sku = scoped.variantSku;
@@ -48,6 +52,7 @@ export async function runCatalogCase(page, config, entry) {
   const pdpUrl = business.assertStoreRoute(page.url(), scoped, /^p\//);
   if (decodeURIComponent(pdpUrl.pathname.split('/').at(-1)) !== variant.sku) throw new Error('DST_CATALOG_VARIANT_ROUTE_MISMATCH');
   const selected = { ...scoped, sku: variant.sku, pdpUrl };
+  if (inspectSelection) await inspectSelection(selected);
   let cart;
   if (entry.store === 'EPP') cart = await addConfiguredEppProduct(page, selected);
   else {

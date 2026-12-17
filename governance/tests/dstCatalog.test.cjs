@@ -12,7 +12,7 @@ function setup({store='EPP',sameVariant=false}={}) {
   class CartPage {constructor(p,options){this.sku=options.sku;}async validateProductInCart(){calls.push('selected-sku-proof');}}
   const addConfiguredEppProduct=async(p,cfg)=>{assert.equal(cfg.sku,'SELECTED');assert.equal(cfg.pdpUrl.pathname.split('/').at(-1),'SELECTED');current=cfg.cartUrl.href;calls.push('native-add');return new CartPage(p,{sku:cfg.sku});};
   const source=fs.readFileSync('flows/smb/dstCatalog.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
-  const api=vm.runInNewContext(source+'\n({catalogConfiguration,runCatalogCase});',{business,ProductPage,CartPage,addConfiguredEppProduct,URL,process:{env:{DST_PE_PLP_URL:config.plpUrl.href}},expect:value=>({toBe:expected=>assert.equal(value,expected)})});
+  const api=vm.runInNewContext(source+'\n({catalogConfiguration,runCatalogCase,addChangedVariant});',{business,ProductPage,CartPage,addConfiguredEppProduct,URL,process:{env:{DST_PE_PLP_URL:config.plpUrl.href}},expect:value=>({toBe:expected=>assert.equal(value,expected)})});
   return{api,page,config,calls,entry:{market:'PE',store,kind:'pdp-add'}};
 }
 for(const store of ['EPP','BASE_STORE'])test(`${store}: PLP, real changed variant and selected cart SKU remain causal`,async()=>{
@@ -24,4 +24,13 @@ test('missing PLP, other programmes, production and missing product data fail cl
   const s=setup();assert.throws(()=>s.api.catalogConfiguration({...s.config,plpUrl:null},s.entry),/DATA_REQUIRED/);
   for(const value of ['https://www.samsung.com/pe/catalog','https://stg2.shop.samsung.com/pe/multistore/other/other/catalog'])assert.throws(()=>s.api.catalogConfiguration({...s.config,plpUrl:new URL(value)},s.entry),/SCOPE_MISMATCH/);
   assert.throws(()=>s.api.catalogConfiguration({...s.config,sku:null},s.entry),/PRODUCT_REQUIRED/);
+});
+
+test('rejecting the changed variant price or colour prevents a cart mutation', async () => {
+  const s=setup({store:'BASE_STORE'});
+  await assert.rejects(s.api.addChangedVariant(s.page,s.config,s.entry,true,async selected=>{
+    assert.equal(selected.sku,'SELECTED');
+    throw Error('Missing PDP evidence');
+  }),/Missing PDP evidence/);
+  assert.deepEqual(s.calls,['variant-proof']);
 });
