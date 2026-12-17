@@ -1,0 +1,115 @@
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { executionPlan } = require('./dstExecution.cjs');
+const { buildRun } = require('../scripts/run-epp-qst.cjs');
+const qst = require('../governance/qst-implementation.json').cases;
+const dst = require('../governance/dst-static-expansion.json').cases.filter(row => row.priority === 'P2');
+const { mxScopeExclusion } = require('./mxQstScope.cjs');
+const { supportsPause } = require('./samRunnerPause.cjs');
+
+function parse(argv) {
+  const [mode, ...args] = argv;
+  if (!['sam','qst','dst'].includes(mode)) throw Error('Expected sam, qst or dst.');
+  const opt = {};
+  if (mode === 'sam') {
+    opt.id = args.shift()?.toUpperCase();
+    if (!/^SAM-\d+$/.test(opt.id || '')) throw Error('Expected one official SAM ID.');
+  }
+  for (const arg of args) {
+    const match = /^--(market|store|env|suite)=([a-zA-Z1-2_-]+)$/.exec(arg)
+      || /^--(headed|headless|debug|pause-before-payment|list)$/.exec(arg);
+    if (!match || Object.hasOwn(opt, match[1])) throw Error('Unknown or repeated option.');
+    opt[match[1]] = match[2]?.toUpperCase() || true;
+  }
+  if (mode !== 'sam' && (opt.suite || !opt.market)) throw Error('Suite commands require --market and do not accept --suite.');
+  if (opt.headless && (opt.headed || opt.debug || opt['pause-before-payment'])) throw Error('Conflicting browser modes.');
+  const environment = opt.env || 'S2';
+  if (!['S1','S2'].includes(environment)) throw Error('Staging only: --env=S1 or --env=S2.');
+  const store = opt.store?.replace('-', '_') || (opt.id ? undefined : 'BASE_STORE');
+  const suite = mode === 'sam' ? opt.suite : mode.toUpperCase();
+  const selected = [];
+  for (const [name, rows] of [['QST', qst], ['DST', dst]]) {
+    if (suite && name !== suite) continue;
+    for (const row of rows) {
+      if ((opt.id && row.id !== opt.id) || (opt.market && row.market !== opt.market) || (store && store !== row.store)) continue;
+      if (name === 'QST' && mxScopeExclusion(row.id)) {
+        if (opt.id) throw Error('No executable official case. ' + mxScopeExclusion(row.id).reason);
+        console.log('[sam] Official local exclusion: ' + row.id);
+        continue;
+      }
+      selected.push({ ...row, suite: name });
+    }
+  }
+  if (!selected.length) throw Error('No executable official case in this scope. Check ID, market, store and suite.');
+  if (new Set(selected.map(c => c.id)).size !== selected.length) throw Error('Ambiguous official ID.');
+  const first = selected[0];
+  if (opt['pause-before-payment'] && (!opt.id || !supportsPause(opt.id))) throw Error('No pre-payment checkpoint for this selection. Use a supported single SAM.');
+  if (opt['pause-before-payment'] && opt.id === 'SAM-24914' && environment !== 'S2') throw Error('The Addi payment checkpoint requires S2.');
+  return { ...opt, suite: first.suite, market: first.market, store: first.store, environment,
+    headed: Boolean(opt.headed || opt.debug || opt['pause-before-payment']), cases: selected };
+}
+
+function plan(argv, source = process.env) {
+  const selection = parse(argv);
+  const { market, environment, store, suite, list, cases, headed, debug, id } = selection;
+  const ids = cases.map(entry => entry.id);
+  const env = { ...source };
+  delete env.P1_TARGET_IDS;
+  delete env.DST_TARGET_IDS;
+  delete env.PWDEBUG;
+  delete env.SAM_PAUSE_BEFORE_PAYMENT;
+  for (const code of ['MX', 'CL', 'CO', 'PE']) {
+    delete env[code + '_QST_TARGET_IDS'];
+    delete env[code + '_QST_ENVIRONMENT'];
+    delete env[code + '_AUTH_SLOT'];
+    env[code + '_AUTH_AUTO_RENEW'] = '0';
+  }
+  // Only the operator may grant a write. Never inherit a campaign's implicit defaults.
+  for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'ALLOW_REWARDS_REDEEM', 'ALLOW_PROFILE_WRITE', 'ALLOW_CRONJOB_RUN']) {
+    env[key] = !list && source[key] === '1' ? '1' : '0';
+  }
+  const label = environment === 'S2' ? 'stg2' : 'stg';
+  Object.assign(env, {
+    ENVIRONMENT: environment, BACKOFFICE_ENV: environment.toLowerCase(),
+    TEST_ENV: environment + '/' + label.toUpperCase(), TEST_MARKET: market, TEST_STORE: store,
+    [market + '_QST_ENVIRONMENT']: environment,
+    [market + '_QST_HEADLESS']: headed ? '0' : '1',
+    [market + '_STOREFRONT_URL']: 'https://' + label + '.shop.samsung.com/' + market.toLowerCase() + '/',
+    MX_QST_HEADLESS: headed ? '0' : '1', BROWSER_MODE: headed ? 'headed' : 'headless',
+    ENABLE_ALLURE: '0', PW_TRACE: '0', PW_VIDEO: '0'
+  });
+  if (selection['pause-before-payment'] && !list) env.SAM_PAUSE_BEFORE_PAYMENT = id;
+  let command, output, runtime;
+  if (suite === 'DST') {
+    env.DST_ENVIRONMENT = environment;
+    const run = executionPlan([market, '--store', store, '--priority', 'P2', '--ids', ids.join(','), ...(list ? ['--list'] : [])], env);
+    command = run.command;
+    runtime = run.childEnv;
+    output = run.artifact;
+  } else {
+    env[market + '_QST_TARGET_IDS'] = ids.join(',');
+    if (store === 'EPP') {
+      ({command, output, env:runtime} = buildRun(market, list ? ['--list'] : [], env));
+      if (list) command.push('--reporter=list');
+    } else {
+      // Use the same official Playwright projects as CI. Campaign wrappers may
+      // enable payment unconditionally and clean shared reports, so avoid them here.
+      output = path.resolve('test-results/sam', market.toLowerCase(), environment.toLowerCase(), crypto.randomUUID());
+      runtime = { ...env, TEST_SUITE: 'P1/QST', CL_QST_AUTH_FIRST: !id && market === 'CL' ? '1' : '0',
+        [market + '_QST_ARTIFACT_DIR']: output,
+        PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(output, 'results.json'),
+        PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(output, 'html'), SMB_EVIDENCE_DIR: path.join(output, 'evidence') };
+      if (market === 'MX') runtime.PREQA2_CDP_URL ||= 'http://127.0.0.1:9223';
+      command = [require.resolve('@playwright/test/cli'), 'test', ...new Set(cases.map(row => row.spec)),
+        '--workers=1', '--retries=0', '--grep', '(?:' + ids.join('|') + ')\\b', '--output', path.join(output, 'playwright')];
+      if (list) command.push('--list', '--reporter=list');
+    }
+  }
+  // The default config retains failed traces. A local interactive login or a
+  // card form must never end up inside a debug bundle.
+  if (!list) command.push('--trace=off');
+  if (!list && debug) command.push('--debug');
+  else if (!list && headed) command.push('--headed');
+  return { ...selection, command, output, env:runtime };
+}
+module.exports = { parse, plan };

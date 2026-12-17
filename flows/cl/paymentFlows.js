@@ -216,6 +216,7 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       await test.step(flowCard ? "Select native CL Webpay credit/debit card payment" : "Select the native CL bank transfer payment method", async () => {
         const heading = flowCard ? /^Tarjetas de Cr[eé]dito y D[eé]bito \(Webpay\)$/i : /^Transferencia Bancaria$/i;
         payment.placeOrderButton = await selectClNativePaymentButton(page, heading);
+        if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../../utils/samRunnerPause.cjs').beforePayment(page);
       });
     } else {
       await test.step("Populate and validate the selected CL sandbox card", async () => {

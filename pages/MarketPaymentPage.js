@@ -217,6 +217,7 @@ export default class MarketPaymentPage extends PaymentPage {
 
   async fillCardData(card) {
     if (!this.externalMercadoPago) return super.fillCardData(card);
+    if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../utils/samRunnerPause.cjs').beforePayment(this.page);
     const number = await this.externalCardField(/N[uú]mero de tarjeta/i);
     const holder = await this.externalCardField(/Nombre del titular/i);
     const expiry = await this.externalCardField(/Vencimiento/i);

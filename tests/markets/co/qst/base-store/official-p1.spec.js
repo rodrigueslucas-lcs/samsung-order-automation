@@ -880,6 +880,7 @@ test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay"
         await expect(panel).toBeVisible();
         await expect(panel.getByRole('progressbar')).toHaveCount(0,{timeout:30000});
         await i.attach('CO ADDI native panel',{body:await payment.screenshot(),contentType:'image/png'});
+        if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../../../../../utils/samRunnerPause.cjs').beforePayment(page);
         // Manual S2 reproduction on 2026-12-16. Never replay a loan/payment
         // just to reproduce the rejection, and never count selection as PASS.
         test.skip(true,'BLOCKED: CO S2 co-addipay selected. Manual submitOrder 601 payment generic error, no iframe. Submission suspended pending provider revalidation. No automated order.');

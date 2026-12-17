@@ -175,6 +175,7 @@ export default class PaymentPage extends BasePage {
     await bankReady;
     this.selectedPaymentAction = this.selectedPaymentPanel.getByRole("button", { name: /^Pagar Ahora/i });
     await expect(this.selectedPaymentAction).toBeVisible({ timeout: 15000 });
+    if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../utils/samRunnerPause.cjs').beforePayment(this.page);
   }
 
   async selectPagoEfectivo() {
@@ -183,6 +184,7 @@ export default class PaymentPage extends BasePage {
       "09-pago-efectivo-selected"
     );
     await this.validateControlledPaymentPanel(paymentMode, "Pago Efectivo");
+    if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../utils/samRunnerPause.cjs').beforePayment(this.page);
   }
 
   async selectCuotealo() {
@@ -414,6 +416,7 @@ export default class PaymentPage extends BasePage {
   }
 
   async fillCardData(card) {
+    if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../utils/samRunnerPause.cjs').beforePayment(this.page);
     await this.typeInMercadoPagoFrame(
       'iframe[name="cardNumber"]',
       "#cardNumber",

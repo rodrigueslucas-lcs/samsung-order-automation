@@ -48,6 +48,7 @@ export async function completeMxPaypalOrder(browser, config, testInfo) {
     },{timeout:30000}).toBe(true);
     const smartButton = frame.getByRole('link',{name:'PayPal',exact:true});
     await expect(smartButton).toBeVisible();
+    if (process.env.SAM_PAUSE_BEFORE_PAYMENT) await require('../../utils/samRunnerPause.cjs').beforePayment(page);
     const attempt = paypalAttempt.begin(page,config);
     hold.begin();
     const opened = page.waitForEvent('popup');

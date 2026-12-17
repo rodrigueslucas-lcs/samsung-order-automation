@@ -1,0 +1,88 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { EventEmitter } = require('node:events');
+const path = require('node:path');
+const { plan, parse } = require('../../utils/samRunner.cjs');
+const { beforePayment } = require('../../utils/samRunnerPause.cjs');
+const { verifyResults } = require('../../scripts/run-sam.cjs');
+
+test('one official owner and no implicit financial or profile write', () => {
+  const args = ['sam', 'SAM-24914', '--pause-before-payment'];
+  const run = plan(args, { MX_QST_TARGET_IDS: 'SAM-25002', P1_TARGET_IDS: 'SAM-25002', CO_AUTH_SLOT: 'second' });
+  assert.equal(run.market, 'CO');
+  assert.equal(run.store, 'BASE_STORE');
+  assert.equal(run.env.CO_QST_TARGET_IDS, 'SAM-24914');
+  assert.equal(run.env.MX_QST_TARGET_IDS, undefined);
+  assert.equal(run.env.P1_TARGET_IDS, undefined);
+  assert.equal(run.env.CO_AUTH_SLOT, undefined);
+  assert.equal(run.env.ALLOW_PROFILE_WRITE, '0');
+  assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '0');
+  assert.equal(run.env.ALLOW_ORDER_SUBMIT, '0');
+  assert.equal(run.env.SAM_PAUSE_BEFORE_PAYMENT, 'SAM-24914');
+  assert.ok(run.command.includes('--headed'));
+  assert.ok(run.command.includes('--trace=off'));
+  assert.notEqual(plan(args, {}).output, run.output);
+  assert.equal(run.env.PLAYWRIGHT_JSON_OUTPUT_FILE, path.join(run.output, 'results.json'));
+});
+
+test('scope errors and ambiguous modes fail before launch', () => {
+  for (const args of [
+    ['qst'], ['dst', '--market=prod'], ['sam', 'SAM-24914', '--market=mx'],
+    ['sam', 'SAM-24914', '--suite=dst'], ['sam', 'SAM-24914', '--store=epp'],
+    ['sam', 'SAM-24914', '--env=prod'], ['sam', 'SAM-24914', '--debug', '--headless'],
+    ['sam', 'SAM-24914', '--env=S1', '--pause-before-payment'],
+    ['sam', 'SAM-24914', '--headed', '--headed'], ['sam', 'SAM-24914', '--grep=.*'],
+    ['sam', 'SAM-25021', '--pause-before-payment'], ['sam', 'SAM-25006'],
+    ['qst', '--market=co', '--pause-before-payment'], ['sam', 'SAM-24914', 'SAM-24912'],
+  ]) assert.throws(() => parse(args), undefined, args.join(' '));
+});
+
+test('QST selects the whole local Base Store scope and preserves explicit gates', () => {
+  const run = plan(['qst', '--market=mx'], { ALLOW_PAYMENT_SUBMIT: '1', PWDEBUG: '1' });
+  assert.equal(run.cases.length, 29);
+  assert.equal(run.env.MX_QST_HEADLESS, '1');
+  assert.equal(run.env.PWDEBUG, undefined);
+  assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '1');
+  assert.ok(run.command.includes('--workers=1'));
+  assert.ok(run.command.includes('--retries=0'));
+  assert.ok(plan(['sam', 'SAM-24914', '--debug'], {}).command.includes('--debug'));
+});
+
+test('EPP retains its isolated config and discovery cannot enable submit or pause', () => {
+  const run = plan(['sam', 'SAM-25021', '--list', '--env=S1'], { ALLOW_PAYMENT_SUBMIT: '1', SAM_PAUSE_BEFORE_PAYMENT: 'SAM-24914' });
+  assert.equal(run.store, 'EPP');
+  assert.equal(run.env.ENVIRONMENT, 'S1');
+  assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '0');
+  assert.equal(run.env.SAM_PAUSE_BEFORE_PAYMENT, undefined);
+  assert.ok(run.command.includes('--config=playwright.epp.config.js'));
+  assert.ok(run.command.includes('--list'));
+});
+
+test('DST uses registered P2 only and forcibly disables payment', () => {
+  const run = plan(['dst', '--market=co', '--headed'], { ALLOW_PAYMENT_SUBMIT: '1', ALLOW_ORDER_SUBMIT: '1' });
+  assert.ok(run.cases.length > 0);
+  assert.ok(run.cases.every(row => row.market === 'CO' && row.priority === 'P2' && row.store === 'BASE_STORE'));
+  assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '0');
+  assert.equal(run.env.ALLOW_ORDER_SUBMIT, '0');
+  assert.ok(run.command.includes('--headed'));
+});
+
+test('manual payment during pause halts automation and removes observer', async () => {
+  const page = new EventEmitter();
+  const env = { SAM_PAUSE_BEFORE_PAYMENT: 'SAM-24914', BROWSER_MODE: 'headed' };
+  page.url = () => 'https://stg2.shop.samsung.com/co/checkout/one';
+  page.pause = async () => page.emit('request', { method: () => 'POST', url: () => 'https://example.invalid/submitOrder?lang=es' });
+  await assert.rejects(beforePayment(page, env), /RECONCILE/);
+  assert.equal(page.listenerCount('request'), 0);
+  page.url = () => 'https://example.invalid/co/checkout/one';
+  await assert.rejects(beforePayment(page, env), /OUTSIDE_CHECKOUT/);
+});
+
+test('a successful process exit cannot hide skipped, missing or duplicate cases', () => {
+  const run = parse(['sam', 'SAM-24914']);
+  const spec = status => ({ title: 'SAM-24914 @qst', tests: [{ results: [{ status }] }] });
+  assert.equal(verifyResults(run, { suites: [{ specs: [spec('passed')] }] }), 0);
+  assert.equal(verifyResults(run, { specs: [spec('skipped')] }), 1);
+  assert.throws(() => verifyResults(run, {}), /MISMATCH/);
+  assert.throws(() => verifyResults(run, { specs: [spec('passed'), spec('passed')] }), /MISMATCH/);
+});

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Samsung LATAM SMB QA automation, governance and CI reporting platform",
   "scripts": {
+    "sam": "node scripts/run-sam.cjs sam",
+    "qst": "node scripts/run-sam.cjs qst",
+    "dst": "node scripts/run-sam.cjs dst",
     "repo:architecture:validate": "node scripts/validate-repository-architecture.cjs && node scripts/validate-test-mirrors.cjs",
     "repo:legacy:audit": "node scripts/audit-legacy-boundaries.cjs",
     "repo:legacy:audit:strict": "node scripts/audit-legacy-boundaries.cjs --strict",
