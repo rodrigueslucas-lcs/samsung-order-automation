@@ -7,8 +7,10 @@ import submission from '../../utils/qstSubmissionHold.cjs';
 import guards from '../../utils/destructiveGuards';
 import evidence from '../../utils/peBusinessEvidence.cjs';
 import business from '../../reporting/evidence/evidenceContext';
+import { preparePeTracking } from './dstGuestTracking';
 
 const reviewId = 'SAM-25101';
+const trackId = 'SAM-25102';
 
 async function selectedDelivery(page, checkout) {
   await checkout.validateAddressValues(testData.address);
@@ -27,20 +29,22 @@ async function selectedDelivery(page, checkout) {
 }
 
 export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
-  if (id !== 'SAM-25090' && id !== reviewId) throw Error('PE_HOME_ORDER_SCOPE');
-  if (id === reviewId && (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
+  if (!['SAM-25090', reviewId, trackId].includes(id)) throw Error('PE_HOME_ORDER_SCOPE');
+  if (id !== 'SAM-25090' && (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       process.env.TEST_SUITE !== 'DST' || process.env.TEST_MARKET !== 'PE' || process.env.TEST_STORE !== 'BASE_STORE')) {
-    throw Error('BLOCKED: PE_REVIEW_DIRECT_S2_REQUIRED');
+    throw Error(id === trackId ? 'BLOCKED: PE_TRACK_DIRECT_S2_REQUIRED' : 'BLOCKED: PE_REVIEW_DIRECT_S2_REQUIRED');
   }
   if (config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/pe/' ||
       !info.title.startsWith(id+' ') || info.retry || info.repeatEachIndex) throw Error('PE_HOME_SINGLE_S2_REQUIRED');
   const hold = submission.submissionHold('PE', config.environment, id);
   hold.assertClear();
-  if (id === reviewId) {
-    guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE review order');
+  if (id !== 'SAM-25090') {
+    guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE DST guest order');
     attempts.assertAvailable(config, { id });
   }
+  const tracking = id === trackId ? await preparePeTracking(page, config, info) : null;
   const {payment} = await reachPeGuestPayment(page, config, {
+    trackingInbox:tracking?.inbox,
     requireQuantityOne:true, verifyDelivery:selectedDelivery,
     expectedPaymentMode:/Tarjeta de Cr[eé]dito \/ D[eé]bito/i,
   });
@@ -66,12 +70,15 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
   await expect(page).toHaveURL(config.baseUrl.href+'checkout/one?step=CHECKOUT_STEP_PAYMENT');
   hold.begin();
   const journal = attempts.begin(page, config, {id});
-  const result = await test.step('Submit once and capture the new Samsung order', () =>
-    evidence.captureBusinessExchange(page, info, 'Order Submit', () => payment.placeOrderAndCapture({
+  tracking?.arm();
+  const submit = () => payment.placeOrderAndCapture({
       orderCodePattern:/\bPE\d{6}-\d{8}(?=_|\b)/i,
       orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/orders\/[^/]+$/i,
       submitResponsePathPattern:/^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/pe-mercadoCC\/submitOrder$/i,
-    }), {matcher:/submitOrder|\/orders(?:\/|$)/i}));
+  });
+  const result = await test.step('Submit once and capture the new Samsung order', () => tracking
+    ? submit()
+    : evidence.captureBusinessExchange(page, info, 'Order Submit', submit, {matcher:/submitOrder|\/orders(?:\/|$)/i}));
   journal.observe(result.orderCode);
   const visible = await new OrderConfirmationPage(page).validateOrderCreated();
   expect(new URL(page.url()).origin).toBe(config.baseUrl.origin);
@@ -92,6 +99,7 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
         orderCode:result.orderCode, reviewOrderVisible:true, confirmationValidated:true });
     });
   }
+  if (tracking) await tracking.verify(result.orderCode);
   journal.confirm(result.orderCode);
   hold.confirmed(result.orderCode);
 }

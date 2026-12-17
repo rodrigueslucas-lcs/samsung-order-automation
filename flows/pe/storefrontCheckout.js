@@ -95,9 +95,15 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
     await options.observeDesktop('guest');
   }
   await test.step("Continue as guest with isolated QST email", async () => {
-    await captureBusinessExchange(page, testInfo, "Guest Checkout Session", () =>
-      guest.checkoutAsGuest(`pe-qst-${Date.now()}@mailinator.com`)
-    );
+    if (options.trackingInbox) {
+      if (!testInfo.title.startsWith('SAM-25102 ') || config.environment !== 'S2' ||
+          !/^pe-[a-f0-9]{20}$/.test(options.trackingInbox)) throw Error('PE_TRACK_INBOX_SCOPE');
+      await guest.checkoutAsGuest(options.trackingInbox + '@mailinator.com');
+    } else {
+      await captureBusinessExchange(page, testInfo, "Guest Checkout Session", () =>
+        guest.checkoutAsGuest(`pe-qst-${Date.now()}@mailinator.com`)
+      );
+    }
   });
 
   const checkout = new CheckoutPage(page);
@@ -106,9 +112,9 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
     await options.observeDesktop('contact');
   }
   await test.step("Complete customer contact information", async () => {
-    await captureBusinessExchange(page, testInfo, "Checkout Contact", () =>
-      checkout.fillCustomerData(testData.customer)
-    );
+    const contact = () => checkout.fillCustomerData(testData.customer);
+    if (options.trackingInbox) await contact();
+    else await captureBusinessExchange(page, testInfo, "Checkout Contact", contact);
   });
   await options.observeStage?.('checkout', page);
   return { cart, checkout };
@@ -117,13 +123,16 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
 export async function reachPeGuestPayment(page, config, options = {}) {
   const testInfo = test.info();
   const { cart, checkout } = await reachPeGuestDelivery(page, config, options);
+  // Keep the isolated tracking identity out of request/response attachments.
+  const exchange = (name, action) => options.trackingInbox
+    ? action() : captureBusinessExchange(page, testInfo, name, action);
   await test.step("Complete delivery address", async () => {
-    await captureBusinessExchange(page, testInfo, "Delivery Address", () =>
+    await exchange("Delivery Address", () =>
       checkout.fillAddress(options.address || testData.address)
     );
   });
   await test.step("Select shipping method and accept terms", async () => {
-    await captureBusinessExchange(page, testInfo, "Delivery Method", async () => {
+    await exchange("Delivery Method", async () => {
       if (config.guestDeliveryModeCode) {
         const modes = page.locator('input[type="radio"][name$="delivery_mode_option"]');
         await modes.first().waitFor({ state: "attached", timeout: 60000 });
@@ -139,9 +148,9 @@ export async function reachPeGuestPayment(page, config, options = {}) {
   });
   await test.step("Continue to payment", async () => {
     await options.observeDesktop?.('delivery');
-    await captureBusinessExchange(page, testInfo, "Checkout to Payment", () =>
-      checkout.continueToPayment({ expectedPaymentMode: options.expectedPaymentMode })
-    );
+    await exchange("Checkout to Payment", () => {
+      return checkout.continueToPayment({ expectedPaymentMode: options.expectedPaymentMode });
+    });
   });
   const payment = new MarketPaymentPage(page, { market: "PE" });
   await payment.validatePaymentPage({ expectedPaymentMode: options.expectedPaymentMode });

@@ -47,6 +47,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
   // Authorize only the exact single case and sandbox market reviewed for that case.
   const orderCase = cases.length === 1 && (
     (market === 'PE' && directId === 'SAM-25101' && cases[0].kind === 'review-order') ||
+    (market === 'PE' && directId === 'SAM-25102' && cases[0].kind === 'track-order') ||
     (market === 'MX' && directId === 'SAM-24997' && cases[0].kind === 'home-delivery') ||
     (market === 'MX' && directId === 'SAM-25007' && cases[0].kind === 'order-confirmation') ||
     (market === 'MX' && directId === 'SAM-25009' && cases[0].kind === 'review-order') ||

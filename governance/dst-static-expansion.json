@@ -3055,6 +3055,24 @@
       ]
     },
     {
+      "id": "SAM-25102",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/pe/dst/base-store/track-order.spec.js",
+      "kind": "track-order",
+      "title": "Track Order",
+      "block": "track-order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "6fa3c87dcfd7cc21255739edac70c327857570b3dba06f6f93d839736843e07c",
+      "dependencies": [
+        "Direct S2 only, ALLOW_ORDER_SUBMIT=1 and ALLOW_PAYMENT_SUBMIT=1, PE sandbox card, new empty QA inbox and shared submission hold through tracking."
+      ]
+    },
+    {
       "id": "SAM-25101",
       "market": "PE",
       "store": "BASE_STORE",
