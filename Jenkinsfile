@@ -432,6 +432,7 @@ pipeline {
                 }
               }
             } else if (params.MARKET == 'PE') {
+              env.ALLOW_ORDER_SUBMIT = params.ENVIRONMENT == 'S2' && params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'
               env.PE_SESSION_BUNDLE_CREDENTIAL = "samsung-pe-${params.ENVIRONMENT.toLowerCase()}-session-bundle"
               env.PE_BACKOFFICE_ADMIN_CREDENTIAL = params.ENVIRONMENT == 'S1' ? 'samsung-mx-s1-backoffice-admin' : 'samsung-mx-s2-backoffice-admin'
               def peCredentials = [

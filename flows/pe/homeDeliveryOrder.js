@@ -1,0 +1,77 @@
+import {test, expect} from '@playwright/test';
+import {reachPeGuestPayment} from './storefrontCheckout';
+import {testData} from '../../utils/testData';
+import OrderConfirmationPage from '../../pages/OrderConfirmationPage';
+import attempts from '../../utils/peCardOrderAttempt.cjs';
+import submission from '../../utils/qstSubmissionHold.cjs';
+import guards from '../../utils/destructiveGuards';
+import evidence from '../../utils/peBusinessEvidence.cjs';
+import business from '../../reporting/evidence/evidenceContext';
+
+const id = 'SAM-25090';
+
+async function selectedDelivery(page, checkout) {
+  await checkout.validateAddressValues(testData.address);
+  const panel = page.getByRole('tabpanel', {name:'Envío', exact:true});
+  const selected = panel.locator('input[name$="delivery_mode_option"]:checked');
+  await expect(selected).toHaveCount(1);
+  const label = selected.locator('xpath=ancestor::label[1]');
+  await expect(label).toBeVisible();
+  await expect(label).toContainText(/Env[ií]o regular/i);
+  await expect(label).toContainText(/Gratis|S\/.?\s*[\d,.]+/i);
+  await expect(page.getByText(/autorizo el tratamiento/i).filter({visible:true}).first()).toBeVisible();
+  await expect(page.getByText(/declaro que he le[ií]do/i).filter({visible:true}).first()).toBeVisible();
+  for (const name of ['marketingOptIn','termsAndCondition']) {
+    await expect(page.locator('input[name="'+name+'"]')).toBeChecked();
+  }
+}
+
+export async function verifyPeHomeOrder(page, config, info) {
+  if (config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/pe/' ||
+      !info.title.startsWith(id+' ') || info.retry || info.repeatEachIndex) throw Error('PE_HOME_SINGLE_S2_REQUIRED');
+  const hold = submission.submissionHold('PE', config.environment, id);
+  hold.assertClear();
+  const {payment} = await reachPeGuestPayment(page, config, {
+    requireQuantityOne:true, verifyDelivery:selectedDelivery,
+    expectedPaymentMode:/Tarjeta de Cr[eé]dito \/ D[eé]bito/i,
+  });
+  await test.step('Match the collapsed home address and delivery promise before paying', async () => {
+    const delivery = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+    const address = delivery.locator('.address-details__delivery-address .address__formatted-address:visible');
+    await expect(address).toBeVisible({timeout:30000});
+    const entered = testData.address;
+    const text = (await address.innerText()).toUpperCase().replace(/\s+/g,' ');
+    for (const key of ['street','number','district','province','department']) {
+      const part = String(entered[key]).trim().toUpperCase();
+      expect(part.length > 0 && text.includes(part), 'Collapsed shipping address must match '+key).toBe(true);
+    }
+    await expect(delivery).toContainText(/La entrega de tu producto.*\d{1,2} de \w+ de \d{4}/i);
+    await expect(page.locator('.cx-summary-label').filter({hasText:/Env[ií]o regular/i,visible:true}).first()).toBeVisible();
+    await info.attach('PE selected delivery', {body:await delivery.screenshot({animations:'disabled',mask:[address,page.locator('input, .address__formatted-address')]}),contentType:'image/png'});
+  });
+  guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE home order');
+  attempts.assertAvailable(config, {id});
+  await payment.selectCreditCard();
+  await payment.fillCardData(testData.card);
+  await payment.validateCreditCardReady(testData.card);
+  await expect(page).toHaveURL(config.baseUrl.href+'checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  hold.begin();
+  const journal = attempts.begin(page, config, {id});
+  const result = await test.step('Submit once and capture the new Samsung order', () =>
+    evidence.captureBusinessExchange(page, info, 'Order Submit', () => payment.placeOrderAndCapture({
+      orderCodePattern:/\bPE\d{6}-\d{8}(?=_|\b)/i,
+      orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/orders\/[^/]+$/i,
+      submitResponsePathPattern:/^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/pe-mercadoCC\/submitOrder$/i,
+    }), {matcher:/submitOrder|\/orders(?:\/|$)/i}));
+  journal.observe(result.orderCode);
+  const visible = await new OrderConfirmationPage(page).validateOrderCreated();
+  expect(new URL(page.url()).origin).toBe(config.baseUrl.origin);
+  expect(new URL(page.url()).pathname).toMatch(/^\/pe\//);
+  expect(visible.replace(/^PE/i,'').split('_')[0]).toBe(result.orderCode.slice(2).split('_')[0]);
+  const proof = {sku:config.sku, orderCode:result.orderCode, homeDelivery:true, deliveryAddressMatched:true,
+    paymentMode:'pe-mercadoCC', authorizedSubmit:true, confirmationValidated:true};
+  await evidence.attachOrderEvidence(info, proof);
+  business.recordBusinessEvidence(info, proof);
+  journal.confirm(result.orderCode);
+  hold.confirmed(result.orderCode);
+}

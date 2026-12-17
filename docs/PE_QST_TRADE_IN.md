@@ -10,10 +10,12 @@ remove control together. The test ends in the cart.
 | Verification | Result |
 |---|---|
 | `npm run sam -- SAM-25075 --list` | One official PE owner |
+| `npm run sam -- SAM-25075 --headless` on 2026-12-17 | **PASS** on `f6956f8`, PE FIRST, 65.227 s. After the operator identified the existing five Flip6 as disposable QA stock, the operator-approved removal was scoped to one row, quantity five, SKU SM-F741BLBKPEO, PEN 27,495 and the configured QA owner. A single native DELETE returned 200. UI and cart readback agreed that it was empty before the run. The official run verified plan P-RE-NMXPR10C, PEN 389, its delete control, Plan Canje Galaxy S25 256 GB, PEN 1,100 and the corresponding discount. It restored the empty cart. |
 | `npm run sam -- SAM-25075 --headless` | **BLOCKED** on 2026-12-16. PE FIRST was authenticated. Its cart already contained five units of SM-F741BLBKPEO. The UI said “Disponible cuando la cantidad es 1”. Order promotions and a delivery address were present. Ownership of the existing entries was unknown, so no change was made. |
 | Separate S2 guest diagnostic on 2026-12-17 | The service journey ran with one SM-F741BLBKPEO. The linked SC+ plan P-RE-NMXPR10C cost PEN 389. The cart showed the Galaxy S25 256 GB valuation of PEN 1,100 and the corresponding discount. Both service writes returned 200. Native parent removal returned 200 and the cart UI and readback were empty. This probe does not satisfy the registered precondition. |
 
-The official evidence is in `test-results/sam/pe/s2/068d06f3-53d4-4bf6-af0d-6835fccaa8d2/results.json`
+The official passing evidence is in `test-results/sam/pe/s2/7820ebf6-aa50-4acd-9265-abe4988eda99/results.json`.
+The earlier blocker is in `test-results/sam/pe/s2/068d06f3-53d4-4bf6-af0d-6835fccaa8d2/results.json`
 and the read-only diagnosis in `test-results/sam/pe/s2/f02a9464-c6da-4168-bb3e-09564f9acdc2/results.json`.
 The initial isolated diagnostic found that deleting the highest-numbered
 entry can target a linked service and return HTTP 400. Cleanup now uses

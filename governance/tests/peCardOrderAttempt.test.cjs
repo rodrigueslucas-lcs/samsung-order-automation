@@ -63,3 +63,12 @@ test('an Internet Banking reference remains unresolved until the actual order is
   assert.throws(()=>a.confirm('PE261214-12345678'),/MISMATCH/);
   assert.throws(()=>api.assertAvailable(config,{io,env,id}),/UNRESOLVED/);
 });
+
+test('PE home delivery has its own S2-only financial journal and cannot reuse a pending attempt', () => {
+  const id = 'SAM-25090', io = memory();
+  assert.throws(() => api.scope({environment:'S1',baseUrl:'https://stg.shop.samsung.com/pe/'}, id), /STAGING/);
+  assert.throws(() => api.begin(page, config, {id,io,env:{}}), /opt-in/);
+  api.begin(page, config, {id,io,env});
+  assert.throws(() => api.begin(page, config, {id,io,env}), /UNRESOLVED/);
+  assert.notEqual(api.scope(config,id), api.scope(config,'SAM-25099'));
+});

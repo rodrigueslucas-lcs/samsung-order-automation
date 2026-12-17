@@ -1,3 +1,4 @@
+import {peTradeUpConfig, verifyPeTradeUp} from '../../../../../flows/pe/tradeUp';
 import peCare from '../../../../../flows/pe/cartCare.cjs';
 import { verifyPeTradeIn } from '../../../../../flows/pe/tradeIn';
 import {verifyExistingPeIdentity} from '../../../../../flows/pe/existingIdentity';
@@ -32,12 +33,6 @@ function config(resolve = getPeQstConfig) {
 }
 function evidence(testInfo, id) {
   recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata(id));
-}
-
-async function recoverPeCart(page, cfg, cart, label) {
-  console.log(`[pe-recovery] ${label}: refreshing the existing cart state before one bounded retry.`);
-  await page.goto(cfg.cartUrl.href, { waitUntil: "domcontentloaded", timeout: 30000 });
-  await cart.validateProductInCart();
 }
 
 test.describe("PE QST - official safe gap reconciliation", () => {
@@ -134,51 +129,13 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     recordBusinessEvidence(testInfo, {market:'PE',suite:'QST',zephyrId:'SAM-25075',...proof});
   });
 
-  test("SAM-25076 @qst @pe @base-store @safe - Verify Trade-up on cart page", async ({ page }, testInfo) => {
-    test.setTimeout(180000);
+  test("SAM-25076 @qst @pe @base-store @safe @registered - Verify Trade-up on cart page", async ({ page }, testInfo) => {
+    test.setTimeout(240000);
     evidence(testInfo, "SAM-25076");
-    const cfg = config();
-    const cart = await test.step("Prepare PE cart with controlled product", () =>
-      addConfiguredProductToPeCart(page, cfg)
-    );
-    await test.step("Validate cart and configured product", async () => {
-      await cart.validateCartPage();
-      await cart.validateProductInCart();
-    });
-
-    await test.step("Open Trade-up journey with bounded recovery", async () => {
-      let lastError;
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        try {
-          const tradeUp = page
-            .getByText(/Plan Canje Galaxy|Plan Renueva|Canje Galaxy|Trade[- ]?up/i)
-            .filter({ visible: true })
-            .first();
-          await expect(tradeUp, "The validated PE Flip6 cart should expose the Trade-up/Plan Canje surface.").toBeVisible({ timeout: 15000 });
-          const serviceCard = tradeUp.locator("xpath=ancestor::*[.//*[normalize-space()='Añadir']][1]");
-          const add = serviceCard.getByText(/Añadir|Agregar/i, { exact: true }).filter({ visible: true }).first();
-          await expect(add).toBeVisible({ timeout: 15000 });
-          await add.click({ timeout: 10000 });
-          await expect(
-            page.getByText(/Selecciona el dispositivo|Recibe una oferta|dispositivo actual|Plan Canje/i)
-              .filter({ visible: true })
-              .last()
-          ).toBeVisible({ timeout: 15000 });
-          return;
-        } catch (error) {
-          lastError = error;
-          if (attempt < 2) await recoverPeCart(page, cfg, cart, "Trade-up surface stalled");
-        }
-      }
-      throw new Error(`AUTOMATION_RECOVERY_EXHAUSTED: Trade-up surface did not recover after one cart refresh/retry. Last error: ${lastError?.message || lastError}`);
-    });
-
-    await page.keyboard.press("Escape").catch(() => {});
-    if (!/\/pe\/cart/i.test(page.url())) {
-      await page.goto(cfg.cartUrl.href, { waitUntil: "domcontentloaded", timeout: 30000 });
-    }
-    await cart.validateProductInCart();
-    recordBusinessEvidence(testInfo, { tradeUpSurfaceOpened: true, controlledSkuPreserved: cfg.sku });
+    const cfg = config(peTradeUpConfig);
+    await verifyExistingPeIdentity(page, cfg);
+    const proof = await verifyPeTradeUp(page, cfg);
+    recordBusinessEvidence(testInfo, {market:'PE',suite:'QST',zephyrId:'SAM-25076',...proof});
   });
 
   test("SAM-25099 @destructive @qst @pe @base-store - Verify Order Confirmation page", async ({ page }, testInfo) => {

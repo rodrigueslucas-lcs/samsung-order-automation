@@ -134,6 +134,7 @@ export async function reachPeGuestPayment(page, config, options = {}) {
         await expect(choice).toBeChecked();
       } else await checkout.selectShippingMethod();
       await checkout.acceptTerms();
+      await options.verifyDelivery?.(page, checkout);
     });
   });
   await test.step("Continue to payment", async () => {

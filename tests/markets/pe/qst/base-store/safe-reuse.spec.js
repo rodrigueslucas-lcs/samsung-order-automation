@@ -1,3 +1,4 @@
+import { verifyPeHomeOrder } from '../../../../../flows/pe/homeDeliveryOrder';
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {cartDetails} from '../../../../../flows/smb/dstSummaryScenarios';
@@ -220,10 +221,17 @@ test("SAM-25089 @qst @pe @base-store @safe @guest @reuse - Different billing and
   });
 });
 
-test("SAM-25090 @qst @pe @base-store @safe @guest @reuse - Validate home delivery", async ({ page }, testInfo) => {
+test("SAM-25090 @qst @pe @base-store @destructive @guest @reuse - Validate home delivery", async ({ page }, testInfo) => {
   test.setTimeout(300000);
   const config = requirePeProductConfig();
   recordOfficialEvidence(testInfo, "SAM-25090");
+  if (config.environment === 'S2') {
+    test.setTimeout(600000);
+    const home = peConfigModule.getPeConfirmationConfig({ ...process.env, PE_QST_CONFIRMATION_METHOD:'card' });
+    await test.step("Select home delivery, validate its terms and place one confirmed guest order", () =>
+      verifyPeHomeOrder(page, home, testInfo));
+    return;
+  }
 
   const { checkout } = await test.step("Reach guest delivery step", () =>
     reachPeGuestDelivery(page, config)
