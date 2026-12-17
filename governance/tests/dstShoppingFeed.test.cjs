@@ -37,3 +37,43 @@ test('feed requests do not redirect/login and owned API/browser resources close 
   assert.equal(calls.at(-1),'api-close');if(['ok','parser'].includes(mode))assert.ok(calls.includes('browser-close'));if(mode!=='ok')assert.ok(!calls.includes('evidence'));
  }
 });
+
+test('MX native S2 feed requires an anonymous storefront and reads XML once in that same context', async () => {
+  const source = fs.readFileSync('flows/smb/dstShoppingFeed.js', 'utf8')
+    .replace(/^import .*;\r?\n/gm, '').replace(/export (?=(?:async )?function)/g, '');
+  for (const mode of ['anonymous', 'identity-failure', 'server-failure']) {
+    const calls = [];
+    const page = { close: async () => calls.push('page-close'), evaluate: async () => ({ products: 1 }) };
+    const context = {
+      newPage: async () => page,
+      request: { get: async (url, options) => {
+        assert.equal(url, 'https://stg2.shop.samsung.com/mx/googleShoppingFeed');
+        assert.equal(options.maxRedirects, 0);
+        assert.deepEqual(calls, ['anonymous', 'page-close']);
+        calls.push('get');
+        return { status: () => mode === 'server-failure' ? 502 : 200, text: async () => '<rss/>' };
+      } },
+      close: async () => calls.push('context-close'),
+    };
+    const run = vm.runInNewContext(source + '\nrunShoppingFeed;', {
+      process: { env: { DST_ENVIRONMENT: 'S2' } },
+      feed: { shoppingFeedUrl: () => 'https://stg2.shop.samsung.com/mx/googleShoppingFeed' },
+      mx: { getMxConfig: env => env },
+      verifyDstGuestIdentity: async (guest, config, market) => {
+        assert.equal(guest, page);
+        assert.equal(market, 'MX');
+        assert.equal(config.MX_QST_ENVIRONMENT, 'S2');
+        if (mode === 'identity-failure') throw Error('identity');
+        calls.push('anonymous');
+      },
+      expect: value => ({ toBe: expected => assert.equal(value, expected) }),
+      evidence: { recordBusinessEvidence: () => calls.push('evidence') },
+    });
+    const attempt = run(null, { newContext: async () => context }, { attach: async () => {} }, 'MX', 'SAM-24961');
+    if (mode === 'anonymous') await attempt;
+    else await assert.rejects(attempt, mode === 'identity-failure' ? /identity/ : /HTTP_502/);
+    assert.equal(calls.filter(c => c === 'get').length, mode === 'identity-failure' ? 0 : 1);
+    assert.equal(calls.includes('evidence'), mode === 'anonymous');
+    assert.equal(calls.at(-1), 'context-close');
+  }
+});
