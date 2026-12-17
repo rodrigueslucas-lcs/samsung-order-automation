@@ -520,3 +520,11 @@ CO 31 completed reporting at 2026-12-17T04:59:49Z. SAM-24912 retains a prior amb
 In CL 26, the valid independent Billing form still had a disabled, unchecked save control after Shipping was selected. The native request saved Shipping only. Billing stayed at 32 records and the owned shipping record was cleaned up. The trace provides no proof of a 32-record limit. Keep the failure open until independent Billing persistence is verified.
 
 The counters above describe each build separately. Cumulative QST approvals still require the full exported contract and attributable evidence. Use the verified session bundle before queueing the next full campaign.
+
+### December 17 · CL Base Store S2 guest order
+
+SAM-24818 passed autonomously at 2026-12-17T05:19:55.889Z on the working tree published in 72571bc. One CL sandbox payment returned HTTP 200. Samsung Arauco Maipu pickup, available stock, terms, collapsed address, collection window and visible order CL261217-79090714 were verified together. The direct S2 PDP supplies the product. No listing assertion is part of this test.
+
+`CL_QST_SKU=SM-S918BZKILTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24818 --env=S2 --headless` (POSIX environment syntax). Evidence `test-results/sam/cl/s2/d8abedb6-67f8-4c7b-a4f3-024363c9042c/results.json`. Do not repeat the purchase to reproduce this receipt.
+
+116/143 implemented, 26 partial, 0 missing and 1 locally excluded. 101 functional approvals (91 autonomous, 4 assisted, 6 controlled), 6 FAIL, 8 BLOCKED, 28 NOT_RUN. 99 both implemented and approved. 42 functional approvals remain.

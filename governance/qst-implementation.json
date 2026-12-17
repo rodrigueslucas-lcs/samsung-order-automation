@@ -6376,10 +6376,8 @@
       "sourcePriority": "Critical",
       "title": "Validate store pick up delivery option is available on checkout page",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
@@ -6394,9 +6392,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/cl/s2/d8abedb6-67f8-4c7b-a4f3-024363c9042c/results.json",
+        "commit": "72571bc94d882756ae09168ede586315b8582a15",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T05:19:55.889Z",
+        "command": "CL_QST_SKU=SM-S918BZKILTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24818 --env=S2 --headless",
+        "orderCode": "CL261217-79090714",
+        "resultSha256": "689c216c36d43720148fe6106b785e2e05728b62c5a24ccaa6c7eb636f413e36",
+        "reason": "Guest CL S2, one native card submission, visible receipt for CL261217-79090714 after verifying store pickup and terms."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Delivery option visibility/selection does not complete the required selected destination/slot, collapsed summary and causal order contract."
+          ],
+          "reason": "Before pickup order and collapsed store address validation"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/cl/clGuestPickup.js",
+        "assertions": [
+          "One product and guest checkout, Retiro en Tienda, available stock and terms",
+          "Arauco Maipu pickup location, collection window, free pickup and collapsed address",
+          "Single native submission with visible order confirmation"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": true
       }
     },
     {
