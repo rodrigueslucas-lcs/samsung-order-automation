@@ -6,7 +6,7 @@ import home from '../../utils/coQstSavedSelection.cjs';
 import transition from '../co/deliveryTransition.cjs';
 import reminder from '../co/notificationReminder.cjs';
 
-async function verifyHomeAndProceed(page, delivery) {
+async function selectHomeAndProceed(page, delivery, validateHome) {
   const dismissAndClick = async (target, item) => {
     await reminder.dismissCoNotificationReminder(target);
     await item.click();
@@ -32,6 +32,7 @@ async function verifyHomeAndProceed(page, delivery) {
     await dismissAndClick(page, next);
   }
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/, { timeout: 60000 });
+  if (!validateHome) return;
   // Check the collapsed delivery summary, not an editable field or the invoice.
   const address = delivery.locator('.address__formatted-address').filter({ visible: true }).first();
   await expect(address).toBeVisible();
@@ -41,7 +42,7 @@ async function verifyHomeAndProceed(page, delivery) {
   await expect(page.locator('.cx-summary-label').filter({ hasText: /Eco Renueva|Env[ií]o regular/i, visible: true }).first()).toBeVisible();
 }
 
-export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, receiptEmail } = {}) {
+export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, selectHome = false, receiptEmail } = {}) {
   const cart = await addConfiguredProductToCoCart(page, config, { observeLayout });
   await cart.validateProductInCart();
   await observeLayout('cart');
@@ -83,7 +84,7 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
   }
   await delivery.locator('input[name="sameAsShipping"]').check();
   await observeLayout('delivery');
-  if (validateHome) await verifyHomeAndProceed(page, delivery);
+  if (validateHome || selectHome) await selectHomeAndProceed(page, delivery, validateHome);
   else await continueCoDstPayment(page, config, { market: 'CO', store: 'BASE_STORE' });
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
   await observeLayout('payment');

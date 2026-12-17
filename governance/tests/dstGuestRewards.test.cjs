@@ -2,7 +2,7 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const source=fs.readFileSync('flows/smb/dstGuestRewards.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
 const config=market=>({environment:'S2',baseUrl:new URL(`https://stg2.shop.samsung.com/${market.toLowerCase()}/`),bootstrapUrl:new URL('https://stg2.shop.samsung.com/getcookie.html')});
 function expect(value){return{toBe:x=>assert.equal(value,x),toEqual:x=>assert.deepEqual(Array.from(value),Array.from(x)),async toBeVisible(){assert.notEqual(value.visible,false);},async toHaveURL(want){const url=new URL(value.url());assert.ok(typeof want==='function'?want(url):want.test(url.href));}};}
-function api(overrides={},suffix=''){return vm.runInNewContext(source+suffix+'\n({verifyDstGuestIdentity,runGuestRewardsJourney,withDstGuestRewards});',{URL,expect,mxConfig:{getMxConfig:()=>config('MX')},peConfig:{getPeQstConfig:()=>config('PE')},...overrides});}
+function api(overrides={},suffix=''){return vm.runInNewContext(source+suffix+'\n({verifyDstGuestIdentity,runGuestRewardsJourney,withDstGuestRewards,withDstGuestScenario});',{URL,expect,mxConfig:{getMxConfig:()=>config('MX')},peConfig:{getPeQstConfig:()=>config('PE')},...overrides});}
 for(const market of ['MX','PE'])test(`${market} guest Rewards requires text and hovered tooltip on every causal stage`,async()=>{
  const calls=[],page={url:()=>`https://stg2.shop.samsung.com/${market.toLowerCase()}/checkout/one?step=CHECKOUT_STEP_PAYMENT`};
  const journey=async(p,c,...args)=>{assert.equal(p,page);const options=args.at(-1);for(const stage of ['cart','checkout','payment'])await options.observeStage(stage,page);};
@@ -38,4 +38,23 @@ test('maintenance and unreviewed SAM/store scope cannot create or renew a guest 
  const browser={newContext:()=>assert.fail('context must not open')};const s=api({assertDstCommerceAvailable:async()=>{throw Error('DST_ENVIRONMENT_BLOCKED');}});
  await assert.rejects(s.withDstGuestRewards(browser,{},'MX','SAM-24975'),/ENVIRONMENT_BLOCKED/);
  for(const [market,id]of [['CO','SAM-24975'],['MX','SAM-25066'],['MX','SAM-25045']])await assert.rejects(s.withDstGuestRewards(browser,{},market,id),/SCOPE_NOT_REVIEWED/);
+});
+
+test('CO guest notification handler follows the actual mobile or desktop context', async () => {
+  const screens = [], handlers = [];
+  const s = api({
+    assertDstCommerceAvailable: async () => {},
+    coConfig: { getCoQstConfig: () => config('CO') },
+    dstContextOptions: ({ mobile }) => ({ viewport: { width: mobile ? 390 : 1440 } }),
+    coReminder: { installCoNotificationReminder: async (page, options) => handlers.push(options.mobile) },
+  }, '\nverifyDstGuestIdentity=async()=>{};');
+  const browser = { newContext: async options => {
+    screens.push(options.viewport.width);
+    return { route: async () => {}, newPage: async () => ({ screenshot() {} }), close: async () => {} };
+  }};
+  for (const id of ['SAM-24924', 'SAM-24887']) {
+    await s.withDstGuestScenario(browser, {}, 'CO', id, async () => {});
+  }
+  assert.deepEqual(screens, [390, 1440]);
+  assert.deepEqual(handlers, [true, false]);
 });

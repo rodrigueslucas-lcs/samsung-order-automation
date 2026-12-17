@@ -75,7 +75,8 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
   await assertDstCommerceAvailable(config);
   // No stored identity, refresh, session export or borrowed account/cart.
-  const device = id === mobileId || id === stickyId ? dstContextOptions({ mobile: true }) : { viewport: { width: 1440, height: 1000 } };
+  const mobile = id === mobileId || id === stickyId;
+  const device = mobile ? dstContextOptions({ mobile: true }) : { viewport: { width: 1440, height: 1000 } };
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, ...device });
   const prohibited = [];
   try {
@@ -90,7 +91,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
       return route.fallback();
     });
     const page = await context.newPage();
-    if (market === 'CO') await coReminder.installCoNotificationReminder(page);
+    if (market === 'CO') await coReminder.installCoNotificationReminder(page, { mobile });
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
     await verifyDstGuestIdentity(page, config, market);

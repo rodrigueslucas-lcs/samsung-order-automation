@@ -26,7 +26,7 @@ const mobileCases = {
   'SAM-24834': ['CL', reachClGuestPayment],
   'SAM-25107': ['PE', (page, cfg, observe) => reachPeGuestPayment(page, cfg, { observeDesktop: observe })],
   'SAM-25015': ['MX', reachMobileMxPayment],
-  'SAM-24924': ['CO', reachCoGuestPayment],
+  'SAM-24924': ['CO', (page, cfg, observe) => reachCoGuestPayment(page, cfg, observe, { selectHome: true })],
 };
 
 export async function runDstMobileUi(browser, info, market, id) {
