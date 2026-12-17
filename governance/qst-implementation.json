@@ -1937,10 +1937,8 @@
       "sourcePriority": "Critical",
       "title": "My Orders page",
       "spec": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Current/previous order sections and the official causal/order prerequisite are not fully covered by opening existing history."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
@@ -1955,9 +1953,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/pe/s2/312e5eab-96c1-468e-b8bc-1f5d113fa442/results.json",
+        "commit": "3b9965a092c1bd72b873751922ef0f89fbb048ba",
+        "orderCode": "PE261210-79042391",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T02:24:39.698Z",
+        "command": "$env:ALLOW_PAYMENT_SUBMIT='1';$env:ALLOW_ORDER_SUBMIT='1';$env:ALLOW_PROFILE_WRITE='0';npm run sam -- SAM-25057 --headless",
+        "resultSha256": "d83d3dd31f338f2bc6ebca5534bf515eed3cd33c75fe508eda17b8c66e995cf3",
+        "reason": "Confirmed the new order on screen and in backend, both orders on the chronological list and the exact number in Buscar pedido."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Current/previous order sections and the official causal/order prerequisite are not fully covered by opening existing history."
+          ],
+          "reason": "Before registered order placement, previous order proof and exact search"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
+        "assertions": [
+          "New registered card order confirmed and read back with matching SKU, quantity and total",
+          "Both prior and newly placed orders visible in My Orders",
+          "Search returns exact new Order ID"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": true
       }
     },
     {

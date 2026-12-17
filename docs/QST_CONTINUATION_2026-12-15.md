@@ -446,3 +446,11 @@ MX changes are in 486dc4a. A login challenge was completed by the operator befor
 [MX and CO EPP listing evidence](EPP_FACETS_VALIDATION.md) covers SAM-25020 and SAM-24929. Both programme sessions worked, neither exposed an internal staging PLP. See d14479a. CL SAM-24823 returned HTTP 400 JsonSyntaxError on the single Khipu submit at 23:07:10. No confirmed order. Keep the shared hold. See `test-results/qst-followup/cl26-24823-1797473021774/results.json`. 7fe5be7 adds sanitized rejection diagnostics after that run. No replay was performed for diagnostics.
 
 [DST evidence](DST_P2_2026-12-16.md) tracks the independent P2 runs. The S2 shopping feed returned HTTP 502 in MX. The CO variant and PE PreQA discount journeys passed independently in 5daa0c2.
+
+### PE S2 order history · 2026-12-16 23:24:39 BRT
+
+SAM-25057 Base Store passed autonomously. Commit 3b9965a contains the implementation tested locally. The single registered card submission produced PE261210-79042391. The checkout confirmation and matching backend order were verified. The account showed both the new purchase and a previously visible one in the chronological list. Buscar pedido returned the exact new code. Evidence at `test-results/sam/pe/s2/312e5eab-96c1-468e-b8bc-1f5d113fa442/results.json`. Run `npm run sam -- SAM-25057 --headless` with ALLOW_PAYMENT_SUBMIT=1, ALLOW_ORDER_SUBMIT=1, ALLOW_PROFILE_WRITE=0 only when another order is intended.
+
+QST now has 109 implemented, 33 partial and one locally excluded out of 143. Functional results are 95 PASS (85 autonomous, 4 assisted, 6 controlled), 5 FAIL, 7 BLOCKED and 36 NOT_RUN. 93 are implemented and passed. 48 approvals remain.
+
+The MX SAM-24993 non-writing inspection `test-results/sam/mx/s2/e320b57b-0347-4e53-9505-b2abcfa5ca42/playwright/` showed a fiscal certificate upload when selecting Sí. No independent billing fields appeared. No file was submitted and the inspection receives no functional credit. The MX P2 variant SAM-24970 passed separately in 0e5674e.
