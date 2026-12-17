@@ -108,4 +108,33 @@ function beginCoFollowup(page,options={}){
  io.writeFileSync(file,JSON.stringify(record),{flag:'wx',mode:0o600});
  return controlAttempt(s,file,record,{io,now});
 }
-module.exports={coFollowup,beginCoFollowup,assertRewardsOrderAvailable,confirmedAttempt,previousControlledOrder,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};
+
+// A new explicit CL grant is tied to the exact previously confirmed order.
+// Never reuse the original file or resume after a possible financial click.
+function clFollowup({io=fs,env=process.env}={}) {
+ const s=scope('CL','S2'),priorCode=env.CL_REWARDS_AFTER_ORDER;
+ if(env.CL_QST_TARGET_IDS!==s.id||env.CL_QST_ENVIRONMENT!=='S2'||env.TEST_MARKET!=='CL'||
+    env.TEST_STORE!=='BASE_STORE'||!/^CL\d{6}-\d{8}(?:_\d+)?$/.test(priorCode||''))
+   throw Error('CL_SINGLE_REWARDS_SCOPE_REQUIRED');
+ guards.requireOptIn('ALLOW_ORDER_SUBMIT','Order submit',env);
+ guards.requirePaymentSubmitOptIn(env);
+ guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
+ if(!confirmedAttempt('CL','S2',{io}))throw Error('CL_PRIOR_CONFIRMATION_REQUIRED');
+ const original=filename(s), prior=JSON.parse(io.readFileSync(original,'utf8'));
+ if(prior.orderCode!==priorCode||prior.status!=='CONFIRMED')throw Error('CL_PRIOR_CONFIRMATION_REQUIRED');
+ const file=original.replace(/\.json$/, '-after-'+priorCode+'.json');
+ if(io.existsSync(file))throw Error('CL_FOLLOWUP_ALREADY_STARTED_NO_RETRY');
+ return {file,priorCode,s};
+}
+function beginClFollowup(page,{io=fs,env=process.env,now=()=>new Date().toISOString(),before,sku,cartCode}={}) {
+ const {file,priorCode,s}=clFollowup({io,env});
+ const u=new URL(page.url());
+ if(u.username||u.password||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!=='/cl/checkout/one'||
+    u.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
+ if(!cartCode||!sku||![before?.balance,before?.remaining].every(v=>Number.isSafeInteger(v)&&v>s.amount))
+   throw Error('CL_REWARDS_BASELINE_REQUIRED');
+ const record={...s,priorCode,status:'REDEEMING',at:now(),before,sku,cartCode};
+ io.writeFileSync(file,JSON.stringify(record),{flag:'wx',mode:0o600});
+ return controlAttempt(s,file,record,{io,now});
+}
+module.exports={clFollowup,beginClFollowup,coFollowup,beginCoFollowup,assertRewardsOrderAvailable,confirmedAttempt,previousControlledOrder,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};

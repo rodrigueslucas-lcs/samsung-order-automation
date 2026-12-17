@@ -4873,10 +4873,8 @@
       "sourcePriority": "Critical",
       "title": "Payment using Rewards",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Native minimum Rewards form is prepared without submission; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
@@ -4903,8 +4901,8 @@
         "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
-        "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
-        "validation": "Observed native component and input contract; exact minimum, maximum-balance opt-out, native form/terms/action readiness. No financial click, order or runtime PASS inferred."
+        "component": "flows/co/coRewardsOrder.cjs#completeCoRewards",
+        "validation": "S2 single-case grant for one point. Checks repricing, true card remainder, one submission, receipt and a new own order. Confirmation logic supports the observed gross COP amount with burned points. New end-to-end verification pending."
       },
       "runtimeHistory": [
         {
@@ -6891,10 +6889,8 @@
       "sourcePriority": "Critical",
       "title": "Payment using Rewards",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Native minimum Rewards form is prepared without submission; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
@@ -6921,8 +6917,8 @@
         "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
       },
       "implementationEvidence": {
-        "component": "flows/smb/rewardsPayment.cjs#prepareRewardsPayment",
-        "validation": "Observed native component and input contract; exact minimum, maximum-balance opt-out, native form/terms/action readiness. No financial click, order or runtime PASS inferred."
+        "component": "flows/cl/clRewardsOrder.cjs#completeClRewards",
+        "validation": "S2 single-case grant for 50 CLP. Checks balance and remainder, one sandbox card submission and a unique new own order by history and detail. Canonical purchase awaits verified FIRST."
       },
       "runtimeHistory": [
         {

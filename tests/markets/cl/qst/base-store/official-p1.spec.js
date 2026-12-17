@@ -1,3 +1,7 @@
+import MarketPaymentPage from '../../../../../pages/MarketPaymentPage';
+import clTestCard from '../../../../../utils/clTestCard.cjs';
+import clRewardsOrder from '../../../../../flows/cl/clRewardsOrder.cjs';
+import rewardsReadback from '../../../../../flows/smb/rewardsReadback.cjs';
 import { runClGuestOrder, validateClGuestHomeOrder, validateClGuestPickupOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
@@ -875,18 +879,37 @@ test.describe("CL QST - Base Store Official P1", () => {
     }
   });
 
-  test('SAM-24825 @partial @qst @cl @base-store @registered @payment - Payment using Rewards',async({browser},info)=>{
+  test('SAM-24825 @qst @cl @base-store @registered @payment - Payment using Rewards',async({browser},info)=>{
+    test.setTimeout(600000);
     const environment=config().environment;
-    test.skip(rewardsAttempts.confirmedAttempt('CL',environment),'BLOCKED: confirmed CL Rewards order already consumed the one-shot authorization. No repeat redemption.');
-    const {context,page}=await clRegisteredDelivery(browser,{singleItem:true});
+    const redeem=process.env.ALLOW_REWARDS_REDEEM==='1';
+    if(redeem){
+      if(info.retry || environment!=='S2') throw Error('CL_REWARDS_SINGLE_S2_ATTEMPT_REQUIRED');
+      rewardsAttempts.clFollowup();
+    }else{
+      test.skip(rewardsAttempts.confirmedAttempt('CL',environment),'BLOCKED: confirmed CL Rewards order already consumed the one-shot authorization. No repeat redemption.');
+    }
+    const card=redeem ? clTestCard.getClTestCard() : null;
+    let observer, context;
     try{
+      const prepared=await clRegisteredDelivery(browser,{
+        singleItem:true, paymentProduct:redeem,
+        observePage:page=>{if(redeem)observer=rewardsReadback.observeCheckout(page,'CL');},
+      });
+      context=prepared.context;
+      const {page}=prepared;
       await test.step('Reach CL Payment through the existing registered delivery flow',()=>continueClRegisteredDeliveryToPayment(page));
-      const proof=await test.step('Prepare exactly fifty CLP in Rewards without submitting the financial action',()=>rewardsPayment.prepareRewardsPayment(page,'CL'));
+      if(!redeem){
+        const proof=await test.step('Prepare fifty CLP without submission',()=>rewardsPayment.prepareRewardsPayment(page,'CL'));
+        evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24825',...proof});
+        test.skip(true,'BLOCKED: 50 CLP prepared. ALLOW_REWARDS_REDEEM is off. No new redemption or order.');
+        return;
+      }
+      const proof=await test.step('Redeem fifty CLP, pay the exact remainder and confirm a new order',()=>
+        clRewardsOrder.completeClRewards({page,observer,sku:config().paymentSku,
+          payment:new MarketPaymentPage(page,{market:'CL'}),card,info}));
       evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24825',...proof});
-      const prior=rewardsAttempts.previousControlledOrder('CL',environment);
-      test.skip(!!prior,`BLOCKED: 50 CLP prepared. Previous controlled order ${prior}. ALLOW_REWARDS_REDEEM is off. No new redemption or order.`);
-      throw Error('QST_OFFICIAL_GAP: fifty-CLP Rewards form prepared; authorised redemption, complementary card payment and causal successful order confirmation remain unimplemented. No financial action clicked.');
-    }finally{await context.close();}
+    }finally{observer?.stop();await context?.close();}
   });
 
 });

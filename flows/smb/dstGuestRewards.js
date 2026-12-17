@@ -63,13 +63,13 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
     CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799', 'SAM-24802', 'SAM-24796', 'SAM-24798'], CO: ['SAM-24887', 'SAM-24888', 'SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889', 'SAM-24890'],
   }[market] || [];
   const mobileId = { MX: 'SAM-25015', PE: 'SAM-25107', CL: 'SAM-24834', CO: 'SAM-24924' }[market];
-  const stickyId = market === 'CL' ? 'SAM-24835' : undefined;
+  const stickyId = { CL: 'SAM-24835', PE: 'SAM-25108', MX: 'SAM-25016' }[market];
   if (!selected || !id || ![selected.id, saveId, mobileId, stickyId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   // On S2 the Flip6 guest cart offers two normal delivery modes. The first
   // one returned HTTP 500 on both native updates. Use the confirmed second
   // mode for this journey only, respecting SKU and delivery overrides.
   const base = selected.config();
-  const config = ['SAM-25066', 'SAM-25107'].includes(id) && base.environment === 'S2' &&
+  const config = ['SAM-25066', 'SAM-25107', 'SAM-25108'].includes(id) && base.environment === 'S2' &&
     base.sku === peConfig.PROVEN_PE_QST_ST2_SKU && !process.env.PE_QST_PDP_URL && !base.guestDeliveryModeCode
     ? { ...base, guestDeliveryModeCode: 'pe-NORMAL2-0to1KG' } : base;
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');

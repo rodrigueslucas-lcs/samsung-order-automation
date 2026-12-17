@@ -13,6 +13,7 @@ async function attachDeliveryViewport(page, info, label, fraction) {
     '.address-box', '.address-details', '.address__formatted-address', '.shipping-address__list',
     '.shipping-form-v2', '.billing-form-v2', 'app-payment-mode-rewards-banner',
     'app-address-list-v2', 'app-customer-address-v2', 'app-billing-address-v2',
+    '[data-activestepname="CHECKOUT_STEP_CONTACT_INFO"]', '.mat-mdc-select-value',
   ].join(', '));
   const body = await page.screenshot({
     fullPage: false, scale: 'css', mask: [privateFields], maskColor: '#475569', timeout: 10000,
@@ -20,7 +21,7 @@ async function attachDeliveryViewport(page, info, label, fraction) {
   await info.attach(label + ' at ' + (fraction * 100) + '%', { body, contentType: 'image/png' });
 }
 
-async function proveSticky(page, button, label, info, deliveryMarket) {
+export async function proveSticky(page, button, label, info, deliveryMarket) {
   await expect(button).toHaveCount(1);
   await expect(button).toBeVisible();
   const samples = [];

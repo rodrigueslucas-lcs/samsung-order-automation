@@ -20,7 +20,22 @@ test('literal dynamic CL tables are discovered without executing arbitrary spec 
  const source='// test("SAM-000 @cl", async()=>{});\nconst u="https://example.com";\nfor (const [id,title,kind] of [["SAM-24822","Card","card"],["SAM-24823","Bank","bank"]]) { test(`${id} @qst @cl - ${title}`, async()=>{ throw Error("MUST NOT EXECUTE"); }); }';
  const titles=testTitles(source);assert.ok(titles.includes('SAM-24822 @qst @cl - Card'));assert.ok(titles.includes('SAM-24823 @qst @cl - Bank'));assert.ok(!titles.some(t=>t.includes('SAM-000')));
  const cl=require('../../utils/qstS1Implementation').collectMarketImplementation('CL');for(const id of ['SAM-24822','SAM-24823','SAM-24824','SAM-24825'])assert.equal(cl.filter(r=>r.id===id).length,1);
- const row=data.cases.find(r=>r.id==='SAM-24825');assert.equal(row.implementationStatus,'PARTIAL');assert.ok(row.clauseGaps.some(g=>/redemption/.test(g)));
+});
+test('Rewards implementation includes submission and causal confirmation independently of historical controlled evidence',()=>{
+ const fs=require('node:fs');
+ for(const id of ['SAM-24825','SAM-24915']){
+  const row=data.cases.find(r=>r.id===id);
+  assert.equal(row.implementationStatus,'IMPLEMENTED');
+  assert.deepEqual(row.clauseGaps,[]);
+  const [file,fn]=row.implementationEvidence.component.split('#');
+  const spec=fs.readFileSync(row.spec,'utf8');
+  assert.ok(spec.includes('.'+fn+'('));
+  const flow=fs.readFileSync(file,'utf8');
+  for(const token of ['attempt.redeemed(', 'attempt.submitting(', 'payment.placeOrderAndCapture(', 'confirmRewardsOrder(', 'attempt.confirm('])
+   assert.ok(flow.includes(token),id+' '+token);
+  if(row.currentRuntime.verificationType?.startsWith('AUTHORIZED_CONTROLLED'))
+   assert.equal(row.currentRuntime.canonicalSpecExecuted,false);
+ }
 });
 test('source presence, review completeness and current runtime evidence cannot substitute for each other',()=>{
  for(const edit of [d=>d.cases.push(d.cases[0]),d=>{d.cases[0].implementationStatus='IMPLEMENTED';d.cases[0].clauseGaps=['Missing causal login']},d=>{d.cases[0].currentRuntime={status:'PASS',evidence:null,commit:null}},d=>{d.cases[0].sourcePriority='High'},d=>{d.cases[0].spec=['tests','legacy','mirror.spec.js'].join('/')}]){const d=structuredClone(data);edit(d);assert.throws(()=>current.validateCurrentQst(d));}

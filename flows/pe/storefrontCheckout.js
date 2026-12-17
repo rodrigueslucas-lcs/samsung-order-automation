@@ -123,7 +123,7 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
   return { cart, checkout };
 }
 
-export async function reachPeGuestPayment(page, config, options = {}) {
+export async function preparePeGuestDelivery(page, config, options = {}) {
   const testInfo = test.info();
   const { cart, checkout } = await reachPeGuestDelivery(page, config, options);
   // Keep the isolated tracking identity out of request/response attachments.
@@ -149,6 +149,11 @@ export async function reachPeGuestPayment(page, config, options = {}) {
       await options.verifyDelivery?.(page, checkout);
     });
   });
+  return { cart, checkout, exchange };
+}
+
+export async function reachPeGuestPayment(page, config, options = {}) {
+  const { cart, checkout, exchange } = await preparePeGuestDelivery(page, config, options);
   await test.step("Continue to payment", async () => {
     await options.observeDesktop?.('delivery');
     await exchange("Checkout to Payment", () => {

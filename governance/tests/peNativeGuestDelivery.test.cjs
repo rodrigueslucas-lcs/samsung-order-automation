@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const {chromium,expect}=require('@playwright/test');
 const text=fs.readFileSync('flows/pe/storefrontCheckout.js','utf8');
-const source=text.slice(text.indexOf('export async function reachPeGuestPayment'),text.indexOf('export async function reachPeRegisteredDelivery')).replace('export async','async');
+const source=text.slice(text.indexOf('export async function preparePeGuestDelivery'),text.indexOf('export async function reachPeRegisteredDelivery')).replaceAll('export async','async');
 async function run(code,{duplicate=false,disabled=false}={}){
  const browser=await chromium.launch({headless:true});const calls=[];
  try{

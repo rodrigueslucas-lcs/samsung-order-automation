@@ -246,7 +246,17 @@ export default class MxCheckoutPage extends BasePage {
         .waitFor({ state: "visible", timeout: 10000 })
         .then(() => true)
         .catch(() => false);
-      if (scheduledLayout) {
+      // On MX Base S2 a phone can offer both modes without a One Stop
+      // installation service. Prefer an enabled Standard radio and keep the
+      // same checked-state and server acknowledgement checks below.
+      const standardAvailable = scheduledLayout && !this.storefront &&
+        new URL(this.page.url()).pathname === '/mx/checkout/one' &&
+        await this.page.locator('label').filter({ hasText: /Entrega Est[aá]ndar/i })
+          .filter({ visible: true }).evaluateAll(labels => labels.some(label => {
+            const input = label.control || label.querySelector('input[type="radio"]');
+            return input?.type === 'radio' && input.matches(':enabled');
+          }));
+      if (scheduledLayout && !standardAvailable) {
         await this.selectS2ScheduledDeliveryAndContinue();
         return;
       }

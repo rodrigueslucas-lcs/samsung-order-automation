@@ -1,8 +1,7 @@
 const { expect } = require('@playwright/test');
 const journal = require('../../utils/rewardsOrderAttempt.cjs');
-const { createCausalOrderReadback } = require('../../utils/causalOrderReadback.cjs');
 const { prepareRewardsPayment } = require('../smb/rewardsPayment.cjs');
-const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/co';
+const rewardsReadback = require('../smb/rewardsReadback.cjs');
 const cartPath = '/users/current/carts/current';
 
 function checkCart(cart, sku) {
@@ -39,36 +38,12 @@ function validateRemainder(proof, split, total) {
     throw Error('CO_REWARDS_QUOTE_RECONCILIATION_REQUIRED');
   return split.remaining;
 }
-function observeCheckout(page) {
-  let cartResponse;
-  const observe = response => {
-    if (response.request().method() !== 'GET' || !response.ok()) return;
-    const url = new URL(response.url());
-    const path = url.origin + url.pathname;
-    if (path === api + cartPath) cartResponse = response;
-  };
-  page.on('response', observe);
-  return {
-    stop: () => page.off('response', observe),
-    async read(suffix) {
-      if (!suffix.startsWith('/users/current/')) throw Error('CO_READ_SCOPE_REQUIRED');
-      await expect.poll(() => !!cartResponse, {timeout:30000}).toBe(true);
-      const authorization = await cartResponse.request().headerValue('authorization');
-      const response = await page.context().request.get(api + suffix, {
-        headers:authorization ? {authorization} : {}, maxRedirects:0, timeout:30000,
-      }).catch(() => { throw Error('CO_REWARDS_READ_UNAVAILABLE'); });
-      if (!response.ok()) throw Error('CO_REWARDS_READ_REJECTED');
-      return response.json();
-    },
-  };
-}
+function observeCheckout(page) { return rewardsReadback.observeCheckout(page, 'CO'); }
 
 async function completeCoRewards({page, observer, sku, payment, card, info}) {
   const { priorCode,record } = journal.coFollowup();
   const prepared = record ? null : await prepareRewardsPayment(page, 'CO');
   const { read } = observer;
-  const reader = createCausalOrderReadback({market:'CO',site:'co'}, {read,sku});
-  const baseline = await reader.beforeSubmit();
   const readCart = () => read(cartPath+'?fields=FULL');
   const cart = await readCart();
   checkCart(cart, sku);
@@ -86,11 +61,37 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
   };
   let attempt,proof,after;
   const redeemed = page.getByText(/Puntos canjeados/i).filter({visible:true});
+  const displayed = async () => {
+    if (await redeemed.count() !== 1) return null;
+    const label = await redeemed.innerText();
+    const match = /Te queda\s*\$\s*([\d.]+)\s+por pagar/i.exec(label);
+    return match ? Number(match[1].replaceAll('.','')) : null;
+  };
+  // The storefront reapplies the card promotion after checkout loads.
+  // Poll all three sources together so an earlier cart total is never paired
+  // with a newer split. No card action can run inside this loop.
+  async function agreedQuote(proof) {
+    let amount;
+    await expect.poll(async () => {
+      const current = await readCart();
+      checkCart(current,sku);
+      if (!cart.code || current.code !== cart.code) throw Error('CO_REWARDS_CART_CHANGED');
+      const data = await split();
+      if (data.redeemPoints == null || data.splitRemainingAmountInt == null) return false;
+      const state = splitProof(data);
+      if (state.balance !== proof.balanceAfter) throw Error('CO_REWARDS_BALANCE_CHANGED');
+      if (current.totalPrice.value > proof.remainingBefore ||
+          state.remaining !== current.totalPrice.value - 1 ||
+          await displayed() !== state.remaining) return false;
+      amount = validateRemainder(proof,state,current.totalPrice.value);
+      return true;
+    },{timeout:60000,intervals:[1000,2000,3000], message:'CO_REWARDS_QUOTE_RECONCILIATION_REQUIRED'}).toBe(true);
+    return amount;
+  }
   if (record) {
     await expect(redeemed).toHaveCount(1,{timeout:30000});
-    after = await readSplit();
     proof = record.proof;
-    validateRemainder(proof,after,cart.totalPrice.value);
+    await agreedQuote(proof);
     if (!cart.code || record.sku !== sku || record.cartCode !== cart.code) throw Error('CO_REWARDS_CART_CHANGED');
     attempt = journal.beginCoFollowup(page,{resume:proof});
   } else {
@@ -118,29 +119,44 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
   await payment.selectCreditCard();
   await payment.fillCardData(card);
   await payment.validateCreditCardReady(card);
-  const current = await readCart();
-  checkCart(current, sku);
-  if (current.code !== cart.code || !cart.code) throw Error('CO_REWARDS_CART_CHANGED');
-  // A native card promotion can reduce the quote. The same point must
-  // still account for the entire difference between this total and the UI.
-  const cardAmount = validateRemainder(proof,await readSplit(),current.totalPrice.value);
-  const displayed = async () => {
-    const label = await redeemed.innerText();
-    const match = /Te queda\s*\$\s*([\d.]+)\s+por pagar/i.exec(label);
-    return match ? Number(match[1].replaceAll('.','')) : null;
-  };
-  await expect.poll(displayed,{timeout:20000}).toBe(cardAmount);
+  const cardAmount = await agreedQuote(proof);
+  const reader = rewardsReadback.createRewardsReader({market:'CO',read,sku,cardAmount});
+  const baseline = await reader.beforeSubmit();
   const finalCart = await readCart();
   checkCart(finalCart,sku);
-  if(finalCart.code !== cart.code || validateRemainder(proof,await readSplit(),finalCart.totalPrice.value) !== cardAmount)
+  if(finalCart.code !== cart.code || validateRemainder(proof,await readSplit(),finalCart.totalPrice.value) !== cardAmount ||
+      await displayed() !== cardAmount)
     throw Error('CO_REWARDS_CART_CHANGED');
   await info.attach('CO card amount after Rewards',{body:JSON.stringify({
     total:finalCart.totalPrice.value,cardAmount,points:1,currency:'COP',
   }),contentType:'application/json'});
   attempt.submitting();
-  const result = await payment.placeOrderAndCapture({
-    orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/co\/users\/[^/]+\/orders\/[^/]+$/i,
-  });
+  let result, responseProof;
+  // Capture only the card business outcome, never request data, redirect
+  // URLs or provider payloads. An HTTP 200 alone cannot release a hold.
+  const onSubmit = response => {
+    const url = new URL(response.url());
+    if (response.request().method() !== 'POST' ||
+        url.origin !== 'https://s2-smb-api-cdn.ecom-stg.samsung.com' ||
+        !/^\/tokocommercewebservices\/v2\/co\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/co-(?:UPP)?mercadoCC\/submitOrder$/i.test(url.pathname)) return;
+    responseProof = response.json().then(data=>({
+      status:response.status(),
+      code:data.type==='submitOrderDataWsDto' && /^[0-9]{1,4}$/.test(String(data.code)) ? String(data.code) : null,
+      genericError:data.details==='payment generic error',
+      iframe:data.openPaymentPageInIframe===true,
+    })).catch(()=>({status:response.status(),unreadable:true}));
+  };
+  page.on('response',onSubmit);
+  try {
+    result = await payment.placeOrderAndCapture({
+      orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/co\/users\/[^/]+\/orders\/[^/]+$/i,
+    });
+  } finally {
+    page.off('response',onSubmit);
+    if (responseProof) await info.attach('CO Rewards card submit outcome',{
+      body:JSON.stringify(await responseProof),contentType:'application/json',
+    });
+  }
   const orderCode = result.orderCode;
   if (!/^CO\d{6}-\d{8}(?:_\d+)?$/.test(orderCode) || orderCode.split('_')[0] === priorCode)
     throw Error('CO_REWARDS_NEW_ORDER_REQUIRED');
@@ -148,8 +164,7 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
   await expect(page).toHaveURL(/\/co\/orderConfirmation|\/co\/checkout\/order/i,{timeout:90000});
   await expect(page.getByText(orderCode.split('_')[0],{exact:false}).filter({visible:true}).first())
     .toBeVisible({timeout:60000});
-  const created = await reader.afterSubmit(baseline,{confirmedOrderCode:orderCode});
-  if (!created) throw Error('CO_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY');
+  await rewardsReadback.confirmRewardsOrder({market:'CO',reader,baseline,observed:orderCode,priorCode});
   attempt.confirm(orderCode);
   return {orderCode,sku,quantity:1,cardAmount,...proof,rewardsSubmitted:true,paymentSubmitted:true,orderSubmitted:true};
 }

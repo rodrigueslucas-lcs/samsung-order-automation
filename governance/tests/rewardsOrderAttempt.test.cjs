@@ -45,3 +45,28 @@ test('CO follow-up requires the exact consumed grant, isolated target and all th
  assert.throws(attempt,/NO_RETRY/);
  assert.equal(io.files.size,2);assert.equal([...io.files.values()][0],first);
 });
+
+test('CL grants only one 50 CLP redemption after a confirmed exact prior order',()=>{
+ const io=memory(), prior='CL261210-12345678_7';
+ const scoped={...env,ALLOW_ORDER_SUBMIT:'1',CL_QST_TARGET_IDS:'SAM-24825',CL_QST_ENVIRONMENT:'S2',
+   TEST_MARKET:'CL',TEST_STORE:'BASE_STORE',CL_REWARDS_AFTER_ORDER:prior};
+ const run=(override={},site='CL')=>api.beginClFollowup(page(site),{io,env:{...scoped,...override},sku:'SKU',cartCode:'cart',before:{balance:500,remaining:2000}});
+ assert.throws(()=>run(),/PRIOR_CONFIRMATION/);
+ const first=api.beginRewardsOrderAttempt(page('CL'),'CL',{io,env});
+ const proof={balanceBefore:500,balanceAfter:450,remainingBefore:2000,remainingAfter:1950};
+ first.redeemed(proof);first.submitting();first.observe(prior);
+ assert.throws(()=>run(),/AMBIGUOUS/);
+ first.confirm(prior);
+ const original=[...io.files.values()][0];
+ for(const key of Object.keys(scoped))assert.throws(()=>run({[key]:'0'}));
+ assert.throws(()=>run({CL_REWARDS_AFTER_ORDER:prior+'_8'}));
+ assert.throws(()=>run({CL_REWARDS_AFTER_ORDER:prior.slice(0,-1)+'8'}),/PRIOR_CONFIRMATION/);
+ assert.throws(()=>run({},'CO'),/APPROVED_S2/);
+ assert.equal(io.files.size,1);
+ const attempt=run();
+ assert.throws(()=>run(),/NO_RETRY/);
+ assert.throws(()=>attempt.redeemed({...proof,balanceAfter:449}),/MINIMUM/);
+ attempt.redeemed(proof);attempt.submitting();
+ assert.throws(()=>run(),/NO_RETRY/);
+ assert.equal(io.files.size,2);assert.equal([...io.files.values()][0],original);
+});

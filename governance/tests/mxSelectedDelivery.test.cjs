@@ -35,3 +35,16 @@ for(const checked of [false,true])test(`Base Delivery accepts required product c
  }finally{await f.context.close()}
 });
 
+
+test('MX S2 phone with both delivery choices does not require One Stop installation',async()=>{
+ const f=await scenario({environment:'S2',selected:false});
+ try{
+  await f.page.locator('body').evaluate(el=>el.insertAdjacentHTML('afterbegin',
+   '<label><input type="radio" name="delivery">Entrega Programada</label>'));
+  await f.checkout.selectDeliveryAndContinue();
+  assert.equal(f.updates.length,1);
+  assert.equal(await f.page.getByLabel('Entrega Estándar').isChecked(),true);
+  assert.equal(await f.page.evaluate(()=>sessionStorage.continues),'1');
+  assert.equal(new URL(f.page.url()).searchParams.get('step'),'CHECKOUT_STEP_PAYMENT');
+ }finally{await f.context.close()}
+});

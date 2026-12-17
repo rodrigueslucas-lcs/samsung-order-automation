@@ -3,6 +3,7 @@ import { withDstRegistered, contact, reachDelivery } from '../../../../../flows/
 import { summary, invalidPeAddress, stickyAtScrollPositions } from '../../../../../flows/smb/dstQuickWinAssertions';
 import CheckoutPage from '../../../../../pages/CheckoutPage';
 import { testData } from '../../../../../utils/testData';
+import { peStickyIdentity, verifyPeGuestSticky } from '../../../../../flows/pe/dstGuestSticky';
 
 test.describe.configure({ timeout: 420000 });
 test('SAM-25082 @dst @pe @base-store @p2 - Checkout price details vouchers and promotions', async ({ browser }, info) => {
@@ -27,6 +28,9 @@ test('SAM-25092 @dst @pe @base-store @p2 - Invalid address has its associated fi
   });
 });
 test('SAM-25108 @dst @pe @base-store @p2 - Mobile sticky CTA on cart and checkout', async ({ browser }, info) => {
+  const identity = peStickyIdentity();
+  info.annotations.push({ type: 'identity', description: identity });
+  if (identity === 'guest') return verifyPeGuestSticky(browser, info);
   await withDstRegistered(browser, info, 'PE', 'SAM-25108', async ({ page, addCart }) => {
     const cart = await addCart();
     await stickyAtScrollPositions(page, cart.continueButton, 'PE Cart checkout CTA');
