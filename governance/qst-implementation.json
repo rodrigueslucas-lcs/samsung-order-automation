@@ -753,7 +753,23 @@
           "evidence": null,
           "commit": null
         }
-      ]
+      ],
+      "lastAttempt": {
+        "status": "PASS",
+        "commit": "486dc4adfd9f9e03ed72abd6bc8b402fb4a25c55",
+        "evidence": "test-results/sam/mx/s2/2d491eed-5726-4508-a4fb-0478b4a358fe/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T02:06:15.849Z",
+        "resultSha256": "401a0f306ad5e5b476948831091d314ad049ef56cb317637384a1bf520fcf91d",
+        "reason": "Registered address created and edited. UI and backend readbacks passed. QA marker cleanup completed.",
+        "command": "npm run sam -- SAM-24991 --headless"
+      }
     },
     {
       "id": "SAM-24992",
@@ -954,10 +970,8 @@
       "sourcePriority": "Critical",
       "title": "Validate switching between delivery modes or saved/new address",
       "spec": "tests/markets/mx/qst/base-store/registered-address-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "ede8514880f277ac54d734e1462d73a236af0c3aeb813358a1a90a57f1463a46",
@@ -972,9 +986,40 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/mx/s2/2bc2ee36-4414-4077-bea8-ba06d50158fa/results.json",
+        "commit": "486dc4adfd9f9e03ed72abd6bc8b402fb4a25c55",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T01:57:34.097Z",
+        "command": "npm run sam -- SAM-25000 --headless",
+        "resultSha256": "6744c4976f91e589dc3fc2ffe39e73277552e976856c25e6a272d9471c460f20",
+        "reason": "Home delivery reached Payment with the saved address. Edit preserved it and the second Payment page and backend reflected the new destination.",
+        "executionBaseCommit": "7ac519993c4294bdcdf594a018c7714b3aaa414b"
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Radio toggling does not prove changed destination persisted after Payment-to-Edit roundtrip and final summary."
+          ],
+          "reason": "Before native saved-to-new Payment/Edit roundtrip"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/smb/dstAddressJourney.js",
+        "assertions": [
+          "Saved address selection, Home delivery and Payment",
+          "Edit preserves saved destination",
+          "New distinct address in cart readback and final summary"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -1226,7 +1271,7 @@
       "spec": "tests/markets/mx/qst/base-store/payment-modes-safe.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Method availability/selection or prerequisites exist; the official method-specific causal payment/order result is not implemented."
+        "Prior S2 601 remains unresolved. Mercado Pago provider completion and native order confirmation have not been demonstrated."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -1272,6 +1317,22 @@
         "nativeCashDetailsAccepted": true,
         "providerActionEnabled": true,
         "implementationStatusUnchanged": true
+      },
+      "lastAttempt": {
+        "status": "BLOCKED",
+        "commit": "486dc4adfd9f9e03ed72abd6bc8b402fb4a25c55",
+        "evidence": "test-results/sam/mx/s2/6d2a4a51-c713-44fc-83ef-c22178e0dc54/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T02:14:45.860Z",
+        "resultSha256": "08dd6ef76895fa7c43f6dc313d1f0a4d88698979d7f85e62328c0a42aaa0e7af",
+        "reason": "Standard delivery, controlled total, test buyer and native Cash selection verified. No resubmission pending reconciliation of the 601.",
+        "command": "npm run sam -- SAM-25005 --headless"
       }
     },
     {
@@ -1425,16 +1486,20 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-followup/MX25016-1797424814471/result.json",
-        "commit": "03624cb79d4a9bed1ab822dcc619f07a7c88e49b",
+        "status": "BLOCKED",
+        "commit": "486dc4adfd9f9e03ed72abd6bc8b402fb4a25c55",
+        "evidence": "test-results/sam/mx/s2/46199e00-94a4-47a0-93f7-16e63c4c15a1/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "skipped",
+        "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-16T12:40:18.732Z",
-        "reason": "Cart proven at three scroll positions. Delivery Continuar visible after native delivery initialisation but no sticky or fixed ancestor on mobile."
+        "manualIntervention": false,
+        "at": "2026-12-17T02:08:47.410Z",
+        "resultSha256": "be7c51bc841cdb5bddbb9c887de28cd7f777e5940dc6df2ef2034e6e0fa227c0",
+        "reason": "Cart sticky. Delivery has no fixed or sticky ancestor. Extra viewport probe proved the native inline CTA with ratios 0/1/0. No RT assigned.",
+        "command": "npm run sam -- SAM-25016 --headless"
       },
       "implementationEvidence": {
         "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
@@ -1445,6 +1510,18 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-followup/MX25016-1797424814471/result.json",
+          "commit": "03624cb79d4a9bed1ab822dcc619f07a7c88e49b",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T12:40:18.732Z",
+          "reason": "Cart proven at three scroll positions. Delivery Continuar visible after native delivery initialisation but no sticky or fixed ancestor on mobile."
         }
       ]
     },
@@ -1472,9 +1549,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "commit": "d14479a7b59dac01a12be351e3d9af5510be4387",
+        "evidence": "test-results/epp/mx/s2/2026-12-17T01-55-52-638Z-89952/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T01:57:09.805Z",
+        "command": "npm run sam -- SAM-25020 --headless",
+        "resultSha256": "a2be2156d5702c1f2c4f4e57780dc060ac01680d5977ff4dbc5b5a125ee4cc79",
+        "reason": "Verified EPP programme home and PDP supplied no staging category link. See docs/EPP_FACETS_VALIDATION.md.",
+        "executionBaseCommit": "7ac519993c4294bdcdf594a018c7714b3aaa414b"
       },
       "runtimePrerequisites": [
         {
@@ -4755,9 +4844,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "commit": "d14479a7b59dac01a12be351e3d9af5510be4387",
+        "evidence": "test-results/epp/co/s2/2026-12-17T01-58-07-459Z-86424/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T01:59:23.900Z",
+        "command": "npm run sam -- SAM-24929 --headless",
+        "resultSha256": "cebfa7ebda42d5c2811c205343b33260a47268778f11496f645769b9316be313",
+        "reason": "Verified EPP programme home and PDP supplied no staging category link. See docs/EPP_FACETS_VALIDATION.md.",
+        "executionBaseCommit": "7ac519993c4294bdcdf594a018c7714b3aaa414b"
       },
       "runtimePrerequisites": [
         {
@@ -6349,17 +6450,34 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "http://localhost:8080/job/Samsung-SMB-CL/19/artifact/test-results/jenkins/cl-qst/runtime-summary.json",
-        "commit": "349c1aac450b2414537ad1f47943fd36926313b9",
+        "status": "FAIL",
+        "commit": "7fe5be7474495bc6a1326ef6a330b9c0f51ac4c7",
+        "evidence": "test-results/qst-followup/cl26-24823-1797473021774/results.json",
         "environment": "S2",
-        "verificationType": "JENKINS_OFFICIAL_QST",
+        "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "skipped",
-        "at": "2026-12-16T01:47:46.742Z",
-        "financialSubmission": false,
-        "reason": "Build guard for RT-751761 prevented direct transfer execution. This skip does not establish a fresh gateway failure."
-      }
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T02:09:38.460Z",
+        "resultSha256": "22932cfe512726d9b4d9fa47049ca2b191d03d988d81ec41d44f5814ae716f29",
+        "reason": "One cl-flowKhipu submitOrder returned HTTP 400 JsonSyntaxError in the trace. No confirmed Order ID. Hold retained. Diagnostic enrichment followed the run."
+      },
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "evidence": "http://localhost:8080/job/Samsung-SMB-CL/19/artifact/test-results/jenkins/cl-qst/runtime-summary.json",
+          "commit": "349c1aac450b2414537ad1f47943fd36926313b9",
+          "environment": "S2",
+          "verificationType": "JENKINS_OFFICIAL_QST",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "skipped",
+          "at": "2026-12-16T01:47:46.742Z",
+          "financialSubmission": false,
+          "reason": "Build guard for RT-751761 prevented direct transfer execution. This skip does not establish a fresh gateway failure."
+        }
+      ]
     },
     {
       "id": "SAM-24824",

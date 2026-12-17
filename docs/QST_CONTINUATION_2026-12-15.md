@@ -430,3 +430,19 @@ These are pipeline counts, including partial paths. Local snapshots are in `test
 - MX SAM-25000 hit SIGNED_OUT before execution in `test-results/sam/mx/s2/51ade52c-d6e9-44c9-88d3-73aa026b0ff8/results.json`. Do not credit the older radio-only run. MX SAM-24993 had a different cart identifier after the native add. Do not delete unexpected products on the assumption that they belong to this run.
 
 See [individual commands](SAM_RUNNER.md), [execution audit](SAM_EXECUTION_AUDIT.md) and the [independent P2 ledger](DST_P2_2026-12-16.md). P2 expansion resumed under the explicit operator instruction of 16 December. Technical gates do not add approvals.
+### 16 December 2026, 23:22 São Paulo
+
+108 of 143 QST cases are implemented, 34 partial, zero unimplemented and one excluded locally. 94 have functional PASS evidence (84 autonomous, four assisted, six controlled or reconciled), including 92 implemented cases. Five FAIL, seven BLOCKED and 37 NOT_RUN remain. 49 still need a PASS. Keep the earlier failed Cash submit separate from its later protected preflight.
+
+| S2 Base Store | Local command | Result and evidence relative to test-results/sam/mx/s2 |
+|---|---|---|
+| SAM-25000 | `npm run sam -- SAM-25000 --headless` | New autonomous PASS at 22:57:34. Home delivery, saved address through Payment, Edit, distinct new address, final cart readback and summary. `2bc2ee36-4414-4077-bea8-ba06d50158fa/results.json` |
+| SAM-24991 | `$env:ALLOW_PROFILE_WRITE='1'` then `npm run sam -- SAM-24991 --headless` | Existing approval revalidated at 23:06. New address and edit, backend readback, QA marker cleanup. `2d491eed-5726-4508-a4fb-0478b4a358fe/results.json` |
+| SAM-25016 | `npm run sam -- SAM-25016 --headless` | BLOCKED at 23:09. Native Cart CTA passed. Extra viewport sample exposed the inline Delivery CTA only at its document position. `46199e00-94a4-47a0-93f7-16e63c4c15a1/results.json` |
+| SAM-25005 | `npm run sam -- SAM-25005 --headless` | At 23:15 reached Mercado Pago Cash via Standard with sandbox buyer and valid quote. Shared submission hold stopped the previous 601 from being retried. `6d2a4a51-c713-44fc-83ef-c22178e0dc54/results.json` |
+
+MX changes are in 486dc4a. A login challenge was completed by the operator before the MX runs. The 23:00 Jenkins admission check confirmed FIRST and SECOND publication and found #43 available. This was a dry run. Recheck current credentials immediately before enqueueing.
+
+[MX and CO EPP listing evidence](EPP_FACETS_VALIDATION.md) covers SAM-25020 and SAM-24929. Both programme sessions worked, neither exposed an internal staging PLP. See d14479a. CL SAM-24823 returned HTTP 400 JsonSyntaxError on the single Khipu submit at 23:07:10. No confirmed order. Keep the shared hold. See `test-results/qst-followup/cl26-24823-1797473021774/results.json`. 7fe5be7 adds sanitized rejection diagnostics after that run. No replay was performed for diagnostics.
+
+[DST evidence](DST_P2_2026-12-16.md) tracks the independent P2 runs. The S2 shopping feed returned HTTP 502 in MX. The CO variant and PE PreQA discount journeys passed independently in 5daa0c2.
