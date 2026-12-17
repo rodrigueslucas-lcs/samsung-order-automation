@@ -20,7 +20,7 @@ async function recoverAuthBrowserEndpoint(profileDir, {
   if (platform !== 'win32') return { occupied: false };
   const folder = path.resolve(profileDir);
   if (!/^s[12]-(mx|pe|co|cl)-(qa|second)$/.test(path.basename(folder))) throw Error('Invalid dedicated auth profile.');
-  const unavailable = () => Object.assign(new Error('Dedicated auth profile is running but its connection cannot be verified; no additional window was opened.'),
+  const unavailable = () => Object.assign(new Error('Could not verify dedicated browser ownership or connection; no additional window was opened.'),
     { code: 'AUTH_BROWSER_ENDPOINT_UNAVAILABLE', exitCode: 73 });
   // Windows can return an inconclusive process snapshot during browser churn.
   // Re-read only; uncertainty never authorizes a pointer removal or launch.

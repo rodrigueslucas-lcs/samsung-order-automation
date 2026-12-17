@@ -97,6 +97,20 @@
         "previousSha256": "1b3835e9f6103636495a91f605624271ac62735fe4dea04a320d7fb2f4937a1c",
         "currentSha256": "5c01d5337b89848831fcaf657ee32c7f451312fe5bb7432b5ed2760eda020111",
         "reason": "Validated authentication lifecycle maintenance exports the existing exact-profile OS probe and adds sanitized controller ownership metadata. Preserve Phase3 historical probe evidence and hashes; current validation is recorded in docs/AUTH_LIFECYCLE_REVIEW_2026-12-02.md."
+      },
+      {
+        "file": "utils/authBrowserEndpoint.cjs",
+        "previousCommit": "adcbec46dc8b11a6d36f4b84af2f32297a8c1910",
+        "previousSha256": "5c01d5337b89848831fcaf657ee32c7f451312fe5bb7432b5ed2760eda020111",
+        "currentSha256": "ef83eaa2e3642b0663dc51070fb5d6144ba74cabc56a99132313cec2fd016ecb",
+        "reason": "Explain inconclusive browser ownership separately from a confirmed live profile. The existing launch guard remains in effect."
+      },
+      {
+        "file": "governance/tests/authBrowserEndpoint.test.cjs",
+        "previousCommit": "adcbec46dc8b11a6d36f4b84af2f32297a8c1910",
+        "previousSha256": "94d7696e302eafb425b59c49843d653bc7269cb290e7fc60308cecf60450dc44",
+        "currentSha256": "98ada9af4b48ff736b69bf9329a0a3dd4ad464cd32d0c10a582d6235b2ca63a0",
+        "reason": "Exercise exited Windows CIM rows and ensure unreadable live processes and incomplete snapshots still block launch."
       }
     ]
   },

@@ -6,6 +6,7 @@ import { installBusinessNetworkEvidence } from "../../utils/businessNetworkEvide
 import evidenceContext from "../../reporting/evidence/evidenceContext.js";
 import orderHolds from '../../utils/qstSubmissionHold.cjs';
 import clCausalReadback from './causalOrderReadback.cjs';
+import clOrderLookup from './clOrderLookup.cjs';
 import transferReadback from './transferReadback.cjs';
 
 const { recordBusinessEvidence } = evidenceContext;
@@ -234,8 +235,7 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       const baseline = reader ? await reader.beforeSubmit() : null;
       let previous;
       if (lookup) {
-        const known = baseline && new Set([...baseline].map(id => String(id).split("_")[0]));
-        previous = lookup.prior.filter(id => /^CL\d{6}-\d{8}$/.test(id) && (!known || known.has(id)));
+        previous = clOrderLookup.previousOrders(lookup.prior, baseline);
         if (!previous.length) throw Error("BLOCKED: CL previous order required on this checkout account");
         destructiveGuards.requirePaymentSubmitOptIn();
         lookupHold.begin();
@@ -295,12 +295,12 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       });
       testInfo.annotations.push({ type: "cl-qst-order", description: result.orderCode });
       if (lookup) {
-        if (lookup.prior.includes(publicOrderCode)) throw Error("CL_ORDER_LOOKUP_STALE_RECEIPT");
+        if (lookup.prior.includes(result.orderCode)) throw Error("CL_ORDER_LOOKUP_STALE_RECEIPT");
         if (reader && !result.outcome?.startsWith("CAUSAL_ORDER_CONFIRMED_AFTER_")) {
           const created = await reader.afterSubmit(baseline, {confirmedOrderCode:result.orderCode});
           if (created?.orderCode !== result.orderCode) throw Error("CL_ORDER_LOOKUP_CREATION_NOT_PROVEN");
         }
-        await lookup.verify(page, publicOrderCode, previous);
+        await lookup.verify(page, result.orderCode, previous);
         lookupHold.confirmed(result.orderCode);
         recordBusinessEvidence(testInfo, {orderCode: result.orderCode, previousOrderVisible:true, lookupVerified:true});
       }

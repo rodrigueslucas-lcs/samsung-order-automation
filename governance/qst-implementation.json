@@ -5896,8 +5896,8 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "evidence": "test-results/sam/cl/s2/ffeb6338-f80a-4ded-be7d-ba612dbaef21/results.json",
-        "commit": "4745a089794e963aa04c07b57c4de0e370021607",
+        "evidence": "test-results/sam/cl/s2/36e5669b-50b9-4e6e-8af2-baa714553ddd/results.json",
+        "commit": "adcbec46dc8b11a6d36f4b84af2f32297a8c1910",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -5905,10 +5905,10 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T02:28:16.997Z",
-        "command": "npm run sam -- SAM-24806 --headless",
-        "resultSha256": "321219471621302d3dbf52789c1157bf06fd4592c4dac2a6ed14f1c0ad5b4cbb",
-        "reason": "Copyright missing on the CL S24 Ultra PDP. The same finding was reproduced on the S23 Ultra. No exception applied."
+        "at": "2026-12-17T23:16:17.815Z",
+        "command": "npm run sam -- SAM-24806 --env=S2 --headless",
+        "resultSha256": "47c95efac9bfc5f33660c402d9e19ef497188379e293bf5a6af62f81b5edfd99",
+        "reason": "PDP copyright missing again in CL S2. Only the product details page failed across seven stages. Prior evidence ffeb6338-f80a-4ded-be7d-ba612dbaef21 retained."
       },
       "implementationHistory": [
         {

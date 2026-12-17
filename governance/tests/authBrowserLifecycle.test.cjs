@@ -38,7 +38,7 @@ for (const market of ['mx', 'pe', 'co', 'cl']) for (const environment of ['S1', 
       } },
     });
     assert.deepEqual(events, []);
-    await handle.closeVerified(); await handle.dispose();
+    assert.equal(await handle.closeVerified(), true); await handle.dispose();
     assert.deepEqual(events, ['Browser.close', 'disconnect']);
   });
 }

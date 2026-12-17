@@ -80,7 +80,7 @@ async function captureAuthBrowser({ market, environment, slot }, {
     async closeVerified() {
       if (!browser.isConnected()) return;
       if(await this.hasAccountHandoff())throw Object.assign(new Error('A newer Account handoff must remain open.'),{code:'AUTH_BROWSER_HUMAN_PENDING'});
-      await require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir:path.join(profilesRoot,profile),canClose:()=>verifiedBrowserMayClose(browser,{market,environment})});
+      return require('./authBrowserTermination.cjs').closeOwnedAuthBrowser(browser,{profileDir:path.join(profilesRoot,profile),canClose:()=>verifiedBrowserMayClose(browser,{market,environment})});
     },
       async dispose() { await boundedRead(()=>browser.close(),disconnectTimeoutMs,'AUTH_BROWSER_DISCONNECT_TIMEOUT').catch(() => {}); },
   };

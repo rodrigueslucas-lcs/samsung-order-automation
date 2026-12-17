@@ -53,6 +53,18 @@ function inspectLayout(waitFor = null) {
   });
   if (waitFor && (images.some(img => !img.complete) || (waitFor.images && !images.length) ||
       (waitFor.copyright && !copyright))) return false;
+  // A completed <img> can still have zero intrinsic dimensions. Only record
+  // response status when exposed by the browser, never the resource name.
+  const imageFailures = broken.map(img => {
+    const source = img.currentSrc || (img.getAttribute('src')?.trim() ? img.src : '');
+    const timing = source && img.complete
+      ? performance.getEntriesByName(source, 'resource').filter(item => item.initiatorType === 'img').at(-1)
+      : null;
+    const status = timing?.responseStatus || null;
+    const reason = !img.complete ? 'pending' : !source ? 'missing-source'
+      : status >= 400 ? 'http-error' : 'unusable-image';
+    return { index: images.indexOf(img), reason, status };
+  });
   const boxes = [...document.querySelectorAll('h1,h2,h3,h4,p,img,button,label,input,a,li,dt,dd,td,th,span,video')]
     .filter(visible).map(el => el.getBoundingClientRect()).sort((a,b) => a.top - b.top);
   let previous = boxes[0]?.bottom || 0;
@@ -61,7 +73,7 @@ function inspectLayout(waitFor = null) {
     largestGap = Math.max(largestGap,box.top - previous);
     previous = Math.max(previous,box.bottom);
   }
-  return { width:innerWidth, height:innerHeight, images:images.length, broken:broken.map(img=>images.indexOf(img)),
+  return { width:innerWidth, height:innerHeight, images:images.length, broken:broken.map(img=>images.indexOf(img)), imageFailures,
     stretched:stretched.map(img=>images.indexOf(img)), footer:footer.length, copyright, overflow, residue,
     clipped:clipped.length, clippedBoxes:clipped.map(el=>[el.tagName,el.clientWidth,el.scrollWidth,el.clientHeight]),
     scrollWidth:document.documentElement.scrollWidth, overflowX:getComputedStyle(document.documentElement).overflowX,

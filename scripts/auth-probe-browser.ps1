@@ -7,9 +7,18 @@ try {
     $browsers = @()
     $ownedBrowserInventory = @()
     $workspaceProfiles=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../playwright/profiles')).TrimEnd('\')+'\'
-    $processes = @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'")
+    $processes = @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" -Property ProcessId,ParentProcessId,Name,CommandLine,CreationDate,HandleCount)
+    $liveIds = $null
     foreach ($process in $processes) {
         if ([string]::IsNullOrEmpty($process.CommandLine)) {
+            # CIM can retain a row after Chrome exits. An unreadable live process
+            # still prevents launch, even if its handle count was already zero.
+            if ($process.ProcessId -gt 0 -and $null -ne $process.HandleCount -and $process.HandleCount -eq 0) {
+                if ($null -eq $liveIds) {
+                    $liveIds = @([Diagnostics.Process]::GetProcesses().Id)
+                }
+                if ($liveIds.Count -gt 0 -and $liveIds -notcontains $process.ProcessId) { continue }
+            }
             $known = $false
             continue
         }

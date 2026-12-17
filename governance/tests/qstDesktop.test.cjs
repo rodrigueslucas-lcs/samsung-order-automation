@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {desktopJourney, problems} = require('../../flows/smb/qstDesktop.cjs');
+const {desktopJourney, inspectLayout, problems} = require('../../flows/smb/qstDesktop.cjs');
 
 const clean = {
   width:1440, height:900, images:1, broken:[], stretched:[], footer:1, copyright:true,
@@ -30,4 +30,32 @@ test('the mobile contract checks native touch and device dimensions separately',
 
 test('an unobserved journey never passes', () => {
   assert.throws(() => desktopJourney().verify(), /toEqual/);
+});
+
+test('broken images preserve failing indices and only disclose browser-visible status, never resource names', () => {
+  const image = (source, complete = true) => ({
+    complete, currentSrc: source, src: source, getAttribute: () => source,
+    naturalWidth: 0, naturalHeight: 0, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left:0, right:10, width:10, height:10 }),
+  });
+  const images = [image(''), image('waiting', false), image('opaque'), image('not-found'), image('bad-format')];
+  const fixture = {
+    document: { images, body:{ innerText:'' }, documentElement:{ scrollWidth:390, clientWidth:390 }, querySelectorAll: () => [] },
+    window: {}, navigator: { maxTouchPoints:1 }, innerWidth:390, innerHeight:844,
+    getComputedStyle: () => ({}),
+    performance: { getEntriesByName: source => [
+      { initiatorType:'img', responseStatus:source === 'not-found' ? 404 : source === 'bad-format' ? 200 : 0 },
+      { initiatorType:'fetch', responseStatus:500 },
+    ] },
+  };
+  const result = require('node:vm').runInNewContext('(' + inspectLayout.toString() + ')()', fixture);
+  assert.deepEqual(Array.from(result.broken), [0,1,2,3,4]);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.imageFailures)), [
+    {index:0, reason:'missing-source', status:null},
+    {index:1, reason:'pending', status:null},
+    {index:2, reason:'unusable-image', status:null},
+    {index:3, reason:'http-error', status:404},
+    {index:4, reason:'unusable-image', status:200},
+  ]);
+  assert.deepEqual(problems('pdp', result, {mobile:true}), ['broken images']);
 });

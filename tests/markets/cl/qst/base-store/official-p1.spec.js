@@ -25,6 +25,7 @@ import HomePage from "../../../../../pages/HomePage";
 import CartPage from "../../../../../pages/CartPage";
 import ProfilePage from "../../../../../pages/ProfilePage";
 import MyOrdersPage from "../../../../../pages/MyOrdersPage";
+import clOrderLookup from "../../../../../flows/cl/clOrderLookup.cjs";
 import BackOfficeSearchPage from "../../../../../pages/BackOfficeSearchPage";
 import clConfigModule from "../../../../../config/markets/cl";
 import clAuthStateModule from "../../../../../utils/clAuthState";
@@ -324,6 +325,8 @@ test.describe("CL QST - Base Store Official P1", () => {
     test.setTimeout(900000);
     const cfg = config();
     const historyPage = page => new MyOrdersPage(page, { origin: cfg.baseUrl.origin, market: "cl" });
+    const visible = async page => clOrderLookup.visibleIds(await page.getByRole("main")
+      .locator(".order-list .order-item__id:visible").allInnerTexts());
     const controls = page => {
       const form = page.getByRole("main").locator("form.orders-search-form");
       return {
@@ -336,12 +339,12 @@ test.describe("CL QST - Base Store Official P1", () => {
       try {
         const orders = historyPage(page);
         await orders.openMyOrders();
-        await expect.poll(async () => (await orders.visibleOrderCodes()).length, {timeout:45000}).toBeGreaterThan(0);
-        const ids = await orders.visibleOrderCodes();
+        await expect.poll(async () => (await visible(page)).length, {timeout:45000}).toBeGreaterThan(0);
+        const ids = await visible(page);
         const { field, search } = controls(page);
         await expect(field).toBeVisible({ timeout: 15000 });
         await expect(search).toBeVisible();
-        return ids.map(id => id.split("_")[0]);
+        return ids;
       } finally { await context.close(); }
     });
     test.skip(process.env.ALLOW_ORDER_SUBMIT !== "1" || process.env.ALLOW_PAYMENT_SUBMIT !== "1",
@@ -351,12 +354,10 @@ test.describe("CL QST - Base Store Official P1", () => {
         prior,
         verify: async (page, code, previous) => {
           const orders = historyPage(page);
-          const visible = async () => (await orders.visibleOrderCodes()).map(id => id.split("_")[0]);
           await test.step("Verify the confirmed order and a previously recorded purchase in My Orders", async () => {
             await orders.openMyOrders();
             await expect.poll(async () => {
-              const ids = await visible();
-              return ids.includes(code) && previous.some(id => ids.includes(id));
+              return clOrderLookup.showsCurrentAndPrevious(await visible(page), code, previous);
             }, {timeout:60000}).toBe(true);
           });
           await test.step("Look up the exact new order number", async () => {
@@ -364,7 +365,7 @@ test.describe("CL QST - Base Store Official P1", () => {
             await field.fill(code);
             await expect(search).toBeEnabled();
             await search.click();
-            await expect.poll(visible, {timeout:45000}).toEqual([code]);
+            await expect.poll(() => visible(page), {timeout:45000}).toEqual([code]);
             await expect(page.getByRole("main").getByText(code,{exact:false}).first()).toBeVisible();
           });
         },

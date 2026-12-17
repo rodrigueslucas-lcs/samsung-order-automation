@@ -30,6 +30,19 @@ function acquireRefreshLock(market, environment, slot, directory = path.resolve(
   }
 }
 
+// A manual refresh can finish the exact browser retained by keep-alive.
+// Reconcile under the market lease after fresh verification and proven close.
+function reconcileVerifiedClose({ market, environment, slot }, fingerprint, store = require('./authKeepAliveRunner.cjs')) {
+  if (!/^[a-f0-9]{64}$/.test(fingerprint || '')) return false;
+  const state = store.readCheckpoint(market, environment);
+  if (state.securityBlocks?.[slot] || state.pendingClose?.[slot] !== fingerprint) return false;
+  for (const key of ['pendingClose', 'human', 'handoff']) {
+    if (state[key]) delete state[key][slot];
+  }
+  store.saveCheckpoint(market, environment, state);
+  return true;
+}
+
 function runAuthChild(script, env, { label, log, timeoutMs, heartbeatMs = 15000, interactive = false }) {
   return new Promise((resolve, reject) => {
     const started = Date.now();
@@ -107,14 +120,15 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
           const error = new Error(`${label}: Samsung Account requires human CAPTCHA/MFA. No credentials were retried and no READY was emitted.`);
           error.code = 'AUTH_HUMAN_REQUIRED'; throw error;
         }
-        if (status === 73) throw new Error(`${label}: auth profile is occupied; stop the conflicting refresh before retrying.`);
+        if (status === 73) throw new Error(`${label}: auth profile is busy or its connection could not be verified. Check the active operation before retrying.`);
         if (status === 78) throw new Error(`${label}: prerequisite failed; inspect the configuration/SSO or verification message above.`);
         throw new Error(`${label} failed (exit ${status}). No blind login retry; inspect the visible browser and the specific message above.`);
       }
       report(`${phase} complete`);
       if (phase === 'verify' && ownedBrowser) {
-        await ownedBrowser.closeVerified();
+        const closed = await ownedBrowser.closeVerified();
         verifiedClosed = true;
+        if (closed === true) reconcileVerifiedClose({ market, environment, slot }, ownedBrowser.fingerprint);
         report('Verified dedicated Chrome closed; packaging/publication are independent.');
       }
       if (phase === 'login' && !(market === 'co' && env.CO_STOREFRONT_URL && new URL(env.CO_STOREFRONT_URL).hostname === 'p6-pre-qa2.samsung.com')) {
@@ -141,4 +155,4 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   }
 }
 
-module.exports = { refreshAuth, runAuthChild, acquireRefreshLock };
+module.exports = { refreshAuth, runAuthChild, acquireRefreshLock, reconcileVerifiedClose };

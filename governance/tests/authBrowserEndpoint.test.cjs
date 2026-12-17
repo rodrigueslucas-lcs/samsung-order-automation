@@ -2,6 +2,27 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { recoverAuthBrowserEndpoint } = require('../../utils/authBrowserEndpoint.cjs');
 
+test('Windows ignores only exited zero-handle CIM rows and keeps unreadable live profiles unverified',
+  { skip: process.platform !== 'win32' }, () => {
+    const path = require('node:path');
+    const shell = path.join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe');
+    const script = path.resolve('scripts/auth-probe-browser.ps1').replaceAll("'", "''");
+    const command = `
+      function Get-CimInstance { param($ClassName, $Filter, $Property) $row }
+      foreach ($row in @(
+        @{ ProcessId=2147483000; HandleCount=0 },
+        @{ ProcessId=$PID; HandleCount=0 },
+        @{ ProcessId=2147483000; HandleCount=1 },
+        @{ ProcessId=2147483000 },
+        @{ HandleCount=0 }
+      )) { & '${script}' -SkipListeners }
+    `;
+    const output = require('node:child_process').execFileSync(shell,
+      ['-NoProfile', '-NonInteractive', '-Command', command], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+    assert.deepEqual(output.trim().split(/\r?\n/).map(line => JSON.parse(line).known),
+      [true, false, false, false, false]);
+  });
+
 const folder = require('node:path').resolve('/fixture/s2-mx-qa');
 const owner = { pid: 1234, createdAt: '2026-11-16T12:00:00Z', ports: [43210] };
 const snapshot = () => ({ known: true, browsers: [{ ...owner }] });

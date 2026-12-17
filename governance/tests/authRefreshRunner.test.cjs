@@ -6,6 +6,24 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { refreshAuth, runAuthChild, acquireRefreshLock } = require('../../utils/authRefreshRunner.cjs');
 
+test('manual verified close reconciles only the retained browser and preserves publication and the other account', () => {
+  const { reconcileVerifiedClose } = require('../../utils/authRefreshRunner.cjs');
+  const identity = { market: 'co', environment: 'S2', slot: 'primary' };
+  const primary = 'a'.repeat(64), second = 'b'.repeat(64);
+  const state = { pendingClose: { primary, second }, human: { primary: true, second: true },
+    handoff: { primary: {}, second: {} }, publishedFileHash: 'unchanged' };
+  const writes = [];
+  const store = { readCheckpoint: () => structuredClone(state), saveCheckpoint: (...args) => writes.push(args) };
+  for (const value of [undefined, '', second]) assert.equal(reconcileVerifiedClose(identity, value, store), false);
+  state.securityBlocks = { primary: { reason: 'SAMSUNG_ACCOUNT_SECURITY_BLOCKED' } };
+  assert.equal(reconcileVerifiedClose(identity, primary, store), false);
+  assert.equal(writes.length, 0);
+  delete state.securityBlocks;
+  assert.equal(reconcileVerifiedClose(identity, primary, store), true);
+  assert.deepEqual(writes, [['co', 'S2', { pendingClose: { second }, human: { second: true },
+    handoff: { second: {} }, publishedFileHash: 'unchanged' }]]);
+});
+
 async function scenario({ market = 'mx', environment = 'S2', slot = 'primary', statuses = [0, 0, 0], manual = false, publish = false } = {}) {
   const calls = [], output = []; let released = 0;
   const env = { [`${market.toUpperCase()}_AUTH_MANUAL`]: manual ? '1' : '0', JENKINS_AUTH_PUBLISH: publish ? '1' : '0' };
