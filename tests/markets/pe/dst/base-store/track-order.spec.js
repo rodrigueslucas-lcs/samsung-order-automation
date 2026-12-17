@@ -8,7 +8,15 @@ test.use({ trace:'off', video:'off', screenshot:'off' });
 test.describe.configure({ retries:0, timeout:720000 });
 
 test('SAM-25102 @dst @pe @base-store @p2 @guest @destructive - Track Order', async ({ browser }, info) => {
-  const id = 'SAM-25102';
+  await guestOrder(browser, info, 'SAM-25102');
+});
+
+test('SAM-25100 @dst @pe @base-store @p2 @guest @destructive - Order confirmation email', async ({ browser }, info) => {
+  if (process.env.VALIDATE_ORDER_EMAIL !== '1') throw Error('BLOCKED: PE_ORDER_EMAIL_OPT_IN_REQUIRED');
+  await guestOrder(browser, info, 'SAM-25100');
+});
+
+async function guestOrder(browser, info, id) {
   if (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       process.env.ALLOW_ORDER_SUBMIT !== '1' || process.env.ALLOW_PAYMENT_SUBMIT !== '1') {
     throw Error('BLOCKED: PE_TRACK_DIRECT_S2_REQUIRED');
@@ -30,4 +38,4 @@ test('SAM-25102 @dst @pe @base-store @p2 @guest @destructive - Track Order', asy
     await verifyDstGuestIdentity(page, config, 'PE');
     await verifyPeHomeOrder(page, config, info, id);
   } finally { await context.close(); }
-});
+}

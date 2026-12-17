@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import GuestOrderTrackingPage from '../../pages/GuestOrderTrackingPage';
 import MailinatorPage from '../../pages/MailinatorPage';
 import evidence from '../../reporting/evidence/evidenceContext';
+import { prepareReceiptInbox } from '../smb/dstOrderEmail';
 import policy from './dstTrackGuard.cjs';
 
 // Only consider Samsung verification rows in the newly allocated test inbox.
@@ -27,14 +28,28 @@ async function openTracking(page) {
   return form;
 }
 
-export async function preparePeTracking(page, config, info) {
+export async function preparePeTracking(page, config, info, emailOnly = false) {
   const context = page.context();
   const guard = policy.singleSubmit();
   await context.route(/\/(?:submitOrder|placeOrder|orders)(?:[/?]|$)/i, guard.route);
+  if (emailOnly) {
+    const box = await prepareReceiptInbox(page, 'PE');
+    return {
+      inbox:box.email.split('@')[0], arm:guard.arm,
+      async verify(orderCode) {
+        guard.assertSent();
+        await test.step('Match the new Samsung confirmation email to the exact guest order', async () => {
+          const proof = await box.verify(orderCode.split('_')[0], info);
+          evidence.recordBusinessEvidence(info, { suite:'DST', zephyrId:'SAM-25100', market:'PE',
+            store:'BASE_STORE', orderCode, ...proof });
+        });
+      },
+    };
+  }
   const inbox = policy.newInbox();
   const mailPage = await context.newPage();
   const mail = new TrackingInbox(mailPage, inbox);
-  await test.step('Check the PE tracking form and a fresh empty test mailbox before checkout', async () => {
+  await test.step('Verify an empty test mailbox before checkout', async () => {
     const probe = await context.newPage();
     try { await openTracking(probe); } finally { await probe.close(); }
     try {

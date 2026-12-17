@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { prepareReceiptInbox } from '../smb/dstOrderEmail';
 import coConfig from '../../config/markets/co';
 import { reachCoGuestPayment } from '../smb/dstCoGuest';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
@@ -34,7 +35,7 @@ class CoDebitPayment extends MarketPaymentPage {
 }
 
 export async function placeCoDstGuestOrder(browser, info, id) {
-  if (!['SAM-24916','SAM-24907','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
+  if (!['SAM-24916','SAM-24917','SAM-24907','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
   const config = coConfig.getCoQstConfig();
   if (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/co/' ||
@@ -55,7 +56,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     const capture = page.screenshot.bind(page);
     page.screenshot = options => capture({
       ...safety.pilotScreenshotOptions(options, info),
-      mask: [page.locator('input, iframe, [data-activestepname="CHECKOUT_STEP_PAYMENT"]')],
+      mask: [page.locator('input, iframe, .address-details, .address__formatted-address, [data-activestepname="CHECKOUT_STEP_PAYMENT"]')],
     });
     let preparedPath;
     let armed = false;
@@ -84,13 +85,14 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     });
     await reminder.installCoNotificationReminder(page);
     await verifyDstGuestIdentity(page, config, 'CO');
+    const box = id === 'SAM-24917' ? await prepareReceiptInbox(page, 'CO') : null;
     await reachCoGuestPayment(page, config, async stage => {
       if (stage === 'cart') await expect(page.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
-    }, { validateHome: id === 'SAM-24907' });
+    }, { validateHome: id === 'SAM-24907', receiptEmail:box?.email });
     await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/co\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT/);
     const Payment = isDebit ? CoDebitPayment : MarketPaymentPage;
     const payment = new Payment(page, { market: 'CO' });
-    if (isDebit || id === 'SAM-24907' || id === 'SAM-24918') {
+    if (box || isDebit || id === 'SAM-24907' || id === 'SAM-24918') {
       // Hosted UPP fields can arrive after the generic 30s payment-mode
       // race. Expand once and wait for the guest field, never reselect it.
       const panel = payment.creditCardOption;
@@ -141,6 +143,10 @@ export async function placeCoDstGuestOrder(browser, info, id) {
           /^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,45}$/.test(text) && /orden|pedido|order|compra/i.test(text));
         await info.attach('CO receipt actions', { body: JSON.stringify(labels), contentType: 'application/json' });
       }
+    }
+    if (box) {
+      const proof = await box.verify(publicCode, info);
+      evidence.recordBusinessEvidence(info, { zephyrId:id, orderCode:publicCode, ...proof });
     }
     hold.confirmed(created.orderCode);
   } finally {

@@ -86,3 +86,14 @@ test('CO debit requires a non-empty unambiguous provider quote', () => {
   assert.equal(debitQuote(url.replace('installments','search'), [debit]), false);
   assert.equal(debitQuote(url.replace('.com','.com.example'), [debit]), false);
 });
+
+test('CO confirmation mail requires direct, single S2 run, both grants and email consent', () => {
+  const email = 'SAM-24917';
+  const flags = { ...env, VALIDATE_ORDER_EMAIL:'1' };
+  check(true, ['--ids',email], flags, email);
+  check(false, ['--ids',email], env, email);
+  check(false, ['--ids',email,'--list'], flags, email);
+  check(false, ['--ids',email], {...flags, DST_ENVIRONMENT:'S1'}, email);
+  check(false, ['--ids',email], flags, null);
+  check(false, ['--ids',email + ',' + id], flags, email);
+});

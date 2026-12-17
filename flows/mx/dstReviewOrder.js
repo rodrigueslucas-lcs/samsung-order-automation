@@ -7,6 +7,8 @@ import MarketPaymentPage from '../../pages/MarketPaymentPage';
 import { reachMxGuestStandardPayment } from './guestStandardPayment';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import { verifyMxHomeDelivery } from './dstHomeDelivery';
+import { prepareReceiptInbox } from '../smb/dstOrderEmail';
+import { reachMxEmailPayment } from './dstOrderEmail';
 
 export async function placeMxReviewOrder(browser, info) {
   return placeGuestOrder(browser, info, 'SAM-25009');
@@ -20,12 +22,17 @@ export async function placeMxConfirmationOrder(browser, info) {
   return placeGuestOrder(browser, info, 'SAM-25007');
 }
 
+export async function placeMxEmailOrder(browser, info) {
+  return placeGuestOrder(browser, info, 'SAM-25008');
+}
+
 async function placeGuestOrder(browser, info, id) {
-  const scope = { 'SAM-24997': 'HOME', 'SAM-25007': 'CONFIRMATION', 'SAM-25009': 'REVIEW' }[id];
+  const scope = { 'SAM-24997': 'HOME', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
   const env = process.env;
   if (!scope || env.DST_DIRECT_ORDER_ID !== id || env.DST_ENVIRONMENT !== 'S2' ||
       env.TEST_MARKET !== 'MX' || env.TEST_STORE !== 'BASE_STORE' || env.TEST_SUITE !== 'DST' ||
       env.ALLOW_PAYMENT_SUBMIT !== '1' || env.ALLOW_ORDER_SUBMIT !== '1' ||
+      (scope === 'EMAIL' && (env.VALIDATE_ORDER_EMAIL !== '1' || env.DST_PRIORITY !== 'P2')) ||
       !info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex) {
     throw Error('BLOCKED: MX_' + (scope || 'UNKNOWN') + '_DIRECT_S2_REQUIRED');
   }
@@ -41,11 +48,14 @@ async function placeGuestOrder(browser, info, id) {
   try {
     const page = await context.newPage();
     await verifyDstGuestIdentity(page, config, 'MX');
-    const delivery = scope === 'REVIEW' ? null : await verifyMxHomeDelivery(page, config, info);
+    const box = scope === 'EMAIL' ? await prepareReceiptInbox(page, 'MX') : null;
+    const delivery = scope === 'REVIEW' || scope === 'EMAIL' ? null : await verifyMxHomeDelivery(page, config, info);
+    if (scope === 'EMAIL') await reachMxEmailPayment(page, config, box.email);
     if (scope === 'REVIEW') await reachMxGuestStandardPayment(page, config, 'mx.dst.review.' + Date.now() + '@example.com', {
       delivery: 'STANDARD_OR_NEXT_DAY', acceptProductConditions: true,
     });
     const payment = new MarketPaymentPage(page, { market: 'MX', cardPanel: 'credit' });
+    if (scope === 'EMAIL') payment.screenshot = async () => {};
     const card = cardData.getMxTestCard();
     await payment.selectCreditCard();
     await payment.fillCardData(card);
@@ -62,7 +72,7 @@ async function placeGuestOrder(browser, info, id) {
     const proof = { suite: 'DST', market: 'MX', store: 'BASE_STORE', environment: 'S2',
       zephyrId: id, orderCode: publicCode, createdInThisExecution: true, confirmationValidated: true, ...delivery };
     evidence.recordBusinessEvidence(info, proof);
-    if (scope === 'CONFIRMATION') {
+    if (scope === 'CONFIRMATION' || scope === 'EMAIL') {
       // The public number is rendered separately from any internal suffix.
       // Reject a prefix of a different order, or a code seen only in the URL.
       await expect(receipt).toContainText(new RegExp('\\b' + publicCode + '(?:_\\d+)?\\b'));
@@ -70,6 +80,13 @@ async function placeGuestOrder(browser, info, id) {
         body: JSON.stringify({ orderCode:publicCode, visibleOnConfirmation:true }), contentType:'application/json',
       });
       evidence.recordBusinessEvidence(info, { ...proof, orderNumberVisible:true });
+    }
+    if (scope === 'EMAIL') {
+      const result = await box.verify(publicCode, info);
+      if (result?.senderMatched !== true || result.confirmationSubject !== true || result.orderInMessage !== true) {
+        throw Error('MX confirmation email not correlated. Do not submit again.');
+      }
+      evidence.recordBusinessEvidence(info, { ...proof, orderNumberVisible:true, confirmationEmailMatched:true });
     }
     if (scope !== 'REVIEW') return hold.confirmed(orderCode);
     const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los |la |las )?(?:pedidos?|[o\u00f3]rdenes|orden)$|^Review (?:the )?orders?$/i;

@@ -41,7 +41,7 @@ async function verifyHomeAndProceed(page, delivery) {
   await expect(page.locator('.cx-summary-label').filter({ hasText: /Eco Renueva|Env[ií]o regular/i, visible: true }).first()).toBeVisible();
 }
 
-export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false } = {}) {
+export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, receiptEmail } = {}) {
   const cart = await addConfiguredProductToCoCart(page, config, { observeLayout });
   await cart.validateProductInCart();
   await observeLayout('cart');
@@ -49,19 +49,21 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
   const email = page.getByPlaceholder(/Escribe tu correo electr[oó]nico para tramitar el pedido/i);
   await expect(email).toBeVisible({ timeout: 30000 });
   await observeLayout('guest');
-  await email.fill('co-dst-' + Date.now() + '@mailinator.com');
+  if (receiptEmail && (!/^co-[a-f0-9]{20}@mailinator\.com$/.test(receiptEmail) ||
+      process.env.DST_DIRECT_ORDER_ID !== 'SAM-24917')) throw Error('Invalid CO receipt scope');
+  await email.fill(receiptEmail || 'co-dst-' + Date.now() + '@mailinator.com');
   await page.getByRole('button', { name: 'Continuar como invitado', exact: true }).click();
   const contact = page.locator('[data-activestepname="CHECKOUT_STEP_CONTACT_INFO"]');
   await expect(contact.locator('input[name="firstName"]')).toBeVisible({ timeout: 60000 });
   await observeLayout('contact');
-  for (const [field, value] of [['firstName','Cliente'], ['lastName','Prueba'], ['phone','3001234567']]) {
+  for (const [field, value] of [['firstName','Cliente'], ['lastName','Prueba'], ['phone',receiptEmail ? '3000000000' : '3001234567']]) {
     await contact.locator('input[name="' + field + '"]').fill(value);
   }
   const type = contact.locator('mat-select[name="identificationType"]');
   await type.click();
   await page.getByRole('option', { name: /Pasaporte/i }).click();
   await expect(type).toContainText(/Pasaporte/i);
-  await contact.locator('input[name="vatNumber"]').fill('AB1234567');
+  await contact.locator('input[name="vatNumber"]').fill(receiptEmail ? 'QA0000000' : 'AB1234567');
   const natural = contact.getByRole('checkbox', { name: 'Persona Natural', exact: true });
   if (await natural.isVisible()) await natural.check();
   const company = contact.locator('input[name="purchaseCompany"]');
@@ -76,7 +78,7 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
     await page.getByRole('option', { name: value, exact: true }).click();
     await expect(select).toContainText(value);
   }
-  for (const [field, value] of [['line2_b','7'], ['line2_c','113-43'], ['line2_d','Usaquen'], ['apartment','607']]) {
+  for (const [field, value] of receiptEmail ? [['line2_b','123'], ['line2_c','123-00'], ['line2_d','Prueba'], ['apartment','101']] : [['line2_b','7'], ['line2_c','113-43'], ['line2_d','Usaquen'], ['apartment','607']]) {
     await delivery.locator('input[name="' + field + '"]').fill(value);
   }
   await delivery.locator('input[name="sameAsShipping"]').check();

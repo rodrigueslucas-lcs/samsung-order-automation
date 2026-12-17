@@ -96,7 +96,7 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
   }
   await test.step("Continue as guest with isolated QST email", async () => {
     if (options.trackingInbox) {
-      if (!testInfo.title.startsWith('SAM-25102 ') || config.environment !== 'S2' ||
+      if (!/^SAM-2510[02] /.test(testInfo.title) || config.environment !== 'S2' ||
           !/^pe-[a-f0-9]{20}$/.test(options.trackingInbox)) throw Error('PE_TRACK_INBOX_SCOPE');
       await guest.checkoutAsGuest(options.trackingInbox + '@mailinator.com');
     } else {
@@ -112,7 +112,10 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
     await options.observeDesktop('contact');
   }
   await test.step("Complete customer contact information", async () => {
-    const contact = () => checkout.fillCustomerData(testData.customer);
+    const customer = options.trackingInbox && testInfo.title.startsWith('SAM-25100 ')
+      ? { firstName:'Prueba', lastName:'Automatizada', phone:'900000000', documentType:'DNI', documentNumber:'12345678' }
+      : testData.customer;
+    const contact = () => checkout.fillCustomerData(customer);
     if (options.trackingInbox) await contact();
     else await captureBusinessExchange(page, testInfo, "Checkout Contact", contact);
   });

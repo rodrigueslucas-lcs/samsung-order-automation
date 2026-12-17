@@ -10,10 +10,11 @@ import business from '../../reporting/evidence/evidenceContext';
 import { preparePeTracking } from './dstGuestTracking';
 
 const reviewId = 'SAM-25101';
+const emailId = 'SAM-25100';
 const trackId = 'SAM-25102';
 
-async function selectedDelivery(page, checkout) {
-  await checkout.validateAddressValues(testData.address);
+async function selectedDelivery(page, checkout, address) {
+  await checkout.validateAddressValues(address);
   const panel = page.getByRole('tabpanel', {name:'Envío', exact:true});
   const selected = panel.locator('input[name$="delivery_mode_option"]:checked');
   await expect(selected).toHaveCount(1);
@@ -29,7 +30,7 @@ async function selectedDelivery(page, checkout) {
 }
 
 export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
-  if (!['SAM-25090', reviewId, trackId].includes(id)) throw Error('PE_HOME_ORDER_SCOPE');
+  if (!['SAM-25090', reviewId, trackId, emailId].includes(id)) throw Error('PE_HOME_ORDER_SCOPE');
   if (id !== 'SAM-25090' && (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       process.env.TEST_SUITE !== 'DST' || process.env.TEST_MARKET !== 'PE' || process.env.TEST_STORE !== 'BASE_STORE')) {
     throw Error(id === trackId ? 'BLOCKED: PE_TRACK_DIRECT_S2_REQUIRED' : 'BLOCKED: PE_REVIEW_DIRECT_S2_REQUIRED');
@@ -42,17 +43,19 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
     guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE DST guest order');
     attempts.assertAvailable(config, { id });
   }
-  const tracking = id === trackId ? await preparePeTracking(page, config, info) : null;
+  const emailOnly = id === emailId;
+  if (emailOnly && process.env.VALIDATE_ORDER_EMAIL !== '1') throw Error('BLOCKED: PE_ORDER_EMAIL_OPT_IN_REQUIRED');
+  const tracking = id === trackId || emailOnly ? await preparePeTracking(page, config, info, emailOnly) : null;
+  const entered = emailOnly ? { ...testData.address, street:'Calle Prueba Automatizada', number:'123' } : testData.address;
   const {payment} = await reachPeGuestPayment(page, config, {
     trackingInbox:tracking?.inbox,
-    requireQuantityOne:true, verifyDelivery:selectedDelivery,
+    address:entered, requireQuantityOne:true, verifyDelivery:(p, c) => selectedDelivery(p, c, entered),
     expectedPaymentMode:/Tarjeta de Cr[eé]dito \/ D[eé]bito/i,
   });
   await test.step('Match the collapsed home address and delivery promise before paying', async () => {
     const delivery = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
     const address = delivery.locator('.address-details__delivery-address .address__formatted-address:visible');
     await expect(address).toBeVisible({timeout:30000});
-    const entered = testData.address;
     const text = (await address.innerText()).toUpperCase().replace(/\s+/g,' ');
     for (const key of ['street','number','district','province','department']) {
       const part = String(entered[key]).trim().toUpperCase();

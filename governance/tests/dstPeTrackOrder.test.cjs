@@ -69,3 +69,40 @@ test('PE sandbox card must match the S2 native method and a single held submissi
     assert.equal(route(rejected, valid), false);
   }
 });
+
+test('PE confirmation requires distinct identity, direct S2, both grants and email opt-in', () => {
+  const args = ['sam', 'SAM-25100', '--env=S2', '--headless'];
+  const allowed = { ...env, VALIDATE_ORDER_EMAIL:'1' };
+  assert.equal(plan(args, allowed).env.DST_DIRECT_ORDER_ID, 'SAM-25100');
+  for (const key of ['ALLOW_ORDER_SUBMIT','ALLOW_PAYMENT_SUBMIT','VALIDATE_ORDER_EMAIL']) {
+    assert.equal(plan(args, { ...allowed, [key]:'0' }).env.ALLOW_PAYMENT_SUBMIT, '0');
+  }
+  assert.equal(plan([...args,'--list'], allowed).env.ALLOW_ORDER_SUBMIT, '0');
+  assert.equal(plan(['sam','SAM-25100','--env=S1'], allowed).env.ALLOW_ORDER_SUBMIT, '0');
+  const config = { environment:'S2', baseUrl:'https://stg2.shop.samsung.com/pe/' };
+  assert.notEqual(scope(config, 'SAM-25100'), scope(config, id));
+});
+
+test('confirmation requires exact order in body, dedicated sender and receipt subject', () => {
+  const { checkReceipt } = require('../../flows/smb/dstReceiptMatch.cjs');
+  const order = 'PE000000-00000001', from = 'Customer Services Team', subject = '¡Pago confirmado!';
+  assert.ok(checkReceipt(order, from, subject, 'Pedido ' + order));
+  assert.ok(checkReceipt(order, 'customerservice@shopmail.samsung.com', 'Samsung Confirmación de Orden', 'Número de pedido ' + order));
+  assert.ok(!checkReceipt(order, from, 'Confirmación de Orden', ''));
+  assert.ok(!checkReceipt(order, from, 'Confirmación de Orden', 'Otro pedido PE000000-00000002'));
+  const mx = 'MX000000-00000001';
+  const approved = 'Pago Aprobado';
+  const body = approved + ' Número de pedido ' + mx;
+  assert.ok(checkReceipt(mx, 'customerservice@shopmail.samsung.com', approved, body));
+  assert.ok(!checkReceipt(mx, 'Samsung Store', approved, body));
+  assert.ok(!checkReceipt(mx, from, approved, mx));
+  const acknowledgment = 'Recibimos tu solicitud de compra';
+  const co = 'CO000000-00000001';
+  assert.ok(checkReceipt(co, from, acknowledgment, acknowledgment + ' Número de pedido ' + co));
+  assert.ok(!checkReceipt(co, from, acknowledgment, co));
+  assert.ok(!checkReceipt(order, from, acknowledgment, acknowledgment + ' Número de pedido ' + order));
+  assert.ok(!checkReceipt(order, from, subject, order + '0'));
+  assert.ok(!checkReceipt(order, from, 'OTP', order));
+  assert.ok(!checkReceipt(order, from, subject + order, 'No order here'));
+  assert.ok(!checkReceipt(order, 'invalid ' + from, subject, order));
+});

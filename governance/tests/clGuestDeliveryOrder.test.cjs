@@ -48,6 +48,65 @@ test('CL pickup is S2-only, requires both opt-ins and has its own hold', async (
   await assert.rejects(pickup({}), /pending hold SAM-24818/);
 });
 
+test('CL receipt requires a direct P2 guest order and an isolated permission and hold', async () => {
+  const id = 'SAM-24827';
+  const info = { title:id + ' @dst @guest' };
+  const grants = { DST_DIRECT_ORDER_ID:id, DST_ENVIRONMENT:'S2', VALIDATE_ORDER_EMAIL:'1',
+    TEST_SUITE:'DST', TEST_MARKET:'CL', TEST_STORE:'BASE_STORE', DST_PRIORITY:'P2' };
+  for (const key of Object.keys(grants)) {
+    await assert.rejects(run({ ...grants, [key]:'' }, info, id), /BLOCKED/);
+  }
+  for (const direct of ['SAM-24828','SAM-24829']) {
+    await assert.rejects(run({ ...grants, DST_DIRECT_ORDER_ID:direct }, info, id), /BLOCKED/);
+    await assert.rejects(run(grants, { title:direct + ' @dst' }, id), /BLOCKED/);
+  }
+  await assert.rejects(run({ ...grants, CL_QST_ENVIRONMENT:'S1' }, info, id), /BLOCKED/);
+  await assert.rejects(run(grants, { ...info, retry:1 }, id), /BLOCKED/);
+  await assert.rejects(run(grants, { ...info, repeatEachIndex:1 }, id), /BLOCKED/);
+  await assert.rejects(run(grants, info, id, () => {}), /BLOCKED/);
+  for (const flag of ['ALLOW_PAYMENT_SUBMIT','ALLOW_ORDER_SUBMIT']) {
+    await assert.rejects(run({ ...grants, [flag]:'0' }, info, id), new RegExp(flag));
+  }
+  await assert.rejects(run(grants, info, id), /pending hold SAM-24827/);
+});
+
+test('CL receipt accepts only a verified CL inbox, correlates the public code and emits no message data', async () => {
+  const events = [];
+  const page = { bringToFront:async () => events.push('ready') };
+  const box = {};
+  const { prepareClReceipt, verifyClReceipt } = vm.runInNewContext(source + '\n({prepareClReceipt,verifyClReceipt});', {
+    prepareReceiptInbox:async (target, market) => {
+      assert.equal(target, page);
+      assert.equal(market, 'CL');
+      return box;
+    },
+    evidence:{ recordBusinessEvidence:(_, data) => events.push(data) },
+  });
+  await assert.rejects(prepareClReceipt(page), /BLOCKED/);
+  const publicCode = 'CL000000-00000001';
+  const proof = { senderMatched:true, confirmationSubject:true, orderInMessage:true, body:'private' };
+  box.verify = async order => {
+    assert.equal(order, publicCode);
+    return proof;
+  };
+  box.email = 'mx-' + 'a'.repeat(20) + '@mailinator.com';
+  await assert.rejects(prepareClReceipt(page), /BLOCKED/);
+  box.email = box.email.replace('mx-', 'cl-');
+  assert.equal(await prepareClReceipt(page), box);
+  await assert.rejects(verifyClReceipt(box, 'PE000000-00000001', {}), /confirmed CL/);
+  for (const key of ['senderMatched','confirmationSubject','orderInMessage']) {
+    proof[key] = false;
+    await assert.rejects(verifyClReceipt(box, publicCode, {}), /Do not submit again/);
+    proof[key] = true;
+  }
+  assert.deepEqual(events, ['ready']);
+  await verifyClReceipt(box, publicCode + '_1', {});
+  assert.deepEqual({ ...events[1] }, { orderCode:publicCode, orderEmailConfirmed:true,
+    senderMatched:true, confirmationSubject:true, orderInMessage:true });
+  assert.match(source, /\(\) => prepareClReceipt\(page\)[^]*?await prepare\(page, config/);
+  assert.match(source, /if \(receipt\) await test\.step[^]*?verifyClReceipt\(box, created\.orderCode, info\)\);\s+hold\.confirmed\(created\.orderCode\)/);
+});
+
 test('CL opinion requires a distinct single-run ID and cannot borrow the tracking grant or hold', async () => {
   const id = 'SAM-24828';
   const env = { DST_DIRECT_ORDER_ID:id, DST_ENVIRONMENT:'S2' };

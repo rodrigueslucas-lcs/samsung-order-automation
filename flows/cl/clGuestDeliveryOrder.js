@@ -7,6 +7,7 @@ import sandbox from '../../utils/clTestCard.cjs';
 import guards from '../../utils/destructiveGuards';
 import submission from '../../utils/qstSubmissionHold.cjs';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
+import { prepareReceiptInbox } from '../smb/dstOrderEmail';
 import safety from '../smb/dstPilotSafety';
 import { reachClGuestPayment } from './qstGuestDesktop';
 import { reachClPickupPayment } from './clGuestPickup';
@@ -100,7 +101,32 @@ async function submitOnce(page, payment, guard, info) {
   }
 }
 
+async function prepareClReceipt(page) {
+  const box = await prepareReceiptInbox(page, 'CL');
+  if (!/^cl-[a-f0-9]{20}@mailinator\.com$/.test(box?.email) || typeof box.verify !== 'function') {
+    throw Error('BLOCKED: CL requires a fresh verified QA mailbox before checkout.');
+  }
+  await page.bringToFront();
+  return box;
+}
+
+async function verifyClReceipt(box, orderCode, info) {
+  const publicCode = orderCode.split('_')[0];
+  if (!/^CL\d{6}-\d{8}$/.test(publicCode)) throw Error('CL receipt requires a confirmed CL order.');
+  const proof = await box.verify(publicCode, info);
+  if (proof?.senderMatched !== true || proof.confirmationSubject !== true || proof.orderInMessage !== true) {
+    throw Error('CL confirmation email did not match the new order. Do not submit again.');
+  }
+  evidence.recordBusinessEvidence(info, { orderCode:publicCode, orderEmailConfirmed:true,
+    senderMatched:true, confirmationSubject:true, orderInMessage:true });
+}
+
 export async function runClGuestOrder(browser, info, id, prepareTracking) {
+  const receipt = id === 'SAM-24827' && !prepareTracking && info.title?.startsWith(id + ' ') &&
+    process.env.CL_QST_ENVIRONMENT === 'S2' && process.env.DST_ENVIRONMENT === 'S2' &&
+    process.env.DST_DIRECT_ORDER_ID === id && process.env.VALIDATE_ORDER_EMAIL === '1' &&
+    process.env.TEST_SUITE === 'DST' && process.env.TEST_MARKET === 'CL' &&
+    process.env.TEST_STORE === 'BASE_STORE' && process.env.DST_PRIORITY === 'P2';
   const tracking = id === 'SAM-24829' && typeof prepareTracking === 'function' &&
     process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
   const opinion = id === 'SAM-24828' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2' &&
@@ -112,7 +138,7 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
   const config = homeDelivery && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
     ? { ...baseConfig, sku:baseConfig.paymentSku, pdpUrl:baseConfig.paymentPdpUrl }
     : baseConfig;
-  if ((!tracking && !homeDelivery && !pickup && !opinion && !installments) ||
+  if ((!tracking && !homeDelivery && !pickup && !opinion && !installments && !receipt) ||
       config.environment !== 'S2' || config.baseUrl.href !== base ||
       config.setupUrl.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
       !/^[A-Z0-9-]+$/.test(config.sku) || config.pdpUrl.href !== base + 'p/' + config.sku ||
@@ -126,9 +152,6 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
   const card = installments && !process.env.CL_TEST_CARD_BRAND && !process.env.CL_TEST_CARD_NUMBER
     ? sandbox.getClTestCard({ ...process.env, CL_TEST_CARD_BRAND:'amex' })
     : sandbox.getClTestCard();
-  // The CL Contact field enforces a 40-character limit after guest sign-in.
-  const inbox = 'cl-' + randomBytes(10).toString('hex');
-  const guestEmail = inbox + '@mailinator.com';
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
   try {
     const guard = policy.singleGuestSubmit(hold);
@@ -139,9 +162,15 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
     page.screenshot = options => capture({
       ...safety.pilotScreenshotOptions(options, info),
       mask: [page.locator('input, iframe, [data-activestepname="CHECKOUT_STEP_PAYMENT"], .address-details'),
-        ...(opinion ? [page.getByText(/[^\s@]+@[^\s@]+/), page.locator('textarea, [class*="customer-info"]')] : [])],
+        ...(opinion || receipt ? [page.getByText(/[^\s@]+@[^\s@]+/), page.locator('textarea, [class*="customer-info"]')] : [])],
     });
     await verifyDstGuestIdentity(page, config, 'CL');
+    const box = receipt
+      ? await test.step('Verify an isolated CL test mailbox before checkout', () => prepareClReceipt(page))
+      : null;
+    // The CL Contact field enforces a 40-character limit after guest sign-in.
+    const inbox = box ? null : 'cl-' + randomBytes(10).toString('hex');
+    const guestEmail = box ? box.email : inbox + '@mailinator.com';
     const verifyTracking = tracking ? await prepareTracking({ context, page, config, inbox, guestEmail, base }) : null;
     if (tracking && typeof verifyTracking !== 'function') throw Error('CL tracking verification is required.');
     const payment = await test.step('Prepare one product, guest checkout and CL sandbox credit card', async () => {
@@ -175,7 +204,7 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
         /confirmation|confirmacion|checkout\/order|success/i.test(url.pathname), { timeout: 90000 });
       const number = page.getByText(orderCode, { exact: false }).first();
       await expect(number).toBeVisible({ timeout: 30000 });
-      evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking || opinion ? 'DST' : 'QST', store:'BASE_STORE',
+      evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking || opinion || receipt ? 'DST' : 'QST', store:'BASE_STORE',
         zephyrId:id, orderCode, createdInThisExecution:true });
       await info.attach('CL-confirmed-order', { body: await number.screenshot(), contentType:'image/png' });
       return result;
@@ -184,6 +213,8 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
     // second order to recover tracking or a missing control on the receipt.
     if (opinion) await verifyClGuestOpinion(page, info, created.orderCode.split('_')[0]);
     if (tracking) await verifyTracking(created);
+    if (receipt) await test.step('Match the Samsung confirmation email to the same CL order',
+      () => verifyClReceipt(box, created.orderCode, info));
     hold.confirmed(created.orderCode);
   } finally {
     await context.close();
