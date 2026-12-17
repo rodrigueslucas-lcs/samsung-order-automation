@@ -2373,10 +2373,8 @@
       "sourcePriority": "Critical",
       "title": "UI validation in desktop view",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Homepage header/footer smoke does not prove all official pages, loaded images, copyright and visual integrity."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "77fb4b45802ada73af65bff88de1db6f6a3b1f0182dec2a2ee9a346cbdfa7032",
@@ -2391,9 +2389,38 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/pe/s2/707ae724-7e3c-42b3-8840-946a11eac0bc/results.json",
+        "commit": "4745a089794e963aa04c07b57c4de0e370021607",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T02:36:25.521Z",
+        "command": "npm run sam -- SAM-25079 --headless",
+        "resultSha256": "b450554f191b0101289c766351adf7d15a5303ead59accbef15247c1d9a796b7",
+        "reason": "Seven desktop stages passed on the Flip6 with the second native delivery option. No order submission."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Homepage header/footer smoke does not prove all official pages, loaded images, copyright and visual integrity."
+          ],
+          "reason": "Before seven-stage native guest checkout validation"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/smb/qstDesktop.cjs",
+        "assertions": [
+          "Home, PDP, Cart, Guest, Contact, Delivery, Payment",
+          "Loaded images, distortion, viewport, copyright, text and spacing",
+          "Per-stage metrics and masked screenshots"
+        ],
+        "paymentSubmit": false
       }
     },
     {
@@ -5657,10 +5684,8 @@
       "sourcePriority": "Critical",
       "title": "UI validation in desktop view",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Homepage header/footer smoke does not prove all official pages, loaded images, copyright and visual integrity."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
@@ -5675,9 +5700,38 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/sam/cl/s2/ffeb6338-f80a-4ded-be7d-ba612dbaef21/results.json",
+        "commit": "4745a089794e963aa04c07b57c4de0e370021607",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T02:28:16.997Z",
+        "command": "npm run sam -- SAM-24806 --headless",
+        "resultSha256": "321219471621302d3dbf52789c1157bf06fd4592c4dac2a6ed14f1c0ad5b4cbb",
+        "reason": "Copyright missing on the CL S24 Ultra PDP. The same finding was reproduced on the S23 Ultra. No exception applied."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Homepage header/footer smoke does not prove all official pages, loaded images, copyright and visual integrity."
+          ],
+          "reason": "Before seven-stage native guest checkout validation"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/smb/qstDesktop.cjs",
+        "assertions": [
+          "Home, PDP, Cart, Guest, Contact, Delivery, Payment",
+          "Loaded images, distortion, viewport, copyright, text and spacing",
+          "Per-stage metrics and masked screenshots"
+        ],
+        "paymentSubmit": false
       }
     },
     {

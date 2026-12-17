@@ -454,3 +454,14 @@ SAM-25057 Base Store passed autonomously. Commit 3b9965a contains the implementa
 QST now has 109 implemented, 33 partial and one locally excluded out of 143. Functional results are 95 PASS (85 autonomous, 4 assisted, 6 controlled), 5 FAIL, 7 BLOCKED and 36 NOT_RUN. 93 are implemented and passed. 48 approvals remain.
 
 The MX SAM-24993 non-writing inspection `test-results/sam/mx/s2/e320b57b-0347-4e53-9505-b2abcfa5ca42/playwright/` showed a fiscal certificate upload when selecting Sí. No independent billing fields appeared. No file was submitted and the inspection receives no functional credit. The MX P2 variant SAM-24970 passed separately in 0e5674e.
+
+### Desktop validation · S2 Base Store · December 16 BRT
+
+The two official desktop cases now inspect Home, PDP, Cart, Guest, Contact, Delivery and Payment independently. Each stage attaches a screenshot and metrics. See [desktop investigation](QST_DESKTOP_VALIDATION.md) and 4745a08. No submission or intervention.
+
+| SAM | Local command | Functional result | Evidence |
+|---|---|---|---|
+| SAM-25079 | `npm run sam -- SAM-25079 --headless` | PASS 23:36:25, PE Flip6 | `test-results/sam/pe/s2/707ae724-7e3c-42b3-8840-946a11eac0bc/results.json` |
+| SAM-24806 | `npm run sam -- SAM-24806 --headless` | FAIL 23:28:16, CL PDP copyright missing on S24 Ultra, also reproduced on S23 Ultra | `test-results/sam/cl/s2/ffeb6338-f80a-4ded-be7d-ba612dbaef21/results.json` |
+
+111 implemented, 31 partial, 0 missing, 1 locally excluded. 96 PASS (86 autonomous, 4 assisted, 6 controlled), 6 FAIL, 7 BLOCKED and 34 NOT_RUN. 94 implemented and passed. 47 approvals remain.
