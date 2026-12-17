@@ -2854,6 +2854,22 @@
       "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
     },
     {
+      "id": "SAM-24829",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/track-order.spec.js",
+      "kind": "track-order",
+      "title": "Track Order",
+      "block": "track-order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "6fa3c87dcfd7cc21255739edac70c327857570b3dba06f6f93d839736843e07c",
+      "dependencies": ["S2 individual only, ALLOW_ORDER_SUBMIT=1 and ALLOW_PAYMENT_SUBMIT=1, CL sandbox card, verified test inbox and shared submission hold."]
+    },
+    {
       "id": "SAM-24916",
       "market": "CO",
       "store": "BASE_STORE",

@@ -44,10 +44,13 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
   if (env.ALLOW_PROFILE_WRITE === '1' && writeCases.length && writeCases.length !== cases.length) throw new Error('DST_PROFILE_WRITE_SELECTION_MUST_BE_EXPLICIT: do not mix profile-write and read-only cases.');
   const childEnv = { ...env };
   // A campaign may expand to one ID, or inherit an operator's shell flags.
-  // Only an explicit, single-case CO sandbox invocation can create an order.
-  const submit = !options.list && directId === 'SAM-24916' && options['--ids'] === directId &&
-    cases.length === 1 && cases[0].kind === 'order-confirmation' &&
-    market === 'CO' && store === 'BASE_STORE' && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
+  // Authorize only the exact single case and sandbox market reviewed for that case.
+  const orderCase = cases.length === 1 && (
+    (market === 'CO' && directId === 'SAM-24916' && cases[0].kind === 'order-confirmation') ||
+    (market === 'CL' && directId === 'SAM-24829' && cases[0].kind === 'track-order')
+  );
+  const submit = !options.list && orderCase && options['--ids'] === directId &&
+    store === 'BASE_STORE' && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
     env.ALLOW_ORDER_SUBMIT === '1' && env.ALLOW_PAYMENT_SUBMIT === '1';
   for (const candidate of ['MX', 'PE', 'CO', 'CL']) {
     delete childEnv[`${candidate}_QST_ENVIRONMENT`];

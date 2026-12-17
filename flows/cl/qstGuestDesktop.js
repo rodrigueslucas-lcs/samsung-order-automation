@@ -2,7 +2,7 @@ import { expect } from "@playwright/test";
 import { addConfiguredProductToClCart, selectClCheckoutOption } from "./qstFlows";
 import { continueClRegisteredDeliveryToPayment } from "./paymentFlows";
 
-export async function reachClGuestDelivery(page, config, observe) {
+export async function reachClGuestDelivery(page, config, observe, guestEmail) {
   const current = await addConfiguredProductToClCart(page, config, { observeDesktop: observe });
   await current.validateProductInCart();
   await observe?.('cart');
@@ -10,7 +10,7 @@ export async function reachClGuestDelivery(page, config, observe) {
   const email = page.getByPlaceholder(/Ingresa tu correo|correo electr[oó]nico|email/i).first();
   await expect(email).toBeVisible({ timeout: 30000 });
   await observe?.('guest');
-  await email.fill(`cl-qst-${Date.now()}@mailinator.com`);
+  await email.fill(guestEmail ?? `cl-qst-${Date.now()}@mailinator.com`);
   await page.getByRole("button", { name: /Compra como invitad/i }).first().click();
   await expect(page).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/i, { timeout: 60000 });
   if (observe) {
@@ -30,8 +30,8 @@ export async function reachClGuestDelivery(page, config, observe) {
     .toBeVisible({ timeout: 60000 });
 }
 
-export async function reachClGuestPayment(page, config, observe) {
-  await reachClGuestDelivery(page, config, observe);
+export async function reachClGuestPayment(page, config, observe, guestEmail) {
+  await reachClGuestDelivery(page, config, observe, guestEmail);
   const shipping=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
   await selectClCheckoutOption(page,shipping.locator('mat-select[name="regionIso"]:visible').first(),/Metropolitana/i);
   await selectClCheckoutOption(page,shipping.locator('mat-select[name="town"]:visible').first(),/Alhu[eé]/i);
