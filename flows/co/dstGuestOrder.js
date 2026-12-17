@@ -97,7 +97,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     evidence.recordBusinessEvidence(info, { suite: 'DST', market: 'CO', store: 'BASE_STORE', environment: 'S2',
       zephyrId: id, orderCode: publicCode, createdInThisExecution: true });
     if (id === 'SAM-24918') {
-      const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los )?(?:pedidos?|[oó]rdenes|orden)$|^Review (?:the )?orders?$/i;
+      const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los )?(?:pedidos?|[oÃ³]rdenes|orden)$|^Review (?:the )?orders?$/i;
       const main = page.getByRole('main');
       const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
       try {
@@ -108,7 +108,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
       } finally {
         const controls = page.locator('main a:visible, main button:visible');
         const labels = (await controls.allTextContents()).map(text => text.trim()).filter(text =>
-          /^[A-Za-zÁÉÍÓÚáéíóúÑñ ]{3,45}$/.test(text) && /orden|pedido|order|compra/i.test(text));
+          /^[A-Za-zÃÃ‰ÃÃ“ÃšÃ¡Ã©Ã­Ã³ÃºÃ‘Ã± ]{3,45}$/.test(text) && /orden|pedido|order|compra/i.test(text));
         await info.attach('CO receipt actions', { body: JSON.stringify(labels), contentType: 'application/json' });
       }
     }
