@@ -892,13 +892,22 @@ test.describe("CL QST - Base Store Official P1", () => {
     const card=redeem ? clTestCard.getClTestCard() : null;
     let observer, context;
     try{
-      const prepared=await clRegisteredDelivery(browser,{
-        singleItem:true, paymentProduct:redeem,
-        observePage:page=>{if(redeem)observer=rewardsReadback.observeCheckout(page,'CL');},
-      });
-      context=prepared.context;
-      const {page}=prepared;
-      await test.step('Reach CL Payment through the existing registered delivery flow',()=>continueClRegisteredDeliveryToPayment(page));
+      let page;
+      if (redeem && rewardsAttempts.clFollowup().record) {
+        ({context,page}=await authenticatedPage(browser,config()));
+        await page.setViewportSize({width:1920,height:1080});
+        await getClAuthState().validateCurrentPageAuthenticated(page);
+        observer=rewardsReadback.observeCheckout(page,'CL');
+        await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT',
+          {waitUntil:'domcontentloaded',timeout:60000});
+        await page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]').waitFor({timeout:40000});
+      } else {
+        ({context,page}=await clRegisteredDelivery(browser,{
+          singleItem:true, paymentProduct:redeem,
+          observePage:p=>{if(redeem)observer=rewardsReadback.observeCheckout(p,'CL');},
+        }));
+        await test.step('Reach CL Payment through the existing registered delivery flow',()=>continueClRegisteredDeliveryToPayment(page));
+      }
       if(!redeem){
         const proof=await test.step('Prepare fifty CLP without submission',()=>rewardsPayment.prepareRewardsPayment(page,'CL'));
         evidenceContext.recordBusinessEvidence(info,{market:'CL',suite:'QST',zephyrId:'SAM-24825',...proof});

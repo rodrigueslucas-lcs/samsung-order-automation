@@ -71,6 +71,14 @@ function localRewards(s, priorCode, env, io) {
  if (known.status!=='PASS'||known.orderCode!==priorCode||env.CO_REWARDS_RESUME_AT)
    throw Error('LOCAL_REWARDS_BASELINE_REQUIRED');
  const file = orders.journal(filename(s),s.market,s.environment,s.id,env);
+ if (s.market==='CL' && env.CL_REWARDS_RESUME_AT) {
+   const record=JSON.parse(io.readFileSync(file,'utf8'));
+   if(record.status!=='REDEEMED'||record.orderCode||record.at!==env.CL_REWARDS_RESUME_AT||
+      record.market!==s.market||record.environment!==s.environment||record.id!==s.id||
+      record.amount!==s.amount||record.priorCode!==priorCode||!record.proof||!record.before||
+      !record.sku||!record.cartCode)throw Error('CL_FOLLOWUP_NOT_REDEEMED_NO_RETRY');
+   return {file,priorCode,s,record};
+ }
  if(io.existsSync(file))throw Error('LOCAL_REWARDS_ALREADY_STARTED_NO_RETRY');
  return {file,priorCode,s};
 }
@@ -139,12 +147,17 @@ function clFollowup({io=fs,env=process.env}={}) {
  return {file,priorCode,s};
 }
 function beginClFollowup(page,{io=fs,env=process.env,now=()=>new Date().toISOString(),before,sku,cartCode}={}) {
- const {file,priorCode,s}=clFollowup({io,env});
+ const {file,priorCode,s,record:existing}=clFollowup({io,env});
  const u=new URL(page.url());
  if(u.username||u.password||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!=='/cl/checkout/one'||
     u.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
  if(!cartCode||!sku||![before?.balance,before?.remaining].every(v=>Number.isSafeInteger(v)&&v>s.amount))
    throw Error('CL_REWARDS_BASELINE_REQUIRED');
+ if(existing){
+   if(existing.cartCode!==cartCode||existing.sku!==sku||existing.before.balance!==before.balance||
+      existing.before.remaining!==before.remaining)throw Error('CL_REWARDS_RESUME_MISMATCH');
+   return controlAttempt(s,file,existing,{io,now});
+ }
  const record={...s,priorCode,status:'REDEEMING',at:now(),before,sku,cartCode};
  io.writeFileSync(file,JSON.stringify(record),{flag:'wx',mode:0o600});
  return controlAttempt(s,file,record,{io,now});

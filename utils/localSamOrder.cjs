@@ -26,6 +26,7 @@ function configure(selection, env) {
     ALLOW_PROFILE_WRITE:'0', ALLOW_CRONJOB_RUN:'0',
   });
   delete env.CO_REWARDS_RESUME_AT;
+  delete env.CL_REWARDS_RESUME_AT;
   if (rewards) {
     env[market + '_REWARDS_AFTER_ORDER'] = selection.cases[0].currentRuntime.orderCode;
     if (market === 'CO' && !env.CO_QST_SKU && !env.CO_QST_PDP_URL) env.CO_QST_SKU = 'RF32CG5910B1CO';

@@ -27,3 +27,38 @@ test('CL minimum conversion and exact balance and quote deltas are mandatory', (
     assert.throws(() => verifySplit(before,{...split,...change},1411480),/SPLIT/);
   assert.throws(() => verifySplit(before,split,1411479),/SPLIT/);
 });
+
+test('CL net cart price includes exactly the proven fifty CLP once', () => {
+  const {verifyCardQuote} = require('../../flows/cl/clRewardsOrder.cjs');
+  const before = {balance:49900,remaining:1411480};
+  const split = {redeemPoints:'49850.0',splitRemainingAmountInt:'1411430.00'};
+  const proof = verifySplit(before,split,before.remaining);
+  const cart = {code:'a',entries:[{quantity:1,product:{code:'SKU'}}],
+    totalPrice:{currencyIso:'CLP',value:1411430},rewardAmount:'$50'};
+  const check = (c=cart,s=split,p=proof) => verifyCardQuote(before,p,c,s,'SKU','a');
+  assert.equal(check(),1411430);
+  for(const value of [1411480,1411380,1411431])
+    assert.throws(()=>check({...cart,totalPrice:{...cart.totalPrice,value}}), /QUOTE/);
+  assert.throws(()=>check({...cart,rewardAmount:'$500'}),/QUOTE/);
+  assert.throws(()=>check({...cart,code:'b'}),/SINGLE_CART/);
+  assert.throws(()=>check(cart,{...split,redeemPoints:'49800'}),/SPLIT/);
+  assert.throws(()=>check(cart,split,{...proof,remainingAfter:1411480}),/QUOTE/);
+});
+
+test('only a matching redeemed CL local journal can resume before payment', () => {
+  const journal = require('../../utils/rewardsOrderAttempt.cjs');
+  const {env} = require('../../utils/samRunner.cjs').plan(['sam','SAM-24825','--env=S2','--new-order'],{CL_REWARDS_RESUME_AT:'stale'});
+  assert.equal(env.CL_REWARDS_RESUME_AT,undefined);
+  const page = {url:()=> 'https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT'};
+  let data;
+  const io = {existsSync:()=>!!data,readFileSync:()=>data,writeFileSync:(_,s)=>{data=s;}};
+  const opts = {env,io,before:{balance:500,remaining:1000},sku:'sku',cartCode:'a',now:()=> 't'};
+  const attempt=journal.beginClFollowup(page,opts);
+  env.CL_REWARDS_RESUME_AT='t';
+  assert.throws(()=>journal.clFollowup({env,io}),/NOT_REDEEMED/);
+  attempt.redeemed({balanceBefore:500,balanceAfter:450,remainingBefore:1000,remainingAfter:950});
+  assert.throws(()=>journal.beginClFollowup(page,{...opts,cartCode:'b'}),/MISMATCH/);
+  assert.throws(()=>journal.clFollowup({io,env:{...env,CL_REWARDS_RESUME_AT:'old'}}),/NOT_REDEEMED/);
+  journal.beginClFollowup(page,opts).submitting();
+  assert.throws(()=>journal.beginClFollowup(page,opts),/NOT_REDEEMED/);
+});
