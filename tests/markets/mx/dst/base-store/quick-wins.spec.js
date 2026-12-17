@@ -1,13 +1,11 @@
+import { validateMxGuestSummary } from '../../../../../flows/smb/dstMxCartSummary';
 import { test } from '@playwright/test';
 import { withDstRegistered, contact, reachDelivery } from '../../../../../flows/smb/dstQuickWins';
 import { summary } from '../../../../../flows/smb/dstQuickWinAssertions';
 
 test.describe.configure({ timeout: 420000 });
 test('SAM-24973 @dst @mx @base-store @p2 - Cart summary details match native prices', async ({ browser }, info) => {
-  await withDstRegistered(browser, info, 'MX', 'SAM-24973', async ({ page, addCart, readback }) => {
-    const cart = await addCart();
-    await summary(page, cart, readback, { rightSide: true, mxCart: true });
-  });
+  await validateMxGuestSummary(browser, info, 'SAM-24973');
 });
 test('SAM-24989 @dst @mx @base-store @p1 - Checkout summary values vouchers and promotions', async ({ browser }, info) => {
   await withDstRegistered(browser, info, 'MX', 'SAM-24989', async ({ page, addCart, readback }) => {

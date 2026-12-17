@@ -85,6 +85,14 @@ export async function priceRow(panel, label, expected) {
   await expect.poll(async () => amount(await value.innerText()), { message: 'Rendered price must match native current-cart value' }).toBeCloseTo(expected.value, 2);
 }
 
+export function readMxIva(text) {
+  // IVA can be a text node in the totals component rather than its own row.
+  // Require a single labelled value. "Total con IVA" is a different amount.
+  const rows = [...text.matchAll(/^[ \t]*IVA\s+(\$\s*(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2})[ \t]*$/gim)];
+  if (rows.length !== 1) throw Error('DST_MX_IVA_LABEL_OR_AMOUNT_MISSING');
+  return amount(rows[0][1]);
+}
+
 export async function summary(page, cart, readback, { rightSide = false, mxCart = false } = {}) {
   const heading = page.getByRole('heading', { name: /Resumen de (?:tu pedido|la orden)|^Resumen$/i })
     .filter({ visible: true }).first();
@@ -130,12 +138,19 @@ export async function summary(page, cart, readback, { rightSide = false, mxCart 
     expect(left && right && right.x >= left.x + left.width - 1, 'Summary is right of product/details without overlap').toBe(true);
   }
   if (mxCart) {
-    await expect(page.getByText(/ver.*cupon|cupones disponibles|view available coupon/i).filter({ visible: true }).first()).toBeVisible();
     if (model.totalDiscounts.value === 0) throw Object.assign(new Error('DST_DATA_REQUIRED: SAM-24973 requires a Savings row; captured MX zero-discount cart omits it. Supply approved discount data; assertion is not skipped.'), { code: 'DST_DATA_REQUIRED' });
     await priceRow(panel, /ahorro|descuento total|total savings/i, model.totalDiscounts);
-    await priceRow(panel, /^IVA$/i, model.totalTax);
+    expect(model.totalTax?.currencyIso).toBe('MXN');
+    expect(Number.isFinite(model.totalTax.value)).toBe(true);
+    await expect.poll(async () => readMxIva(await panel.innerText())).toBeCloseTo(model.totalTax.value, 2);
     await expect(panel.getByText(/Rewards/i).filter({ visible: true }).first()).toBeVisible();
-    await expect(panel.getByText(/Al continuar|t[eé]rminos|privacidad|By submitting your order/i).filter({ visible: true }).first()).toBeVisible();
+    const main = page.getByRole('main');
+    const notice = main.getByText(/^Al finalizar este pedido, aceptas los/i).filter({ visible: true });
+    await expect(notice.getByRole('link', { name: /T[eé]rminos y Condiciones/i })).toBeVisible();
+    await expect(notice.getByRole('link', { name: /Pol[ií]tica de privacidad/i })).toBeVisible();
+    const name = /^(?:Ver (?:los )?cupones(?: disponibles)?|Cupones disponibles|View available coupons?)$/i;
+    await expect(main.getByRole('link', { name }).or(main.getByRole('button', { name }))
+      .filter({ visible: true }), 'Available coupons control in cart').toBeVisible();
   }
   return { pricesMatchReadback: true, appliedVouchers: model.vouchers.length, appliedPromotions: model.promotions.length };
 }

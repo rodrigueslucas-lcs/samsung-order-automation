@@ -59,7 +59,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
     : market === 'CO' ? { config: coConfig.getCoQstConfig } : targets[market];
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
   const cartIds = {
-    MX: ['SAM-24976', 'SAM-24977', 'SAM-24970', 'SAM-24984'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060'],
+    MX: ['SAM-24976', 'SAM-24977', 'SAM-24970', 'SAM-24984', 'SAM-24973', 'SAM-24978'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060'],
     CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799'], CO: ['SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889'],
   }[market] || [];
   const mobileId = { MX: 'SAM-25015', PE: 'SAM-25107', CL: 'SAM-24834', CO: 'SAM-24924' }[market];
