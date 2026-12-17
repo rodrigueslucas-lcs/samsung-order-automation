@@ -452,8 +452,8 @@
       },
       "currentRuntime": {
         "status": "PASS",
-        "evidence": "test-results/sam/mx/s2/756587be-6887-4677-8cc6-917f527fb43c/results.json",
-        "commit": "df89f8f0119e7a72fe3a1a7210200e8da9d1d7ea",
+        "evidence": "test-results/sam/mx/s2/ad0d6a50-e094-4fa9-afe3-91528e0a5a53/results.json",
+        "commit": "23c14d06ccda33d5ac8cbacf19e598f04a9e3070",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -461,9 +461,9 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T07:27:17.017Z",
-        "command": "ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24982 --env=S2 --headless",
-        "resultSha256": "2821b487ff3b75c49172191b593abbb6a1a4a2dfad6341196150d046027756a4",
+        "at": "2026-12-17T07:43:23.490Z",
+        "command": "MX_QST_SKU=QN85QN85BAFXZX ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 ALLOW_REWARDS_REDEEM=0 PW_TRACE=0 PW_VIDEO=0 npm run sam -- SAM-24982 --env=S2 --headless",
+        "resultSha256": "1a8aa5c5ee264e11e922081cd3e5ee2ed869b10f535e374fdcaead9109c200ad",
         "reason": "MX guest S2. One accepted service POST (200), Trade-up linked to the original TV after reload and enabled Remove ECO RENUEVA control."
       },
       "implementationHistory": [
@@ -490,6 +490,22 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "PASS",
+          "evidence": "test-results/sam/mx/s2/756587be-6887-4677-8cc6-917f527fb43c/results.json",
+          "commit": "df89f8f0119e7a72fe3a1a7210200e8da9d1d7ea",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T07:27:17.017Z",
+          "command": "ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24982 --env=S2 --headless",
+          "resultSha256": "2821b487ff3b75c49172191b593abbb6a1a4a2dfad6341196150d046027756a4",
+          "reason": "MX guest S2. One accepted service POST (200), Trade-up linked to the original TV after reload and enabled Remove ECO RENUEVA control."
         }
       ]
     },
@@ -6800,16 +6816,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/qst-priority/cl-installments-1797288348419/runtime-summary.json",
-        "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+        "status": "PASS",
+        "evidence": "test-results/sam/cl/s2/e31a6a60-7d5e-45cb-ae12-8830fc2fa262/results.json",
+        "commit": "86f7131890b559b16815e2a2745896eb7f1e0a67",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
         "workingTreeExecution": true,
-        "rawPlaywrightStatus": "skipped",
-        "financialSubmission": false,
-        "reason": "Native installments offered only 1 cuota; official multi-installment interest-free option absent for existing approved CL card. No payment submitted."
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T07:44:27.218Z",
+        "command": "CL_QST_ENVIRONMENT=S2 CL_QST_SKU=SM-S918BZKILTL CL_TEST_CARD_BRAND=amex ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_PROFILE_WRITE=0 ALLOW_REWARDS_REDEEM=0 PW_TRACE=0 PW_VIDEO=0 PW_SCREENSHOTS=0 npm run sam -- SAM-24824 --env=S2 --headless",
+        "orderCode": "CL261217-79091526",
+        "resultSha256": "9fbd03596126f3d3218a082b07a72356ba7262296a82a3d6245c5eb44a62be27",
+        "reason": "CL guest checkout. Three installments at the one-payment price (total CLP 26480). One sandbox submit, HTTP 200, order number confirmed on the storefront."
       },
       "runtimeHistory": [
         {
@@ -6822,6 +6843,18 @@
           "environment": "S2",
           "evidence": "test-results/qst-priority/cl-installments-1797288198080/runtime-summary.json",
           "reason": "Historical unconditional quarantine before checkout; superseded by native method readiness check."
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/qst-priority/cl-installments-1797288348419/runtime-summary.json",
+          "commit": "aa974e5a3558ddfd01881c13518f7d5063ec63d1",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "workingTreeExecution": true,
+          "rawPlaywrightStatus": "skipped",
+          "financialSubmission": false,
+          "reason": "Native installments offered only 1 cuota; official multi-installment interest-free option absent for existing approved CL card. No payment submitted."
         }
       ]
     },

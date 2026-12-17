@@ -546,3 +546,11 @@ SAM-24982 passed on S2 at 2026-12-17T07:27:17.017Z. The guest added a single QN8
 Command (POSIX environment syntax) `ALLOW_ORDER_SUBMIT=0 ALLOW_PAYMENT_SUBMIT=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24982 --env=S2 --headless`. Evidence `test-results/sam/mx/s2/756587be-6887-4677-8cc6-917f527fb43c/results.json`.
 
 QST has 118 implementations, 24 partial cases and one local exclusion. There are 103 approvals (93 autonomous, 4 assisted and 6 controlled), 6 FAIL, 8 BLOCKED and 26 NOT_RUN. 101 are both implemented and approved, leaving 40 functional approvals.
+
+### December 17 · CL interest-free payment and MX Eco Renueva
+
+CL SAM-24824 passed on S2 at 2026-12-17T07:44:27.218Z. The official preconditions allow a guest. The sandbox offered three payments with total CLP 26,480, identical to the one-payment price and checkout total. The UI displays rounded monthly amounts of CLP 8,827. The selected offer, POST HTTP 200 and receipt for CL261217-79091526 are in `test-results/sam/cl/s2/e31a6a60-7d5e-45cb-ae12-8830fc2fa262/results.json`. Retry 0. No manual action. Command (POSIX syntax) `CL_QST_ENVIRONMENT=S2 CL_QST_SKU=SM-S918BZKILTL CL_TEST_CARD_BRAND=amex ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_PROFILE_WRITE=0 ALLOW_REWARDS_REDEEM=0 PW_TRACE=0 PW_VIDEO=0 PW_SCREENSHOTS=0 npm run sam -- SAM-24824 --env=S2 --headless`.
+
+MX SAM-24982 passed again at 2026-12-17T07:43:23.490Z, after the optional campaign appeared before the TV assessment. The final flow verifies guest identity on the PDP request and waits for the actual review checkbox. See `test-results/sam/mx/s2/ad0d6a50-e094-4fa9-afe3-91528e0a5a53/results.json`. The separate S1 run used QN65QN85DBFXZX. The product selector expanded with no list items, also observed with QN85QN800DFXZX. See `test-results/sam/mx/s1/4a7bb290-570a-4da0-a41b-0557f6f6b3b8/results.json`. No S1 approval.
+
+118/143 implemented, 24 partial, one local exclusion. 104 PASS (94 autonomous, 4 assisted, 6 controlled), 6 FAIL, 7 BLOCKED and 26 NOT_RUN. 102 implemented and approved. 39 approvals remain.
