@@ -5,6 +5,7 @@ import {selectDstSavedAddress as selectCoSavedAddress,dstShippingFixture as coNe
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {runCoGuestRewards} from '../../../../../flows/co/guestRewards';
 import pilotSafety from '../../../../../utils/dstPilot.cjs';
+import coRewardsOrder from '../../../../../flows/co/coRewardsOrder.cjs';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {runDstAddressJourney} from '../../../../../flows/smb/dstAddressJourney';
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
@@ -770,19 +771,51 @@ test("SAM-24911 @qst @co @base-store - Verify Back to Top",async({page},i)=>{
   await test.step("Check the CO cart tooltip above Back to Top and return to the cart header",()=>runCanonicalCase("SAM-24911",page,i));
 });
 test("SAM-24912 @destructive @qst @co @base-store @registered - Payment using credit card with reg user",async({page},i)=>runCanonicalCase("SAM-24912",page,i));
-test("SAM-24915 @partial @qst @co @base-store @registered @payment - Payment using Rewards",async({browser},i)=>{
-  const environment=getCoQstConfig().environment;
-  test.skip(rewardsAttempts.confirmedAttempt('CO',environment),'BLOCKED: confirmed CO Rewards order already consumed the one-shot authorization. No repeat redemption.');
+test("SAM-24915 @qst @co @base-store @registered @payment - Payment using Rewards",async({browser},i)=>{
+  test.setTimeout(600000);
+  const cfg=getCoQstConfig();
+  const redeem=process.env.ALLOW_REWARDS_REDEEM==='1';
+  if(redeem){
+    if(i.retry || cfg.environment!=='S2') throw Error('CO_REWARDS_SINGLE_S2_ATTEMPT_REQUIRED');
+    rewardsAttempts.coFollowup();
+  } else {
+    test.skip(rewardsAttempts.confirmedAttempt('CO',cfg.environment),'BLOCKED: prior CO Rewards grant consumed. Fresh authorization required.');
+  }
   evidence(i,'SAM-24915');
-  const {context,page,delivery}=await coRegisteredDelivery(browser,{isolated:true});
+  let observer, prepared;
   try{
-    await test.step('Enter approved unsaved delivery details and reach CO Payment',async()=>{await enterCoShippingBilling(page,delivery);await coContinueToPayment(page,delivery);});
-    const proof=await test.step('Prepare exactly one Rewards point without submitting the financial action',()=>rewardsPayment.prepareRewardsPayment(page,'CO'));
+    if(redeem){
+      const {page,context}=await authenticatedPage(browser,cfg);
+      prepared={page,context};
+      observer=coRewardsOrder.observeCheckout(page);
+      if(process.env.CO_REWARDS_RESUME_AT){
+        await page.goto(new URL('checkout/one?step=CHECKOUT_STEP_PAYMENT',cfg.baseUrl).href,{waitUntil:'domcontentloaded',timeout:60000});
+        await expect(page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]')).toBeVisible({timeout:60000});
+      }else{
+        await page.goto(cfg.cartUrl.href,{waitUntil:'domcontentloaded',timeout:60000});
+        const current=await observer.read('/users/current/carts/current?fields=FULL');
+        if(current.entries?.length===0) await cart(page,{...cfg,setupUrl:null});
+        else coRewardsOrder.checkCart(current,cfg.sku);
+        await expect(page.getByRole('textbox',{name:'Quantity',exact:true})).toHaveValue('1');
+        await page.getByRole('button',{name:/^Continuar con la compra$/i}).click();
+        await expect(page).toHaveURL(/\/co\/checkout\/one/i,{timeout:60000});
+        if(/CHECKOUT_STEP_CONTACT_INFO/i.test(page.url()))await fillCoGuestContact(page,{recoverStalledTransition:true});
+        prepared.delivery=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+        await expect(prepared.delivery).toBeVisible({timeout:60000});
+      }
+    }else prepared=await coRegisteredDelivery(browser);
+    const {page,delivery}=prepared;
+    if(delivery)await test.step('Enter unsaved delivery details and reach CO Payment',async()=>{await enterCoShippingBilling(page,delivery);await coContinueToPayment(page,delivery);});
+    if(!redeem){
+      const proof=await test.step('Verify one-point form before the redemption gate',()=>rewardsPayment.prepareRewardsPayment(page,'CO'));
+      recordBusinessEvidence(i,{market:'CO',suite:'QST',zephyrId:'SAM-24915',...proof});
+      test.skip(true,'BLOCKED: one point prepared. ALLOW_REWARDS_REDEEM is off. No redemption or order.');
+      return;
+    }
+    const proof=await test.step('Redeem one point, pay the remainder once and prove the new order',()=>
+      coRewardsOrder.completeCoRewards({page,observer,sku:cfg.sku,payment:new MarketPaymentPage(page,{market:'CO'}),card:getCoTestCard(),info:i}));
     recordBusinessEvidence(i,{market:'CO',suite:'QST',zephyrId:'SAM-24915',...proof});
-    const prior=rewardsAttempts.previousControlledOrder('CO',environment);
-    test.skip(!!prior,`BLOCKED: one point prepared. Previous controlled order ${prior}. ALLOW_REWARDS_REDEEM is off. No new redemption or order.`);
-    throw Error('QST_OFFICIAL_GAP: one-point Rewards form prepared; authorised redemption, complementary Mercado Pago card payment and causal successful order confirmation remain unimplemented. No financial action clicked.');
-  }finally{await context.close();}
+  }finally{observer?.stop();await prepared?.context.close();}
 });
 test("SAM-24919 @destructive @qst @co @base-store - Track Order",async({page,context},i)=>{
   test.setTimeout(900000);

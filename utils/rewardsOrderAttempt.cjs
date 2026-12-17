@@ -63,4 +63,49 @@ function previousControlledOrder(market,environment,env=process.env){
  if(run?.status!=='PASS'||!/^AUTHORIZED_CONTROLLED_E2E(?:_PLUS_READONLY_API_RECONCILIATION)?$/.test(run.verificationType))return null;
  return new RegExp('^'+market+'[0-9]{6}-[0-9]{8}(?:_[0-9]+)?$').test(run.orderCode)?run.orderCode:null;
 }
-module.exports={assertRewardsOrderAvailable,confirmedAttempt,previousControlledOrder,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};
+
+// One explicit follow-up to a confirmed CO order. Keep both journals, including
+// an interrupted attempt. Never derive a new authorization from the latest run.
+function coFollowup({io=fs,env=process.env}={}){
+ const s=scope('CO','S2');
+ const priorCode=env.CO_REWARDS_AFTER_ORDER;
+ if(env.CO_QST_TARGET_IDS!==s.id||env.CO_QST_ENVIRONMENT!=='S2'||env.TEST_MARKET!=='CO'||
+    env.TEST_STORE!=='BASE_STORE'||!/^CO\d{6}-\d{8}$/.test(priorCode||''))throw Error('CO_SINGLE_REWARDS_SCOPE_REQUIRED');
+ guards.requireOptIn('ALLOW_ORDER_SUBMIT','Order submit',env);
+ guards.requirePaymentSubmitOptIn(env);
+ guards.requireOptIn('ALLOW_REWARDS_REDEEM','Rewards redemption',env);
+ if(!confirmedAttempt('CO','S2',{io}))throw Error('CO_PRIOR_CONFIRMATION_REQUIRED');
+ const original=filename(s);
+ const prior=JSON.parse(io.readFileSync(original,'utf8'));
+ if(prior.orderCode!==priorCode||prior.status!=='CONFIRMED')throw Error('CO_PRIOR_CONFIRMATION_REQUIRED');
+ const file=original.replace(/\.json$/, '-after-'+priorCode+'.json');
+ if(env.CO_REWARDS_RESUME_AT){
+   const record=JSON.parse(io.readFileSync(file,'utf8'));
+   if(record.status!=='REDEEMED'||record.orderCode||record.at!==env.CO_REWARDS_RESUME_AT||
+      record.market!==s.market||record.environment!==s.environment||record.id!==s.id||
+      record.amount!==s.amount||record.priorCode!==priorCode||!record.proof)
+     throw Error('CO_FOLLOWUP_NOT_REDEEMED_NO_RETRY');
+   return {file,priorCode,s,record};
+ }
+ if(io.existsSync(file))throw Error('CO_FOLLOWUP_ALREADY_STARTED_NO_RETRY');
+ return {file,priorCode,s};
+}
+function beginCoFollowup(page,options={}){
+ const {io=fs,now=()=>new Date().toISOString()}=options;
+ const {file,s,priorCode,record:existing}=coFollowup(options);
+ const u=new URL(page.url());
+ if(u.username||u.password||u.origin!=='https://stg2.shop.samsung.com'||u.pathname!=='/co/checkout/one'||u.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
+ if(existing){
+   const proof=existing.proof;
+   if(!options.resume||!['balanceBefore','balanceAfter','remainingBefore','remainingAfter'].every(k=>
+      Number.isSafeInteger(proof[k])&&proof[k]>0&&proof[k]===options.resume[k])||
+      proof.balanceBefore-proof.balanceAfter!==1||proof.remainingBefore-proof.remainingAfter!==1)
+     throw Error('CO_REWARDS_RESUME_MISMATCH');
+   return controlAttempt(s,file,existing,{io,now});
+ }
+ if(options.resume)throw Error('CO_REWARDS_RESUME_MISMATCH');
+ const record={...s,priorCode,status:'REDEEMING',at:now(),before:options.before,sku:options.sku,cartCode:options.cartCode};
+ io.writeFileSync(file,JSON.stringify(record),{flag:'wx',mode:0o600});
+ return controlAttempt(s,file,record,{io,now});
+}
+module.exports={coFollowup,beginCoFollowup,assertRewardsOrderAvailable,confirmedAttempt,previousControlledOrder,beginRewardsOrderAttempt,resumeRedeemedRewardsAttempt};

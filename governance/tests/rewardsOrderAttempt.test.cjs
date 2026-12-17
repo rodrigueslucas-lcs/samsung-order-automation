@@ -17,3 +17,31 @@ test('confirmed attempts stop before cart, unresolved ones still throw, a fresh 
  assert.equal(api.previousControlledOrder('CO','S2',env),null);
  assert.throws(()=>api.previousControlledOrder('CL','S1',{}),/SCOPE/);
 });
+
+test('CO follow-up requires the exact consumed grant, isolated target and all three opt-ins',()=>{
+ const io=memory(),approved={...env,ALLOW_ORDER_SUBMIT:'1',TEST_MARKET:'CO',TEST_STORE:'BASE_STORE',CO_QST_TARGET_IDS:'SAM-24915',CO_QST_ENVIRONMENT:'S2',CO_REWARDS_AFTER_ORDER:'CO261210-12345678'};
+ const attempt=()=>api.beginCoFollowup(page('CO'),{io,env:approved});
+ assert.throws(attempt,/PRIOR_CONFIRMATION/);
+ const original=api.beginRewardsOrderAttempt(page('CO'),'CO',{io,env});
+ assert.throws(attempt,/AMBIGUOUS/);
+ original.redeemed({balanceBefore:10,balanceAfter:9,remainingBefore:200,remainingAfter:199});
+ original.submitting();original.observe(approved.CO_REWARDS_AFTER_ORDER);original.confirm(approved.CO_REWARDS_AFTER_ORDER);
+ const first=[...io.files.values()][0];
+ for(const key of Object.keys(approved))assert.throws(()=>api.coFollowup({io,env:{...approved,[key]:''}}));
+ assert.throws(()=>api.coFollowup({io,env:{...approved,CO_REWARDS_AFTER_ORDER:'CO261210-12345679'}}),/PRIOR_CONFIRMATION/);
+ assert.throws(()=>api.beginCoFollowup(page('CL'),{io,env:approved}),/APPROVED/);
+ const next=attempt();assert.throws(attempt,/NO_RETRY/);
+ next.redeemed({balanceBefore:10,balanceAfter:9,remainingBefore:200,remainingAfter:199});
+ const at=JSON.parse([...io.files.values()][1]).at;
+ const resume={balanceBefore:10,balanceAfter:9,remainingBefore:200,remainingAfter:199};
+ const resumeEnv={...approved,CO_REWARDS_RESUME_AT:at};
+ const resumeOnce=()=>api.beginCoFollowup(page('CO'),{io,env:resumeEnv,resume});
+ assert.throws(()=>api.beginCoFollowup(page('CO'),{io,env:resumeEnv}),/RESUME_MISMATCH/);
+ assert.throws(()=>api.beginCoFollowup(page('CO'),{io,env:resumeEnv,resume:{...resume,balanceAfter:8}}),/RESUME_MISMATCH/);
+ const resumed=resumeOnce();
+ resumed.submitting();assert.throws(resumeOnce,/NO_RETRY/);
+ resumed.observe('CO261217-12345679');resumed.confirm('CO261217-12345679');
+ assert.throws(resumeOnce,/NO_RETRY/);
+ assert.throws(attempt,/NO_RETRY/);
+ assert.equal(io.files.size,2);assert.equal([...io.files.values()][0],first);
+});
