@@ -161,7 +161,7 @@ export async function selectClNativePaymentButton(page, heading, { khipu = false
   return button;
 }
 
-export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, kind = "card" }) {
+export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, kind = "card", lookup = null }) {
   const environment = String(process.env.CL_QST_ENVIRONMENT || process.env.TEST_ENV || "").toUpperCase();
   test.skip(process.env.ALLOW_PAYMENT_SUBMIT !== "1", "Set ALLOW_PAYMENT_SUBMIT=1 to authorize a CL test order.");
   const transferHold = kind === "transfer" && environment === "S2"
@@ -171,6 +171,12 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
   if (!["webpay", "mercado"].includes(cardProvider)) throw new Error("CL_QST_CARD_PROVIDER must be webpay or mercado.");
   const flowCard = kind === "card" && cardProvider === "webpay";
   const causalCard = environment === 'S2' && kind === 'card' && !flowCard;
+  const lookupHold = lookup && orderHolds.submissionHold("CL", environment, "SAM-24786");
+  if (lookup) {
+    if (!testInfo.title.startsWith("SAM-24786 ") || typeof lookup.verify !== "function" ||
+        process.env.ALLOW_ORDER_SUBMIT !== "1" || kind !== "card") throw Error("CL_ORDER_LOOKUP_SCOPE");
+    lookupHold.assertClear();
+  }
   // CL #25 exhausted the test budget during the single-submit response wait.
   // Reserve time for read-only order history and confirmation before starting.
   if (causalCard && testInfo.timeout > 0) testInfo.setTimeout(Math.max(testInfo.timeout, 900000));
@@ -220,6 +226,14 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       const storefrontOrigin = new URL(page.url()).origin;
       const reader = causalCard ? await clCausalReadback.createClReadbackFromCartResponse(page, observedCart) : null;
       const baseline = reader ? await reader.beforeSubmit() : null;
+      let previous;
+      if (lookup) {
+        const known = baseline && new Set([...baseline].map(id => String(id).split("_")[0]));
+        previous = lookup.prior.filter(id => /^CL\d{6}-\d{8}$/.test(id) && (!known || known.has(id)));
+        if (!previous.length) throw Error("BLOCKED: CL previous order required on this checkout account");
+        destructiveGuards.requirePaymentSubmitOptIn();
+        lookupHold.begin();
+      }
       if (transferHold) {
         destructiveGuards.requirePaymentSubmitOptIn();
         await expect(page).toHaveURL(url => url.origin === "https://stg2.shop.samsung.com" && url.pathname === "/cl/checkout/one" && url.searchParams.get("step") === "CHECKOUT_STEP_PAYMENT");
@@ -274,6 +288,16 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
         contentType: "application/json",
       });
       testInfo.annotations.push({ type: "cl-qst-order", description: result.orderCode });
+      if (lookup) {
+        if (lookup.prior.includes(publicOrderCode)) throw Error("CL_ORDER_LOOKUP_STALE_RECEIPT");
+        if (reader && !result.outcome?.startsWith("CAUSAL_ORDER_CONFIRMED_AFTER_")) {
+          const created = await reader.afterSubmit(baseline, {confirmedOrderCode:result.orderCode});
+          if (created?.orderCode !== result.orderCode) throw Error("CL_ORDER_LOOKUP_CREATION_NOT_PROVEN");
+        }
+        await lookup.verify(page, publicOrderCode, previous);
+        lookupHold.confirmed(result.orderCode);
+        recordBusinessEvidence(testInfo, {orderCode: result.orderCode, previousOrderVisible:true, lookupVerified:true});
+      }
     });
   } finally {
     if (causalCard) page.off('response', observeCart);

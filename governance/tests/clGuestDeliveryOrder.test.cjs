@@ -1,0 +1,48 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const clConfig = require('../../config/markets/cl.js');
+const guards = require('../../utils/destructiveGuards');
+const source = fs.readFileSync('flows/cl/clGuestDeliveryOrder.js','utf8')
+  .replace(/^import .*;\r?\n/gm, '').replaceAll('export async function', 'async function');
+const config = { CL_QST_ENVIRONMENT:'S2', ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1' };
+function run(overrides = {}, info = {}, id = 'SAM-24817', callback) {
+  const env = { ...config, ...overrides };
+  const hold = {
+    submissionHold(market, environment, scope) {
+      assert.equal(market, 'CL');
+      assert.equal(environment, 'S2');
+      assert.equal(scope, id);
+      return { assertClear: () => { throw Error('pending hold ' + id); } };
+    },
+  };
+  const flow = vm.runInNewContext(source + '\nrunClGuestOrder;', {
+    process:{ env }, clConfig:{getClQstConfig:() => clConfig.getClQstConfig(env)}, submission:hold,
+    guards:{requirePaymentSubmitOptIn:()=>guards.requirePaymentSubmitOptIn(env),
+      requireOptIn:(key, action)=>guards.requireOptIn(key, action, env)},
+  });
+  return flow({}, info, id, callback);
+}
+
+test('CL home order needs S2, exact storefront, both permissions and the matching durable hold', async () => {
+  for (const flag of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT']) {
+    await assert.rejects(run({[flag]:'0'}), new RegExp(flag));
+  }
+  for (const env of [{ CL_QST_ENVIRONMENT:'S1' }, { CL_QST_ENVIRONMENT:'' },
+    { CL_STOREFRONT_URL:'https://shop.samsung.com/cl/' },
+    { CL_QST_PDP_URL:'https://stg2.shop.samsung.com/cl/p/wrong' }]) {
+    await assert.rejects(run(env), /BLOCKED/);
+  }
+  await assert.rejects(run({}, { retry:1 }), /BLOCKED/);
+  await assert.rejects(run({}, { repeatEachIndex:1 }), /BLOCKED/);
+  await assert.rejects(run(), /pending hold SAM-24817/);
+});
+
+test('The two CL guest scenarios cannot reuse a permission or bypass tracking', async () => {
+  const env = { DST_DIRECT_ORDER_ID:'SAM-24829', DST_ENVIRONMENT:'S2' };
+  await assert.rejects(run({}, {}, 'SAM-24829', () => {}), /BLOCKED/);
+  await assert.rejects(run(env, {}, 'SAM-24829'), /BLOCKED/);
+  await assert.rejects(run(env, {}, 'SAM-24817', () => {}), /BLOCKED/);
+  await assert.rejects(run(env, {}, 'SAM-24829', () => {}), /pending hold SAM-24829/);
+});

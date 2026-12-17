@@ -1,0 +1,150 @@
+import { randomBytes } from 'node:crypto';
+import { expect, test } from '@playwright/test';
+import clConfig from '../../config/markets/cl';
+import MarketPaymentPage from '../../pages/MarketPaymentPage';
+import evidence from '../../reporting/evidence/evidenceContext';
+import sandbox from '../../utils/clTestCard.cjs';
+import guards from '../../utils/destructiveGuards';
+import submission from '../../utils/qstSubmissionHold.cjs';
+import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
+import safety from '../smb/dstPilotSafety';
+import { reachClGuestPayment } from './qstGuestDesktop';
+import policy from './dstGuestSubmit.cjs';
+
+const base = 'https://stg2.shop.samsung.com/cl/';
+
+async function verifyHomeDelivery(page, info, stage) {
+  if (stage === 'delivery') {
+    const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+    await expect(shipping.getByRole('tabpanel', { name:'Envío', exact:true })).toBeVisible();
+    await expect(shipping.locator('input[name="line2"]:visible').first()).toHaveValue('QA AUTOMATION SHIPPING');
+    await expect(shipping.locator('input[name="line1"]:visible').first()).toHaveValue('123');
+    const terms = shipping.getByRole('checkbox', { name:/^Acepto los t[eé]rminos y condiciones de Samsung\.com\/cl/i });
+    await expect(shipping.getByRole('link', { name:/^t[eé]rminos y condiciones$/i })).toBeVisible();
+    if (!await terms.isChecked()) await terms.check({ force:true });
+    await expect(terms).toBeChecked();
+  }
+  if (stage === 'payment') {
+    const address = page.locator('.address-details__delivery-address .address__formatted-address:visible');
+    await expect(address).toBeVisible({ timeout:60000 });
+    const destination = /^123,\s*QA AUTOMATION SHIPPING,\s*Alhu[eé],\s*Metropolitana de Santiago,\s*Chile\b/i;
+    await expect.poll(async () => destination.test((await address.innerText()).trim()),
+      { message:'Collapsed CL home address must match the selected street, number, town, region and country.' }).toBe(true);
+    const mode = page.locator('.text-date:visible').filter({ hasText:/Entrega d[ií]a siguiente|Despacho est[aá]ndar/i }).first();
+    await expect(mode).toBeVisible({ timeout:30000 });
+    await expect(page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] input[name="line2"]:visible')).toHaveCount(0);
+    await info.attach('CL-home-delivery-service', { body:await mode.screenshot(), contentType:'image/png' });
+    evidence.recordBusinessEvidence(info, { homeDelivery:true, deliveryTermsChecked:true, collapsedAddressValidated:true });
+  }
+}
+
+async function submitOnce(page, payment, guard, info) {
+  let receipt;
+  const observe = response => {
+    if (receipt || !guard.matchesSubmit(response)) return;
+    receipt = response.json().catch(() => null).then(async body => {
+      const businessCode = /^\d{3}$/.test(String(body?.code)) ? String(body.code) : undefined;
+      await info.attach('CL-guest-submit-response', {
+        body: JSON.stringify({ method:'POST', endpoint:'cl-mercadoCC/submitOrder',
+          httpStatus:response.status(), businessCode }),
+        contentType:'application/json',
+      });
+      if (!response.ok() || businessCode && !businessCode.startsWith('2')) {
+        const alert = page.locator('[role=alert]:visible, [role=status]:visible, .alert-danger:visible')
+          .filter({ hasText:/error|problema|reintenta|lo sentimos|transacci[oó]n/i }).first();
+        const image = await alert.screenshot({ timeout:7000, animations:'disabled',
+          mask:[page.locator('iframe, input, textarea'), page.getByText(/[^\s@]+@[^\s@]+/)] }).catch(() => null);
+        if (image) await info.attach('CL-guest-payment-alert', { body:image, contentType:'image/png' });
+      }
+    });
+  };
+  page.on('response', observe);
+  try {
+    await guard.arm();
+    const result = await payment.placeOrderAndCapture({
+      orderResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/orders\/[^/]+$/i,
+    });
+    expect(guard.sent()).toBe(true);
+    return result;
+  } finally {
+    page.off('response', observe);
+    await receipt;
+  }
+}
+
+export async function runClGuestOrder(browser, info, id, prepareTracking) {
+  const tracking = id === 'SAM-24829' && typeof prepareTracking === 'function' &&
+    process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
+  const homeDelivery = id === 'SAM-24817' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
+  const baseConfig = clConfig.getClQstConfig();
+  const config = homeDelivery && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
+    ? { ...baseConfig, sku:baseConfig.paymentSku, pdpUrl:baseConfig.paymentPdpUrl }
+    : baseConfig;
+  if ((!tracking && !homeDelivery) ||
+      config.environment !== 'S2' || config.baseUrl.href !== base ||
+      config.setupUrl.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
+      !/^[A-Z0-9-]+$/.test(config.sku) || config.pdpUrl.href !== base + 'p/' + config.sku ||
+      info.retry || info.repeatEachIndex) {
+    throw Error('BLOCKED: explicit single CL S2 guest checkout required.');
+  }
+  guards.requirePaymentSubmitOptIn();
+  guards.requireOptIn('ALLOW_ORDER_SUBMIT', 'Order submit');
+  const hold = submission.submissionHold('CL', 'S2', id);
+  hold.assertClear();
+  const card = sandbox.getClTestCard();
+  // The CL Contact field enforces a 40-character limit after guest sign-in.
+  const inbox = 'cl-' + randomBytes(10).toString('hex');
+  const guestEmail = inbox + '@mailinator.com';
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
+  try {
+    const guard = policy.singleGuestSubmit(hold);
+    await context.route(/\/(?:submitOrder|placeOrder|orders)(?:[/?]|$)/i, guard.route);
+    const page = await context.newPage();
+    page.on('response', guard.observe);
+    const capture = page.screenshot.bind(page);
+    page.screenshot = options => capture({
+      ...safety.pilotScreenshotOptions(options, info),
+      mask: [page.locator('input, iframe, [data-activestepname="CHECKOUT_STEP_PAYMENT"], .address-details')],
+    });
+    await verifyDstGuestIdentity(page, config, 'CL');
+    const verifyTracking = tracking ? await prepareTracking({ context, page, config, inbox, guestEmail, base }) : null;
+    if (tracking && typeof verifyTracking !== 'function') throw Error('CL tracking verification is required.');
+    const payment = await test.step('Prepare one product, guest checkout and CL sandbox credit card', async () => {
+      await reachClGuestPayment(page, config, async stage => {
+        if (stage === 'cart') await expect(page.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
+        if (homeDelivery) await verifyHomeDelivery(page, info, stage);
+      }, guestEmail);
+      await expect(page).toHaveURL(base + 'checkout/one?step=CHECKOUT_STEP_PAYMENT');
+      const method = new MarketPaymentPage(page, { market: 'CL' });
+      await method.selectCreditCard();
+      await expect(method.creditCardOption.locator('img.payment-image.cl-mercadoCC')).toHaveCount(1);
+      await guard.verifyQuote();
+      await method.fillCardData(card);
+      await method.validateCreditCardReady(card);
+      return method;
+    });
+    const created = await test.step('Submit once and confirm the public order number on the CL storefront', async () => {
+      await expect(page).toHaveURL(base + 'checkout/one?step=CHECKOUT_STEP_PAYMENT');
+      const result = await submitOnce(page, payment, guard, info);
+      expect(result.orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/);
+      const orderCode = result.orderCode.split('_')[0];
+      await expect(page).toHaveURL(url => url.href.startsWith(base) &&
+        /confirmation|confirmacion|checkout\/order|success/i.test(url.pathname), { timeout: 90000 });
+      const number = page.getByText(orderCode, { exact: false }).first();
+      await expect(number).toBeVisible({ timeout: 30000 });
+      evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking ? 'DST' : 'QST', store:'BASE_STORE',
+        zephyrId:id, orderCode, createdInThisExecution:true });
+      await info.attach('CL-confirmed-order', { body: await number.screenshot(), contentType:'image/png' });
+      return result;
+    });
+    // Leave the hold intact if tracking fails after the irreversible action.
+    if (tracking) await verifyTracking(created);
+    hold.confirmed(created.orderCode);
+  } finally {
+    await context.close();
+  }
+}
+
+export async function validateClGuestHomeOrder(browser, info) {
+  return runClGuestOrder(browser, info, 'SAM-24817');
+}

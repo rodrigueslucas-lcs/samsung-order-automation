@@ -363,6 +363,7 @@ pipeline {
           script {
             if (params.MARKET == 'CL') {
               env.ALLOW_PAYMENT_SUBMIT = params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'
+              env.ALLOW_ORDER_SUBMIT = params.ENVIRONMENT == 'S2' && params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'
               env.ALLOW_PROFILE_WRITE = params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'
               env.CL_SESSION_BUNDLE_CREDENTIAL = "samsung-cl-${params.ENVIRONMENT.toLowerCase()}-session-bundle"
               env.CL_BACKOFFICE_ADMIN_CREDENTIAL = params.ENVIRONMENT == 'S1' ? 'samsung-mx-s1-backoffice-admin' : 'samsung-mx-s2-backoffice-admin'

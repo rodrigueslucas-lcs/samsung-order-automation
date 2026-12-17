@@ -1,3 +1,4 @@
+import { validateClGuestHomeOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
@@ -315,26 +316,56 @@ test.describe("CL QST - Base Store Official P1", () => {
     }
   });
 
-  test("SAM-24786 @qst @cl @base-store @registered - My Orders page", async ({ browser }) => {
-    test.skip(!hasClAuthState(), "CL authenticated state is required.");
+  test("SAM-24786 @qst @cl @base-store @destructive @registered - Place an order and look up current and previous orders", async ({ browser }, testInfo) => {
+    test.setTimeout(900000);
     const cfg = config();
-    const context = await browser.newContext({ storageState: CL_AUTH_STATE_PATH });
-    const sessionState = JSON.parse(fs.readFileSync(CL_AUTH_SESSION_STORAGE_PATH, "utf8"));
-    await context.addInitScript(({ hostname, state }) => {
-      if (location.hostname === hostname) {
-        for (const [key, value] of Object.entries(state)) sessionStorage.setItem(key, value);
-      }
-    }, { hostname: cfg.baseUrl.hostname, state: sessionState });
-    const page = await context.newPage();
-    const orders = new MyOrdersPage(page, { origin: cfg.baseUrl.origin, market: "cl" });
-    try {
-      if (cfg.setupUrl) await page.goto(cfg.setupUrl.href, { waitUntil: "domcontentloaded", timeout: 60000 });
-      await orders.openMyOrders();
-      await expect(page).toHaveURL(/\/cl\/mypage\/orders/i);
-      console.log(`[cl-orders] ${JSON.stringify({ url: page.url(), codes: await orders.visibleOrderCodes(), main: (await page.getByRole("main").innerText()).slice(0, 1600) })}`);
-    } finally {
-      await context.close();
-    }
+    const historyPage = page => new MyOrdersPage(page, { origin: cfg.baseUrl.origin, market: "cl" });
+    const controls = page => {
+      const main = page.getByRole("main");
+      return {
+        field: main.getByRole("textbox", { name: /N[uú]mero de (pedido|orden)/i }),
+        search: main.getByRole("button", { name: /Buscar (pedido|orden)/i }),
+      };
+    };
+    const prior = await test.step("Check a pre-existing order and lookup controls before the single submission", async () => {
+      const { context, page } = await authenticatedPage(browser, cfg);
+      try {
+        const orders = historyPage(page);
+        await orders.openMyOrders();
+        await expect.poll(async () => (await orders.visibleOrderCodes()).length, {timeout:45000}).toBeGreaterThan(0);
+        const ids = await orders.visibleOrderCodes();
+        const { field, search } = controls(page);
+        await expect(field).toBeVisible({ timeout: 15000 });
+        await expect(search).toBeVisible();
+        return ids.map(id => id.split("_")[0]);
+      } finally { await context.close(); }
+    });
+    test.skip(process.env.ALLOW_ORDER_SUBMIT !== "1" || process.env.ALLOW_PAYMENT_SUBMIT !== "1",
+      "Order lookup requires an authorized new test order and payment.");
+    await executeClPaymentOrder(browser, testInfo, {
+      reachDelivery: clRegisteredDelivery, kind: "card", lookup: {
+        prior,
+        verify: async (page, code, previous) => {
+          const orders = historyPage(page);
+          const visible = async () => (await orders.visibleOrderCodes()).map(id => id.split("_")[0]);
+          await test.step("Verify the confirmed order and a previously recorded purchase in My Orders", async () => {
+            await orders.openMyOrders();
+            await expect.poll(async () => {
+              const ids = await visible();
+              return ids.includes(code) && previous.some(id => ids.includes(id));
+            }, {timeout:60000}).toBe(true);
+          });
+          await test.step("Look up the exact new order number", async () => {
+            const { field, search } = controls(page);
+            await field.fill(code);
+            await expect(search).toBeEnabled();
+            await search.click();
+            await expect.poll(visible, {timeout:45000}).toEqual([code]);
+            await expect(page.getByRole("main").getByText(code,{exact:false}).first()).toBeVisible();
+          });
+        },
+      },
+    });
   });
 
   test("SAM-24790 @qst @cl @base-store - Able to add to Cart from PDP", async ({ page }) => {
@@ -664,19 +695,24 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   });
 
-  test("SAM-24817 @qst @cl @base-store @guest - Validate home delivery", async ({ page }) => {
-    await clGuestDelivery(page);
-    const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
-    await test.step("Select home delivery and validate its address fields", async () => {
-      if (config().environment === "S1") {
-        await expect(shipping.getByRole("tabpanel", { name: "Envío", exact: true })).toBeVisible();
-      } else {
-        const homeDelivery = shipping.getByText(/^Env[ií]o$/i).filter({ visible: true }).first();
-        await expect(homeDelivery).toBeVisible();
-        await homeDelivery.click();
+  test.describe("Guest home delivery order", () => {
+    test.describe.configure({ retries: 0, timeout: 900000 });
+    test("SAM-24817 @qst @cl @base-store @guest @destructive - Validate home delivery and order confirmation", async ({ browser, context }, info) => {
+      if (config().environment === "S2") {
+        await test.step("Select home delivery, prove the collapsed address and confirm one guest order", async () => {
+          await validateClGuestHomeOrder(browser, info);
+        });
+        return;
       }
-      await expect(shipping.locator('input[name="line2"]:visible').first()).toBeVisible();
-      await expect(shipping.locator('mat-select[name="regionIso"]:visible').first()).toBeVisible();
+      const page = await context.newPage();
+      await clGuestDelivery(page);
+      const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+      await test.step("Check the S1 home delivery address form", async () => {
+        await expect(shipping.getByRole("tabpanel", { name: "Envío", exact: true })).toBeVisible();
+        await expect(shipping.locator('input[name="line2"]:visible').first()).toBeVisible();
+        await expect(shipping.locator('mat-select[name="regionIso"]:visible').first()).toBeVisible();
+      });
+      info.annotations.push({type: "partial", description: "S1 form check only. No order or functional approval."});
     });
   });
 

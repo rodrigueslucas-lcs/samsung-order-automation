@@ -43,6 +43,7 @@ test('CL checkout login receives legitimate PRIMARY credentials through Jenkins 
 
 test('CL Jenkins derives mutation opt-ins from the explicit execution mode', () => {
   assert.ok(cl.includes("env.ALLOW_PAYMENT_SUBMIT = params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'"));
+  assert.ok(cl.includes("env.ALLOW_ORDER_SUBMIT = params.ENVIRONMENT == 'S2' && params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'"));
   assert.ok(cl.includes("env.ALLOW_PROFILE_WRITE = params.EXECUTION_MODE == 'authorized-destructive' ? '1' : '0'"));
   assert.match(source, /params\.TEST_SUITE == 'official-p1' && params\.EXECUTION_MODE != 'authorized-destructive'/);
 });
