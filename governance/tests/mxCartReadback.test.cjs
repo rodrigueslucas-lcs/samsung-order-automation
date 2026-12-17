@@ -58,14 +58,21 @@ function state({ failures = 1, empty = false, unresolved = false, httpError = fa
     BasePage: class { constructor(page) { this.page = page; } } });
   const product = new Product(page, { sku: 'TEST', pdpUrl, cartUrl, reuseLoadedPdp: true, cartReadback: readback });
   product.safeGoto = () => assert.fail('already validated PDP must not be loaded twice');
-  return { run: () => product.addConfiguredPdpToCart({ waitForCartMutation: true }),
+  return { run: onProductReady => product.addConfiguredPdpToCart({ waitForCartMutation: true, onProductReady }),
     gets, clicks: () => clicks };
 }
 
 test('MX sold-out PDP never clicks the recommendation Add button', async () => {
   const s = state({ soldOut: true });
-  await assert.rejects(s.run(), error => error.code === 'PRODUCT_OUT_OF_STOCK');
+  await assert.rejects(s.run(() => assert.fail('sold-out PDP has no purchase controls')), error => error.code === 'PRODUCT_OUT_OF_STOCK');
   assert.equal(s.clicks(), 0);
+});
+
+test('MX mobile PDP observation runs before Add and assertion errors cannot mutate the cart', async () => {
+  const s = state();
+  await assert.rejects(s.run(async () => { throw Error('mobile visual error'); }), /mobile visual error/);
+  assert.equal(s.clicks(), 0);
+  assert.equal(s.gets.length, 0);
 });
 
 test('MX acknowledged Add survives interrupted cart document with two GETs and one Add', async () => {

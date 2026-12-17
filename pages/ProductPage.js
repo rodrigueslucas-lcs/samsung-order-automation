@@ -19,7 +19,7 @@ export default class ProductPage extends BasePage {
     this.cartUrl = options.cartUrl || 'https://stg2.shop.samsung.com/pe/cart';
   }
 
-  async addConfiguredPdpToCart({ waitForCartMutation = false, configureProduct, diagnostics,
+  async addConfiguredPdpToCart({ waitForCartMutation = false, configureProduct, onProductReady, diagnostics,
     recoverBlankPdp, addButtonName = /Agregar al (?:carro|carrito)|Add to cart|Add to basket/i } = {}) {
     if (!this.pdpUrl) throw new Error('A configured PDP URL is required.');
     const mxBasePdp = new URL(this.pdpUrl).pathname.startsWith('/mx/p/');
@@ -118,6 +118,9 @@ export default class ProductPage extends BasePage {
         );
       }
 
+      // Visual checks need the actual purchase controls, after any bounded
+      // read-only PDP recovery and before a cart mutation can be observed.
+      if (onProductReady) await onProductReady(this.page);
       const mutationOutcome = waitForCartMutation
         ? Promise.race([
             this.page.waitForResponse(

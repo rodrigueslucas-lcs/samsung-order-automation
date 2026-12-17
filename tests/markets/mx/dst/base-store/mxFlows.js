@@ -184,7 +184,7 @@ export async function reachMxGuestDelivery(page, config, email, options = {}) {
     // Do not leave the PDP until the cart POST completes. Navigating to /cart
     // immediately after the click can abort the request and render an empty cart.
     await product.addConfiguredPdpToCart({ waitForCartMutation: true,
-      ...(options.observeLayout ? { configureProduct: () => options.observeLayout('pdp') } : {}) });
+      ...(options.observeLayout ? { onProductReady: () => options.observeLayout('pdp') } : {}) });
   });
 
   const cart = configuredCart(page, config);
