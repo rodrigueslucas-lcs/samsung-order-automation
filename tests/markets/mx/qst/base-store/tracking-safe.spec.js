@@ -7,6 +7,7 @@ import MailinatorPage from "../../../../../pages/MailinatorPage";
 import MarketPaymentPage from "../../../../../pages/MarketPaymentPage";
 import destructiveGuards from "../../../../../utils/destructiveGuards";
 import mxTestCard from "../../../../../utils/mxTestCard.js";
+import holds from "../../../../../utils/qstSubmissionHold.cjs";
 import mxTrackingPrerequisite from "../../../../../utils/mxTrackingPrerequisite.cjs";
 import { reachMxGuestPayment } from "../../dst/base-store/mxFlows";
 import { reachMxGuestStandardPayment } from "../../../../../flows/mx/guestStandardPayment";
@@ -57,6 +58,9 @@ async function createFreshGuestOrder(page, mxConfig) {
   const inbox = `mx-qst-${Date.now()}`;
   const email = `${inbox}@mailinator.com`;
   if (mxConfig.environment === "S2") {
+    destructiveGuards.requireOptIn("ALLOW_ORDER_SUBMIT", "MX guest tracking order");
+    const hold = holds.submissionHold("MX", "S2", "SAM-25010");
+    hold.assertClear();
     // Tracking needs a guest order, not the optional scheduled appliance service.
     await reachMxGuestStandardPayment(page, mxConfig, email, {
       delivery: mxConfig.sku === "SM-S936BDBMLTM" ? "STANDARD_OR_NEXT_DAY" : "STANDARD",
@@ -67,6 +71,8 @@ async function createFreshGuestOrder(page, mxConfig) {
     await payment.selectCreditCard();
     await payment.fillCardData(card);
     await payment.validateCreditCardReady(card);
+    // A lost response must stop any new order, including from a different Jenkins workspace.
+    hold.begin();
     const result = await payment.placeOrderAndCapture();
     await payment.validateMxOrderConfirmation(result.orderCode);
     fs.mkdirSync(path.dirname(guestOrderRuntimeFile), { recursive: true });
@@ -80,6 +86,7 @@ async function createFreshGuestOrder(page, mxConfig) {
       confirmed: true,
       createdAt: new Date().toISOString(),
     }, null, 2));
+    hold.confirmed(result.orderCode);
     return { orderNumber: result.orderCode, email, inbox, fresh: true };
   }
   const { checkout } = await reachMxGuestPayment(page, mxConfig, email);

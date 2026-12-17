@@ -34,3 +34,28 @@ test('tracking closes its email tab before submitting OTP and captures the known
   assert.match(source, /body: await notFoundMessage\.screenshot\(/);
   assert.match(source, /body: await page\.screenshot\(/);
 });
+
+test('MX S2 tracking protects the submit until the exact confirmation and receipt have been saved', () => {
+  const source = fs.readFileSync(path.join(root, 'tests/markets/mx/qst/base-store/tracking-safe.spec.js'), 'utf8');
+  const body = source.slice(source.indexOf('async function createFreshGuestOrder'), source.indexOf('  const { checkout } = await reachMxGuestPayment'));
+  let previous = -1;
+  for (const step of ['requirePaymentSubmitOptIn()', 'requireOptIn("ALLOW_ORDER_SUBMIT"', 'submissionHold("MX", "S2", "SAM-25010")',
+    'hold.assertClear()', 'await reachMxGuestStandardPayment(', 'await payment.validateCreditCardReady(', 'hold.begin()',
+    'await payment.placeOrderAndCapture()', 'await payment.validateMxOrderConfirmation(result.orderCode)',
+    'fs.writeFileSync(guestOrderRuntimeFile', 'hold.confirmed(result.orderCode)']) {
+    const at = body.indexOf(step);
+    assert.ok(at > previous, step);
+    previous = at;
+  }
+  assert.equal(body.split('hold.confirmed(').length, 2);
+});
+
+test('negative or contradictory receipts cannot authorize reuse for guest tracking', () => {
+  const {getMxTrackingPrerequisite} = require('../../utils/mxTrackingPrerequisite.cjs');
+  const order = {market:'MX',environment:'S2',orderNumber:'MX261009-12345678',inbox:'qa',email:'qa@mailinator.com'};
+  for(const status of ['unconfirmed','awaiting confirmation','confirmation failed']) {
+    assert.equal(getMxTrackingPrerequisite({...order,status},'S2'),null);
+  }
+  assert.equal(getMxTrackingPrerequisite({...order,confirmed:false,status:'confirmed'},'S2'),null);
+  assert.equal(getMxTrackingPrerequisite({...order,status:'confirmed'},'S2').orderNumber,order.orderNumber);
+});
