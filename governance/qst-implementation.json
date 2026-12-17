@@ -2311,10 +2311,8 @@
       "sourcePriority": "Critical",
       "title": "Verfiy Trade-in on cart page",
       "spec": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "13df822485a0685b3f777bbe38e3fe02e44a494e9bedecb8e058d42d077f06cd",
@@ -2329,9 +2327,39 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/pe/s2/7820ebf6-aa50-4acd-9265-abe4988eda99/results.json",
+        "commit": "f6956f8cda6b658fa48331fcb1c9d80946343a08",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": false,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T03:19:36.427Z",
+        "command": "npm run sam -- SAM-25075 --headless",
+        "resultSha256": "291ae82c248da377ca429b6f4bda7cc7ce362a4161f7ab47a50e51682b5bd1a3",
+        "reason": "Registered PE FIRST. The owner confirmed the five pre-existing Flip6 units were disposable QA data. One verified removal before the run. Trade-in and Care+ passed together. No operator interaction during the test."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Applied service, required delete control and resulting cart contract are not all proved by text or an opened modal."
+          ],
+          "reason": "Before the verified S2 Base Store journey"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "tests/markets/pe/qst/base-store/official-gap-safe.spec.js",
+        "assertions": [
+          "Registered cart, one eligible handset and linked Care+ after reload",
+          "Trade-in valuation applied to cart with the Care+ delete control still present",
+          "Original empty cart restored"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {
@@ -3590,10 +3618,8 @@
       "sourcePriority": "Critical",
       "title": "Add product from BC Page",
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Current CO BC card Add proves cart persistence, but does not implement official native PDP price/colour/variant sequence."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "08fd2ba6809a8cf10bcda3e86b90a95b195d80dc61f547599943bd4a5e97fd8c",
@@ -3608,9 +3634,39 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/co/s2/aa344bf4-09f7-41b4-b492-ac647f2ff87f/results.json",
+        "commit": "4e8fcafad855f70ec8a71ffdb064404ad7a4ed2b",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-17T03:04:16.635Z",
+        "command": "npm run sam -- SAM-24880 --headless",
+        "resultSha256": "cb3c1866c032ba19c0c3d9f3b9b1c02c1b18159eb8008aae83e4c5bab2388635",
+        "reason": "Direct S2 PDP per agreed route. The A55 changed from SM-A556EZKMLTC to SM-A556ELBMLTC (Azul Hielo, COP 2,249,900) before native Add."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Current CO BC card Add proves cart persistence, but does not implement official native PDP price/colour/variant sequence."
+          ],
+          "reason": "Before the verified S2 Base Store journey"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "tests/markets/co/qst/base-store/official-p1.spec.js",
+        "assertions": [
+          "PDP price and available colours",
+          "Different colour updates the active SKU and shows its price",
+          "Changed SKU is added and retained in Cart"
+        ],
+        "profileWrite": false,
+        "paymentSubmit": false
       }
     },
     {

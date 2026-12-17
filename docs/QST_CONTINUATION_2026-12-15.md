@@ -465,3 +465,16 @@ The two official desktop cases now inspect Home, PDP, Cart, Guest, Contact, Deli
 | SAM-24806 | `npm run sam -- SAM-24806 --headless` | FAIL 23:28:16, CL PDP copyright missing on S24 Ultra, also reproduced on S23 Ultra | `test-results/sam/cl/s2/ffeb6338-f80a-4ded-be7d-ba612dbaef21/results.json` |
 
 111 implemented, 31 partial, 0 missing, 1 locally excluded. 96 PASS (86 autonomous, 4 assisted, 6 controlled), 6 FAIL, 7 BLOCKED and 34 NOT_RUN. 94 implemented and passed. 47 approvals remain.
+
+### S2 Base Store · December 17 · two autonomous local approvals
+
+| Case | Market | PASS time UTC | Source | Command | Evidence |
+|---|---|---|---|---|---|
+| SAM-24880 | CO | 2026-12-17T03:04:16.635Z | 4e8fcaf | `npm run sam -- SAM-24880 --headless` | `test-results/sam/co/s2/aa344bf4-09f7-41b4-b492-ac647f2ff87f/results.json` |
+| SAM-25075 | PE | 2026-12-17T03:19:36.427Z | f6956f8 | `npm run sam -- SAM-25075 --headless` | `test-results/sam/pe/s2/7820ebf6-aa50-4acd-9265-abe4988eda99/results.json` |
+
+Direct S2 PDP per agreed route. The A55 changed from SM-A556EZKMLTC to SM-A556ELBMLTC (Azul Hielo, COP 2,249,900) before native Add.
+
+Registered PE FIRST. The owner confirmed the five pre-existing Flip6 units were disposable QA data. One verified removal before the run. Trade-in and Care+ passed together. No operator interaction during the test. No payment or order was required for either case.
+
+113 implemented, 29 partial, 0 missing and 1 locally excluded out of 143. 98 functional PASS (88 autonomous, 4 assisted, 6 controlled), 6 FAIL, 7 BLOCKED, 32 NOT_RUN. 96 implemented and passed. 45 functional approvals remain.
