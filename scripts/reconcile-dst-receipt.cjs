@@ -15,6 +15,10 @@ if (require.main === module) {
   process.exitCode = result.status ?? 1;
 }
 
+// The Playwright worker also loads this config when invoked directly.
+// Trace and screenshot settings alone do not suppress the mailbox ARIA snapshot.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+
 module.exports = {
   testDir:__dirname, testMatch:'receipt-reconciliation.pw.js', workers:1, retries:0, timeout:360000,
   outputDir:path.resolve(__dirname, '../test-results/dst-receipts', Date.now() + '-' + process.pid),

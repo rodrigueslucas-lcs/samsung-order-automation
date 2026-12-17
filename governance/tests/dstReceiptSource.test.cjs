@@ -19,3 +19,13 @@ test('recipient cannot be reused from an unrelated order or another market', () 
   for (const field of Object.keys(entry)) assert.throws(() => recipient(id, run, order, {...entry,[field]:null}));
   assert.throws(() => recipient(id, run, order, {...entry,inbox:'pe-' + 'a'.repeat(20)}));
 });
+
+test('receipt worker suppresses mailbox page snapshots even on direct config invocation', () => {
+  const { execFileSync } = require('node:child_process');
+  const config = require.resolve('../../scripts/reconcile-dst-receipt.cjs');
+  const flags = execFileSync(process.execPath, ['-e', `
+    const { use } = require(process.argv[1]);
+    console.log(JSON.stringify([process.env.PLAYWRIGHT_NO_COPY_PROMPT, use.trace, use.video, use.screenshot]));
+  `, config], { encoding:'utf8', env:{ ...process.env, PLAYWRIGHT_NO_COPY_PROMPT:'' } });
+  assert.deepEqual(JSON.parse(flags), ['1', 'off', 'off', 'off']);
+});
