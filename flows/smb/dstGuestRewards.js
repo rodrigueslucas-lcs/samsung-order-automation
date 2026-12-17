@@ -59,11 +59,12 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
     : market === 'CO' ? { config: coConfig.getCoQstConfig } : targets[market];
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
   const cartIds = {
-    MX: ['SAM-24976', 'SAM-24977', 'SAM-24970', 'SAM-24984', 'SAM-24973', 'SAM-24978', 'SAM-24979'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060', 'SAM-25070', 'SAM-25069'],
-    CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799'], CO: ['SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889', 'SAM-24890'],
+    MX: ['SAM-24976', 'SAM-24977', 'SAM-24970', 'SAM-24984', 'SAM-24973', 'SAM-24978', 'SAM-24979', 'SAM-24996'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060', 'SAM-25070', 'SAM-25069'],
+    CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799', 'SAM-24802', 'SAM-24796', 'SAM-24798'], CO: ['SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889', 'SAM-24890'],
   }[market] || [];
   const mobileId = { MX: 'SAM-25015', PE: 'SAM-25107', CL: 'SAM-24834', CO: 'SAM-24924' }[market];
-  if (!selected || !id || ![selected.id, saveId, mobileId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  const stickyId = market === 'CL' ? 'SAM-24835' : undefined;
+  if (!selected || !id || ![selected.id, saveId, mobileId, stickyId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   // On S2 the Flip6 guest cart offers two normal delivery modes. The first
   // one returned HTTP 500 on both native updates. Use the confirmed second
   // mode for this journey only, respecting SKU and delivery overrides.
@@ -74,7 +75,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
   await assertDstCommerceAvailable(config);
   // No stored identity, refresh, session export or borrowed account/cart.
-  const device = id === mobileId ? dstContextOptions({ mobile: true }) : { viewport: { width: 1440, height: 1000 } };
+  const device = id === mobileId || id === stickyId ? dstContextOptions({ mobile: true }) : { viewport: { width: 1440, height: 1000 } };
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, ...device });
   const prohibited = [];
   try {

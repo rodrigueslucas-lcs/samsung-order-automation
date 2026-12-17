@@ -52,7 +52,7 @@ export async function completeClRegisteredContact(page,customer={}) {
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i,{timeout:60000});
 }
 
-export async function continueClRegisteredDeliveryToPayment(page,{addressReady=false,diagnose=false,storefront=null,receipt='BOLETA',editedHomeAddress=false}={}) {
+export async function continueClRegisteredDeliveryToPayment(page,{addressReady=false,diagnose=false,storefront=null,receipt='BOLETA',editedHomeAddress=false,inspectPaymentButton}={}) {
   if (!['BOLETA','FACTURA'].includes(receipt) || receipt === 'FACTURA' && !addressReady) throw new Error('CL_INVOICE_REQUIRES_READY_ADDRESS');
   const exchanges=[];
   const observe=response=>{const u=new URL(response.url());if(response.request().method()==='POST'&&/^s[12]-smb-api-cdn\.ecom-stg\.samsung\.com$/.test(u.hostname))exchanges.push({path:u.pathname.replace(/\/users\/[^/]+\//,'/users/[identity]/'),status:response.status()});};
@@ -116,7 +116,13 @@ export async function continueClRegisteredDeliveryToPayment(page,{addressReady=f
   // selecting the unrelated subscription or invoice checkboxes.
   const terms = shipping.getByRole('checkbox', { name: /^Acepto los t[eé]rminos y condiciones/i });
   if (!(await terms.isChecked())) await terms.check({ force: true });
-  await page.getByRole("button", { name: /Continuar al pago/i }).click();
+  const paymentButton = page.getByRole("button", { name: /Continuar al pago/i });
+  if (inspectPaymentButton) {
+    // Mobile sticky checks finish on Delivery, before Payment navigation.
+    if (!nativeClS2 || !addressReady || receipt !== 'BOLETA') throw Error('CL_MOBILE_DELIVERY_SCOPE_INVALID');
+    return await inspectPaymentButton(paymentButton);
+  }
+  await paymentButton.click();
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/i, { timeout: 60000 });
   }finally{
     if(diagnose){

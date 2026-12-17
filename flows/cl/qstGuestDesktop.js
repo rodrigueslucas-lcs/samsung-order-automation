@@ -30,13 +30,17 @@ export async function reachClGuestDelivery(page, config, observe, guestEmail) {
     .toBeVisible({ timeout: 60000 });
 }
 
-export async function reachClGuestPayment(page, config, observe, guestEmail) {
-  await reachClGuestDelivery(page, config, observe, guestEmail);
+export async function fillClGuestShippingAddress(page) {
   const shipping=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
   await selectClCheckoutOption(page,shipping.locator('mat-select[name="regionIso"]:visible').first(),/Metropolitana/i);
   await selectClCheckoutOption(page,shipping.locator('mat-select[name="town"]:visible').first(),/Alhu[eé]/i);
   await shipping.locator('input[name="line2"]:visible').first().fill('QA AUTOMATION SHIPPING');
   await shipping.locator('input[name="line1"]:visible').first().fill('123');
+}
+
+export async function reachClGuestPayment(page, config, observe, guestEmail) {
+  await reachClGuestDelivery(page, config, observe, guestEmail);
+  await fillClGuestShippingAddress(page);
   await observe('delivery');
   await continueClRegisteredDeliveryToPayment(page,{addressReady:true});
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);

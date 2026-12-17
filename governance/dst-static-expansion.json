@@ -1641,9 +1641,9 @@
       "executionStatus": "NOT_VERIFIED",
       "implementationStatus": "PARTIAL",
       "dependencies": [
-        "Existing MX Base postal fixture or ignored programme delivery/contact fixture. No saved-address provisioning/profile writes. Exact Billing UI/mass and saved-row/Payment causal contract require runtime evidence."
+        "MX S2 guest checkout and an approved fiscal PDF issued within one month for a distinct billing address. No automatic upload or profile writes."
       ],
-      "remainingGap": "New Shipping via existing MxCheckoutPage, postcode/colonia/district/region/field readbacks and unchecked Save controls implemented. Missing official Billing controls/approved mass; Save/Edit require dual Hybris persistence or Payment-to-Edit updated proof.",
+      "remainingGap": "MX S2 guest shipping and fiscal invoice controls identified. Company name, postal code and RFC are disabled pending the PDF. Distinct billing and transition to Payment are unverified.",
       "stepsSha256": "fab8c190ccf9664b15957ec04598238fab9c62638aca393287f626a5f5efbc9a",
       "expectedSha256": "2a3957a9451294a5a82ca31fbc13d58a82e7bc5036c68d6c427aa05697978d06"
     },
@@ -2933,6 +2933,22 @@
       "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
       "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943",
       "dependencies": ["Fresh CO guest cart showing the purchased-together section and an eligible complementary product."]
+    },
+    {
+      "id": "SAM-24802",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/trade-up.spec.js",
+      "kind": "trade-up",
+      "title": "Verify Trade-up cart page",
+      "block": "trade-up",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "cd54b5001b778e6ad518bb0b8a678e27e7cb5e6bdb1f9cc1421814bd65a10326",
+      "expectedSha256": "023b4653e3ff851727ac6a989f73729f4e9dc7bd461f8e9b42ab7fdb18fcb068",
+      "dependencies": ["Fresh CL guest cart and a TV with native Trade-up eligibility."]
     },
     {
       "id": "SAM-25009",
