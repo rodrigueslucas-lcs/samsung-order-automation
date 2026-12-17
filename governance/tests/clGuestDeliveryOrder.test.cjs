@@ -48,6 +48,20 @@ test('CL pickup is S2-only, requires both opt-ins and has its own hold', async (
   await assert.rejects(pickup({}), /pending hold SAM-24818/);
 });
 
+test('CL opinion requires a distinct single-run ID and cannot borrow the tracking grant or hold', async () => {
+  const id = 'SAM-24828';
+  const env = { DST_DIRECT_ORDER_ID:id, DST_ENVIRONMENT:'S2' };
+  await assert.rejects(run({}, {}, id), /BLOCKED/);
+  await assert.rejects(run({ ...env, DST_DIRECT_ORDER_ID:'SAM-24829' }, {}, id), /BLOCKED/);
+  await assert.rejects(run({ ...env, DST_ENVIRONMENT:'S1' }, {}, id), /BLOCKED/);
+  await assert.rejects(run(env, { retry:1 }, id), /BLOCKED/);
+  await assert.rejects(run(env, {}, id, () => {}), /BLOCKED/);
+  for (const flag of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT']) {
+    await assert.rejects(run({ ...env, [flag]:'0' }, {}, id), new RegExp(flag));
+  }
+  await assert.rejects(run(env, {}, id), /pending hold SAM-24828/);
+});
+
 test('The CL guest scenarios cannot reuse a permission or bypass tracking', async () => {
   const env = { DST_DIRECT_ORDER_ID:'SAM-24829', DST_ENVIRONMENT:'S2' };
   await assert.rejects(run({}, {}, 'SAM-24829', () => {}), /BLOCKED/);

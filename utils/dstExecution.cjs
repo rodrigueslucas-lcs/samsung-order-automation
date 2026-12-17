@@ -51,6 +51,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'CO' && directId === 'SAM-24918' && cases[0].kind === 'review-order') ||
     (market === 'CO' && directId === 'SAM-24907' && cases[0].kind === 'home-delivery') ||
     (market === 'CO' && directId === 'SAM-24916' && cases[0].kind === 'order-confirmation') ||
+    (market === 'CL' && directId === 'SAM-24828' && cases[0].kind === 'guest-opinion') ||
     (market === 'CL' && directId === 'SAM-24829' && cases[0].kind === 'track-order')
   );
   const submit = !options.list && orderCase && options['--ids'] === directId &&

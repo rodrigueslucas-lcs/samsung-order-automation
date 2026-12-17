@@ -2855,6 +2855,22 @@
       "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
     },
     {
+      "id": "SAM-24828",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/guest-opinion.spec.js",
+      "kind": "guest-opinion",
+      "title": "Give us your opinion button  on order confirmation screen",
+      "block": "guest-opinion",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "b70cc9b08cbe9963cab3416d3a371132595ec7f02ec0660a1a0c14d5e5df476d",
+      "dependencies": ["Individual CL S2 guest run, ALLOW_ORDER_SUBMIT=1 and ALLOW_PAYMENT_SUBMIT=1, sandbox card and a clear SAM-24828 submission hold."]
+    },
+    {
       "id": "SAM-24829",
       "market": "CL",
       "store": "BASE_STORE",

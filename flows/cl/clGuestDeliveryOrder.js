@@ -10,6 +10,7 @@ import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import safety from '../smb/dstPilotSafety';
 import { reachClGuestPayment } from './qstGuestDesktop';
 import { reachClPickupPayment } from './clGuestPickup';
+import { verifyClGuestOpinion } from './dstGuestOpinion';
 import policy from './dstGuestSubmit.cjs';
 
 const base = 'https://stg2.shop.samsung.com/cl/';
@@ -76,13 +77,15 @@ async function submitOnce(page, payment, guard, info) {
 export async function runClGuestOrder(browser, info, id, prepareTracking) {
   const tracking = id === 'SAM-24829' && typeof prepareTracking === 'function' &&
     process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
+  const opinion = id === 'SAM-24828' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2' &&
+    process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
   const homeDelivery = id === 'SAM-24817' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
   const pickup = id === 'SAM-24818' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
   const baseConfig = clConfig.getClQstConfig();
   const config = homeDelivery && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
     ? { ...baseConfig, sku:baseConfig.paymentSku, pdpUrl:baseConfig.paymentPdpUrl }
     : baseConfig;
-  if ((!tracking && !homeDelivery && !pickup) ||
+  if ((!tracking && !homeDelivery && !pickup && !opinion) ||
       config.environment !== 'S2' || config.baseUrl.href !== base ||
       config.setupUrl.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
       !/^[A-Z0-9-]+$/.test(config.sku) || config.pdpUrl.href !== base + 'p/' + config.sku ||
@@ -106,7 +109,8 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
     const capture = page.screenshot.bind(page);
     page.screenshot = options => capture({
       ...safety.pilotScreenshotOptions(options, info),
-      mask: [page.locator('input, iframe, [data-activestepname="CHECKOUT_STEP_PAYMENT"], .address-details')],
+      mask: [page.locator('input, iframe, [data-activestepname="CHECKOUT_STEP_PAYMENT"], .address-details'),
+        ...(opinion ? [page.getByText(/[^\s@]+@[^\s@]+/), page.locator('textarea, [class*="customer-info"]')] : [])],
     });
     await verifyDstGuestIdentity(page, config, 'CL');
     const verifyTracking = tracking ? await prepareTracking({ context, page, config, inbox, guestEmail, base }) : null;
@@ -138,12 +142,14 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
         /confirmation|confirmacion|checkout\/order|success/i.test(url.pathname), { timeout: 90000 });
       const number = page.getByText(orderCode, { exact: false }).first();
       await expect(number).toBeVisible({ timeout: 30000 });
-      evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking ? 'DST' : 'QST', store:'BASE_STORE',
+      evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking || opinion ? 'DST' : 'QST', store:'BASE_STORE',
         zephyrId:id, orderCode, createdInThisExecution:true });
       await info.attach('CL-confirmed-order', { body: await number.screenshot(), contentType:'image/png' });
       return result;
     });
-    // Leave the hold intact if tracking fails after the irreversible action.
+    // Keep the hold if any required post-order check fails. Never place a
+    // second order to recover tracking or a missing control on the receipt.
+    if (opinion) await verifyClGuestOpinion(page, info, created.orderCode.split('_')[0]);
     if (tracking) await verifyTracking(created);
     hold.confirmed(created.orderCode);
   } finally {
