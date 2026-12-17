@@ -1,6 +1,20 @@
 const { defects, rejectionMessage } = require('../utils/pePaymentDefects.cjs');
 
 function matchesKnownDefectEvidence(defect, result) {
+  if (defect.jira === 'RT-746043' && defect.market === 'CO' && defect.store === 'BASE_STORE' && defect.samId === 'SAM-24911') {
+    const env = defect.environment;
+    if (!['S1','S2'].includes(env) || result.errors?.length > 1 || result.errorCount > 1) return false;
+    const status = String(result.status || '').toUpperCase();
+    const reason = result.blockedReason || result.statusDetails?.message;
+    if (['SKIPPED-BLOCKED','SKIPPED','BLOCKED'].includes(status)) {
+      return !result.error && !result.errors?.length && !result.errorCount &&
+        reason === `KNOWN DEFECT RT-746043: CO ${env} cart footer loaded, but no Back to Top control rendered after scrolling.`;
+    }
+    // Historical S1 executions threw this specific missing-control error.
+    const message = String(result.error || result.statusDetails?.message || '').split(/\r?\n/, 1)[0].replace(/^Error: /, '');
+    return env === 'S1' && ['FAIL','FAILED'].includes(status) &&
+      message === 'CO S1 cart footer loaded, but no Back to Top control rendered. Verify manually on /co/cart after scrolling to the bottom.';
+  }
   if (defect.jira === 'RT-806107') {
     // The S2 test records this exact hold only after checking the native Addi panel.
     // The provider rejection was reproduced manually. Never infer it from a new failure.

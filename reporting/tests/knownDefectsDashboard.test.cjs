@@ -57,7 +57,12 @@ function backToTopRuntime({ market, environment, status = 'FAIL' }) {
       notRun: 0,
     },
     tests: [
-      { samId, title: 'Verify Back to Top', status, failureType: 'FUNCTIONAL_DEFECT' },
+      { samId, title: 'Verify Back to Top', status, failureType: 'FUNCTIONAL_DEFECT',
+        ...(market === 'CO' && status === 'SKIPPED-BLOCKED' ? {
+          blockedReason: 'KNOWN DEFECT RT-746043: CO S2 cart footer loaded, but no Back to Top control rendered after scrolling.'
+        } : market === 'CO' && status === 'FAIL' && environment === 'S1/STG1' ? {
+          error: 'CO S1 cart footer loaded, but no Back to Top control rendered. Verify manually on /co/cart after scrolling to the bottom.'
+        } : {}) },
     ],
   };
 }
@@ -123,6 +128,20 @@ test('known-defect registry maps SAM-25010 to the created RT', () => {
   assert.equal(defect.classification, 'KNOWN_DEFECT');
   assert.equal(normalizeEnvironment('S2/STG2'), 'S2');
   assert.equal(activeKnownDefects(runtime(), registry).length, 1);
+});
+
+test('CO Back to Top does not quarantine a static skip, missing mass or unrelated failure', () => {
+  for (const patch of [
+    { blockedReason: undefined },
+    { blockedReason: 'BLOCKED: known CO STG2 storefront issue.' },
+    { blockedReason: 'The cart has no tooltip trigger for the official stacking scenario.' },
+    { error: 'TimeoutError: cart navigation failed' },
+    { status: 'FAIL', error: 'Cart footer is empty.' },
+  ]) {
+    const runtime = backToTopRuntime({market:'CO',environment:'S2/STG2',status:'SKIPPED-BLOCKED'});
+    Object.assign(runtime.tests[0], patch);
+    assert.equal(activeKnownDefects(runtime, registry).length, 0);
+  }
 });
 
 test('RT-746043 maps PE and CO Back to Top in S1 and S2 only when actionable', () => {
@@ -222,7 +241,7 @@ test('mapped Jira is not shown as a known defect when the current runtime passes
 test('mixed failures and blockers count mapped defects once per KPI group and distribution', () => {
   const scenarios = [
     { market: 'CO', failed: 5, blocked: 4, known: 1, knownFailed: 1, knownBlocked: 0,
-      tests: [{ samId: 'SAM-24911', status: 'FAIL' }] },
+      tests: [{ samId: 'SAM-24911', status: 'FAIL', error: 'CO S1 cart footer loaded, but no Back to Top control rendered. Verify manually on /co/cart after scrolling to the bottom.' }] },
     { market: 'PE', failed: 3, blocked: 2, known: 2, knownFailed: 1, knownBlocked: 1,
       tests: [{ samId: 'SAM-25094', status: 'FAIL' }, { samId: 'SAM-25062', status: 'SKIPPED-BLOCKED' }] },
   ];
