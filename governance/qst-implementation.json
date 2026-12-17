@@ -4378,16 +4378,20 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/qst-priority/continuation-20261215/co-1797376539929/runtime-summary.json",
+        "status": "PASS",
+        "evidence": "test-results/sam/co/s2/4fc64104-c7c9-4985-a01e-7cf25c827b89/results.json",
+        "commit": "69e0d8259b15393ddff210bd98b6eac3594d1892",
         "environment": "S2",
-        "verificationType": "EXISTING_EXPLICIT_S2_QUARANTINE",
-        "canonicalSpecExecuted": false,
-        "rawPlaywrightStatus": "skipped",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "reason": "BLOCKED: known CO STG2 storefront issue. Back to Top is currently failing and is being handled internally; re-enable after the storefront fix.",
-        "at": "2026-12-15T23:15:43.399Z",
-        "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826"
+        "manualIntervention": false,
+        "at": "2026-12-17T01:17:26.026Z",
+        "command": "npm run sam -- SAM-24911 --headless",
+        "resultSha256": "d090d1f1d573ae1015a44850737bd5d4ffadfc6d77cc8e69aee8c5591189d27e",
+        "reason": "CO S2 cart tooltip was above Back to Top. Clicking Back to Top returned the cart header to the viewport."
       },
       "implementationEvidence": {
         "component": "utils/eppBusinessAssertions.cjs#proveTooltipAboveBackToTop",
@@ -4398,6 +4402,18 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/qst-priority/continuation-20261215/co-1797376539929/runtime-summary.json",
+          "environment": "S2",
+          "verificationType": "EXISTING_EXPLICIT_S2_QUARANTINE",
+          "canonicalSpecExecuted": false,
+          "rawPlaywrightStatus": "skipped",
+          "rawEvidenceAvailable": true,
+          "reason": "BLOCKED: known CO STG2 storefront issue. Back to Top is currently failing and is being handled internally; re-enable after the storefront fix.",
+          "at": "2026-12-15T23:15:43.399Z",
+          "commit": "b2957d6423d000e3ec8fbee5a42018f28dd42826"
         }
       ],
       "compatibilityRuntime": [

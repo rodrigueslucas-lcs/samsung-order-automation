@@ -363,3 +363,70 @@ QST has 107/143 fully implemented, 92 distinct functional approvals (82 autonomo
 | CO 28 | 22 | 4 | 2 | 28 | SAM-24919 confirmed CO261216-79088418. BackOffice and the GNB check passed. The report retains its original results. |
 
 SAM-24879 failed before the filter in CO 28 because the test waited for a fixed model on a category page. The official step permits an available facet. The corrected canonical test opened a separate tab on the authenticated PreQA CO home page, used the magnifier to search for refrigerador and selected the left capacity facet. The results fell from 43 to 1 and the only product displayed 892 L, matching the selection. See test-results/qst-followup/COsearch-1797456525972/results.json and the co-plp-unfiltered, co-plp-filtered and co-filter-counts attachments. The original user tab was preserved. This restores an existing functional approval locally and does not increment the distinct total. CI verification remains separate.
+
+### Jenkins S2 follow-up, 16 December 2026
+
+All four Base Store campaigns requested official-p1 with an empty target filter.
+Counts below are raw runtime results. A known defect stays distinct from a functional approval.
+
+| Build | PASS | FAIL | Held or blocked | Findings |
+| --- | ---: | ---: | ---: | --- |
+| PE 22 | 22 | 4 | 2 | Gift deletion failed for SAM-25065, SAM-25085, SAM-25086 and SAM-25087. All four passed after 7f24cd4. |
+| PE 23 | 26 | 0 | 2 | Order PE261216-79086471. Cash RT-806097 and SafetyPay RT-806098 retained the previous 601 responses. No new payment was submitted for either. |
+| MX 39 | 27 | 1 | 1 | SAM-25016 Delivery button at 2055, 803 and −448 px in an 844 px viewport, no sticky ancestor. 2cc0761 recognizes this exact layout after Cart passes. SAM-25004 remained on hold. |
+| MX 40 | — | — | — | No tests ran. CI validated the primary identity, then browser teardown failed. c646aa7 closes the Jenkins context and browser directly. Both MX slots passed the live CI-mode check locally. |
+| CO 29 | 22 | 1 | 5 | SAM-24910 cart read failed. 273a7f9 permits a single readback for the exact stale-object response. SAM-24912 remains protected. 7fc125d links the precise Addi failure to RT-806107. SAM-24879 passed. |
+| CL 25 | 22 | 5 | 4 | 273a7f9 addresses SAM-24794, SAM-24803 and SAM-24813. 86c9105 handles submission timeouts by checking order history and confirmation without another submit. |
+
+Read-only review of CL 25 confirmed SAM-24826 (CL261216-79088981_12) and
+SAM-24822 (CL261216-79088981_15). The storefront receipts and individual
+authenticated HTTP 200 responses matched SKU SM-S928BZKKLTL, quantity 1,
+CLP 1,411,480 and each submission window. Both were TEMPORARY. Evidence
+is in cl25-order-review-1797464963058/outcome.json under test-results/qst-followup.
+These were already approved SAMs.
+
+MX SAM-25004 keeps the assisted PASS for MX261214-79068806. A separate
+attempt on 15 December at 13:18 UTC reached the provider. MX261215-79072351
+appears in the correlated logs. The buyer approval and merchant confirmation
+are unproven. Keep both guards until reconciliation. Never use the earlier
+receipt to release a different attempt.
+
+#### PE payment evidence
+
+PE 23 did not reach checkout for the two retained failures. The preflight now
+runs before creating a guest page. The evidence helper verifies the original
+hold, timestamps and SHA-256 of each approved image and video in the local
+QstPaymentEvidence directory alongside QstSubmissionHolds. That directory
+is external to Git. The Executive report labels the files as historical and
+shows when they are unavailable. Original builds are unchanged.
+
+The Cash clip covers 8.96 seconds of PE 17 (SAM-25096). The SafetyPay clip
+covers 9.96 seconds of pe-card-1797282157369 (SAM-25097). Both use original
+trace frames and timing around the 601 response. The local preview is
+test-results/qst-followup/PE23-recovered/index.html. New matching rejections
+capture the visible native alert during checkout. The protected replay and
+technical checks do not add SAM approvals.
+
+## 16 December 2026 • S2 follow-up after c646aa7
+
+QST has 143 official IDs. 107 are implemented, 35 partial and one excluded locally. 93 distinct SAMs have functional PASS evidence, including 91 implemented and two previously approved Rewards journeys whose canonical implementation is still partial. There are 83 autonomous, four assisted and six controlled or reconciled approvals. Five FAIL, five BLOCKED and 40 NOT_RUN remain in the current inventory. The gap is 50 approvals. These counts preserve valid evidence across builds. The last attempt can differ from an approved result.
+
+SAM-24911 CO Base Store is the new autonomous approval. On 16 December at 22:17:26 São Paulo, `npm run sam -- SAM-24911 --headless` demonstrated the cart tooltip stacking above Back to Top and the header returning into view. See `test-results/sam/co/s2/4fc64104-c7c9-4985-a01e-7cf25c827b89/results.json` and 69e0d82. The old S2 skip is retained only as history. The reporting rule now requires the evidenced missing-control signature for RT-746043.
+
+### Official Base Store builds
+
+| Campaign | PASS | FAIL | Blocked or known | NOT_RUN | Outcome |
+|---|---:|---:|---:|---:|---|
+| PE 23 | 26 | 0 | 2 | 0 | SUCCESS. RT-806097 and RT-806098 retained |
+| CL 26 | 25 | 3 | 3 | 0 | FAILURE. SAM-24813, SAM-24814, SAM-24825 |
+| CO 30 | 22 | 1 | 5 | 0 | ABORTED during reports after SAM-24919 failed |
+| MX 42 | 23 | 5 | 1 | 0 | FAILURE. SAM-24991, SAM-24993, SAM-25005, SAM-25010, SAM-25016 |
+
+These are pipeline counts, including partial paths. Local snapshots are in `test-results/qst-followup/{PE23,CL26,CO30,MX42}.json`. MX 41 stopped before Playwright on expired primary authentication. The verified replacement session allowed MX 42. The admission CLI checks package identity, verification age and publisher receipt before queueing. A direct Jenkins UI request still depends on pipeline preflight.
+
+- CL SAM-24814 passed independently at 22:21:27 with the delivery reminder fix 95f6b7a. See `test-results/qst-followup/cl26-24814-1797470461253/runtime-summary.json`. No second credit. CL SAM-24813 still lacked Billing persistence. Both billing radios were disabled in the archived trace.
+- CO SAM-24919 placed CO261216-79089440_2, then the guest tracking connection closed. A read-only continuation matched the original order, guest identity, fresh OTP, RF32CG5910B1CO, summary and status Procesando. See `test-results/qst-followup/co30-existing-tracking-1797471102228/proof.json` at 22:31:42. A preliminary diagnosis had used an unrelated SKU from the build and is superseded. There was no new purchase. The new retry handles only the transport failure on the same order. A clean end-to-end rerun of that recovery remains unproven.
+- MX SAM-25005 and SAM-25010 expected next-day shipping when Standard and Scheduled were the offered choices. The corrected selection reached Mercado Pago via Standard in `test-results/sam/mx/s2/883747f1-ece2-4c37-bc08-1d6651d6aa1b/results.json`. The Cash TC still requires order completion. Its earlier 601 has not been reconciled. The PayPal hold remains separate.
+- MX SAM-25000 hit SIGNED_OUT before execution in `test-results/sam/mx/s2/51ade52c-d6e9-44c9-88d3-73aa026b0ff8/results.json`. Do not credit the older radio-only run. MX SAM-24993 had a different cart identifier after the native add. Do not delete unexpected products on the assumption that they belong to this run.
+
+See [individual commands](SAM_RUNNER.md), [execution audit](SAM_EXECUTION_AUDIT.md) and the [independent P2 ledger](DST_P2_2026-12-16.md). P2 expansion resumed under the explicit operator instruction of 16 December. Technical gates do not add approvals.
