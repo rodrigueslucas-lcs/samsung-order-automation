@@ -5,6 +5,7 @@ export default class GuestOrderTrackingPage extends BasePage {
     super(page);
 
     this.market = String(options.market || "pe").toLowerCase();
+    this.environment = options.environment;
     const mode = options.verificationMode || "otp";
     if (!["otp", "order-email"].includes(mode) ||
         (mode === "order-email" && (this.market !== "co" || options.environment !== "S1"))) {
@@ -203,7 +204,42 @@ export default class GuestOrderTrackingPage extends BasePage {
       throw new Error("Guest order Search remained disabled after the OTP was filled.");
     }
 
+    const coS2 = this.market === "co" && this.environment === "S2" &&
+      /^https:\/\/stg2\.shop\.samsung\.com\/co\/mypage\/orders\/?(?:[?#]|$)/.test(this.page.url());
+    if (coS2) {
+      // A connection closed before a response must not be treated as an
+      // incorrect code, an absent order or a reason to submit a new order.
+      const matches = request => request.method() === "POST" && request.url().split("?")[0] ===
+        "https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/co/guest/trackOrderAuthenticate";
+      const requests = new Set();
+      const capture = request => { if (matches(request)) requests.add(request); };
+      let closed = false;
+      const failed = request => {
+        if (requests.has(request) && request.failure()?.errorText === "net::ERR_CONNECTION_CLOSED") closed = true;
+      };
+      this.page.on("request", capture);
+      this.page.on("requestfailed", failed);
+      try {
+        await this.searchButton.click();
+        try {
+          await this.waitForTrackedOrder(orderNumber);
+        } catch (error) {
+          if (error.name !== "TimeoutError" || !closed || requests.size !== 1) throw error;
+          const lost = new Error("CO S2 tracking connection closed before the order view loaded.");
+          lost.code = "CO_TRACKING_CONNECTION_CLOSED";
+          throw lost;
+        }
+      } finally {
+        this.page.off("request", capture);
+        this.page.off("requestfailed", failed);
+      }
+      return;
+    }
     await this.searchButton.click();
+    await this.waitForTrackedOrder(orderNumber);
+  }
+
+  async waitForTrackedOrder(orderNumber) {
     const trackedOrder = this.page.getByRole("main").getByText(orderNumber, { exact: false }).first();
     const notFound = this.page.getByText(/No hemos podido encontrar ning[uú]n pedido/i).first();
     const outcome = await Promise.race([

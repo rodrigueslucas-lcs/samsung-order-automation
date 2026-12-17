@@ -15,10 +15,10 @@ pipeline {
     timestamps()
     disableConcurrentBuilds()
     buildDiscarder(logRotator(numToKeepStr: '30', artifactNumToKeepStr: '15'))
-    // MX #25 reached 28/29 cases before the 75-minute global limit, after
-    // successful auth. Keep individual TC deadlines; budget the full campaign
-    // plus preflight/reporting separately from targeted and other-market runs.
-    timeout(time: params.MARKET == 'MX' && params.ENVIRONMENT == 'S2' && params.TEST_SUITE == 'official-p1' && !params.P1_TARGET_IDS?.trim() ? 120 : 75, unit: 'MINUTES')
+    // MX #25 timed out during the last case. CO #30 finished all 28 cases
+    // but hit the same global deadline publishing reports. Keep individual
+    // test deadlines and the original budget for targeted builds.
+    timeout(time: (params.MARKET == 'MX' || params.MARKET == 'CO') && params.ENVIRONMENT == 'S2' && params.TEST_SUITE == 'official-p1' && !params.P1_TARGET_IDS?.trim() ? 120 : 75, unit: 'MINUTES')
     skipDefaultCheckout(true)
     preserveStashes(buildCount: 5)
   }

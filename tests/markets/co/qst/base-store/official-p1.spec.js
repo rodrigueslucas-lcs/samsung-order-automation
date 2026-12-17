@@ -780,8 +780,7 @@ test("SAM-24919 @destructive @qst @co @base-store - Track Order",async({page,con
   expect(created.orderCode.startsWith(orderNumber),"The confirmation order must match the submitted checkout response.").toBe(true);
   // CO intermittently omits the email from confirmation copy; the tracking
   // lookup below verifies the actual order/email association (OTP on S2).
-  console.log(`[co-tracking] fresh guest order ${orderNumber} confirmed for ${email}`);
-  i.annotations.push({type:"co-tracking-created-order",description:`Fresh guest order ${orderNumber} for ${email}`});
+  i.annotations.push({type:"co-tracking-created-order",description:`Fresh guest order ${orderNumber} confirmed`});
   const confirmedIdentity=coTrackingPrerequisite.getCoTrackingPrerequisite({market:"CO",environment:cfg.environment,confirmed:true,sku:cfg.sku,orderNumber,email,inbox},cfg.environment,cfg.sku);
   expect(confirmedIdentity,"Tracking must use the order and mailbox confirmed in this execution.").toEqual({orderNumber,email,inbox});
   fs.mkdirSync(path.dirname(fixturePath),{recursive:true});
@@ -815,19 +814,31 @@ test("SAM-24919 @destructive @qst @co @base-store - Track Order",async({page,con
   try{
     const mail=new MailinatorPage(mailPage,inbox);
     await mail.openInbox();
-    const baselineMessageIds=await mail.snapshotMessageIds();
-    await page.bringToFront();
-    const otpRequest=await tracking.requestVerificationCode(orderNumber,email,{maxAttempts:4,retryDelayMs:15000});
-    i.annotations.push({type:"co-tracking-otp-request",description:`${otpRequest.method} ${otpRequest.status} ${otpRequest.endpoint}`});
-    await mailPage.bringToFront();
-    const otpEmail=await mail.waitForOtpEmail({baselineMessageIds,
-      timeoutMs:Number(process.env.CO_QST_TRACKING_OTP_TIMEOUT_MS||process.env.MAILINATOR_EMAIL_TIMEOUT_MS||180000)});
-    await page.bringToFront();
-    await tracking.submitVerificationCode(otpEmail.otp,orderNumber);
+    for (let attempt=0;attempt<2;attempt++) {
+      const baselineMessageIds=await mail.snapshotMessageIds();
+      const baselineOtpCodes=await mail.snapshotOtpCodes();
+      await page.bringToFront();
+      const otpRequest=await tracking.requestVerificationCode(orderNumber,email,{maxAttempts:attempt?1:4,retryDelayMs:15000});
+      i.annotations.push({type:"co-tracking-otp-request",description:`${otpRequest.method} ${otpRequest.status} ${otpRequest.endpoint}`});
+      await mailPage.bringToFront();
+      const otpEmail=await mail.waitForOtpEmail({baselineMessageIds,baselineOtpCodes,
+        timeoutMs:Number(process.env.CO_QST_TRACKING_OTP_TIMEOUT_MS||process.env.MAILINATOR_EMAIL_TIMEOUT_MS||180000)});
+      await page.bringToFront();
+      try {
+        await tracking.submitVerificationCode(otpEmail.otp,orderNumber);
+        break;
+      } catch (error) {
+        if (attempt || error.code!=="CO_TRACKING_CONNECTION_CLOSED") throw error;
+        i.annotations.push({type:"tracking-recovery",description:"CO S2 tracking connection closed. Request one fresh verification for the same confirmed order."});
+        await page.goto(ordersUrl,{waitUntil:"domcontentloaded",timeout:60000});
+        await tracking.validateGuestTrackingForm();
+      }
+    }
     const result=await tracking.validateTrackedOrder(orderNumber);
     expect(result.status).toBeTruthy();
     expect(result.hasOrderSummary).toBe(true);
     expect(result.hasProduct).toBe(true);
+    recordBusinessEvidence(i,{orderCode:orderNumber,trackingMode:"S2 guest OTP",trackingStatus:result.status,trackedInThisExecution:true});
   }finally{await mailPage.close();}
 });
 test("SAM-24920 @qst @co @base-store - Backoffice",async({page},i)=>runCanonicalCase("SAM-24920",page,i));
