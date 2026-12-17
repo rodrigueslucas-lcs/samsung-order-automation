@@ -7,12 +7,19 @@ export function controlledQuantity(model, sku) {
   return model.entries[0].quantity;
 }
 
-export function nativeQuantityRemovalDialog(page) {
+export function nativeQuantityRemovalDialog(page, market) {
   const title = /^¿?Eliminar (?:producto|produto) del carrito\??$/i;
   const semantic = page.getByRole('dialog').or(page.getByRole('alertdialog')).filter({ hasText: /¿?Eliminar (?:producto|produto) del carrito\??/i });
   const native = page.getByText(title).filter({ visible: true })
     .locator("xpath=ancestor::*[.//button[normalize-space()='Sí' or normalize-space()='Si' or normalize-space()='Sí, eliminar' or normalize-space()='Si, eliminar']][1]");
-  return semantic.or(native).filter({ visible: true });
+  const standard = semantic.or(native).filter({ visible: true });
+  if (market !== 'CL') return standard;
+  // CL's native "Eliminar producto" surface omits "del carrito". Scope
+  // confirmation to its own visible panel, never a page-wide Si control.
+  const clPanel = page.getByText(/^Eliminar producto$/i).filter({ visible: true })
+    .locator("xpath=ancestor::*[.//button[normalize-space()='Sí' or normalize-space()='Si'] and .//button[normalize-space()='No']][1]")
+    .filter({ hasText: /seguro de que desea continuar/i, visible: true });
+  return standard.or(clPanel);
 }
 
 export async function runCompleteQuantity(page, cart, config, entry) {
@@ -49,7 +56,7 @@ export async function runCompleteQuantity(page, cart, config, entry) {
   const item = await presentation.findCartItemBySku(page, cart.sku);
   await item.getByRole('button', { name: /^Remove$|^Eliminar$/i }).click();
   // Reuse the existing native CartPage removal surface and confirmation copy.
-  const dialog = nativeQuantityRemovalDialog(page);
+  const dialog = nativeQuantityRemovalDialog(page, entry.market);
   await expect(dialog.first()).toBeVisible({ timeout: 30000 });
   await expect(dialog).toHaveCount(1);
   const confirm = dialog.getByRole('button', { name: /^S[ií](?:,\s*eliminar)?$/i });
