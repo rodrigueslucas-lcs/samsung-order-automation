@@ -35,6 +35,25 @@ test('PE quantity can isolate two controlled rows while retaining one distinct p
  assert.throws(()=>select({entries:[source,unit]},'FIRST',{...context,market:'CL'}));
 });
 
+test('PE reload blocks the next mutation until both quantities and the action match the current cart', async () => {
+ const { chromium, expect } = require('@playwright/test');
+ const browser = await chromium.launch({ headless:true });
+ try {
+   const page = await browser.newPage();
+   await page.setContent('<main><span>Subtotal</span><section><input aria-label="Quantity" value="1"></section><input id="target" value="1"><button disabled>-</button><div aria-busy="true"></div></main>');
+   const presentation = { findCartItemBySku: async (_, sku) => { assert.equal(sku,'RETAINED'); return page.locator('section'); } };
+   const ready = vm.runInNewContext(text+'\nwaitForPeQuantityControls;', { expect, presentation });
+   let reached = false;
+   const gate = ready(page, 'RETAINED', page.locator('#target'), 2, page.getByRole('button')).then(() => { reached = true; });
+   await page.locator('[aria-busy]').evaluate(node => node.remove());
+   await page.getByRole('button').evaluate(node => { node.disabled = false; });
+   assert.equal(reached, false);
+   await page.locator('#target').fill('2');
+   await gate;
+   assert.equal(reached, true);
+ } finally { await browser.close(); }
+});
+
 test('observed MX and CO native removal dialogs require their exact title and confirmation, without touching another dialog',async()=>{
  const {chromium,expect}=require('@playwright/test');const browser=await chromium.launch({headless:true});
  try{const page=await browser.newPage();const select=vm.runInNewContext(text+'\nnativeQuantityRemovalDialog;');

@@ -41,6 +41,19 @@ export function nativeQuantityRemovalDialog(page, market) {
   return standard.or(clPanel);
 }
 
+// On the PE two-item cart, the product label renders before the reloaded
+// quantity controls. Require both lines to agree with the fresh cart GET
+// before arming the single native mutation. Never retry a click.
+export async function waitForPeQuantityControls(page, retainedSku, quantity, current, button) {
+  const retained = await presentation.findCartItemBySku(page, retainedSku);
+  await expect(retained.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
+  const main = page.getByRole('main');
+  await expect(main.getByText('Subtotal', { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
+  await expect(main.locator('[aria-busy="true"], [class*="skeleton" i], [class*="spinner" i]').filter({ visible: true })).toHaveCount(0, { timeout: 30000 });
+  await expect(quantity).toHaveValue(String(current), { timeout: 30000 });
+  await expect(button).toBeEnabled({ timeout: 30000 });
+}
+
 export async function runCompleteQuantity(page, cart, config, entry) {
   let model = quantitySource(await refreshCommercialCart(page, cart, config, entry), cart.sku, entry);
   const initial = controlledQuantity(model, cart.sku);
@@ -55,6 +68,10 @@ export async function runCompleteQuantity(page, cart, config, entry) {
   for (const [name, wanted] of [['+', initial + 1], ['-', initial]]) {
     const item = await presentation.findCartItemBySku(page, cart.sku);
     const quantity = item.getByRole('textbox', { name: 'Quantity', exact: true });
+    const button = item.getByRole('button', { name, exact: true });
+    if (entry.retainedSku) {
+      await waitForPeQuantityControls(page, entry.retainedSku, quantity, controlledQuantity(model, cart.sku), button);
+    }
     const entryNumber = model.entries[0].entryNumber;
     if (!Number.isSafeInteger(entryNumber) || entryNumber < 0) throw new Error('DST_QUANTITY_NATIVE_ENTRY_REQUIRED');
     const acknowledged = page.waitForResponse(response => {
@@ -63,7 +80,7 @@ export async function runCompleteQuantity(page, cart, config, entry) {
         url.pathname === `/tokocommercewebservices/v2/${site}/users/current/carts/current/entries/${entryNumber}`;
     }, { timeout: 30000 });
     acknowledged.catch(() => {});
-    await item.getByRole('button', { name, exact: true }).click();
+    await button.click();
     const response = await acknowledged;
     if (response.request().postDataJSON()?.quantity !== wanted) throw new Error('DST_QUANTITY_NATIVE_REQUEST_MISMATCH');
     if (!response.ok() || await response.finished()) throw new Error('DST_QUANTITY_NATIVE_UPDATE_REJECTED');
