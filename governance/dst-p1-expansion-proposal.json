@@ -175,7 +175,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 259,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL login home page",
@@ -338,7 +338,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 280,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Create QA-only CL address",
@@ -515,7 +515,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 331,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -686,7 +686,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 353,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the product listing and choose the configured PDP variant",
@@ -843,7 +843,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 360,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL cart page ui"
@@ -999,7 +999,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 368,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order summary on cart page"
@@ -1155,7 +1155,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 375,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify rewards as a rewards user"
@@ -1313,7 +1313,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 385,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Add eligible CL BOGO product to cart",
@@ -1479,7 +1479,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 415,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -1631,7 +1631,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 431,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare the maximized CL desktop window without clipping the service dialog",
@@ -1798,7 +1798,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 456,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -1956,7 +1956,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 149,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2149,7 +2149,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 471,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL checkout button on cart page"
@@ -2306,7 +2306,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 479,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL step 1 contact details section"
@@ -2472,7 +2472,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 502,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -2657,7 +2657,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 576,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL select saved address"
@@ -2819,7 +2819,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 588,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option for reg user"
@@ -2978,7 +2978,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 599,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL able to checkout with a new address"
@@ -3146,7 +3146,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 623,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL save option not visible"
@@ -3304,7 +3304,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 659,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL different billing and shipping"
@@ -3467,7 +3467,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 631,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Select home delivery and validate its address fields"
@@ -3628,7 +3628,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 647,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate store pick up delivery option is available on checkout page"
@@ -3786,7 +3786,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 614,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL validate switching between delivery modes or saved/new address"
@@ -3949,7 +3949,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 689,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL verify back to top"
@@ -4112,7 +4112,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4267,7 +4267,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4421,7 +4421,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 765,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4576,7 +4576,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 775,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
@@ -4731,7 +4731,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 759,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate CL order confirmation screen"
@@ -4887,7 +4887,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 712,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -5059,7 +5059,7 @@
       "qstOwner": {
         "file": "tests/markets/cl/qst/base-store/official-p1.spec.js",
         "line": 739,
-        "sourceSha256": "56247c23585f17e9d3050f9370ef5bfd384513477f165ad28282b89017206f0a",
+        "sourceSha256": "2a78ab5681796e0454beb307d56023bda5c98009a40348a19015e4d3d6c032aa",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [
@@ -16007,7 +16007,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 74,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open the product listing and choose the configured PDP variant",
@@ -16113,7 +16113,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 92,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16224,7 +16224,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 125,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -16891,7 +16891,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 44,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Open PE storefront in desktop context",
@@ -16998,7 +16998,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 155,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -17109,7 +17109,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 143,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Prepare PE cart with controlled product",
@@ -17637,7 +17637,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 178,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -17740,7 +17740,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 192,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",
@@ -17848,7 +17848,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
         "line": 221,
-        "sourceSha256": "b1f8d0656649b4f8ec71bc0fed68bc74b8f5ca78de38af6ca6f1ffb24d93a351",
+        "sourceSha256": "be45697ac447f3aaf141740566bb032f66f612ea640f27dd66a0ee2438dc051f",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Reach guest delivery step",

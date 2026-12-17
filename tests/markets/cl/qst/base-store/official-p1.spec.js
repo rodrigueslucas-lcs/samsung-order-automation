@@ -27,6 +27,8 @@ import backofficeCredentialsModule from "../../../../../utils/backofficeAdminCre
 import clSamsungCredentials from "../../../../../utils/clSamsungCredentials";
 import clAuthLoginReturn from "../../../../../utils/clAuthLoginReturn.cjs";
 import { addConfiguredProductToClCart, bootstrapClStorefront, selectClCheckoutOption } from "../../../../../flows/cl/qstFlows";
+import { reachClGuestDelivery, reachClGuestPayment } from "../../../../../flows/cl/qstGuestDesktop";
+import desktop from "../../../../../flows/smb/qstDesktop.cjs";
 import { executeClPaymentOrder, continueClRegisteredDeliveryToPayment, completeClRegisteredContact as completeClContact } from "../../../../../flows/cl/paymentFlows";
 import clCareFlows from "../../../../../flows/cl/careFlows.cjs";
 import clPaymentCart from "../../../../../flows/cl/paymentCart.cjs";
@@ -127,26 +129,7 @@ test.describe("CL QST - Base Store Official P1", () => {
     }
   }
 
-  async function clGuestDelivery(page) {
-    const { cart: current } = await cart(page);
-    await current.proceedToCheckout();
-    const email = page.getByPlaceholder(/Ingresa tu correo|correo electr[oó]nico|email/i).first();
-    await expect(email).toBeVisible({ timeout: 30000 });
-    await email.fill(`cl-qst-${Date.now()}@mailinator.com`);
-    await page.getByRole("button", { name: /Compra como invitad/i }).first().click();
-    await expect(page).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/i, { timeout: 60000 });
-    await page.locator('input[name="firstName"]').first().fill("Cliente");
-    await page.locator('input[name="lastName"]').first().fill("Prueba");
-    await page.locator('input[name="phone"]').first().fill("987654321");
-    const document = page.locator('input[name="vatNumber"]:visible');
-    if (await document.count()) await document.first().fill("12345678-5");
-    await page.getByRole("button", { name: /Continuar a despacho/i }).filter({ visible: true }).first().click();
-    await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i, { timeout: 60000 });
-    await page.getByText(/Direcci[oó]n de despacho/i).filter({ visible: true }).first()
-      .waitFor({ state: "visible", timeout: 60000 });
-    await expect(page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] input[name="line2"]:visible').first())
-      .toBeVisible({ timeout: 60000 });
-  }
+  const clGuestDelivery = page => reachClGuestDelivery(page, config());
 
   {
     const test = checkoutLoginTest;
@@ -466,9 +449,13 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   });
 
-  test("SAM-24806 @qst @cl @base-store - UI validation in desktop view", async ({ page }) => {
+  test("SAM-24806 @qst @cl @base-store - UI validation in desktop view", async ({ page }, testInfo) => {
+    test.setTimeout(480000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    const cfg = await home(page);
+    const storefront = await home(page);
+    const cfg = storefront.environment === 'S2' && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
+      ? { ...storefront, sku: storefront.paymentSku, pdpUrl: storefront.paymentPdpUrl }
+      : storefront;
     const homepage = new HomePage(page, {
       setupUrl: null,
       homeUrl: cfg.baseUrl.href,
@@ -478,7 +465,13 @@ test.describe("CL QST - Base Store Official P1", () => {
     const attributes = await homepage.validateHomepageAttributes();
     expect(attributes.headerVisible).toBe(true);
     expect(attributes.footerVisible).toBe(true);
-    expect(await page.locator("img").count()).toBeGreaterThan(0);
+    await expect(page.locator("img:visible").first()).toBeVisible({ timeout: 30000 });
+    const journey = desktop.desktopJourney(page,testInfo,cfg);
+    await journey.observe('home');
+    await test.step('Inspect desktop guest checkout through Payment without submitting an order', async () => {
+      await reachClGuestPayment(page, cfg, journey.observe);
+    });
+    journey.verify();
   });
 
   test("SAM-24808 @qst @cl @base-store - Checkout button on cart page", async ({ page }) => {

@@ -7,6 +7,7 @@ import MarketPaymentPage from "../../pages/MarketPaymentPage";
 import { testData } from "../../utils/testData";
 import peBusinessEvidence from "../../utils/peBusinessEvidence.cjs";
 import productCartReadback from "../../utils/productCartReadback.cjs";
+import peBogoEvidence from "./bogoEvidence.cjs";
 import { test, expect } from "@playwright/test";
 
 const { captureBusinessExchange, attachProductContext } = peBusinessEvidence;
@@ -21,7 +22,7 @@ async function bootstrapPeStorefront(page, config) {
   });
 }
 
-export async function addConfiguredProductToPeCart(page, config, { addButtonName } = {}) {
+export async function addConfiguredProductToPeCart(page, config, { addButtonName, observeDesktop } = {}) {
   await bootstrapPeStorefront(page, config);
   const testInfo = test.info();
   await attachProductContext(testInfo, config);
@@ -34,7 +35,12 @@ export async function addConfiguredProductToPeCart(page, config, { addButtonName
   });
   await test.step("Open controlled PE PDP and add configured product to cart", async () => {
     await captureBusinessExchange(page, testInfo, "Add to Cart", () =>
-      product.addConfiguredPdpToCart({ waitForCartMutation: true, ...(addButtonName ? { addButtonName } : {}) })
+      product.addConfiguredPdpToCart({ waitForCartMutation: true, ...(addButtonName ? { addButtonName } : {}),
+        ...(observeDesktop ? { configureProduct: async () => {
+          await expect(page.getByRole('main').getByText(config.sku,{exact:true}).filter({visible:true}).first()).toBeVisible({timeout:60000});
+          await expect(page.getByRole('main').locator('img:visible').first()).toBeVisible({timeout:60000});
+          await observeDesktop('pdp');
+        }} : {}) })
     );
   });
 
@@ -48,7 +54,33 @@ export async function addConfiguredProductToPeCart(page, config, { addButtonName
 
 export async function reachPeGuestDelivery(page, config, options = {}) {
   const testInfo = test.info();
-  const cart = await addConfiguredProductToPeCart(page, config);
+  const cart = await addConfiguredProductToPeCart(page, config, { observeDesktop:options.observeDesktop });
+  if (options.observeDesktop) {
+    const skus = page.getByRole('main').getByText(config.sku, { exact: true }).filter({ visible: true });
+    await expect(skus.first()).toBeVisible({ timeout: 30000 });
+    if (await skus.count() > 1) {
+      // The promotion can repeat the paid SKU. Reconcile every visible copy
+      // against the native persisted cart before continuing to guest checkout.
+      const [response] = await Promise.all([
+        page.waitForResponse(response => {
+          const url = new URL(response.url());
+          return response.request().method() === 'GET' &&
+            url.origin === 'https://' + config.environment.toLowerCase() + '-smb-api-cdn.ecom-stg.samsung.com' &&
+            url.pathname === '/tokocommercewebservices/v2/pe/users/current/carts/current';
+        }, { timeout: 60000 }),
+        page.reload({ waitUntil: 'domcontentloaded' }),
+      ]);
+      expect(response.status()).toBe(200);
+      const proof = peBogoEvidence.validatePeBogoCart(await response.json(), config.sku);
+      const sameSkuGifts = proof.gifts.filter(gift => gift.sku === config.sku);
+      expect(sameSkuGifts.length).toBeGreaterThan(0);
+      await expect(skus).toHaveCount(1 + sameSkuGifts.length, { timeout: 30000 });
+      await testInfo.attach('PE visual cart paid and gift copies', { body: JSON.stringify(proof), contentType: 'application/json' });
+    } else {
+      await cart.validateProductInCart();
+    }
+    await options.observeDesktop('cart');
+  }
   await options.observeStage?.('cart', page);
   if (options.requireQuantityOne) {
     await test.step("Verify controlled PE order cart contains quantity one", () => cart.validateQuantityLowerBoundary());
@@ -58,6 +90,10 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
   });
 
   const guest = new GuestLoginPage(page);
+  if (options.observeDesktop) {
+    await expect(page.locator('input[type=email]:visible').first()).toBeVisible({timeout:30000});
+    await options.observeDesktop('guest');
+  }
   await test.step("Continue as guest with isolated QST email", async () => {
     await captureBusinessExchange(page, testInfo, "Guest Checkout Session", () =>
       guest.checkoutAsGuest(`pe-qst-${Date.now()}@mailinator.com`)
@@ -65,6 +101,10 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
   });
 
   const checkout = new CheckoutPage(page);
+  if (options.observeDesktop) {
+    await expect(page.locator('input[name=firstName]:visible').first()).toBeVisible({timeout:30000});
+    await options.observeDesktop('contact');
+  }
   await test.step("Complete customer contact information", async () => {
     await captureBusinessExchange(page, testInfo, "Checkout Contact", () =>
       checkout.fillCustomerData(testData.customer)
@@ -97,12 +137,14 @@ export async function reachPeGuestPayment(page, config, options = {}) {
     });
   });
   await test.step("Continue to payment", async () => {
+    await options.observeDesktop?.('delivery');
     await captureBusinessExchange(page, testInfo, "Checkout to Payment", () =>
       checkout.continueToPayment({ expectedPaymentMode: options.expectedPaymentMode })
     );
   });
   const payment = new MarketPaymentPage(page, { market: "PE" });
   await payment.validatePaymentPage({ expectedPaymentMode: options.expectedPaymentMode });
+  await options.observeDesktop?.('payment');
   await options.observeStage?.('payment', page);
   return { cart, checkout, payment };
 }

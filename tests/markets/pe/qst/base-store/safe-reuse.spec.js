@@ -3,6 +3,7 @@ import {observeCart,summary as validateNativeSummary} from '../../../../../flows
 import {cartDetails} from '../../../../../flows/smb/dstSummaryScenarios';
 import {assertPeBilling} from '../../../../../flows/smb/dstPeAddresses';
 import cartUiAssertions from '../../../../../flows/smb/cartUi.cjs';
+import desktop from '../../../../../flows/smb/qstDesktop.cjs';
 import { test, expect } from "@playwright/test";
 import HomePage from "../../../../../pages/HomePage";
 import GuestLoginPage from "../../../../../pages/GuestLoginPage";
@@ -15,6 +16,7 @@ import { testData } from "../../../../../utils/testData";
 import {
   addConfiguredProductToPeCart,
   reachPeGuestDelivery,
+  reachPeGuestPayment,
 } from "./peQstFlows";
 
 const { getPeQstConfig } = peConfigModule;
@@ -44,9 +46,14 @@ function recordOfficialEvidence(testInfo, zephyrId) {
   recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata(zephyrId));
 }
 
-test("SAM-25079 @qst @pe @base-store @safe @reuse - UI validation in desktop view baseline", async ({ page }, testInfo) => {
-  test.setTimeout(180000);
-  const config = requirePeStorefront();
+test("SAM-25079 @qst @pe @base-store @safe @reuse - UI validation in desktop view", async ({ page }, testInfo) => {
+  test.setTimeout(480000);
+  const base = requirePeProductConfig();
+  const config = base.environment === 'S2' && base.sku === peConfigModule.PROVEN_PE_QST_ST2_SKU &&
+    !process.env.PE_QST_PDP_URL && !base.guestDeliveryModeCode
+    ? { ...base, guestDeliveryModeCode:'pe-NORMAL2-0to1KG' } : base;
+  await page.setViewportSize({width:1440,height:900});
+  const journey = desktop.desktopJourney(page,testInfo,config);
   recordOfficialEvidence(testInfo, "SAM-25079");
 
   await test.step("Open PE storefront in desktop context", () =>
@@ -68,10 +75,9 @@ test("SAM-25079 @qst @pe @base-store @safe @reuse - UI validation in desktop vie
     expect(attributes.footerVisible).toBe(true);
   });
 
-  testInfo.annotations.push({
-    type: "qst-reuse-note",
-    description: "Homepage baseline only; official desktop UI case still requires all-page, broken-image, copyright and spacing validation.",
-  });
+  await journey.observe('home');
+  await reachPeGuestPayment(page,config,{observeDesktop:journey.observe});
+  journey.verify();
 });
 
 test("SAM-25061 @qst @pe @base-store @safe @reuse - Able to add to Cart from PDP", async ({ page }, testInfo) => {
