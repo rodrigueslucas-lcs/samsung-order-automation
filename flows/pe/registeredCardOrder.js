@@ -6,9 +6,11 @@ import { testData } from '../../utils/testData';
 import attempt from '../../utils/peCardOrderAttempt.cjs';
 import causal from '../../utils/causalOrderReadback.cjs';
 
-export async function completePeRegisteredCardOrder(page, config) {
+export async function completePeRegisteredCardOrder(page, config, { id = 'SAM-25095', hold } = {}) {
+  if (id !== 'SAM-25095' && (id !== 'SAM-25057' || !hold || !['S1', 'S2'].includes(config.environment) ||
+      process.env.ALLOW_ORDER_SUBMIT !== '1')) throw Error('PE_REGISTERED_ORDER_SCOPE_REQUIRED');
   // Check before reachPeRegisteredPayment resets this account's cart.
-  attempt.assertAvailable(config);
+  attempt.assertAvailable(config, { id });
   const api = `https://${config.environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/pe`;
   let nativeCart;
   const observe = response => {
@@ -42,7 +44,8 @@ export async function completePeRegisteredCardOrder(page, config) {
       read, sku: config.sku, quantity: 1, expectedTotal: cart.totalPrice.value,
     });
     const baseline = await reader.beforeSubmit();
-    const journal = attempt.begin(page, config);
+    hold?.begin();
+    const journal = attempt.begin(page, config, { id });
     let result;
     try {
       result = await test.step('Submit the authorized card payment exactly once', () => payment.placeOrderAndCapture({

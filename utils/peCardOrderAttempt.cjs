@@ -1,7 +1,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const { requirePaymentSubmitOptIn } = require('./destructiveGuards');
 function scope(config, id = 'SAM-25095') {
-  if (!['SAM-25095', 'SAM-25096', 'SAM-25097', 'SAM-25099'].includes(id)) throw Error('PE_CARD_SCENARIO_NOT_APPROVED');
+  if (!['SAM-25057', 'SAM-25095', 'SAM-25096', 'SAM-25097', 'SAM-25099'].includes(id)) throw Error('PE_CARD_SCENARIO_NOT_APPROVED');
   const root = new URL(config.baseUrl);
   const hosts = { S1: 'stg.shop.samsung.com', S2: 'stg2.shop.samsung.com' };
   if (!hosts[config.environment] || root.protocol !== 'https:' || root.hostname !== hosts[config.environment] ||

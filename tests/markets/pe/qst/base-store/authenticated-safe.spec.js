@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { completePeRegisteredCardOrder } from "../../../../../flows/pe/registeredCardOrder";
+import holds from "../../../../../utils/qstSubmissionHold.cjs";
+import historyProof from "../../../../../utils/peCurrentPrevious.cjs";
 import MyOrdersPage from "../../../../../pages/MyOrdersPage";
 import peAuthStateModule from "../../../../../utils/peAuthState";
 import peConfigModule from "../../../../../config/markets/pe";
@@ -49,50 +52,49 @@ test.describe("PE QST - authenticated safe reuse", () => {
     });
   });
 
-  test("SAM-25057 @qst @pe @base-store @safe @registered @reuse - My Orders page", async ({ page }, testInfo) => {
-    test.setTimeout(240000);
-    recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata("SAM-25057"));
-
-    const auth = getPeAuthState();
-    await test.step("Validate authenticated PE storefront session", async () => {
-      await auth.validateAuthenticatedSession(page);
-    });
-
+  test("SAM-25057 @qst @pe @base-store @destructive @registered - Place an order and look up current and previous orders", async ({page}, testInfo) => {
+    test.setTimeout(540000);
+    const id = "SAM-25057";
     const config = getPeQstConfig();
-    const myOrders = new MyOrdersPage(page, {
-      origin: config.baseUrl.origin,
-      market: "pe",
+    const auth = getPeAuthState();
+    const orders = new MyOrdersPage(page, {origin:config.baseUrl.origin, market:"pe"});
+    const hold = holds.submissionHold("PE", config.environment, id);
+    recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata(id));
+    hold.assertClear();
+    const prior = await test.step("Identify an existing order in this PE account before checkout", async () => {
+      await auth.validateAuthenticatedSession(page);
+      await page.keyboard.press("Escape");
+      const history = await peOrderHistory.openPeOrderHistory(page, orders);
+      const codes = historyProof.codes(history);
+      if (!codes.length) throw Error("BLOCKED: PE previous order required for SAM-25057");
+      await expect.poll(async () => historyProof.visiblePrevious(codes, await orders.visibleOrderCodes()),
+        {timeout:45000}).toBeTruthy();
+      return codes;
     });
-    let history;
-    await test.step("Open My Orders", async () => {
-      history = await peOrderHistory.openPeOrderHistory(page, myOrders, {
-        onRecovery: () => testInfo.annotations.push({
-          type: "qst-navigation-recovery",
-          description: "PE My Orders returned a successful document but stayed blank; repeated its read-only navigation once before validating API and UI.",
-        }),
-      });
+    test.skip(process.env.ALLOW_ORDER_SUBMIT !== "1" || process.env.ALLOW_PAYMENT_SUBMIT !== "1",
+      "Order history checked. The official journey requires both order and payment authorization.");
+    const receipt = await test.step("Place one registered card order and verify its receipt and cart identity", () =>
+      completePeRegisteredCardOrder(page, config, { id, hold }));
+    recordBusinessEvidence(testInfo, receipt);
+    const code = receipt.orderCode.split("_")[0];
+    await test.step("Verify the new and a pre-existing order in My Orders", async () => {
+      await page.keyboard.press("Escape");
+      const history = await peOrderHistory.openPeOrderHistory(page, orders);
+      await expect.poll(async () => historyProof.hasBoth(prior, history, await orders.visibleOrderCodes(), code),
+        {timeout:45000}).toBe(true);
     });
-    await test.step("Validate order history is available", async () => {
-      if (Array.isArray(history.currentOrders) && history.currentOrders.length === 0 &&
-          Array.isArray(history.previousOrders) && history.previousOrders.length === 0) {
-        await expect(page).toHaveURL(/\/pe\/mypage\/orders(?:[?#]|$)/);
-        const main = page.getByRole("main");
-        await expect(main.getByText("No tiene ningún producto en sus pedidos.", { exact: true })).toBeVisible();
-        await expect(main.getByRole("textbox", { name: "Número de pedido", exact: true })).toBeVisible();
-        await expect(main.getByRole("button", { name: "Buscar pedido", exact: true })).toBeDisabled();
-        expect(await myOrders.visibleOrderCodes()).toEqual([]);
-        testInfo.annotations.push({ type: "qst-order-history-state", description: `${config.environment} authenticated API and UI confirm an empty order history.` });
-        return;
-      }
-      await expect.poll(() => myOrders.visibleOrderCodes().then((codes) => codes.length), {
-      timeout: 60000,
-      message: "The authenticated PE My Orders page must list an order after loading.",
-      }).toBeGreaterThan(0);
+    await test.step("Search for the just-confirmed order using Buscar pedido", async () => {
+      const main = page.getByRole("main");
+      const field = main.getByRole("textbox", {name:/Número de pedido/i});
+      await field.fill(code);
+      const action = main.getByRole("button", {name:/Buscar pedido/i});
+      await expect(action).toBeEnabled();
+      await action.click();
+      await expect.poll(async () => historyProof.onlyMatch(await orders.visibleOrderCodes(),code),
+        {timeout:45000}).toBe(true);
+      await expect(main.getByText(code,{exact:false}).first()).toBeVisible();
     });
-    const orderCodes = await myOrders.visibleOrderCodes();
-    testInfo.annotations.push({
-      type: "qst-order-history-count",
-      description: String(orderCodes.length),
-    });
+    hold.confirmed(receipt.orderCode);
+    recordBusinessEvidence(testInfo, {orderCode:receipt.orderCode, previousOrderVisible:true, lookupVerified:true});
   });
 });

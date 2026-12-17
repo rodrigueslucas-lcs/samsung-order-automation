@@ -15741,7 +15741,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
         "line": 32,
-        "sourceSha256": "6a4f7814d71b4c7df822111f5bb312ca995b611d675dd9f49d974c18becf40af",
+        "sourceSha256": "e35414baf92c1393a3628db77fdd48d74d34ba0c1f253b55e163210084d381ab",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session"
@@ -15916,7 +15916,7 @@
       "qstOwner": {
         "file": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
         "line": 52,
-        "sourceSha256": "6a4f7814d71b4c7df822111f5bb312ca995b611d675dd9f49d974c18becf40af",
+        "sourceSha256": "e35414baf92c1393a3628db77fdd48d74d34ba0c1f253b55e163210084d381ab",
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [
           "Validate authenticated PE storefront session",

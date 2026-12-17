@@ -3,7 +3,7 @@ const fs = require('node:fs'), vm = require('node:vm');
 function fixture({ unresolved = false, captureError = false, newOrder = true, confirmationError = false } = {}) {
   const events = [], code = 'PE261214-12345678';
   let responseListener;
-  const page = { on(_, fn) { responseListener = fn; }, off() { events.push('detach'); }, context: () => ({ request: { get: async (_, options) => { assert.deepEqual(Object.keys(options.headers), ['authorization']); return { ok: () => true, json: async () => ({ entries: [{product:{code:'SKU'},quantity:1}],totalPrice:{value:100} }) }; } } }) };
+  const page = { url: () => 'https://stg2.shop.samsung.com/pe/orderConfirmation', on(_, fn) { responseListener = fn; }, off() { events.push('detach'); }, context: () => ({ request: { get: async (_, options) => { assert.deepEqual(Object.keys(options.headers), ['authorization']); return { ok: () => true, json: async () => ({ entries: [{product:{code:'SKU'},quantity:1}],totalPrice:{value:100} }) }; } } }) };
   const expect = actual => ({ toContain: value => assert.ok(actual.includes(value)) });
   expect.poll = fn => ({ toBe: async value => assert.equal(fn(),value) });
   class Payment { async selectCreditCard(){events.push('select');} async fillCardData(){events.push('fill');} async validateCreditCardReady(){events.push('ready');} async placeOrderAndCapture(){events.push('submit');if(captureError)throw Error('AMBIGUOUS_PROVIDER');return {orderCode:code,outcome:'CONFIRMATION'};} }
@@ -17,7 +17,7 @@ function fixture({ unresolved = false, captureError = false, newOrder = true, co
   return { events, run:()=>context.run(page,{environment:'S2',sku:'SKU',baseUrl:'https://stg2.shop.samsung.com/pe/'}) };
 }
 test('PE completion requires readiness, history baseline, one submission, causal readback and receipt before confirmation',async()=>{
-  const f=fixture();const result=await f.run();assert.equal(result.confirmationValidated,true);
+  const f=fixture();const result=await f.run();assert.equal(result.confirmationValidated,true);assert.equal(result.confirmationPath,'/pe/orderConfirmation');
   assert.deepEqual(f.events,['guard','cart','select','fill','ready','baseline','journal','submit','readback','observe','receipt','confirm','detach']);
 });
 test('an unresolved prior order stops before cart mutation',async()=>{const f=fixture({unresolved:true});await assert.rejects(f.run(),/UNRESOLVED/);assert.deepEqual(f.events,['guard']);});
