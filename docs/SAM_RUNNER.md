@@ -53,6 +53,8 @@ Cada nova invocação explícita tem seu próprio identificador no terminal e re
 
 Addi continua parcial. O comando permite observar o resultado real de Pagar ahora na loja. Não autoriza contratar crédito no provedor. Uma rejeição ou transição sem confirmação do pedido e do callback termina sem PASS. Cash PE e SafetyPay podem reproduzir RT-806097 e RT-806098. Para conferir o erro da execução atual, abra o relatório indicado na saída.
 
+Em CL, se o checkout ainda exibir `Puntos canjeados` de uma compra anterior, o teste mostra o motivo e termina com erro. Uma nova tentativa local tem seu próprio registro. Ela não cancela nem reaproveita o resgate de outro pedido. Confira o ID e o estado do carrinho antes de repetir. No MX, o SAM-25002 ainda tem etapas posteriores ao pedido pendentes e o SAM-25005 ainda depende da confirmação do Mercado Pago.
+
 ### Mobile sem pagamento
 
 ```powershell

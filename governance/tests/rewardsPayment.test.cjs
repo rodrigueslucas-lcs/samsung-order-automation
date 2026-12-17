@@ -50,3 +50,15 @@ for(const ambiguous of [false,true])test('CL informational component cannot subs
 test('Payment URL alone is insufficient: await the native controls before choosing the Rewards form',async()=>{
  const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"></section><script>setTimeout(()=>{document.querySelector("section").innerHTML=\'<app-payment-mode-rewards><div class="rewards-amount"><b class="bold-text">14.840</b></div><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>\'},200)</script>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');assert.equal((await rewards.prepareRewardsPayment(page,'CL')).amount,50);assert.equal(await page.evaluate(()=>window.financial),undefined);}finally{await browser.close();}
 });
+
+test('CL shows a prior redemption instead of a new form without reusing it',async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  const page=await browser.newPage();
+  await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:
+   '<section data-activestepname="CHECKOUT_STEP_PAYMENT"><span>Puntos canjeados. Monto por pagar $1.411.430.</span><button onclick="window.clicked=true">Pagar ahora</button></section>'}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  await assert.rejects(rewards.prepareRewardsPayment(page,'CL'),/CL_REWARDS_PRIOR_SPLIT_RECONCILE/);
+  assert.equal(await page.evaluate(()=>window.clicked),undefined);
+ } finally {await browser.close();}
+});

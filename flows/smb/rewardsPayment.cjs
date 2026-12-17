@@ -13,7 +13,13 @@ async function prepareRewardsPayment(page,market){
  const input=rewards.locator('#rewards-input-field');
  const toggle=payment.getByRole('button',{name:/^Samsung Rewards/i}).filter({visible:true});
  // Payment route changes before the native paymentmodes GET finishes.
- await expect.poll(async()=>await payment.locator('#rewards-input-field').filter({visible:true}).count()>0||await toggle.count()>0,{timeout:30000,message:'Native Rewards payment controls must render before form selection'}).toBe(true);
+ const applied=payment.getByText(/Puntos canjeados/i).filter({visible:true});
+ await expect.poll(async()=>{
+  if(market==='CL' && await applied.count())return true;
+  return await payment.locator('#rewards-input-field').filter({visible:true}).count()>0 || await toggle.count()>0;
+ },{timeout:30000,message:'Native Rewards payment controls must render before form selection'}).toBe(true);
+ if(market==='CL' && await applied.count())
+  throw Error('CL_REWARDS_PRIOR_SPLIT_RECONCILE: Puntos canjeados is still visible. No new redemption or payment was submitted.');
  if(!await payment.locator('#rewards-input-field').filter({visible:true}).count()){
   await expect(toggle).toHaveCount(1);await toggle.click();
  }

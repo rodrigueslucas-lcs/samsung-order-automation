@@ -6906,25 +6906,42 @@
       },
       "currentRuntime": {
         "status": "PASS",
-        "evidence": "test-results/evidence/qst-completion/rewards-functional-2026-12-11/SAM-24825.json",
-        "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
-        "verificationType": "AUTHORIZED_CONTROLLED_E2E_PLUS_READONLY_API_RECONCILIATION",
-        "canonicalSpecExecuted": false,
-        "orderCode": "CL261210-79042407_7",
-        "rawPlaywrightStatus": "failed",
-        "previousFailurePreserved": true,
-        "rawEvidenceAvailable": false,
-        "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
+        "evidence": "test-results/sam/cl/s2/6bf62fcb-f6d4-49b7-877b-785aeb159b83/results.json",
+        "commit": "dd06b5644d511b871d52aa688ed13b59b4b0c022",
+        "verificationType": "CANONICAL_CONTROLLED_E2E_PLUS_READONLY_API_RECONCILIATION",
+        "canonicalSpecExecuted": true,
+        "orderCode": "CL261217-79095909_261217145451989",
+        "rawPlaywrightStatus": "passed",
+        "redemptionEvidence": "test-results/sam/cl/s2/3118ac7a-96e8-42ed-9da0-ea0e43108156/results.json",
+        "reconciliationEvidence": "test-results/qst-followup/qst0947-cl-confirm-1797519647142.json",
+        "receiptEvidence": "test-results/qst-followup/qst0947-cl-receipt-1797519812210.json",
+        "orderStatus": "TEMPORARY",
+        "burnedRewardPoints": 50,
+        "remainingCLP": 1411430,
+        "submitBusinessCode": 601,
+        "cardSettlementVerified": false
       },
       "implementationEvidence": {
         "component": "flows/cl/clRewardsOrder.cjs#completeClRewards",
-        "validation": "S2 single-case grant for 50 CLP. Checks balance and remainder, one sandbox card submission and a unique new own order by history and detail. Canonical purchase awaits verified FIRST."
+        "validation": "S2 canonical controlled order after resuming the same pre-card redemption. The new own order and receipt show the order ID, 50 burned points and CLP 1411430 due. Payment settlement was not observed. Independent run 94001894 stopped at the same cart with the original redemption. No second submit."
       },
       "runtimeHistory": [
         {
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "PASS",
+          "evidence": "test-results/evidence/qst-completion/rewards-functional-2026-12-11/SAM-24825.json",
+          "commit": "bbcf77c9a061c2787cd1dd0e9d4c1417dd630c54",
+          "verificationType": "AUTHORIZED_CONTROLLED_E2E_PLUS_READONLY_API_RECONCILIATION",
+          "canonicalSpecExecuted": false,
+          "orderCode": "CL261210-79042407_7",
+          "rawPlaywrightStatus": "failed",
+          "previousFailurePreserved": true,
+          "rawEvidenceAvailable": false,
+          "evidenceRetentionIncident": "test-results/qst-priority/evidence-retention-2026-12-14/observations.json"
         }
       ]
     },
