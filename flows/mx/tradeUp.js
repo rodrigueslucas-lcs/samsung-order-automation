@@ -34,14 +34,18 @@ async function readCart(page, config) {
 }
 
 async function addTv(page, config, scope) {
-  const [identity] = await Promise.all([
-    page.waitForResponse(response => {
-      const url = new URL(response.url());
-      return response.request().method() === 'GET' && url.origin + url.pathname === scope.api.slice(0, -1);
+  // The bootstrap home can finish its own user request during navigation.
+  // Only a request started by the TV PDP can establish the cart identity.
+  const [request] = await Promise.all([
+    page.waitForRequest(candidate => {
+      const url = new URL(candidate.url());
+      return candidate.method() === 'GET' && url.origin + url.pathname === scope.api.slice(0, -1) &&
+        candidate.frame() === page.mainFrame() && candidate.frame().url() === config.pdpUrl.href;
     }, { timeout: 30000 }),
     page.goto(config.pdpUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 }),
   ]);
-  if (identity.status() !== 200 || (await identity.json()).uid !== 'anonymous') {
+  const identity = await request.response();
+  if (identity?.status() !== 200 || (await identity.json()).uid !== 'anonymous') {
     throw Error('MX_TRADE_UP_GUEST_REQUIRED');
   }
   await expect(page).toHaveURL(config.pdpUrl.href);
@@ -107,24 +111,35 @@ export async function verifyMxTradeUp(page, config, info) {
     await dialog.getByRole('button', { name: 'Continuar', exact: true }).click();
     const condition = dialog.getByRole('heading', { name: /dispositivo est[aá] en buenas condiciones/i });
     const selectAi = dialog.getByRole('heading', { name: /Ingresa el número de serie de tu producto/i });
-    await expect(condition.or(selectAi)).toBeVisible({ timeout: 30000 });
-    if (await condition.isVisible()) {
-      await expect(dialog.getByRole('heading', { name: 'Samsung 58” o más' })).toBeVisible();
-      await expect(dialog).toContainText(/Descuento Eco Renueva\s*\$[1-9]/);
-      const next = dialog.getByRole('button', { name: 'Continuar', exact: true });
-      await expect(next).toBeDisabled();
-      await dialog.getByText('Sí', { exact: true }).click();
-      await expect(next).toBeEnabled();
-      await next.click();
-      await expect(condition).toBeHidden();
+    // The optional campaign may precede or follow the TV assessment.
+    // Visit each step at most once and wait for the actual review checkbox.
+    const review = dialog.getByRole('checkbox');
+    const seen = new Set();
+    for (let step = 0; step < 2; step++) {
+      await expect(condition.or(selectAi).or(review)).toBeVisible({ timeout: 30000 });
+      if (await review.isVisible()) break;
+      if (await condition.isVisible()) {
+        if (seen.has('condition')) throw Error('MX_TRADE_UP_REPEATED_ASSESSMENT');
+        seen.add('condition');
+        await expect(dialog.getByRole('heading', { name: 'Samsung 58” o más' })).toBeVisible();
+        await expect(dialog).toContainText(/Descuento Eco Renueva\s*\$[1-9]/);
+        const next = dialog.getByRole('button', { name: 'Continuar', exact: true });
+        await expect(next).toBeDisabled();
+        await dialog.getByText('Sí', { exact: true }).click();
+        await expect(next).toBeEnabled();
+        await next.click();
+        await expect(condition).toBeHidden({ timeout: 30000 });
+      } else {
+        if (seen.has('campaign')) throw Error('MX_TRADE_UP_REPEATED_CAMPAIGN');
+        seen.add('campaign');
+        await expect(selectAi).toBeVisible();
+        await expect(dialog).toContainText(/cashback con Select AI/i);
+        await expect(dialog.getByRole('textbox')).toHaveValue('');
+        await dialog.getByRole('button', { name: 'Agregar descuento', exact: true }).click();
+        await expect(selectAi).toBeHidden({ timeout: 30000 });
+      }
     }
-    // Select AI is an optional cashback campaign. No device serial is needed.
-    await expect(selectAi.or(dialog.getByRole('checkbox'))).toBeVisible({ timeout: 30000 });
-    if (await selectAi.isVisible()) {
-      await expect(dialog).toContainText(/cashback con Select AI/i);
-      await expect(dialog.getByRole('textbox')).toHaveValue('');
-      await dialog.getByRole('button', { name: 'Agregar descuento', exact: true }).click();
-    }
+    await expect(review).toBeVisible({ timeout: 30000 });
   });
   await test.step('Apply the reviewed TV service to the guest cart once', async () => {
     await expect(dialog).toContainText(/Samsung\s+58” o más/i, { timeout: 30000 });
