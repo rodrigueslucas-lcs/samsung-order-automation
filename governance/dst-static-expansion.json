@@ -2308,8 +2308,8 @@
       "sourcePriority": "High",
       "stepsSha256": "b890ece818df729417bd76bdca7634a7d09b85018ea37427b73240fda32bedc2",
       "expectedSha256": "9653b48faf250e6fc1d36817e9e5786004086fb1ae91da1b68f4693d85436e4d",
-      "coverageStage": "PARTIAL",
-      "remainingGap": "Google XML protocol implemented; approved Samsung operation URL/actual feed protocol still required before claiming integral implementation."
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": ["S2 Atom XML from the market Google Shopping endpoint in docs/smb_priority_templates. S1 requires an approved staging feed URL."]
     },
     {
       "id": "SAM-24872",
@@ -2325,8 +2325,8 @@
       "sourcePriority": "High",
       "stepsSha256": "b890ece818df729417bd76bdca7634a7d09b85018ea37427b73240fda32bedc2",
       "expectedSha256": "9653b48faf250e6fc1d36817e9e5786004086fb1ae91da1b68f4693d85436e4d",
-      "coverageStage": "PARTIAL",
-      "remainingGap": "Google XML protocol implemented; approved Samsung operation URL/actual feed protocol still required before claiming integral implementation."
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": ["S2 Atom XML from the market Google Shopping endpoint in docs/smb_priority_templates. S1 requires an approved staging feed URL."]
     },
     {
       "id": "SAM-24783",
@@ -2342,8 +2342,8 @@
       "sourcePriority": "High",
       "stepsSha256": "b890ece818df729417bd76bdca7634a7d09b85018ea37427b73240fda32bedc2",
       "expectedSha256": "9653b48faf250e6fc1d36817e9e5786004086fb1ae91da1b68f4693d85436e4d",
-      "coverageStage": "PARTIAL",
-      "remainingGap": "Google XML protocol implemented; approved Samsung operation URL/actual feed protocol still required before claiming integral implementation."
+      "implementationStatus": "IMPLEMENTED",
+      "dependencies": ["S2 Atom XML from the market Google Shopping endpoint in docs/smb_priority_templates. S1 requires an approved staging feed URL."]
     },
     {
       "id": "SAM-25063",
@@ -2540,7 +2540,7 @@
       "stepsSha256": "b29438cf0cbcbc8b27ad934fd2cb6d7b78f8d36c084c100fb87de288a63e9148",
       "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84",
       "dependencies": [
-        "DST_CO_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant. No guessed URL or SKU."
+        "Direct S2 PDP approved when PLP is entry only. On S1, DST_CO_PLP_URL must be an approved staging PLP containing the existing product fixture and selectable variant."
       ]
     },
     {
@@ -2762,6 +2762,36 @@
       "sourcePriority": "High",
       "stepsSha256": "08fd2ba6809a8cf10bcda3e86b90a95b195d80dc61f547599943bd4a5e97fd8c",
       "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
+    },
+    {
+      "id": "SAM-24895",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/co/dst/base-store/cart-care.spec.js",
+      "kind": "cart-care",
+      "title": "SC+ on cart page",
+      "block": "cart-care",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+      "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+    },
+    {
+      "id": "SAM-24795",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/cl/dst/base-store/guest-rewards.spec.js",
+      "kind": "guest-rewards",
+      "title": "Verify rewards text as a Guest User",
+      "block": "guest-rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "1cf911415b8e11a1d7c4b45a82502bf008a16ad3a0cdbdc856efda66ee393e88",
+      "expectedSha256": "b063ea017e72eadfb6257d2ff84177eb3e1b98db3c157b2a4c4fb8c260164da2"
     }
   ]
 }

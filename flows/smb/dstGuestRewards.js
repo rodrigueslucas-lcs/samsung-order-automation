@@ -2,6 +2,8 @@ import { expect } from '@playwright/test';
 import mxConfig from '../../utils/mxConfig';
 import peConfig from '../../config/markets/pe';
 import clConfig from '../../config/markets/cl';
+import coConfig from '../../config/markets/co';
+import coReminder from '../co/notificationReminder.cjs';
 import { reachMxGuestPayment } from '../../tests/markets/mx/dst/base-store/mxFlows';
 import { reachPeGuestPayment } from '../pe/storefrontCheckout';
 import { assertDstCommerceAvailable } from './dstQuickWins';
@@ -53,9 +55,13 @@ export async function withDstGuestRewards(browser, info, market, id) {
 }
 
 export async function withDstGuestScenario(browser, info, market, id, run) {
-  const selected = market === 'CL' ? { config: clConfig.getClQstConfig } : targets[market];
+  const selected = market === 'CL' ? { config: clConfig.getClQstConfig }
+    : market === 'CO' ? { config: coConfig.getCoQstConfig } : targets[market];
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
-  const cartIds = { MX: ['SAM-24976','SAM-24977'], PE: ['SAM-25067','SAM-25078','SAM-25060'], CL: ['SAM-24789'] }[market] || [];
+  const cartIds = {
+    MX: ['SAM-24976', 'SAM-24977'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060'],
+    CL: ['SAM-24789', 'SAM-24795'], CO: ['SAM-24895', 'SAM-24881'],
+  }[market] || [];
   if (!selected || !id || ![selected.id, saveId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   // On S2 the Flip6 guest cart offers two normal delivery modes. The first
   // one returned HTTP 500 on both native updates. Use the confirmed second
@@ -81,6 +87,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
       return route.fallback();
     });
     const page = await context.newPage();
+    if (market === 'CO') await coReminder.installCoNotificationReminder(page);
     const screenshot = page.screenshot.bind(page);
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
     await verifyDstGuestIdentity(page, config, market);

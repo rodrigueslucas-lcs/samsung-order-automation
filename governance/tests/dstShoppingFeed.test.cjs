@@ -2,7 +2,12 @@ const {test}=require('node:test');const assert=require('node:assert/strict');con
 const {shoppingFeedUrl,shoppingFeedProof}=require('../../utils/dstShoppingFeed.cjs');
 test('feed URL needs explicitly approved current-market staging operation; no guessed route or credential URL',()=>{
  for(const market of ['MX','PE','CO','CL'])assert.match(shoppingFeedUrl(market,'S2',{[`DST_${market}_GOOGLE_FEED_URL`]:`https://stg2.shop.samsung.com/${market.toLowerCase()}/googleShoppingFeed.xml`}),/googleShoppingFeed/);
- assert.throws(()=>shoppingFeedUrl('MX','S2',{}),/APPROVED_GOOGLE_FEED_URL_REQUIRED/);
+ for(const market of ['MX','PE','CO','CL']){
+   const template=fs.readFileSync(`docs/smb_priority_templates/STG-${market}-Smoke-Test-Template.md`,'utf8');
+   const url=shoppingFeedUrl(market,'S2',{});
+   assert.ok(template.includes('('+url+')'));
+   assert.throws(()=>shoppingFeedUrl(market,'S1',{}),/APPROVED_GOOGLE_FEED_URL_REQUIRED/);
+ }
  for(const value of ['https://www.samsung.com/mx/googleShoppingFeed.xml','https://stg2.shop.samsung.com/co/googleShoppingFeed.xml','https://stg2.shop.samsung.com/mx/something.xml','https://user:secret@stg2.shop.samsung.com/mx/googleShoppingFeed.xml','https://stg2.shop.samsung.com/mx/googleShoppingFeed.xml?token=synthetic'])assert.throws(()=>shoppingFeedUrl('MX','S2',{DST_MX_GOOGLE_FEED_URL:value}),/SCOPE_NOT_APPROVED/);
 });
 const rss=(items)=>`<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>${items}</channel></rss>`;
@@ -15,11 +20,20 @@ test('native XML parser verifies every product, namespace, usable image link and
 });
 test('feed requests do not redirect/login and owned API/browser resources close even on rejected content',async()=>{
  const source=fs.readFileSync('flows/smb/dstShoppingFeed.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');
- for(const mode of ['ok','redirect','server','parser']){
-  const calls=[];const req={get:async(u,options)=>{assert.equal(options.maxRedirects,0);calls.push('get');return{status:()=>mode==='redirect'?302:mode==='server'?503:200,text:async()=>'<rss/>'}},dispose:async()=>calls.push('api-close')};
+ for(const mode of ['ok','parking','redirect','server','parser']){
+  const calls=[];const req={get:async(u,options)=>{
+   assert.equal(options.maxRedirects,0);
+   if(u==='https://stg2.shop.samsung.com/getcookie.html'){
+    calls.push('bootstrap'); return {status:()=>200,text:async()=>mode==='parking'?'Access denied':'You can access pages now'};
+   }
+   assert.deepEqual(calls,['bootstrap']);
+   calls.push('get');return{status:()=>mode==='redirect'?302:mode==='server'?503:200,text:async()=>'<rss/>'};
+  },dispose:async()=>calls.push('api-close')};
   const run=vm.runInNewContext(source+'\nrunShoppingFeed;',{feed:{shoppingFeedUrl:()=> 'https://stg2.shop.samsung.com/mx/googleShoppingFeed.xml',shoppingFeedProof:()=>{}},process:{env:{DST_ENVIRONMENT:'S2'}},expect:value=>({toBe:expected=>assert.equal(value,expected)}),evidence:{recordBusinessEvidence:()=>calls.push('evidence')}});
   const browser={newContext:async options=>{assert.deepEqual(JSON.parse(JSON.stringify(options.storageState)),{cookies:[],origins:[]});calls.push('empty-context');return{newPage:async()=>({evaluate:async()=>{if(mode==='parser')throw Error('invalid XML');return{products:1}}}),close:async()=>calls.push('browser-close')}}};
-  if(mode==='ok')await run({newContext:async()=>req},browser,{},'MX','SAM-24961');else await assert.rejects(run({newContext:async()=>req},browser,{},'MX','SAM-24961'));
+  const info={attach:async(name,{body})=>{assert.equal(name,'shopping-feed-counts');assert.equal(JSON.parse(body).products,1);}};
+  if(mode==='ok')await run({newContext:async()=>req},browser,info,'MX','SAM-24961');else await assert.rejects(run({newContext:async()=>req},browser,info,'MX','SAM-24961'));
+  if(mode==='parking')assert.ok(!calls.includes('get'));
   assert.equal(calls.at(-1),'api-close');if(['ok','parser'].includes(mode))assert.ok(calls.includes('browser-close'));if(mode!=='ok')assert.ok(!calls.includes('evidence'));
  }
 });

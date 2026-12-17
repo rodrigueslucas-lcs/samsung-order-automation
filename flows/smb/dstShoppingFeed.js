@@ -10,6 +10,13 @@ export async function runShoppingFeed(requestFactory, browser, info, market, id)
   const request = await requestFactory.newContext();
   let context;
   try {
+    // The storefront sends a fresh API context to SystemParking. Use the
+    // same guest bootstrap as the UI without following redirects or login.
+    if (environment === 'S2' && url.startsWith('https://stg2.shop.samsung.com/')) {
+      const setup = await request.get('https://stg2.shop.samsung.com/getcookie.html', { maxRedirects: 0, timeout: 30000 });
+      if (setup.status() !== 200 || !/You can access pages now/i.test(await setup.text()))
+        throw new Error('DST_FEED_STAGING_BOOTSTRAP_FAILED');
+    }
     const response = await request.get(url, { maxRedirects: 0, timeout: 30000 });
     if (response.status() >= 500) throw new Error(`DST_FEED_SERVER_HTTP_${response.status()}`);
     expect(response.status(), 'Approved feed must respond directly, without login redirects').toBe(200);
@@ -18,6 +25,10 @@ export async function runShoppingFeed(requestFactory, browser, info, market, id)
     context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
     const page = await context.newPage();
     const proof = await page.evaluate(feed.shoppingFeedProof, xml);
+    await info.attach('shopping-feed-counts', {
+      contentType: 'application/json',
+      body: JSON.stringify({ market, environment, id, status: response.status(), ...proof }),
+    });
     evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'BASE_STORE', environment, zephyrId: id, ...proof });
   } finally {
     try { await context?.close(); } finally { await request.dispose(); }

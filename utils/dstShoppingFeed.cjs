@@ -1,6 +1,9 @@
 function shoppingFeedUrl(market, environment, env = process.env) {
   if (!['MX','PE','CO','CL'].includes(market) || !['S1','S2'].includes(environment)) throw new Error('DST_FEED_SCOPE_NOT_APPROVED');
-  const raw = env[`DST_${market}_GOOGLE_FEED_URL`];
+  // Each docs/smb_priority_templates/STG-XX-Smoke-Test-Template.md names
+  // this operation in its first row. S1 still requires an approved override.
+  const raw = env[`DST_${market}_GOOGLE_FEED_URL`] ||
+    (environment === 'S2' && `https://stg2.shop.samsung.com/${market.toLowerCase()}/googleShoppingFeed`);
   if (!raw) throw new Error('DST_APPROVED_GOOGLE_FEED_URL_REQUIRED');
   let url; try { url = new URL(raw); } catch { throw new Error('DST_FEED_SCOPE_NOT_APPROVED'); }
   const hosts = [environment === 'S2' ? 'stg2.shop.samsung.com' : 'stg.shop.samsung.com', `${environment.toLowerCase()}-smb-api-cdn.ecom-stg.samsung.com`, `${environment.toLowerCase()}-api-cdn.ecom-stg.samsung.com`];
@@ -19,15 +22,31 @@ function shoppingFeedProof(xml) {
   const items = [...doc.getElementsByTagName('item'), ...doc.getElementsByTagNameNS('*','entry'), ...doc.getElementsByTagName('product')];
   if (!items.length) throw new Error('DST_FEED_PRODUCTS_REQUIRED');
   const namespace = 'http://base.google.com/ns/1.0';
+  const counts = { products: items.length, imageLinks: 0, descriptions: 0 };
+  const invalid = new Map();
+  function record(code, item) {
+    const sample = invalid.get(code) || { count: 0, examples: [] };
+    const sku = item.getElementsByTagNameNS(namespace, 'id')[0]?.textContent.trim();
+    sample.count++;
+    if (sample.examples.length < 3 && /^[\w./-]{1,48}$/.test(sku || '')) sample.examples.push(sku);
+    invalid.set(code, sample);
+  }
   for (const item of items) {
     const image = item.getElementsByTagNameNS(namespace,'image_link');
-    if (image.length !== 1) throw new Error('DST_FEED_IMAGE_LINK_REQUIRED');
-    let url; try { url = new URL(image[0].textContent.trim()); } catch { throw new Error('DST_FEED_IMAGE_LINK_INVALID'); }
-    if (!['http:','https:'].includes(url.protocol) || !url.hostname || url.username || url.password) throw new Error('DST_FEED_IMAGE_LINK_INVALID');
+    if (image.length !== 1) record('DST_FEED_IMAGE_LINK_REQUIRED', item);
+    else {
+      let url;
+      try { url = new URL(image[0].textContent.trim()); } catch { url = null; }
+      if (!url || !['http:','https:'].includes(url.protocol) || !url.hostname || url.username || url.password)
+        record('DST_FEED_IMAGE_LINK_INVALID', item);
+      else counts.imageLinks++;
+    }
     const description = [...item.children].find(node => ['description','summary'].includes(node.localName) && ['',namespace,'http://purl.org/rss/1.0/','http://www.w3.org/2005/Atom','http://purl.org/atom/ns#'].includes(node.namespaceURI || ''));
-    if (!description || !description.textContent.replace(/<[^>]*>/g,'').trim()) throw new Error('DST_FEED_DESCRIPTION_REQUIRED');
+    if (!description || !description.textContent.replace(/<[^>]*>/g,'').trim()) record('DST_FEED_DESCRIPTION_REQUIRED', item);
+    else counts.descriptions++;
   }
-  return { products: items.length, imageLinks: items.length, descriptions: items.length };
+  if (invalid.size) throw new Error(JSON.stringify({ ...counts, errors: Object.fromEntries(invalid) }));
+  return counts;
 }
 
 module.exports = { shoppingFeedUrl, shoppingFeedProof };
