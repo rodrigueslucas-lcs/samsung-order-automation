@@ -3,6 +3,15 @@ const {chromium,expect}=require('@playwright/test');
 let browser;before(async()=>{browser=await chromium.launch({headless:true})});after(async()=>browser?.close());
 const source=fs.readFileSync('flows/mx/guestStandardPayment.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export /g,'');
 const select=vm.runInNewContext(source+'\nselectMxStandardDeliveryAndContinue;',{expect:expect.configure({timeout:400}),URL});
+for(const deliveryText of ['Entrega Estándar','Entrega Día Siguiente']){
+ test('MX Cash can use the available mode '+deliveryText,async()=>{
+  await fixture({groups:2,checked:true,deliveryText},async(p,c,s)=>{
+   await select(p,c,{delivery:'STANDARD_OR_NEXT_DAY'});
+   assert.equal(s.posts,0);
+   assert.equal(s.invoices,1);
+  });
+ });
+}
 async function fixture({groups=1,checked=false,duplicate=false,status=200,origin='https://stg2.shop.samsung.com',deliveryText='Entrega Estándar',conditions=0}={},run){
  const context=await browser.newContext();try{const page=await context.newPage(),state={posts:0,invoices:0};
  const options=Array.from({length:groups},(_,i)=>`<label class="delivery-mode-tab-label" for="s${i}"><input id="s${i}" name="group${duplicate?0:i}delivery_mode_option" type="radio" ${checked?'checked':''} onchange="fetch('https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/mx/users/current/carts/current/deliverymodes/update',{method:'POST'})">${deliveryText}</label>`).join('');

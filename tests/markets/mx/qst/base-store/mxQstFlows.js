@@ -4,6 +4,7 @@ import ProductPage from "../../../../../pages/ProductPage";
 import cartPresentation from "../../../../../flows/smb/cartPresentation";
 import mxStagingGuard from "../../../../../utils/mxStagingGuard";
 import mxCartReadback from "../../../../../utils/mxCartReadback.cjs";
+import cartIsolation from "../../../../../utils/mxQstCartIsolation.cjs";
 
 const { validateCartItemPresentation, validateStickyControl } = cartPresentation;
 const { assertMxStagingPage } = mxStagingGuard;
@@ -230,6 +231,39 @@ export async function openMxQstPdp(page, config) {
 }
 
 export async function prepareMxQstCart(page, config) {
+  if (config.environment !== "S2" || !/^SAM-24993\b/.test(test.info().title)) {
+    return prepareControlledCart(page, config);
+  }
+  const creation = cartIsolation.watchCartCreation(page, config);
+  try {
+    return await prepareControlledCart(page, config, creation);
+  } finally {
+    creation?.stop();
+  }
+}
+
+async function removeRestoredEntry(page, cart, config, creation) {
+  const main = page.getByRole("main");
+  await expect(main.getByText(config.sku, { exact: true })).toBeVisible({ timeout: 30000 });
+  const target = await creation.target();
+  if (!target) return;
+  await test.step("Remove only the Flip6 restored by the staging cart creation response", async () => {
+    const row = main.getByText(target.sku, { exact: true }).locator(
+      "xpath=ancestor::*[.//input[@aria-label='Quantity'] and .//button[@aria-label='Remove']][1]"
+    );
+    await expect(main.getByRole("button", {name: /^Remove$/i})).toHaveCount(2);
+    await expect(row.getByRole("textbox", {name: "Quantity"})).toHaveValue("1");
+    await row.getByRole("button", {name: /^Remove$/i}).click();
+    const dialog = page.getByRole("dialog").or(page.getByRole("alertdialog"))
+      .filter({ hasText: /Eliminar producto del carrito/i, visible: true });
+    await expect(dialog).toHaveCount(1);
+    await cart.confirmMxCartRemoval(dialog.getByRole("button", { name: /^S[ií]$/i }), dialog, target.entryNumber);
+    const { productEntries } = await cart.loadMxCartState();
+    expect(productEntries.map(entry => [entry.product.code, entry.quantity])).toEqual([[config.sku, 1]]);
+  });
+}
+
+async function prepareControlledCart(page, config, creation) {
   const cart = mxQstCart(page, config);
   await bootstrapMx(page, config);
   await test.step("Reset cart to a controlled state", async () => {
@@ -260,6 +294,7 @@ export async function prepareMxQstCart(page, config) {
     });
   });
   await test.step("Validate controlled cart state", async () => {
+    if (creation) await removeRestoredEntry(page, cart, config, creation);
     await validateControlledCartUi(page, config);
   });
   return cart;

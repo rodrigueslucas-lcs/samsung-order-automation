@@ -34,7 +34,28 @@ async function proveSticky(page, button, label, info, deliveryMarket) {
   }
   await info.attach(label, { body: JSON.stringify(samples), contentType: 'application/json' });
   expect(samples[2].scroll, label + ' requires a scrollable document').toBeGreaterThan(samples[0].scroll);
-  if (deliveryMarket && deliveryBlocker.knownInlineDelivery(deliveryMarket, info.title, page.url(), samples)) {
+  // On MX #42 the midpoint was 10px short of the inline button. Keep the
+  // original samples and prove the same element becomes fully visible inside
+  // the scroll range. A missing or clipped button must still fail.
+  let diagnostic = samples;
+  const offset = deliveryBlocker.inlineProbeOffset(deliveryMarket, samples);
+  if (offset !== null) {
+    const measured = await button.evaluate(async (element, top) => {
+      window.scrollTo({top, behavior:'instant'});
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const rect = element.getBoundingClientRect();
+      let anchor = element;
+      while (anchor && !['fixed','sticky'].includes(getComputedStyle(anchor).position)) anchor = anchor.parentElement;
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return {scroll:scrollY, viewportHeight:innerHeight, top:rect.top, bottom:rect.bottom,
+        position:anchor ? getComputedStyle(anchor).position : null, anchorVisible:!!anchor,
+        ratio:rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth &&
+          rect.top >= 0 && rect.bottom <= innerHeight && element.contains(hit) ? 1 : 0};
+    }, offset);
+    await info.attach(label + ' inline probe', {body:JSON.stringify(measured), contentType:'application/json'});
+    diagnostic = [samples[0], measured, samples[2]];
+  }
+  if (deliveryMarket && deliveryBlocker.knownInlineDelivery(deliveryMarket, info.title, page.url(), diagnostic)) {
     const reason = `BLOCKED: ${deliveryMarket} S2 known storefront defect. Delivery CTA is inline with no sticky ancestor and viewport ratios 0/1/0. See Checkout payment navigation.`;
     info.annotations.push({ type: 'known-blocker', description: reason });
     test.skip(true, reason);

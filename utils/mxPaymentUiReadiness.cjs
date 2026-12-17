@@ -2,11 +2,32 @@ const {expect}=require('@playwright/test');
 function isMxS2BaseCheckout(value){
  try{const u=new URL(value);return u.origin==='https://stg2.shop.samsung.com'&&u.pathname==='/mx/checkout/one'&&/^CHECKOUT_STEP_(DELIVERY|PAYMENT)$/.test(u.searchParams.get('step')||'');}catch{return false;}
 }
+// A failed checkout/update transport leaves the write outcome unknown.
+// Inspect only the request metadata and never issue a second Continue.
+async function observeMxDeliveryWrite(page, transition) {
+ if (!isMxS2BaseCheckout(page.url())) return transition();
+ let failure;
+ const failed = request => {
+  if (request.method() !== 'POST') return;
+  const u = new URL(request.url());
+  if (u.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
+      u.pathname === '/tokocommercewebservices/v2/mx/users/current/carts/current/checkout/update') {
+   failure = new Error('MX_DELIVERY_WRITE_UNCONFIRMED: checkout/update transport failed. Check the address before any retry.');
+   failure.code = 'MX_DELIVERY_WRITE_UNCONFIRMED';
+  }
+ };
+ page.on('requestfailed', failed);
+ try {
+  const result = await transition();
+  if (failure) throw failure;
+  return result;
+ } finally { page.off('requestfailed', failed); }
+}
 // Address persistence/editing needs the accepted Delivery transition and its
 // checkout summary, not a completed third-party payment-method request.
 async function continueToMxBaseDeliverySummary(page,transition,validateSummary){
  if(!isMxS2BaseCheckout(page.url()))throw new Error('MX_PAYMENT_SCOPE_INVALID: S2 Base Store checkout required.');
- try{await transition();}catch(error){if(new URL(page.url()).searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw error;}
+ try{await transition();}catch(error){if(error.code==='MX_DELIVERY_WRITE_UNCONFIRMED'||new URL(page.url()).searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw error;}
  if(!isMxS2BaseCheckout(page.url())||new URL(page.url()).searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw new Error('MX_PAYMENT_ROUTE_NOT_REACHED');
  await validateSummary();
 }
@@ -52,4 +73,4 @@ async function continueToReadyMxBasePayment(page,transition,validate,{uiTimeoutM
   await validate();
  }finally{for(const [event,handler] of hooks)page.off(event,handler);}
 }
-module.exports={isMxS2BaseCheckout,continueToReadyMxBasePayment,continueToMxBaseDeliverySummary};
+module.exports={isMxS2BaseCheckout,continueToReadyMxBasePayment,continueToMxBaseDeliverySummary,observeMxDeliveryWrite};

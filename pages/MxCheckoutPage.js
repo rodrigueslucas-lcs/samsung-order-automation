@@ -1,5 +1,6 @@
 import BasePage from "./BasePage";
 import contactTransition from "../utils/mxContactTransition.cjs";
+import readiness from "../utils/mxPaymentUiReadiness.cjs";
 
 const { continueMxContactToDelivery, continueMxDeliveryToPayment } = contactTransition;
 
@@ -469,8 +470,10 @@ export default class MxCheckoutPage extends BasePage {
       await continueMxDeliveryToPayment(this.page,firstContinue,{storefront:this.storefront});
       return;
     }
-    await firstContinue.click();
-    const firstTransition = await observeTransition(15000);
+    const firstTransition = await readiness.observeMxDeliveryWrite(this.page, async () => {
+      await firstContinue.click();
+      return observeTransition(15000);
+    });
 
     if (firstTransition === "PAYMENT") return;
     if (firstTransition === "DELIVERY_SELECTION_ERROR") {

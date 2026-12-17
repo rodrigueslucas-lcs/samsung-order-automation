@@ -15,4 +15,14 @@ function knownInlineDelivery(market, title, url, samples) {
     start.ratio === 0 && start.top >= start.viewportHeight &&
     middle.ratio === 1 && end.ratio === 0 && end.bottom <= 0;
 }
-module.exports = { knownInlineDelivery };
+function inlineProbeOffset(market, samples) {
+  if (market !== 'MX' || samples.length !== 3) return null;
+  const [start, middle, end] = samples;
+  if (!samples.every(s => s.viewportHeight === 844 && s.position === null && s.anchorVisible === false &&
+      s.ratio === 0 && s.bottom > s.top && Math.abs(s.top + s.scroll - start.top) <= 4) ||
+      start.scroll !== 0 || middle.scroll <= 0 || end.scroll <= middle.scroll ||
+      middle.top < middle.viewportHeight || end.bottom > 0) return null;
+  const offset = Math.round((start.top + start.bottom - start.viewportHeight) / 2);
+  return offset > middle.scroll && offset < end.scroll ? offset : null;
+}
+module.exports = { knownInlineDelivery, inlineProbeOffset };

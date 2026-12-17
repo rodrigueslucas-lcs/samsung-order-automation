@@ -5,6 +5,24 @@ const {continueToReadyMxBasePayment,isMxS2BaseCheckout,continueToMxBaseDeliveryS
 const delivery='https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_DELIVERY';
 const payment=delivery.replace('DELIVERY','PAYMENT');
 const api='https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/mx/users/current/carts/current/paymentmodes';
+test('MX #42 lost Delivery update is distinct from other request failures and never retried',async()=>{
+ const {observeMxDeliveryWrite}=require('../../utils/mxPaymentUiReadiness.cjs');
+ const page=new EventEmitter();
+ page.url=()=>delivery;
+ let count=0;
+ const update=api.replace('paymentmodes','checkout/update');
+ const fire=(url,method)=>observeMxDeliveryWrite(page,async()=>{
+  count++;
+  page.emit('requestfailed',{url:()=>url,method:()=>method});
+  return 'NO_TRANSITION';
+ });
+ await assert.rejects(fire(update,'POST'),{code:'MX_DELIVERY_WRITE_UNCONFIRMED'});
+ assert.equal(count,1);
+ for(const url of [api,update.replace('/mx/','/cl/'),update.replace('s2-','s1-')])
+  assert.equal(await fire(url,'POST'),'NO_TRANSITION');
+ assert.equal(await fire(update,'GET'),'NO_TRANSITION');
+ assert.equal(page.listenerCount('requestfailed'),0);
+});
 for(const url of ['https://shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_PAYMENT',payment.replace('/mx/','/co/'),payment.replace('/mx/','/mx/multistore/pymesmx/pymesmx/'),payment.replace('stg2.','stg.')])test('S2 Base payment recovery refuses another scope '+url,async()=>{
  assert.equal(isMxS2BaseCheckout(url),false);await assert.rejects(continueToReadyMxBasePayment({url:()=>url},()=>assert.fail(),()=>assert.fail()),/MX_PAYMENT_SCOPE_INVALID/);
 });

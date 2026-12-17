@@ -4,9 +4,9 @@
   "source": "governance/mx-qst-coverage.json",
   "policy": "Expected-result-first. This file is an implementation plan only; coverage remains partial until the official Expected Result is proven in the intended store/business path.",
   "summary": {
-    "partialTotal": 20,
+    "partialTotal": 19,
     "quickAssertion": 4,
-    "existingFlowExtension": 6,
+    "existingFlowExtension": 5,
     "newBusinessFlow": 3,
     "eppContext": 7
   },
@@ -50,14 +50,9 @@
         "reason": "Second-account cart isolation is proven; explicit logout semantics remain to match the official wording exactly."
       },
       {
-        "id": "SAM-25000",
-        "title": "Switching delivery modes or saved/new address",
-        "reason": "Saved/new address switching is proven; delivery-mode switching remains the missing branch."
-      },
-      {
         "id": "SAM-25005",
         "title": "Pay in Cash",
-        "reason": "Availability and selection are proven safely; order submission is intentionally not yet claimed."
+        "reason": "Staging Cash requires the 10001 MXN limit, sandbox buyer and verified order receipt. The prior 601 still requires reconciliation."
       },
       {
         "id": "SAM-25010",
@@ -128,7 +123,6 @@
     "SAM-24968",
     "SAM-24982",
     "SAM-24986",
-    "SAM-25000",
     "SAM-25005",
     "SAM-25010",
     "SAM-24981",

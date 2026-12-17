@@ -1,5 +1,6 @@
 import addressContracts from '../../../../../utils/dstAddressContracts.cjs';
-import {completeSavedAddressCheckout} from '../../../../../flows/smb/dstAddressJourney';
+import { continueMxDeliveryToPaymentWithRecovery } from "../../dst/base-store/mxFlows";
+import {completeSavedAddressCheckout, runDstAddressJourney, selectDstSavedAddress} from '../../../../../flows/smb/dstAddressJourney';
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import MxCheckoutPage from "../../../../../pages/MxCheckoutPage";
@@ -150,34 +151,47 @@ test("SAM-24994 @qst @mx @base-store @safe @registered - Checkout accepts a new 
 
 test("SAM-25000 @qst @mx @base-store @safe @registered - Switch saved and new address modes", async ({ page, mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-25000"));
-
-  await test.step("Reach registered Delivery with saved/new address modes", async () => {
-    await reachRegisteredDeliveryForSavedAddress(page, mxConfig);
-  });
-
-  const saved = page.getByRole("radio", { name: /Direcci[oó]n guardada|Saved address/i }).filter({ visible: true });
-  const fresh = page.getByRole("radio", { name: /Nueva direcci[oó]n|New address/i }).filter({ visible: true });
-  test.skip(await saved.count() === 0, "Saved-address test data is unavailable in the fully rendered MX Delivery form; switching requires an existing address.");
-
-  await test.step("Switch from saved address to a new address", async () => {
-    await expect(saved).toBeVisible({ timeout: 30000 });
-    await expect(fresh).toBeVisible({ timeout: 30000 });
-    await selectAddressMode(page, /Direcci[oó]n guardada|Saved address/i);
-    await expect(saved).toBeChecked();
-    await selectAddressMode(page, /Nueva direcci[oó]n|New address/i);
-    await expect(fresh).toBeChecked();
-    await expect(saved).not.toBeChecked();
-    const postalCode = page.getByRole("textbox", { name: "postalCode", exact: true }).filter({ visible: true });
-    await expect(postalCode, "New-address mode must expose its address form.").toBeVisible({ timeout: 30000 });
-  });
-
-  await test.step("Return to saved address and close the new-address form", async () => {
-    const postalCode = page.getByRole("textbox", { name: "postalCode", exact: true }).filter({ visible: true });
-    await selectAddressMode(page, /Direcci[oó]n guardada|Saved address/i);
-    await expect(saved).toBeChecked();
-    await expect(fresh).not.toBeChecked();
-    await expect(postalCode, "Returning to saved-address mode must close the new-address form.").toBeHidden({ timeout: 30000 });
-  });
-
-  recordBusinessEvidence(testInfo, { switchedSavedToNew: true, switchedNewToSaved: true, newAddressFormVisible: true, profileWritePerformed: false });
+  const entry = { market: 'MX', store: 'BASE_STORE', suite: 'QST', id: 'SAM-25000', action: 'switch' };
+  const reads = addressContracts.watchAddressReads(page, mxConfig, entry);
+  try {
+    const { checkout } = await test.step("Reach registered Delivery with saved/new address modes", () =>
+      reachRegisteredDeliveryForSavedAddress(page, mxConfig));
+    await test.step("Prove saved Home delivery, edit it from Payment and verify the new checkout destination", async () => {
+      let first;
+      await runDstAddressJourney(page, mxConfig, entry, reads, async () => null, {
+        openDstDelivery: async () => expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/),
+        async selectDstSavedAddress(page, reads) {
+          first = await selectDstSavedAddress(page, reads);
+          expect(String(first.postalCode)).toMatch(/^\d{5}$/);
+          return first;
+        },
+        async continueDstPayment(page, config, entry, { fresh } = {}) {
+          if (!fresh) await checkout.selectNoInvoice();
+          await continueMxDeliveryToPaymentWithRecovery(page, checkout, {
+            postalCode: fresh ? '01000' : String(first.postalCode), paymentMethodsRequired: false
+          });
+        },
+        async editDstDelivery(page) {
+          const edit = page.locator('.address-details__delivery-address').locator(
+            'xpath=ancestor::*[.//a[contains(@class,"actions__edit")]][1]'
+          ).locator('a.actions__edit').filter({ visible: true });
+          await expect(edit).toHaveCount(1);
+          await edit.click();
+          await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
+          await checkout.waitForRegisteredAddressModes();
+        },
+        async enterDstUnsavedShipping(page, config, entry, fixture) {
+          await openNewAddressMode(page);
+          const proof = await checkout.fillDelivery(fixture, { registered:true });
+          expect(proof.lookupStatus).toBe(200);
+          expect(proof.selectedColonia).toBeTruthy();
+          const save = page.getByRole('checkbox', { name: saveAddressName }).filter({visible:true});
+          await expect(save).toHaveCount(1);
+          if (await save.isChecked()) await save.uncheck();
+          await expect(save).not.toBeChecked();
+        }
+      });
+    });
+    recordBusinessEvidence(testInfo, { savedToNewRoundtripProven:true, profileWritePerformed:false, paymentSubmitted:false });
+  } finally { reads.stop(); }
 });

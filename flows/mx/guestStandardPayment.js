@@ -14,6 +14,13 @@ export async function selectMxStandardDeliveryAndContinue(page,checkout,{deliver
   // A phone can offer Scheduled delivery without the appliance-only One Stop
   // Service. Use the observed Standard option; never fabricate a service/slot.
   const names={STANDARD:/Entrega Estándar/,NEXT_DAY:/Entrega Día Siguiente/};
+  if(delivery==='STANDARD_OR_NEXT_DAY'){
+    const offered=page.locator('label.delivery-mode-tab-label')
+      .filter({hasText:/Entrega (?:Estándar|Día Siguiente)/}).filter({visible:true});
+    await expect(offered.first()).toBeVisible({timeout:30000});
+    delivery=await offered.filter({hasText:names.STANDARD}).count() ? 'STANDARD' : 'NEXT_DAY';
+    console.log('[mx-delivery] Selected available home delivery: '+delivery);
+  }
   if(!names[delivery])throw Error('MX_DELIVERY_MODE_NOT_APPROVED');
   const labels=page.locator('label.delivery-mode-tab-label').filter({hasText:names[delivery]}).filter({visible:true});
   await expect(labels.first()).toBeVisible();

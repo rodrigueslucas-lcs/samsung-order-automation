@@ -51,7 +51,7 @@ test("SAM-24991 @destructive @qst @mx @base-store @registered - Add or edit save
 
   try {
     await test.step("Clean stale QA-only address data and reach registered Delivery", async () => {
-      await profile.deleteQaAddressesViaApi(marker).catch(() => 0);
+      await profile.deleteQaAddressesViaApi(marker);
     });
 
     const checkout = await test.step("Prepare authenticated checkout and open a new address form", async () => {
@@ -77,7 +77,21 @@ test("SAM-24991 @destructive @qst @mx @base-store @registered - Add or edit save
     });
 
     await test.step("Persist Delivery and validate its checkout summary before editing the saved address", async () => {
-      await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: "01000", paymentMethodsRequired: false });
+      try {
+        await continueMxDeliveryToPaymentWithRecovery(page, checkout, { postalCode: "01000", paymentMethodsRequired: false });
+      } catch (error) {
+        if (error.code !== "MX_DELIVERY_WRITE_UNCONFIRMED") throw error;
+        await testInfo.attach("MX delivery transport", {
+          body: JSON.stringify({ operation: "checkout/update", outcome: "unconfirmed", resubmitted: false }),
+          contentType: "application/json",
+        });
+        // Recover only a saved marker from this run. A fresh native checkout
+        // must restore Payment itself and display the same marker below.
+        await profile.waitForQaAddressViaApi(marker);
+        await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
+        await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/mx\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT(?:&|$)/, { timeout: 30000 });
+        await checkout.validatePaymentPage({ postalCode: "01000" });
+      }
     });
 
     await test.step("Prove the saved address persisted and return to Delivery edit mode", async () => {
