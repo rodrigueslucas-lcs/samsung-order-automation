@@ -33,3 +33,21 @@ for (const [market,id,top,scroll] of [['CO','SAM-24925',920.125,1633],['MX','SAM
     }
   });
 }
+
+test('MX #44 partial midpoint requires a separate unobstructed inline observation', () => {
+  const {inlineProbeOffset} = require('../../flows/smb/mobileDeliveryBlocker.cjs');
+  const samples = [0,1290,2579].map((scroll,i)=>({
+    scroll,viewportHeight:844,top:2131.109375-scroll,bottom:2171.109375-scroll,
+    position:null,anchorVisible:false,ratio:i===1 ? 0.072265625 : 0,
+  }));
+  const matches = rows => knownInlineDelivery('MX','SAM-25016 @qst',
+    'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_DELIVERY',rows);
+  assert.equal(matches(samples),false);
+  assert.equal(inlineProbeOffset('MX',samples),1729);
+  assert.equal(inlineProbeOffset('CO',samples),null);
+  for(const change of [{ratio:0},{ratio:0.05},{position:'fixed'},{top:850},{anchorVisible:true}])
+    assert.equal(inlineProbeOffset('MX',[samples[0],{...samples[1],...change},samples[2]]),null);
+  const extra={...samples[1],scroll:1729,top:402.109375,bottom:442.109375,ratio:1};
+  assert.equal(matches([samples[0],extra,samples[2]]),true);
+  assert.equal(matches([samples[0],{...extra,ratio:0},samples[2]]),false);
+});

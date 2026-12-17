@@ -51,7 +51,7 @@ async function proveSticky(page, button, label, info, deliveryMarket) {
   }
   await info.attach(label, { body: JSON.stringify(samples), contentType: 'application/json' });
   expect(samples[2].scroll, label + ' requires a scrollable document').toBeGreaterThan(samples[0].scroll);
-  // On MX #42 the midpoint was 10px short of the inline button. Keep the
+  // MX #42 missed the button and #44 showed only its upper edge. Keep the
   // original samples and prove the same element becomes fully visible inside
   // the scroll range. A missing or clipped button must still fail.
   let diagnostic = samples;
@@ -70,6 +70,7 @@ async function proveSticky(page, button, label, info, deliveryMarket) {
           rect.top >= 0 && rect.bottom <= innerHeight && element.contains(hit) ? 1 : 0};
     }, offset);
     await info.attach(label + ' inline probe', {body:JSON.stringify(measured), contentType:'application/json'});
+    await attachDeliveryViewport(page, info, label + ' inline probe', offset / samples[2].scroll);
     diagnostic = [samples[0], measured, samples[2]];
   }
   if (deliveryMarket && deliveryBlocker.knownInlineDelivery(deliveryMarket, info.title, page.url(), diagnostic)) {

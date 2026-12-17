@@ -19,9 +19,14 @@ function inlineProbeOffset(market, samples) {
   if (market !== 'MX' || samples.length !== 3) return null;
   const [start, middle, end] = samples;
   if (!samples.every(s => s.viewportHeight === 844 && s.position === null && s.anchorVisible === false &&
-      s.ratio === 0 && s.bottom > s.top && Math.abs(s.top + s.scroll - start.top) <= 4) ||
+      s.bottom > s.top && Math.abs(s.top + s.scroll - start.top) <= 4) ||
       start.scroll !== 0 || middle.scroll <= 0 || end.scroll <= middle.scroll ||
-      middle.top < middle.viewportHeight || end.bottom > 0) return null;
+      start.ratio !== 0 || start.top < start.viewportHeight || end.ratio !== 0 || end.bottom > 0) return null;
+  // MX #44: 2.89 px of a 40 px CTA were visible at 50% scroll.
+  // Only probe if the bottom edge alone accounts for the exact visible area.
+  const visible = Math.max(0, middle.viewportHeight - middle.top);
+  if (middle.top <= 0 || middle.bottom <= middle.viewportHeight ||
+      middle.ratio !== visible / (middle.bottom - middle.top)) return null;
   const offset = Math.round((start.top + start.bottom - start.viewportHeight) / 2);
   return offset > middle.scroll && offset < end.scroll ? offset : null;
 }
