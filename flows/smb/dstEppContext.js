@@ -8,6 +8,8 @@ import evidence from '../../reporting/evidence/evidenceContext';
 import runtime from '../../utils/eppRuntimeData.cjs';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { observeCart } from './dstQuickWinAssertions';
+import mxCart from '../../utils/dstMxEppCart.cjs';
+import CartPage from '../../pages/CartPage';
 
 // DST uses the same programme identity, entitlement and navigation guards as
 // QST. Loading these modules during discovery never loads a session/browser.
@@ -26,15 +28,28 @@ export function dstEppConfiguration(market, env = process.env, readData = runtim
 
 export async function withDstEpp(browser, info, market, id, run, { preservePromotionalCart = false } = {}) {
   const config = dstEppConfiguration(market);
+  const readSummary = market === 'MX' && id === 'SAM-25024';
+  const readOnly = market === 'MX' && process.env.DST_MX_EPP_READ_ONLY === '1';
+  let protectCart = readSummary || readOnly;
   const lease = sessionStore.acquireEppLease(config);
-  let context, guard, proof, readback;
+  let context, guard, proof, readback, scope;
   const forbidden = [];
   try {
     const session = sessionStore.loadEppSession(config);
-    context = await browser.newContext({ storageState: session.storageState, viewport: { width: 1440, height: 1000 } });
+    context = await browser.newContext({ storageState: session.storageState, viewport: { width: 1440, height: 1000 },
+      ...(market === 'MX' ? {serviceWorkers:'block'} : {}) });
     guard = await navigation.installEppNavigationGuard(context, config);
     await context.route('**/*', async route => {
       const request = route.request();
+      if (protectCart && !['GET','HEAD','OPTIONS'].includes(request.method()) &&
+          /\/(?:carts|orders|addresses|payments)(?:\/|$)/i.test(new URL(request.url()).pathname)) {
+        forbidden.push('write-during-cart-summary');
+        return route.abort('blockedbyclient');
+      }
+      if (market === 'MX' && request.method() === 'DELETE' && !scope?.allowDelete(request)) {
+        forbidden.push('unowned-cart-delete');
+        return route.abort('blockedbyclient');
+      }
       if (pilot.isFinancialSubmission(request.method(), request.url()) ||
           (!['GET','HEAD','OPTIONS'].includes(request.method()) && /backoffice|cronjobs?/i.test(new URL(request.url()).pathname))) {
         forbidden.push('financial-or-administrative-write');
@@ -43,7 +58,8 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
       return route.fallback();
     });
     await sessionStore.installEppSessionStorage(context, config, session.sessionStorage);
-    proof = serverProof.watchEppServerProof(context, config);
+    proof = serverProof.watchEppServerProof(context, config,
+      market === 'MX' ? { expectedEmail:sessionStore.getPrimaryEppCredentials(config).email } : {});
     const page = await context.newPage();
     await guard.protectPage(page);
     readback = observeCart(page, market, config.environment, { site: config.program, rootUrl: config.rootUrl });
@@ -51,10 +67,38 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
     await proof.settle();
     if (!proof.accepted()) throw new Error('DST_EPP_IDENTITY_OR_ENTITLEMENT_NOT_PROVEN');
     evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'EPP', environment: config.environment, zephyrId: id });
-    await run({ page, config, readback, addCart: () => addConfiguredEppProduct(page, config, {
+    if (market === 'MX') scope = mxCart.mxCartScope(page, config);
+    const add = () => addConfiguredEppProduct(page, config, {
       currencyPattern: market === 'PE' ? /S\/\s*[\d,.]+/ : /\$\s*[\d,.]+/,
+      resetMxCart: false,
       ...(preservePromotionalCart ? { normalizeQuantity: false } : {}),
-    }) });
+    });
+    const addCart = async () => {
+      if (readOnly && !readSummary) throw Error('BLOCKED: DST_MX_EPP_READ_ONLY_REQUIRES_SUMMARY');
+      if (!readSummary) return scope ? scope.add(add) : add();
+      const product = await scope.existingSummary({ allowEmpty: !readOnly });
+      if (!product) {
+        protectCart = false;
+        return scope.add(add);
+      }
+      await expect(page.getByRole('main').getByText(product.sku, { exact: true })).toBeVisible({ timeout: 30000 });
+      await expect(page.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
+      await info.attach('MX EPP existing cart', { body: JSON.stringify(product), contentType: 'application/json' });
+      return new CartPage(page, { cartUrl: config.cartUrl.href, storefront: config, sku: product.sku });
+    };
+    try {
+      await run({ page, config, readback, addCart });
+    } finally {
+      if (readSummary) {
+        const totals = page.locator('cx-cart-totals-v2:visible').first();
+        if (await totals.isVisible().catch(() => false)) {
+          const body = await totals.screenshot({ animations: 'disabled', timeout: 8000,
+            mask: [totals.locator('input, textarea')] }).catch(() => null);
+          if (body) await info.attach('MX EPP cart summary', { body, contentType: 'image/png' });
+        }
+      }
+      await scope?.restore();
+    }
     expect(forbidden, 'DST never submits orders/payments or administrative writes').toEqual([]);
   } finally {
     try { readback?.stop(); proof?.stop(); }
