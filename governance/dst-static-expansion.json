@@ -2764,6 +2764,21 @@
       "expectedSha256": "7011ed5ff6f71b469936b9b1d850953bc4555a44c5dd56ad4cad477668fcca84"
     },
     {
+      "id": "SAM-24984",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/cart-care.spec.js",
+      "kind": "cart-care",
+      "title": "SC+ on cart page",
+      "block": "cart-care",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+      "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+    },
+    {
       "id": "SAM-24895",
       "market": "CO",
       "store": "BASE_STORE",
