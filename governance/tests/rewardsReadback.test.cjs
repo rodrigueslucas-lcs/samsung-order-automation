@@ -14,7 +14,9 @@ test('CO Rewards gross with tax and burned points must explain the entire card r
   assert.throws(()=>rewardsOrder(order,'MX',amount));
 });
 test('CL order must match the CLP remainder. A public ID can omit a suffix but cannot change one',()=>{
-  const order={totalPrice:{currencyIso:'CLP',value:1411430}};
+  const order={totalPrice:{currencyIso:'CLP',value:1411430},burnedRewardPoints:50,status:'TEMPORARY'};
+  for(const burnedRewardPoints of [undefined,0,1,'49',51])
+    assert.throws(()=>rewardsOrder({...order,burnedRewardPoints},'CL',1411430),/DEBIT_MISMATCH/);
   assert.equal(rewardsOrder(order,'CL',1411430),order);
   assert.throws(()=>rewardsOrder(order,'CL',1411480));
   assert.throws(()=>rewardsOrder(order,'CO',1411430));

@@ -49,12 +49,18 @@ async function confirmClCreatedOrder(page, reader, baseline, reason = '601') {
     if (attempt < 2) await page.waitForTimeout(2000);
   }
   if (!result) throw new Error(`CL ${reason} has no unique causal new order; no payment retry or confirmation PASS.`);
-  const url = new URL('/cl/orderConfirmation;orderCode=' + encodeURIComponent(result.orderCode), storefront);
-  await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForURL(current => current.origin === storefront && current.pathname === url.pathname, { timeout: 60000 });
-  await page.getByText(result.orderCode.replace(/_\d+$/, ''), { exact: false }).filter({ visible: true }).first().waitFor({ timeout: 30000 });
-  await page.getByText(/recibimos tu (?:orden|pedido).*exitos[ao]|gracias por tu compra|pedido confirmado|orden confirmada|pedido.*validaci[oó]n/i)
-    .filter({ visible: true }).first().waitFor({ timeout: 30000 });
+  const url = await showClReceipt(page, result.orderCode);
   return { ...result, outcome: 'CAUSAL_ORDER_CONFIRMED_AFTER_' + reason, finalUrl: url.href };
 }
-module.exports = { isClCartResponse, createClReadbackFromCartResponse, confirmClCreatedOrder, captureFailureReason };
+async function showClReceipt(page, orderCode) {
+  assertClOrderReadRoute(page);
+  if (!/^CL\d{6}-\d{8}(?:_\d+)?$/.test(orderCode)) throw Error('CL_RECEIPT_ORDER_REQUIRED');
+  const url = new URL('/cl/orderConfirmation;orderCode=' + encodeURIComponent(orderCode), storefront);
+  await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForURL(current => current.origin === storefront && current.pathname === url.pathname, { timeout: 60000 });
+  await page.getByText(orderCode.replace(/_\d+$/, ''), { exact: false }).filter({ visible: true }).first().waitFor({ timeout: 30000 });
+  await page.getByText(/recibimos tu (?:orden|pedido).*exitos[ao]|gracias por tu compra|pedido confirmado|orden confirmada|pedido.*validaci[oó]n/i)
+    .filter({ visible: true }).first().waitFor({ timeout: 30000 });
+  return url;
+}
+module.exports = { showClReceipt, isClCartResponse, createClReadbackFromCartResponse, confirmClCreatedOrder, captureFailureReason };

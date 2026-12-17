@@ -121,6 +121,10 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   }
   const code = await confirmRewardsOrder({market:'CL', reader, baseline, observed, priorCode});
   attempt.observe(code);
+  if (!observed) {
+    await causal.showClReceipt(page, code);
+    await info.attach('CL Rewards native receipt', {body:await page.screenshot(),contentType:'image/png'});
+  }
   attempt.confirm(code);
   await info.attach('CL Rewards order readback', {body:JSON.stringify({orderCode:code,capture,cardAmount,sku}),contentType:'application/json'});
   return {orderCode:code, sku, quantity:1, cardAmount, ...proof, rewardsSubmitted:true, paymentSubmitted:true, orderSubmitted:true};

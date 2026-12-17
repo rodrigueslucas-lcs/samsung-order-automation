@@ -36,7 +36,9 @@ function rewardsOrder(order, market, cardAmount) {
   const gross = order.totalPriceWithTax;
   const net = order.totalPrice;
   const burned = order.burnedRewardPoints;
-  if (burned != null && Number(burned) !== amount)
+  // CL can return a 601 and still create a temporary order. Require the
+  // order itself to prove the debit, independently of the checkout split.
+  if ((market === 'CL' || burned != null) && Number(burned) !== amount)
     throw Error('REWARDS_ORDER_DEBIT_MISMATCH');
   if (net != null) {
     if (net.value !== cardAmount || net.currencyIso !== currency)
