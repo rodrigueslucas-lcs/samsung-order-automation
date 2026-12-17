@@ -23,6 +23,10 @@ const requested = String(process.env.CO_QST_ENVIRONMENT || bundle.environment).t
 if (requested !== bundle.environment) throw new Error(`Session bundle is for ${bundle.environment}, not ${requested}.`);
 
 const suffix = requested.toLowerCase();
+if (process.env.JENKINS_URL && requested === 'S2' && !(process.env.CO_QST_TARGET_IDS || process.env.P1_TARGET_IDS || '').trim()
+    && (!bundle.second?.storageState || !bundle.second.sessionStorage)) {
+  throw new Error('CO S2 full P1 requires SECOND in the supplied bundle.');
+}
 const authDir = path.resolve("playwright/.auth");
 fs.mkdirSync(authDir, { recursive: true });
 function write(name, value) {

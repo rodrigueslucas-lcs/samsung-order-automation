@@ -2,6 +2,19 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { requiresStorefrontAuth, verify } = require('../../scripts/verify-jenkins-storefront-auth.cjs');
+test('CO S2 full campaign verifies both identities in sequence and propagates rejection', () => {
+  for (const [results, expected] of [[[20], 20], [[0, 20], 20], [[0, 0], 0]]) {
+    const calls = [];
+    const env = { CO_QST_ENVIRONMENT: 'S2', CI: '1' };
+    const code = verify({ market: 'CO', env, spawn: (_, args, options) => {
+      calls.push(options.env.CO_AUTH_SLOT);
+      return { status: results[calls.length - 1] };
+    } });
+    assert.equal(code, expected);
+    assert.deepEqual(calls, ['primary', 'second'].slice(0, results.length));
+    assert.equal(env.CO_AUTH_SLOT, undefined);
+  }
+});
 for (const [market, samId] of [['PE','SAM-25103'],['CO','SAM-24920'],['CL','SAM-24830']]) {
   test(`${market} direct BackOffice target does not launch Samsung Account verification`, () => {
     const env = { [`${market}_QST_TARGET_IDS`]:samId, CI:'1' };

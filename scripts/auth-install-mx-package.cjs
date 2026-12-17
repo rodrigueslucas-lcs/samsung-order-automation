@@ -23,6 +23,10 @@ const requested = String(process.env.MX_QST_ENVIRONMENT || bundle.environment).t
 if (requested !== bundle.environment) throw new Error(`Session bundle is for ${bundle.environment}, not ${requested}.`);
 
 const suffix = requested.toLowerCase();
+if (requested === 'S2' && process.env.MX_VERIFY_SECOND === '1'
+    && (!bundle.second?.storageState || !bundle.second.sessionStorage)) {
+  throw new Error('MX S2 requires SECOND in the supplied bundle for this selection.');
+}
 const authDir = path.resolve("playwright/.auth");
 fs.mkdirSync(authDir, { recursive: true });
 function write(name, value) {

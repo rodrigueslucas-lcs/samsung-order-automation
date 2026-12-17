@@ -16,9 +16,14 @@ function verify({ market, env = process.env, spawn = spawnSync, log = console.lo
     log(`[jenkins-auth] ${market} BackOffice-only target: storefront session is not required. BackOffice login remains mandatory in the TC.`);
     return 0;
   }
-  const result = spawn(process.execPath, [path.resolve(`scripts/auth-verify-${market.toLowerCase()}.cjs`)], { env, stdio: 'inherit' });
-  if (result.error) throw result.error;
-  return result.status ?? 1;
+  const fullCo = market === 'CO' && env.CO_QST_ENVIRONMENT === 'S2' && !targets.trim();
+  for (const slot of fullCo ? ['primary', 'second'] : ['primary']) {
+    const runtime = fullCo ? { ...env, CO_AUTH_SLOT: slot } : env;
+    const result = spawn(process.execPath, [path.resolve(`scripts/auth-verify-${market.toLowerCase()}.cjs`)], { env: runtime, stdio: 'inherit' });
+    if (result.error) throw result.error;
+    if (result.status !== 0) return result.status ?? 1;
+  }
+  return 0;
 }
 if (require.main === module) {
   try { process.exitCode = verify({ market: process.argv[2] }); }
