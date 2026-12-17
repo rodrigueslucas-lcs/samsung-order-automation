@@ -1,4 +1,4 @@
-import { validateClGuestHomeOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
+import { validateClGuestHomeOrder, validateClGuestPickupOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
@@ -716,8 +716,15 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   });
 
-  test("SAM-24818 @qst @cl @base-store @guest - Validate store pick up delivery option is available on checkout page", async ({ page }) => {
-    await test.step("Validate CL validate store pick up delivery option is available on checkout page", async () => {
+  test("SAM-24818 @qst @cl @base-store @guest @destructive - Select store pickup and confirm a guest order", async ({ browser, context }, info) => {
+    test.setTimeout(900000);
+    if (config().environment === 'S2') {
+      await test.step('Select a pickup store, verify collapsed pickup details and confirm one CL order', () =>
+        validateClGuestPickupOrder(browser, info));
+      return;
+    }
+    await test.step("Verify the S1 pickup option in Delivery", async () => {
+      const page = await context.newPage();
       await clGuestDelivery(page);
       const pickup = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]')
         .getByText(/Retiro en tienda/i).filter({ visible: true }).first();
@@ -726,6 +733,7 @@ test.describe("CL QST - Base Store Official P1", () => {
       await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/i);
       await expect(pickup).toBeVisible();
     });
+    info.annotations.push({type:'partial',description:'S1 option check only. No order or functional approval.'});
   });
 
   test("SAM-24816 @qst @cl @base-store @guest - Different billing and shipping", async ({ page }) => {

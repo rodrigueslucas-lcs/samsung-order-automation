@@ -9,6 +9,7 @@ import submission from '../../utils/qstSubmissionHold.cjs';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import safety from '../smb/dstPilotSafety';
 import { reachClGuestPayment } from './qstGuestDesktop';
+import { reachClPickupPayment } from './clGuestPickup';
 import policy from './dstGuestSubmit.cjs';
 
 const base = 'https://stg2.shop.samsung.com/cl/';
@@ -76,11 +77,12 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
   const tracking = id === 'SAM-24829' && typeof prepareTracking === 'function' &&
     process.env.DST_DIRECT_ORDER_ID === id && process.env.DST_ENVIRONMENT === 'S2';
   const homeDelivery = id === 'SAM-24817' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
+  const pickup = id === 'SAM-24818' && !prepareTracking && process.env.CL_QST_ENVIRONMENT === 'S2';
   const baseConfig = clConfig.getClQstConfig();
   const config = homeDelivery && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
     ? { ...baseConfig, sku:baseConfig.paymentSku, pdpUrl:baseConfig.paymentPdpUrl }
     : baseConfig;
-  if ((!tracking && !homeDelivery) ||
+  if ((!tracking && !homeDelivery && !pickup) ||
       config.environment !== 'S2' || config.baseUrl.href !== base ||
       config.setupUrl.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
       !/^[A-Z0-9-]+$/.test(config.sku) || config.pdpUrl.href !== base + 'p/' + config.sku ||
@@ -110,11 +112,15 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
     const verifyTracking = tracking ? await prepareTracking({ context, page, config, inbox, guestEmail, base }) : null;
     if (tracking && typeof verifyTracking !== 'function') throw Error('CL tracking verification is required.');
     const payment = await test.step('Prepare one product, guest checkout and CL sandbox credit card', async () => {
-      await reachClGuestPayment(page, config, async stage => {
+      const prepare = pickup ? reachClPickupPayment : reachClGuestPayment;
+      await prepare(page, config, async stage => {
         if (stage === 'cart') await expect(page.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
         if (homeDelivery) await verifyHomeDelivery(page, info, stage);
       }, guestEmail);
       await expect(page).toHaveURL(base + 'checkout/one?step=CHECKOUT_STEP_PAYMENT');
+      if (pickup) evidence.recordBusinessEvidence(info, {
+        storePickup:true, pickupStockVerified:true, deliveryTermsChecked:true, collapsedAddressValidated:true,
+      });
       const method = new MarketPaymentPage(page, { market: 'CL' });
       await method.selectCreditCard();
       await expect(method.creditCardOption.locator('img.payment-image.cl-mercadoCC')).toHaveCount(1);
@@ -147,4 +153,8 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
 
 export async function validateClGuestHomeOrder(browser, info) {
   return runClGuestOrder(browser, info, 'SAM-24817');
+}
+
+export async function validateClGuestPickupOrder(browser, info) {
+  return runClGuestOrder(browser, info, 'SAM-24818');
 }

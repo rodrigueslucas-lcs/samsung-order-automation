@@ -1,5 +1,5 @@
 const supported = new Set(['SAM-24914', 'SAM-24912', 'SAM-24919', 'SAM-25002', 'SAM-25004',
-  'SAM-25090', 'SAM-25095', 'SAM-25096', 'SAM-25097', 'SAM-25099', 'SAM-24786', 'SAM-24817', 'SAM-24822', 'SAM-24823', 'SAM-24824', 'SAM-24826']);
+  'SAM-25090', 'SAM-25095', 'SAM-25096', 'SAM-25097', 'SAM-25099', 'SAM-24786', 'SAM-24817', 'SAM-24818', 'SAM-24822', 'SAM-24823', 'SAM-24824', 'SAM-24826']);
 const supportsPause = id => supported.has(id);
 
 async function beforePayment(page, env = process.env) {

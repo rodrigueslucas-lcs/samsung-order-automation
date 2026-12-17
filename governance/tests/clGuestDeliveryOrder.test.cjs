@@ -39,7 +39,16 @@ test('CL home order needs S2, exact storefront, both permissions and the matchin
   await assert.rejects(run(), /pending hold SAM-24817/);
 });
 
-test('The two CL guest scenarios cannot reuse a permission or bypass tracking', async () => {
+test('CL pickup is S2-only, requires both opt-ins and has its own hold', async () => {
+  const pickup = (options, info) => run(options, info, 'SAM-24818');
+  await assert.rejects(pickup({CL_QST_ENVIRONMENT:'S1'}), /BLOCKED/);
+  await assert.rejects(pickup({ALLOW_ORDER_SUBMIT:'0'}), /ALLOW_ORDER_SUBMIT/);
+  await assert.rejects(pickup({ALLOW_PAYMENT_SUBMIT:'0'}), /ALLOW_PAYMENT_SUBMIT/);
+  await assert.rejects(pickup({}, {retry:1}), /BLOCKED/);
+  await assert.rejects(pickup({}), /pending hold SAM-24818/);
+});
+
+test('The CL guest scenarios cannot reuse a permission or bypass tracking', async () => {
   const env = { DST_DIRECT_ORDER_ID:'SAM-24829', DST_ENVIRONMENT:'S2' };
   await assert.rejects(run({}, {}, 'SAM-24829', () => {}), /BLOCKED/);
   await assert.rejects(run(env, {}, 'SAM-24829'), /BLOCKED/);
