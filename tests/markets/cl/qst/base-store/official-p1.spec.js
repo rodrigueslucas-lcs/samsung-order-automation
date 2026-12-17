@@ -632,8 +632,18 @@ test.describe("CL QST - Base Store Official P1", () => {
         openDstDelivery:async()=>{await expect(prepared.page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);},
         async fillDstSavedFixtures(page,current,entry,fixtures) {
           const step=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
-          await enterDstUnsavedShipping(page,current,entry,fixtures.shipping);
-          await enterClBilling(page,step,fixtures.billing);
+          // Keep the native shipping save selection before switching to Factura.
+          // Non-save scenarios deliberately uncheck it in the shared helper.
+          await enterClShipping(page,step,fixtures.shipping,{preserveSave:true});
+          const shippingSave=step.locator('app-customer-address-v2 input[name="saveInAddressBook"]');
+          await expect(shippingSave).toBeEnabled();
+          if(!await shippingSave.isChecked()) await shippingSave.locator('xpath=ancestor::mat-checkbox[1]').locator('.mdc-checkbox').click();
+          await expect(shippingSave).toBeChecked();
+          await enterClBilling(page,step,fixtures.billing,{preserveSave:true});
+          const flags=await step.locator('app-billing-address-v2 input').evaluateAll(fields=>fields
+            .filter(input=>['sameAsShipping','companyDetails','addressOptionBilling','saveInAddressBook'].includes(input.name))
+            .map(input=>({name:input.name,checked:input.checked,disabled:input.disabled})));
+          await info.attach('CL billing controls after Factura',{body:JSON.stringify({shippingSaveBeforeFactura:true,flags}),contentType:'application/json'});
           for(const component of ['app-customer-address-v2','app-billing-address-v2']){
             const save=step.locator(component).locator('input[name="saveInAddressBook"]');
             await expect(save).toHaveCount(1);

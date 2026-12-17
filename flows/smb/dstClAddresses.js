@@ -39,7 +39,7 @@ export async function selectClSavedDestination(shipping, commune, { retainSelect
   await expect(address).toBeChecked();
 }
 
-export async function enterClShipping(page, shipping, address) {
+export async function enterClShipping(page, shipping, address, { preserveSave = false } = {}) {
   const fresh = page.getByRole('radio', { name: /A[nñ]adir nueva direcci[oó]n/i });
   await expect(fresh).toBeVisible();
   if (!(await fresh.isChecked())) await fresh.locator('xpath=ancestor::mat-radio-button[1]').click();
@@ -56,6 +56,7 @@ export async function enterClShipping(page, shipping, address) {
   }
   const save = shipping.locator('app-customer-address-v2 input[name="saveInAddressBook"]:visible');
   await expect(save).toBeVisible();
+  if (preserveSave) return;
   if (await save.isChecked()) await save.uncheck();
   await expect(save).not.toBeChecked();
 }

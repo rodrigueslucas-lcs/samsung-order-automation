@@ -4,6 +4,22 @@ import reminder from '../co/notificationReminder.cjs';
 import MxCheckoutPage from '../../pages/MxCheckoutPage';
 import deliveryBlocker from './mobileDeliveryBlocker.cjs';
 
+async function attachDeliveryViewport(page, info, label, fraction) {
+  // Capture the viewport in place. A locator screenshot would scroll the
+  // inline CTA into view and erase the failure we are trying to show.
+  const privateFields = page.locator([
+    'input', 'textarea', 'iframe', '[contenteditable="true"]',
+    '.checkout-contact-info-header__details', '.details__name', '.details__billing-address',
+    '.address-box', '.address-details', '.address__formatted-address', '.shipping-address__list',
+    '.shipping-form-v2', '.billing-form-v2', 'app-payment-mode-rewards-banner',
+    'app-address-list-v2', 'app-customer-address-v2', 'app-billing-address-v2',
+  ].join(', '));
+  const body = await page.screenshot({
+    fullPage: false, scale: 'css', mask: [privateFields], maskColor: '#475569', timeout: 10000,
+  });
+  await info.attach(label + ' at ' + (fraction * 100) + '%', { body, contentType: 'image/png' });
+}
+
 async function proveSticky(page, button, label, info, deliveryMarket) {
   await expect(button).toHaveCount(1);
   await expect(button).toBeVisible();
@@ -31,6 +47,7 @@ async function proveSticky(page, button, label, info, deliveryMarket) {
         ratio: rect.width && rect.height ? visibleWidth * visibleHeight / (rect.width * rect.height) : 0,
       };
     }));
+    if (deliveryMarket) await attachDeliveryViewport(page, info, label, fraction);
   }
   await info.attach(label, { body: JSON.stringify(samples), contentType: 'application/json' });
   expect(samples[2].scroll, label + ' requires a scrollable document').toBeGreaterThan(samples[0].scroll);

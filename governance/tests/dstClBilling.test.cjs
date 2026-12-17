@@ -6,7 +6,7 @@ function fixture({mismatch=false,hidden=false}={}){
  const shipping={getByText:pattern=>{assert.ok(pattern.test('Factura'));return{filter(){return this},first(){return this},click:async()=>calls.push('invoice')}},locator:name=>{assert.equal(name,'app-billing-address-v2');return billing}};
  const expect=value=>({async toBeVisible(){assert.equal(value.visible,true)},async toHaveValue(x){assert.equal(value.value,x)},async toContainText(re){assert.ok(re.test(value.value))},not:{async toBeChecked(){assert.equal(value.checked,false)}}});expect.poll=fn=>({toBe:async v=>assert.equal(await fn(),v)});
  const api=vm.runInNewContext(text+'\n({enterClBilling,clBillingFixture});',{expect,selectClCheckoutOption:async(page,control,re)=>{control.value=re.test('Metropolitana')?'Metropolitana':'Alhué'}});
- return{calls,fields,run:()=>api.enterClBilling({},shipping)};
+ return {calls,fields,node,run:options=>api.enterClBilling({},shipping,undefined,options)};
 }
 test('native CL invoice fills and reads back every existing QST identity/address field, unsaving both native controls',async()=>{const f=fixture();const proof=await f.run();assert.equal(proof.street,'QA AUTOMATION BILLING');for(const field of ['companyId','companyName','commercializeTxt','phone','line2','line1'])assert.ok(f.calls.some(s=>s.includes(`name="${field}"`)));assert.equal(f.calls.filter(x=>x==='unsaved').length,3);});
 test('hidden invoice or mismatched field value cannot pass as completed Billing',async()=>{for(const options of [{hidden:true},{mismatch:true}])await assert.rejects(fixture(options).run());});
@@ -22,4 +22,19 @@ test('explicit FACTURA preserves entered invoice fields; invalid policy cannot r
   if(invoiceVisible){await run(page,{addressReady:true,receipt:'FACTURA'});assert.deepEqual(calls,['delivery-save','payment-navigation-only'])}else{await assert.rejects(run(page,{addressReady:true,receipt:'FACTURA'}));assert.ok(!calls.includes('payment-navigation-only'))}
   await assert.rejects(run(undefined,{receipt:'FACTURA'}),/READY_ADDRESS/);await assert.rejects(run(undefined,{addressReady:true,receipt:'UNREVIEWED'}),/READY_ADDRESS/);
  }
+});
+
+test('CL explicit save scenario leaves disabled billing controls untouched and never forces sameAsShipping', async () => {
+  const f = fixture();
+  await assert.rejects(f.run({ preserveSave:true }));
+  assert.ok(!f.calls.includes('unsaved'));
+  f.node('input[name="sameAsShipping"]').checked = false;
+  const fresh = f.node('input[name="addressOptionBilling"][value="NEW_ADDRESS"]');
+  fresh.isVisible = async () => true;
+  fresh.isEnabled = async () => false;
+  fresh.checked = false;
+  await f.run({ preserveSave:true });
+  assert.ok(!f.calls.includes('unsaved'));
+  assert.equal(fresh.checked, false);
+  assert.equal(f.fields.has('save-0'), false);
 });
