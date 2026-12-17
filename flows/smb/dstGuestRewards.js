@@ -6,7 +6,7 @@ import coConfig from '../../config/markets/co';
 import coReminder from '../co/notificationReminder.cjs';
 import { reachMxGuestPayment } from '../../tests/markets/mx/dst/base-store/mxFlows';
 import { reachPeGuestPayment } from '../pe/storefrontCheckout';
-import { assertDstCommerceAvailable } from './dstQuickWins';
+import { assertDstCommerceAvailable, dstContextOptions } from './dstQuickWins';
 import assertions from './dstCartAssertions';
 import pilot from '../../utils/dstPilot.cjs';
 import screenshotSafety from './dstPilotSafety';
@@ -59,21 +59,23 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
     : market === 'CO' ? { config: coConfig.getCoQstConfig } : targets[market];
   const saveId = { MX: 'SAM-24995', PE: 'SAM-25088' }[market];
   const cartIds = {
-    MX: ['SAM-24976', 'SAM-24977'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060'],
+    MX: ['SAM-24976', 'SAM-24977', 'SAM-24970'], PE: ['SAM-25067', 'SAM-25078', 'SAM-25060'],
     CL: ['SAM-24789', 'SAM-24795'], CO: ['SAM-24895', 'SAM-24881'],
   }[market] || [];
-  if (!selected || !id || ![selected.id, saveId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
+  const mobileId = { MX: 'SAM-25015', PE: 'SAM-25107', CL: 'SAM-24834', CO: 'SAM-24924' }[market];
+  if (!selected || !id || ![selected.id, saveId, mobileId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   // On S2 the Flip6 guest cart offers two normal delivery modes. The first
   // one returned HTTP 500 on both native updates. Use the confirmed second
   // mode for this journey only, respecting SKU and delivery overrides.
   const base = selected.config();
-  const config = id === 'SAM-25066' && base.environment === 'S2' &&
+  const config = ['SAM-25066', 'SAM-25107'].includes(id) && base.environment === 'S2' &&
     base.sku === peConfig.PROVEN_PE_QST_ST2_SKU && !process.env.PE_QST_PDP_URL && !base.guestDeliveryModeCode
     ? { ...base, guestDeliveryModeCode: 'pe-NORMAL2-0to1KG' } : base;
   if (!new URL(config.baseUrl).pathname.startsWith(`/${market.toLowerCase()}/`)) throw new Error('DST_GUEST_MARKET_MISMATCH');
   await assertDstCommerceAvailable(config);
   // No stored identity, refresh, session export or borrowed account/cart.
-  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, viewport: { width: 1440, height: 1000 } });
+  const device = id === mobileId ? dstContextOptions({ mobile: true }) : { viewport: { width: 1440, height: 1000 } };
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, ...device });
   const prohibited = [];
   try {
     await context.route('**/*', async route => {

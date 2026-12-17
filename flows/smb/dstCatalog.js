@@ -15,9 +15,10 @@ export function catalogConfiguration(config, entry, env = process.env) {
 }
 
 export async function runCatalogCase(page, config, entry) {
-  const direct = entry.id === 'SAM-24881' && entry.kind === 'pdp-add' && entry.store === 'BASE_STORE' &&
-    entry.market === 'CO' && config.market === 'CO' && config.environment === 'S2';
-  const scoped = direct ? { ...config, rootUrl: config.baseUrl } : catalogConfiguration(config, entry);
+  const direct = { CO: 'SAM-24881', MX: 'SAM-24970' }[entry.market] === entry.id &&
+    entry.kind === 'pdp-add' && entry.store === 'BASE_STORE' &&
+    entry.market === (config.market || config.country) && config.environment === 'S2';
+  const scoped = direct ? { ...config, market: entry.market, rootUrl: config.baseUrl } : catalogConfiguration(config, entry);
   if (direct) {
     const url = business.assertStoreRoute(scoped.pdpUrl, scoped, /^p\//);
     await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
