@@ -171,7 +171,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
   try {
     for (const record of records) {
       try {
-        record.release=acquireMarket(record.market,target,{env});
+        record.release=acquireMarket(record.market,target,{env,purpose:'keepalive'});
         record.env={...env,...record.release.env};
         record.beforeHash=hash(sessionBundlePath(record.market,target));
         record.state=readState(record.market,target);
@@ -355,13 +355,6 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         finally{try{record.release?.();record.release=null;}catch{record.final={market:record.market,status:'LEASE_RELEASE_FAILED',published:false};}}
       }
     };
-    await verifySlot('primary');
-    // A verified FIRST window is finished even while its independent SECOND
-    // account still needs a human. Bundle publication continues to require both.
-    await Promise.all(records.filter(record=>!record.failed&&MARKET_SLOTS[record.market].includes('second')&&record.checked.some(result=>result.slot==='primary'&&['HEALTHY','RECOVERED'].includes(result.status))).map(record=>finalizeRecords([record])));
-    // A healthy FIRST can verify its own SECOND headlessly while another
-    // market waits on CAPTCHA. Interactive SECOND logins still wait for FIRST.
-    const ready = records.filter(r=>!r.failed && r.checked.some(i=>i.slot==='primary' && i.status==='HEALTHY'));
     const verifyPair = async record => {
       await verifySlot('second', [record]);
       const second = record.checked.find(i=>i.slot==='second');
@@ -371,11 +364,29 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         await finishMarket(record);
       }
     };
-    await Promise.all([recoverSlot('primary'), ...ready.map(record=>
-      MARKET_SLOTS[record.market].includes('second') ? verifyPair(record) : finishMarket(record))]);
+    // A slow FIRST probe in PE must not retain CL or delay CO's read-only
+    // SECOND check. Interactive SECOND recovery still waits for all FIRSTs.
+    const verified = new Set();
+    await Promise.all(records.map(async record => {
+      await verifySlot('primary', [record]);
+      if (record.failed) return;
+      const first = record.checked.find(i=>i.slot==='primary');
+      if (first.status === 'HEALTHY') {
+        await recoverSlot('primary', [record]); // clears stale security flags only
+        verified.add(record);
+        if (!MARKET_SLOTS[record.market].includes('second')) {
+          await finishMarket(record);
+        } else {
+          await finalizeRecords([record]); // close FIRST, never publish half a pair
+          await verifyPair(record);
+        }
+      } else {
+        await recoverSlot('primary', [record]);
+      }
+    }));
     await Promise.all(records.map(finishPrimaryOnly));
     const pending = records.filter(r=>!r.finished);
-    await verifySlot('second', pending.filter(r=>!ready.includes(r)));
+    await verifySlot('second', pending.filter(r=>!verified.has(r)));
     // A deferred or completed SECOND must release its own market even when
     // another market is still waiting for a QR. Keep the FIRST phase barrier.
     await Promise.all(pending.map(async record=>{

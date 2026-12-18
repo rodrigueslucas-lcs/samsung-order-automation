@@ -33,8 +33,13 @@ function ownerAlive(folder, current, alive, bootStartedAt = Date.now() - os.upti
   if (!fs.existsSync(members)) return false;
   return fs.readdirSync(members).some(name => memberAlive(path.join(members, name), current.token, alive, startedAt));
 }
-function busy() { const error = new Error('Auth market/profile is occupied or its owner cannot be verified.'); error.code = 'AUTH_BUSY'; return error; }
-function acquireMarketLease(market, environment, { env = process.env, directory = leaseDirectory(env), pid = process.pid, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs, alive = owner => { try { process.kill(owner, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } } } = {}) {
+function busy(owner) {
+  const error = new Error('Auth market/profile is occupied or its owner cannot be verified.');
+  error.code = 'AUTH_BUSY';
+  if (owner?.hostname === os.hostname() && owner.purpose === 'keepalive') error.keepAlive = true;
+  return error;
+}
+function acquireMarketLease(market, environment, { purpose, env = process.env, directory = leaseDirectory(env), pid = process.pid, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs, alive = owner => { try { process.kill(owner, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } } } = {}) {
   if (!['mx','pe','co','cl'].includes(market) || !['S1','S2'].includes(environment)) throw new Error('Invalid auth market lease identity.');
   fs.mkdirSync(directory, { recursive: true });
   const folder = path.join(directory, `${environment.toLowerCase()}-${market}.lock`);
@@ -45,7 +50,8 @@ function acquireMarketLease(market, environment, { env = process.env, directory 
     if (env.AUTH_MARKET_LEASE === current.token && current.hostname === os.hostname() && ownerAlive(folder, current, alive, bootStartedAt)) {
       const release = () => {}; release.env = { AUTH_MARKET_LEASE: current.token, AUTH_COORDINATION_DIR: directory, AUTH_MARKET_LEASE_MARKET: market, AUTH_MARKET_LEASE_ENVIRONMENT: environment }; return release;
     }
-    if (current.hostname !== os.hostname() || !Number.isInteger(current.pid) || ownerAlive(folder, current, alive, bootStartedAt, startedAt)) throw busy();
+    if (current.hostname !== os.hostname() || !Number.isInteger(current.pid)) throw busy();
+    if (ownerAlive(folder, current, alive, bootStartedAt, startedAt)) throw busy(current);
     // Exclusive reaper prevents two contenders from deleting a newly acquired lease.
     const reaper = `${folder}.reap`;
     try { fs.mkdirSync(reaper); } catch { throw busy(); }
@@ -60,6 +66,7 @@ function acquireMarketLease(market, environment, { env = process.env, directory 
   try { fs.mkdirSync(folder); } catch (e) { if (e.code === 'EEXIST') throw busy(); throw e; }
   fs.mkdirSync(path.join(folder, 'members'));
   const owner = { pid, hostname: os.hostname(), token: crypto.randomUUID() };
+  if (purpose === 'keepalive') owner.purpose = 'keepalive';
   try { fs.writeFileSync(file, JSON.stringify(owner), { flag: 'wx', mode: 0o600 }); } catch (e) { fs.rmdirSync(path.join(folder, 'members')); fs.rmdirSync(folder); throw e; }
   const release = () => {
     try {

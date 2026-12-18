@@ -5,14 +5,38 @@ const { plan } = require('../utils/samRunner.cjs');
 const { acquireMarketLease } = require('../utils/authMarketLease.cjs');
 const { executeRun } = require('./run-epp-qst.cjs');
 
+function acquireForSam(run, {
+  acquire = acquireMarketLease, now = () => performance.now(),
+  sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms),
+  log = console.log, waitMs = 180000,
+} = {}) {
+  const deadline = now() + waitMs;
+  let waiting = false;
+  for (;;) {
+    try { return acquire(run.market.toLowerCase(), run.environment); }
+    catch (error) {
+      if (error.code !== 'AUTH_BUSY' || !error.keepAlive || run.env.CI || run.env.JENKINS_URL) throw error;
+      const remaining = deadline - now();
+      if (remaining <= 0) throw error;
+      if (!waiting) log('[sam]', run.market, 'waiting for keep-alive to release the session (up to 3 min). Test has not started.');
+      waiting = true;
+      sleep(Math.min(5000, remaining));
+      if (now() >= deadline) throw error;
+    }
+  }
+}
+
 function runPlaywright(run) {
   const { market, environment, store, suite, command, output, list } = run;
   console.log('[sam]', suite, market, store, environment, run.cases.map(c => c.id).join(', '), list ? 'DISCOVERY' : output);
-  if (run.env.LOCAL_SAM_ORDER_RUN) console.log('[sam] S2 NEW ORDER', run.id, run.env.LOCAL_SAM_ORDER_RUN);
-  if (!list) fs.mkdirSync(output, { recursive: true });
-  if (suite === 'QST' && store === 'EPP') return executeRun(run);
-  const release = list ? null : acquireMarketLease(market.toLowerCase(), environment);
+  if (suite === 'QST' && store === 'EPP') {
+    if (!list) fs.mkdirSync(output, { recursive: true });
+    return executeRun(run);
+  }
+  const release = list ? null : acquireForSam(run);
   try {
+    if (!list) fs.mkdirSync(output, { recursive: true });
+    if (run.env.LOCAL_SAM_ORDER_RUN) console.log('[sam] S2 new order authorized, not yet submitted', run.id);
     const env = { ...run.env, ...release?.env };
     if (release) env.NODE_OPTIONS = [env.NODE_OPTIONS, '--require=' + JSON.stringify(path.resolve('utils/authLeasePreload.cjs').replaceAll('\\', '/'))].filter(Boolean).join(' ');
     return spawnSync(process.execPath, command, { env, stdio: 'inherit', windowsHide: true }).status ?? 1;
@@ -55,4 +79,4 @@ if (require.main === module) {
     process.exitCode = error.code === 'AUTH_BUSY' ? 73 : 2;
   }
 }
-module.exports = { execute, verifyResults };
+module.exports = { execute, verifyResults, acquireForSam };

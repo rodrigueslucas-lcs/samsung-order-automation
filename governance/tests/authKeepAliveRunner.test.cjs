@@ -279,3 +279,23 @@ for (const deferred of [true, false]) {
     for (const market of ['co','mx']) assert.equal(s.calls.filter(v=>v==='release:'+market).length, 1);
   });
 }
+test('a pending PE verification does not hold healthy CL or CO or publish a partial pair', async () => {
+  const s=cycleFixture();
+  let resume;
+  const gate=new Promise(resolve=>{resume=resolve;});
+  s.deps.verify=async identity=>{
+    if(identity.market==='pe') await gate;
+    s.calls.push('verified:'+identity.market+':'+identity.slot);
+    return {...identity,status:'HEALTHY'};
+  };
+  const running=runKeepAliveCycle({markets:['pe','cl','co']},s.deps);
+  try {
+    for(let n=0;n<50&&!s.calls.includes('release:co');n++) await new Promise(r=>setImmediate(r));
+    assert.ok(s.calls.includes('release:cl'));
+    assert.ok(s.calls.includes('release:co'));
+    assert.ok(!s.calls.includes('release:pe'));
+    assert.ok(s.calls.indexOf('verified:co:second')>=0);
+    assert.ok(s.calls.indexOf('verified:co:second')<s.calls.indexOf('finalize:co'));
+  } finally {resume();}
+  assert.equal((await running).ok,true);
+});

@@ -114,3 +114,22 @@ test('a successful process exit cannot hide skipped, missing or duplicate cases'
   assert.throws(() => verifyResults(run, {}), /MISMATCH/);
   assert.throws(() => verifyResults(run, { specs: [spec('passed'), spec('passed')] }), /MISMATCH/);
 });
+
+test('only a local keep-alive may defer a SAM before launch', () => {
+  const {acquireForSam} = require('../../scripts/run-sam.cjs');
+  const run = {market:'CO', environment:'S2', env:{}};
+  let ms = 0, calls = 0, messages = 0;
+  const release = () => {};
+  const busy = Object.assign(new Error('busy'), {code:'AUTH_BUSY',keepAlive:true});
+  const opts = {acquire:()=>{ if (++calls < 3) throw busy; return release; },
+    now:()=>ms, sleep:n=>{ms+=n;}, log:()=>messages++};
+  assert.equal(acquireForSam(run,opts),release);
+  assert.equal(ms,10000);
+  assert.equal(messages,1);
+  for (const env of [{CI:'1'},{JENKINS_URL:'ci'}])
+    assert.throws(()=>acquireForSam({...run,env},{...opts,acquire:()=>{throw busy;}}),/busy/);
+  assert.throws(()=>acquireForSam(run,{...opts,acquire:()=>{throw Object.assign(Error('other owner'),{code:'AUTH_BUSY'});}}),/other owner/);
+  assert.equal(ms,10000);
+  assert.throws(()=>acquireForSam(run,{...opts,waitMs:6000,acquire:()=>{throw busy;}}),/busy/);
+  assert.equal(ms,16000);
+});
