@@ -649,3 +649,16 @@ QST implementation review covers 121 of 143, with 21 partial and one locally exc
 - The S2 guest run a929b437-78f7-4929-a523-c2ae30420a67 failed on Standard delivery with an S25+ and Fit3. After waiting for both groups to load their defaults, b0d3dd07-4230-437b-828f-46e5e3b077c2 verified the buyer, method and amount and reported BLOCKED for the exact retained attempt. The original marker remained unchanged. No new order was submitted. Only provider reconciliation can resolve the outstanding attempt.
 - CO search SAM-24879 passed on PreQA2 in dbe8d0f6-c45f-435c-9ee4-64687d114644. DST mobile SAM-24924 with SM-S938BZTKLTC stopped waiting for the delivery form in 1797601453315-94052. The earlier TV layout failure is still open.
 - The S2 keep-alive now checks the active profile menu after its animation. It waits for the existing logout confirmation window before reporting sign-out and rejects conflicting controls. The 15-minute schedule and human verification requirements are unchanged.
+
+
+## PE S2 Base Store · Jenkins #24 · 18 December 2026
+
+The full P1 job finished with 21 PASS, 5 FAIL and 2 known defects across 28 cases. Build #23 had 26 PASS and the same two known defects. Preserve the earlier successes as history.
+
+- SAM-25057 lost the native card during a checkout re-render and waited for digital wallets. The registered card flow now waits for the exact PE card panel and records the selected mode.
+- SAM-25065 left one SM-F741BLBKPEO at 14:55:55.910 UTC. SAM-25075 and SAM-25076 both preserved it. After successful Rewards assertions, the flow now verifies ownership before removing only its own entry and checking the resulting cart.
+- SAM-25095 on PE UPP had one user submit. The BIN promotion PE_AUTO_ES_BIN_Percentage_discount_on_cart_1806 reduced PEN 5528.50 to PEN 4978.60. At 14:43:18 UTC submitOrder used the original amount. At 14:43:19 auth-captures used the discounted amount and returned HTTP 500 ValidationError for an amount mismatch. History and detail GETs showed PE261210-79042406_4 with one matching item at PEN 4978.60. TEMPORARY alone does not fail the case. Payment rejection and missing confirmation remain unresolved. The trace is the Allure attachment 0f4730ea-3202-413e-aaf7-b560108fbbe4-attachment.zip. Reconcile this attempt before rerunning. No existing payment RT covers this error.
+- SAM-25099 depends on the validated receipt from SAM-25095 in this campaign. No second submit was made. Both direct and UPP card receipts still require matching order identity, amount, SKU and visible confirmation from the same execution.
+- SAM-25096 and SAM-25097 retained the original rejection evidence for RT-806097 and RT-806098 respectively.
+
+In the local S2 follow-up, SAM-25065 and SAM-25075 passed in sequence. SAM-25076 reached the trade-in dialog but the brand list stopped accepting pointer input. The registered SAM-25057 reached the native card, submitted once and reproduced the UPP HTTP 500 amount rejection with PE261218-79107853_3. The alert was captured on the payment screen. This is a different failure from the wallet timeout in #24. Keep the rejection distinct from the two existing payment tickets.

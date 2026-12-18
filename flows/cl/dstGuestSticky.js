@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { withDstGuestScenario } from '../smb/dstGuestRewards';
-import { stickyAtScrollPositions } from '../smb/dstQuickWinAssertions';
+import { proveSticky } from '../smb/qstMobileCheckout';
 import { reachClGuestDelivery, fillClGuestShippingAddress } from './qstGuestDesktop';
 import { continueClRegisteredDeliveryToPayment } from './paymentFlows';
 
@@ -21,7 +21,9 @@ export async function verifyClGuestSticky(browser, info) {
         return ancestors;
       });
       await info.attach('CL mobile ' + stage + ' positioning', {body:JSON.stringify(positions), contentType:'application/json'});
-      await stickyAtScrollPositions(page, button, 'CL ' + stage);
+      // Capture all three viewport positions before asserting. Scrolling the
+      // button into view first can hide an inline CTA at the bottom of Delivery.
+      await proveSticky(page, button, 'CL ' + stage, info, 'CL');
       checked.push(stage);
     });
     await reachClGuestDelivery(page, config, async stage => {

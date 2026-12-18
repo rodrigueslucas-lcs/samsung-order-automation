@@ -601,6 +601,7 @@ export default class PaymentPage extends BasePage {
     orderCodePattern = /\bMX\d{6}-\d{8}(?:_\d+)?\b/i,
     orderResponsePathPattern = null,
     submitResponsePathPattern = null,
+    peUpp = false,
   } = {}) {
     requirePaymentSubmitOptIn();
     await this.placeOrderButton.scrollIntoViewIfNeeded();
@@ -628,6 +629,17 @@ export default class PaymentPage extends BasePage {
       resolveSubmitRejection = resolve;
     });
     const recordResponse = (response) => {
+      // PE #24 had an HTTP 200 submitOrder followed by a rejected UPP capture.
+      // Do not treat the provisional order reference as a receipt.
+      if (peUpp && response.status() === 500 && response.request().method() === "POST" &&
+          response.url().split("?")[0] === "https://up-stg1-api.samsungosp.com/upp-orch-api/v1/transactions/auth-captures") {
+        response.json().then(data => {
+          if (data.resultCode === "ValidationError" &&
+              data.developerMessage === "Requested Amount not matches with base string given") {
+            resolveSubmitRejection({ type: "UPP_AMOUNT_MISMATCH" });
+          }
+        }).catch(() => {});
+      }
       if (!/payment|checkout|order|placeorder|transaction/i.test(response.url())) return;
       responses.push({
         method: response.request().method(),
@@ -658,33 +670,44 @@ export default class PaymentPage extends BasePage {
         if (code) resolveResponseOrderCode(code);
       });
     };
+    await this.screenshot("11-before-mx-registered-card-submit");
     this.page.on("response", recordResponse);
     this.page.on("requestfailed", recordRequestFailure);
-
-    await this.screenshot("11-before-mx-registered-card-submit");
-    await this.placeOrderButton.click();
-
-    const outcome = await Promise.race([
-      submitRejection,
-      this.page.waitForURL(/confirmation|confirmacion|order-confirmation|checkout\/order|success/i, {
-        timeout: 120000,
-      }).then(() => ({ type: "CONFIRMATION" })).catch(() => ({ type: "TIMEOUT" })),
-      this.page.waitForFunction(
-        ({ source, flags }) => new RegExp(source, flags).test(document.body.innerText),
-        { source: orderCodePattern.source, flags: orderCodePattern.flags },
-        { timeout: 120000 }
-      ).then(() => ({ type: "ORDER_CODE" })).catch(() => ({ type: "TIMEOUT" })),
-      responseOrderCode.then((orderCode) => ({ type: "ORDER_CODE_RESPONSE", orderCode })),
-      this.page.getByRole("alert")
-        .filter({ hasText: /error|rechazad|no pudimos|problema|inv[aá]lid/i })
-        .first()
-        .waitFor({ state: "visible", timeout: 120000 })
-        .then(() => ({ type: "ERROR_MESSAGE" })).catch(() => ({ type: "TIMEOUT" })),
-      this.page.waitForTimeout(120000).then(() => ({ type: "TIMEOUT" })),
-    ]);
-
-    this.page.off("response", recordResponse);
-    this.page.off("requestfailed", recordRequestFailure);
+    let outcome;
+    try {
+      await this.placeOrderButton.click();
+      outcome = await Promise.race([
+        submitRejection,
+        this.page.waitForURL(/confirmation|confirmacion|order-confirmation|checkout\/order|success/i, {
+          timeout: 120000,
+        }).then(() => ({ type: "CONFIRMATION" })).catch(() => ({ type: "TIMEOUT" })),
+        this.page.waitForFunction(
+          ({ source, flags }) => new RegExp(source, flags).test(document.body.innerText),
+          { source: orderCodePattern.source, flags: orderCodePattern.flags },
+          { timeout: 120000 }
+        ).then(() => ({ type: "ORDER_CODE" })).catch(() => ({ type: "TIMEOUT" })),
+        responseOrderCode.then((orderCode) => ({ type: "ORDER_CODE_RESPONSE", orderCode })),
+        this.page.getByRole("alert")
+          .filter({ hasText: /error|rechazad|no pudimos|problema|inv[aá]lid/i })
+          .first()
+          .waitFor({ state: "visible", timeout: 120000 })
+          .then(() => ({ type: "ERROR_MESSAGE" })).catch(() => ({ type: "TIMEOUT" })),
+        this.page.waitForTimeout(120000).then(() => ({ type: "TIMEOUT" })),
+      ]);
+    } finally {
+      this.page.off("response", recordResponse);
+      this.page.off("requestfailed", recordRequestFailure);
+    }
+    if (outcome.type === "UPP_AMOUNT_MISMATCH") {
+      let evidence = "checkout alert captured";
+      try {
+        await peEvidence.capturePaymentAlert(this.page, test.info());
+      } catch {
+        evidence = "checkout alert not captured";
+      }
+      throw new Error("PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_AMOUNT_MISMATCH: auth-captures HTTP 500 ValidationError. " +
+        "Requested Amount not matches with base string given. " + evidence + ". Reconcile before retry.");
+    }
     const bodies = await Promise.all(responseBodies);
     let pageText = await this.page.locator("body").innerText({ timeout: 15000 }).catch(() => "");
     let orderCode =

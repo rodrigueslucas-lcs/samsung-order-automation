@@ -6,9 +6,10 @@ const { getPaymentMarketProfile } = paymentMarketProfile;
 const { requirePaymentSubmitOptIn } = destructiveGuards;
 
 export default class MarketPaymentPage extends PaymentPage {
-  constructor(page, { market, cardPanel = "debit" } = {}) {
+  constructor(page, { market, cardPanel = "debit", requirePeNativeCard = false } = {}) {
     super(page);
     this.marketProfile = getPaymentMarketProfile(market);
+    this.requirePeNativeCard = requirePeNativeCard;
     if (this.marketProfile.code === "MX") {
       if (!["credit", "debit"].includes(cardPanel)) throw new Error("MX cardPanel must be credit or debit.");
       const mxBaseCredit = cardPanel === "credit" && page.url().split("?")[0] === "https://stg2.shop.samsung.com/mx/checkout/one";
@@ -125,6 +126,26 @@ export default class MarketPaymentPage extends PaymentPage {
   }
 
   async selectCreditCard() {
+    if (this.requirePeNativeCard) {
+      if (this.marketProfile.code !== "PE" || this.page.url().split("?")[0] !== "https://stg2.shop.samsung.com/pe/checkout/one") {
+        throw new Error("PE_NATIVE_CARD_REQUIRES_S2_BASE_CHECKOUT");
+      }
+      // PE #24 re-rendered the accordion after payment readiness. Wait for the
+      // native panel again instead of switching this card flow to a wallet.
+      const heading = this.page.getByRole("heading", { name: /^Tarjeta de Crédito \/ Débito(?: through UPP)?$/i });
+      const panel = this.page.getByRole("button").filter({ has: heading, visible: true });
+      await panel.waitFor({ state: "visible", timeout: 90000 });
+      const mode = await panel.evaluate(button => {
+        const images = button.querySelectorAll("img.payment-image");
+        const expected = /through\s+UPP/i.test(button.querySelector("h2")?.textContent) ? "pe-UPPMercadoCC" : "pe-mercadoCC";
+        return images.length === 1 && images[0].classList.contains(expected) ? expected : null;
+      });
+      if (!mode) throw new Error("PE_NATIVE_CREDIT_MODE_UNPROVEN");
+      this.creditCardOption = panel.filter({ has: this.page.locator(`img.payment-image.${mode}`) });
+      await super.selectCreditCard();
+      this.selectedPeCreditMode = mode;
+      return;
+    }
     const directCard = this.creditCardOption.filter({ visible: true }).first();
 
     if (["CL", "MX"].includes(this.marketProfile.code)) {

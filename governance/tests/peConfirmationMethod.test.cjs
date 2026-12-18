@@ -13,6 +13,10 @@ test('PE confirmation uses only a matching order displayed by the current regist
  confirmation.capture(cfg,proof,env);
  const record=confirmation.read(cfg,env);
  assert.equal(record.orderCode,proof.orderCode);
+ const upp = {...record, paymentMode:'pe-UPPMercadoCC'};
+ assert.equal(confirmation.validate(upp,cfg,env.PE_QST_CONFIRMATION_RUN).paymentMode,upp.paymentMode);
+ for(const change of [{paymentMode:'co-UPPMercadoCC'},{confirmationValidated:false},{causalOrderReadback:false}])
+   assert.throws(()=>confirmation.validate({...upp,...change},cfg,env.PE_QST_CONFIRMATION_RUN),/MISMATCH/);
  assert.throws(()=>confirmation.capture(cfg,proof,env),/EEXIST/);
  for(const change of [{run:'previous'},{sku:'other'},{visibleOrder:'000001-00000002'},{paymentMode:'pe-Bancapor'},
    {confirmationPath:'/pe/checkout/one'},{environment:'S1'},{causalOrderReadback:false},{confirmationValidated:false}])

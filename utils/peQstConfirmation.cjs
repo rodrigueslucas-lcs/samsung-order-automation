@@ -6,7 +6,7 @@ function validate(record, config, run) {
   if (!run || record.run !== run || record.source !== 'SAM-25095' ||
       record.environment !== 'S2' || config.environment !== 'S2' ||
       record.sku !== config.sku || record.quantity !== 1 || !(record.total > 0) ||
-      record.paymentMode !== 'pe-mercadoCC' || record.causalOrderReadback !== true ||
+      !['pe-mercadoCC', 'pe-UPPMercadoCC'].includes(record.paymentMode) || record.causalOrderReadback !== true ||
       record.confirmationValidated !== true || !id ||
       !/^(?:PE)?\d{6}-\d{8}(?:_\d+)?$/i.test(record.visibleOrder || '') ||
       record.visibleOrder.toUpperCase().replace(/^PE/, '').split('_')[0] !== id[1] ||

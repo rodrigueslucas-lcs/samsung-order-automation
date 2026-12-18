@@ -3,6 +3,7 @@ import peCare from '../../../../../flows/pe/cartCare.cjs';
 import { verifyPeTradeIn } from '../../../../../flows/pe/tradeIn';
 import {verifyExistingPeIdentity} from '../../../../../flows/pe/existingIdentity';
 import {reachPeRegisteredPayment} from '../../../../../flows/pe/storefrontCheckout';
+import peRewardsCart from '../../../../../utils/peRewardsCart.cjs';
 import rewardsAssertions from '../../../../../flows/smb/dstCartAssertions';
 import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import { test, expect } from "@playwright/test";
@@ -43,12 +44,15 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     const cfg = config();
     await verifyExistingPeIdentity(page, cfg);
     const stages = [];
-    await reachPeRegisteredPayment(page, cfg, {observeStage: async (stage, target) => {
-      const proof = await test.step(`Validate PE Rewards text and hovered tooltip on ${stage}`, () => rewardsAssertions.validateRewardsText(target, stage));
-      evidenceContext.recordBusinessEvidence(testInfo, {suite:'QST',market:'PE',zephyrId:'SAM-25065',...proof});
-      stages.push(stage);
-    }});
-    expect(stages).toEqual(['cart','checkout','payment']);
+    await peRewardsCart.withPeRewardsCart(page, cfg, async rememberCart => {
+      await reachPeRegisteredPayment(page, cfg, {observeStage: async (stage, target) => {
+        if (stage === 'cart') await rememberCart();
+        const proof = await test.step(`Validate PE Rewards text and hovered tooltip on ${stage}`, () => rewardsAssertions.validateRewardsText(target, stage));
+        evidenceContext.recordBusinessEvidence(testInfo, {suite:'QST',market:'PE',zephyrId:'SAM-25065',...proof});
+        stages.push(stage);
+      }});
+      expect(stages).toEqual(['cart','checkout','payment']);
+    });
   });
 
   test("SAM-25068 @qst @pe @base-store @safe - Verify BOGO product on cart page", async ({ page }, testInfo) => {

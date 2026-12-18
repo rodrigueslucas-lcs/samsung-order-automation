@@ -8,12 +8,15 @@ function paymentWithResponses({
   submitBody,
   submitPath = '/tokocommercewebservices/v2/pe/users/current/carts/current/paymentmodes/pe-mercadoCC/submitOrder',
   includeOrder = true,
+  capture,
+  alerts = [],
 } = {}) {
   const source = fs.readFileSync(path.join(__dirname, '../../pages/PaymentPage.js'), 'utf8')
     .replace(/^import .*;\r?\n/gm, '')
     .replace('export default class PaymentPage', 'class PaymentPage');
   const PaymentPage = vm.runInNewContext(`${source}\nPaymentPage;`, {
     BasePage: class {}, destructiveGuards: { requirePaymentSubmitOptIn() {} }, URL,
+    test: { info: () => ({}) }, peEvidence: { capturePaymentAlert: async page => alerts.push(page) },
   });
   const payment = Object.create(PaymentPage.prototype);
   const listeners = new Map();
@@ -38,6 +41,7 @@ function paymentWithResponses({
     scrollIntoViewIfNeeded: async () => {}, waitFor: async () => {}, isEnabled: async () => true,
     click: async () => {
       const record = listeners.get('response');
+      if (capture) record(capture);
       if (submitBody) record(response(submitPath, submitBody, 200, 'POST'));
       if (!includeOrder) return;
       record(response('/tokocommercewebservices/v2/pe/users/current/carts/current?fields=code,orderEntries', 'PE261013-64011211'));
@@ -64,6 +68,25 @@ const peCaptureOptions = {
   orderResponsePathPattern: /\/users\/[^/]+\/orders(?:\/|$)/i,
   submitResponsePathPattern: /\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/pe-mercadoCC\/submitOrder$/i,
 };
+
+test('PE UPP captures the amount rejection at checkout and fails without waiting for an order', async () => {
+  const alerts = [];
+  const capture = {
+    url: () => 'https://up-stg1-api.samsungosp.com/upp-orch-api/v1/transactions/auth-captures',
+    request: () => ({ method: () => 'POST' }), status: () => 500, ok: () => false,
+    json: async () => ({ resultCode: 'ValidationError', developerMessage: 'Requested Amount not matches with base string given', private: 'not-for-logs' }),
+  };
+  const payment = paymentWithResponses({ alerts, capture, includeOrder: false });
+  await assert.rejects(payment.placeOrderAndCapture({ ...peCaptureOptions, peUpp: true }), error =>
+    /PE_S2_UPP_AMOUNT_MISMATCH.*checkout alert captured/.test(error.message) && !error.message.includes('not-for-logs'));
+  assert.deepEqual(alerts, [payment.page]);
+  for (const [peUpp, change] of [[false, {}], [true, {url: () => 'https://different.test/auth-captures'}],
+    [true, {json: async () => ({ resultCode: 'ValidationError', developerMessage: 'other' })}]]) {
+    const other = paymentWithResponses({ alerts, capture: { ...capture, ...change } });
+    assert.equal((await other.placeOrderAndCapture({ ...peCaptureOptions, peUpp })).orderCode, 'PE261013-64011210');
+  }
+  assert.equal(alerts.length, 1);
+});
 
 test('PE HTTP 200 with the observed submitOrder rejection fails immediately without exposing its body', async () => {
   const payment = paymentWithResponses({
