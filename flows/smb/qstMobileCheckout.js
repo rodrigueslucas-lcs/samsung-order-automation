@@ -21,7 +21,7 @@ async function attachDeliveryViewport(page, info, label, fraction) {
   await info.attach(label + ' at ' + (fraction * 100) + '%', { body, contentType: 'image/png' });
 }
 
-export async function proveSticky(page, button, label, info, deliveryMarket) {
+async function sampleViewport(page, button, label, info, deliveryMarket) {
   await expect(button).toHaveCount(1);
   await expect(button).toBeVisible();
   const samples = [];
@@ -52,6 +52,27 @@ export async function proveSticky(page, button, label, info, deliveryMarket) {
   }
   await info.attach(label, { body: JSON.stringify(samples), contentType: 'application/json' });
   expect(samples[2].scroll, label + ' requires a scrollable document').toBeGreaterThan(samples[0].scroll);
+  return samples;
+}
+
+export async function proveSticky(page, button, label, info, deliveryMarket) {
+  let samples = await sampleViewport(page, button, label, info, deliveryMarket);
+  if (deliveryBlocker.shiftedInlineDelivery(deliveryMarket, samples)) {
+    // Keep the original screenshots. Measure the entire range again only
+    // after the delivery form has settled, without clicking or navigating.
+    let previous;
+    let stable = 0;
+    await expect.poll(async () => {
+      const layout = await button.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return [document.scrollingElement.scrollHeight, Math.round(rect.top + scrollY), rect.height].join('/');
+      });
+      stable = layout === previous ? stable + 1 : 0;
+      previous = layout;
+      return stable;
+    }, { timeout: 12000, intervals: [250, 350, 500] }).toBeGreaterThanOrEqual(3);
+    samples = await sampleViewport(page, button, label + ' after layout settled', info, deliveryMarket);
+  }
   // MX #42 missed the button and #44 showed only its upper edge. Keep the
   // original samples and prove the same element becomes fully visible inside
   // the scroll range. A missing or clipped button must still fail.

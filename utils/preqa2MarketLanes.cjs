@@ -50,11 +50,10 @@ async function findMarketLane(context, market) {
   const expected = laneName(market);
   const pages = context.pages().filter((page) => !page.isClosed());
 
+  // A matching URL can be a user's tab or a short-lived health/search probe.
+  // Only the named lane is owned by this command.
   for (const page of pages) {
-    if ((await pageLaneName(page)) === expected) return page;
-  }
-  for (const page of pages) {
-    if (isMarketRoute(page.url(), market)) return page;
+    if ((await pageLaneName(page)) === expected && !page.isClosed()) return page;
   }
   return null;
 }

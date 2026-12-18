@@ -3,7 +3,8 @@
 const { chromium } = require('@playwright/test');
 const { setTimeout: delay } = require('node:timers/promises');
 
-async function withSearchTab(run) {
+async function withSearchTab(run, market = 'co') {
+  if (!['co', 'cl', 'pe'].includes(market)) throw Error('Unsupported PreQA search market');
   const endpoint = new URL(process.env.PREQA2_CDP_URL || 'http://127.0.0.1:9223');
   if (endpoint.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(endpoint.hostname) ||
       endpoint.pathname !== '/' || endpoint.username || endpoint.password || !endpoint.port) {
@@ -13,16 +14,43 @@ async function withSearchTab(run) {
   let page;
   try {
     const context = browser.contexts()[0];
-    if (!context) throw Error('PreQA CO browser context unavailable');
+    if (!context) throw Error('PreQA browser context unavailable');
     page = await context.newPage();
     await page.bringToFront();
     return await run({
-      open: () => page.goto('https://p6-pre-qa2.samsung.com/co/', { waitUntil: 'domcontentloaded', timeout: 60000 }),
+      open: () => page.goto(`https://p6-pre-qa2.samsung.com/${market}/`, { waitUntil: 'domcontentloaded', timeout: 60000 }),
+      openListing: async query => {
+        const url = new URL(`https://p6-pre-qa2.samsung.com/${market}/aisearch/`);
+        url.searchParams.set('searchvalue', query);
+        await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        const actual = new URL(page.url());
+        if (actual.origin !== url.origin || actual.pathname !== url.pathname ||
+            actual.searchParams.get('searchvalue') !== query) throw Error('PreQA listing unavailable for ' + market);
+      },
       typeQuery: text => page.keyboard.insertText(text),
       results: () => page.waitForURL(url => url.origin === 'https://p6-pre-qa2.samsung.com' &&
-        url.pathname === '/co/aisearch/' && url.searchParams.get('searchvalue') === 'refrigerador',
+        url.pathname === `/${market}/aisearch/` && url.searchParams.get('searchvalue') === 'refrigerador',
         { waitUntil: 'domcontentloaded', timeout: 60000 }),
-      read: fn => page.evaluate(fn),
+      read: async fn => {
+        try {
+          return await page.evaluate(fn, market);
+        } catch (error) {
+          // The filter can replace the document while the poll is reading it.
+          // Read the new document once, without repeating the click.
+          if (!/Execution context was destroyed/.test(error.message)) throw error;
+          await page.waitForLoadState('domcontentloaded', { timeout: 15000 });
+          return page.evaluate(fn, market);
+        }
+      },
+      selectFacet: async text => {
+        const label = page.locator('label.checkbox-v3__label').filter({ hasText: text, visible: true });
+        const toggle = label.locator('xpath=ancestor::li[contains(@class,"aisearch-filter__item")][1]')
+          .locator('button.aisearch-filter__title-anchor').first();
+        if (await toggle.getAttribute('aria-expanded', { timeout: 10000 }) === 'false') {
+          await toggle.click({ timeout: 15000 });
+        }
+        await label.click({ timeout: 15000 });
+      },
       click: ({ x, y }) => page.mouse.click(x, y),
       screenshot: () => page.screenshot({ type: 'png' }),
     });
@@ -64,8 +92,8 @@ async function search({ open, read, click, typeQuery, results }) {
   await results();
 }
 
-function listing() {
-  if (location.origin !== 'https://p6-pre-qa2.samsung.com' || location.pathname !== '/co/aisearch/' ||
+function listing(market = 'co') {
+  if (location.origin !== 'https://p6-pre-qa2.samsung.com' || location.pathname !== `/${market}/aisearch/` ||
       new URLSearchParams(location.search).get('searchvalue') !== 'refrigerador') return;
   const total = document.querySelector('.aisearch-top__filter--pc .aisearch-top__result');
   const labels = [...document.querySelectorAll('label[for^="Capacidad"]')].filter(el =>
@@ -80,6 +108,7 @@ function listing() {
     checked: label.control?.checked,
     left: rect.right <= cards[0].getBoundingClientRect().left,
     capacities: cards.map(card => card.querySelector('.aisearch-product__capacity-wrap .is-checked .option-selector-v3__size-text')?.innerText.trim()),
+    skus: cards.map(card => card.innerText.match(/Sku Information:\s*([A-Z0-9/-]+)/i)?.[1]),
   };
 }
 

@@ -1,11 +1,31 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const {
+  findMarketLane,
   isMarketRoute,
   laneName,
   normalizeMarketList,
   probeMarketLane,
 } = require('../../utils/preqa2MarketLanes.cjs');
+
+test('lane discovery leaves same-market search, health and user tabs alone', async () => {
+  const page = (name, path = '') => ({
+    url: () => 'https://p6-pre-qa2.samsung.com/cl/' + path,
+    isClosed: () => false,
+    evaluate: async () => name,
+  });
+  const pages = [page(''), page('', 'aisearch/'), page(laneName('pe'))];
+  const context = { pages: () => pages };
+  assert.equal(await findMarketLane(context, 'cl'), null);
+  const named = page(laneName('cl'));
+  pages.push(named);
+  assert.equal(await findMarketLane(context, 'cl'), named);
+  named.evaluate = async () => {
+    named.isClosed = () => true;
+    return laneName('cl');
+  };
+  assert.equal(await findMarketLane(context, 'cl'), null);
+});
 
 test('normalizes and deduplicates requested PreQA2 market lanes', () => {
   assert.deepEqual(normalizeMarketList('MX, pe;CO mx CL'), ['mx', 'pe', 'co', 'cl']);

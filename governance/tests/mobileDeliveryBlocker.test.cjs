@@ -1,6 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { knownInlineDelivery } = require('../../flows/smb/mobileDeliveryBlocker.cjs');
+test('MX #45 changing delivery layout requires fresh measurements and cannot itself justify a blocker', () => {
+  const { shiftedInlineDelivery } = require('../../flows/smb/mobileDeliveryBlocker.cjs');
+  const rows = [[0,863.125,0],[1815,206.734375,1],[2604,-448.359375,0]].map(([scroll,top,ratio]) =>
+    ({scroll,top,bottom:top+40,ratio,viewportHeight:844,position:null,anchorVisible:false}));
+  assert.equal(knownInlineDelivery('MX','SAM-25016 @qst',
+    'https://stg2.shop.samsung.com/mx/checkout/one?step=CHECKOUT_STEP_DELIVERY',rows),false);
+  assert.equal(shiftedInlineDelivery('MX',rows),true);
+  assert.equal(shiftedInlineDelivery('CO',rows),false);
+  assert.equal(shiftedInlineDelivery('MX',rows.map(s=>({...s,position:'sticky'}))),false);
+  assert.equal(shiftedInlineDelivery('MX',rows.map(s=>({...s,top:2156-s.scroll,bottom:2196-s.scroll}))),false);
+});
 test('MX #42 three offscreen samples never suffice to classify an inline CTA', () => {
   const { inlineProbeOffset } = require('../../flows/smb/mobileDeliveryBlocker.cjs');
   const rows = [0,1302,2604].map(scroll => ({scroll, viewportHeight:844,

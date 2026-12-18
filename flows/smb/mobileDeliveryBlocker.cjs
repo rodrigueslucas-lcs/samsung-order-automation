@@ -30,4 +30,12 @@ function inlineProbeOffset(market, samples) {
   const offset = Math.round((start.top + start.bottom - start.viewportHeight) / 2);
   return offset > middle.scroll && offset < end.scroll ? offset : null;
 }
-module.exports = { knownInlineDelivery, inlineProbeOffset };
+// MX #45: saved addresses expanded between the first and second samples.
+// Never classify a moving inline button from a mixture of two layouts.
+function shiftedInlineDelivery(market, samples) {
+  return market === 'MX' && samples.length === 3 &&
+    samples.every(s => s.viewportHeight === 844 && s.position === null &&
+      s.anchorVisible === false && s.bottom > s.top) &&
+    samples.some(s => Math.abs(s.top + s.scroll - samples[0].top) > 4);
+}
+module.exports = { knownInlineDelivery, inlineProbeOffset, shiftedInlineDelivery };

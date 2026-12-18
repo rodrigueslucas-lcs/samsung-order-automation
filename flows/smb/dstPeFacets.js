@@ -30,7 +30,7 @@ export async function provePeFacets(info) {
   await search.withSearchTab(async tab => {
     const current = () => tab.read(peListing);
     const before = await test.step('Open the PE PreQA refrigerator listing and locate the left-side discount filter', async () => {
-      await tab.send('Page.navigate', { url: 'https://p6-pre-qa2.samsung.com/pe/aisearch/?searchvalue=refrigeradora' });
+      await tab.openListing('refrigeradora');
       await expect.poll(current, { timeout: 60000 }).toMatchObject({
         left: true, checked: false, point: expect.any(Object),
         prices: expect.arrayContaining([expect.arrayContaining([expect.any(Number)])]),
@@ -42,21 +42,24 @@ export async function provePeFacets(info) {
     });
     await test.step('Apply discount and verify every result against its current and original PEN prices', async () => {
       const [low, high] = before.range.match(/\d+/g).map(Number);
-      await tab.click(before.point);
-      await expect.poll(async () => {
-        const after = await current();
-        return after?.checked && after.range === before.range && after.count > 0 && after.count < before.count &&
-          after.prices.length === after.count && after.prices.every(([currentPrice, original]) => {
-            const discount = 100 * (original - currentPrice) / original;
-            return currentPrice > 0 && original > currentPrice && discount >= low && discount <= high;
-          });
-      }, { timeout: 60000 }).toBe(true);
-      const after = await current();
-      await info.attach('pe-filtered', { body: await tab.screenshot(), contentType: 'image/png' });
-      await info.attach('pe-discount', {
-        body: JSON.stringify({ source: 'PreQA2 PE', initial: before.count, ...after }),
-        contentType: 'application/json',
-      });
+      await tab.selectFacet(before.range);
+      let after;
+      try {
+        await expect.poll(async () => {
+          after = await current();
+          return after?.checked && after.range === before.range && after.count > 0 && after.count < before.count &&
+            after.prices.length === after.count && after.prices.every(([currentPrice, original]) => {
+              const discount = 100 * (original - currentPrice) / original;
+              return currentPrice > 0 && original > currentPrice && discount >= low && discount <= high;
+            });
+        }, { timeout: 60000 }).toBe(true);
+      } finally {
+        await info.attach('pe-filtered', { body: await tab.screenshot(), contentType: 'image/png' });
+        await info.attach('pe-discount', {
+          body: JSON.stringify({ source: 'PreQA2 PE', initial: before.count, ...after }),
+          contentType: 'application/json',
+        });
+      }
     });
-  });
+  }, 'pe');
 }

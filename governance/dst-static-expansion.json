@@ -330,7 +330,7 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
-        "Approved PLP: DST_CL_PLP_URL; configured product must be offered by its native link"
+        "S2 PreQA2 CL listing via the approved local browser, or a native staging listing configured by DST_CL_PLP_URL"
       ],
       "stepsSha256": "7ad762b972aab2a1a6c38557c2b159452cb61a06d38a5f4c2a2bf02d5c66be5b",
       "expectedSha256": "4a635b45bd08fb1025d2edb90d18eb8ce6b92628012b907e58d68a40b3e21872"
