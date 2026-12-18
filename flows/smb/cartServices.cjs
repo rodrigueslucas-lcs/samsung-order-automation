@@ -44,7 +44,10 @@ function coDiscountReallocated(before, after, config, service, quote) {
   before.totalPrice.value===original.totalPrice.value&&after.totalPrice.value===phone.totalPrice.value+service.totalPrice.value;
 }
 function serviceEvidence(before,after,config,quote){
- const scope=serviceScope(config),source=before.entries?.filter(e=>!e.isServiceEntry&&e.product?.code===config.sku);
+ return verifyServiceTotals(before,after,config,quote,serviceScope(config));
+}
+function verifyServiceTotals(before,after,config,quote,scope){
+ const source=before.entries?.filter(e=>!e.isServiceEntry&&e.product?.code===config.sku);
  if(source?.length!==1||source[0].quantity!==1||source[0].selectedAddedServices?.length||before.entries.some(e=>e.isServiceEntry))throw Error('CART_SERVICE_CLEAN_SOURCE_REQUIRED');
  const companions=cart=>cart.entries.filter(e=>!e.isServiceEntry&&e.product?.code!==config.sku).map(e=>({sku:e.product?.code,quantity:e.quantity,total:e.totalPrice,services:e.selectedAddedServices||[]}));
  if(JSON.stringify(companions(before))!==JSON.stringify(companions(after)))throw Error('CART_SERVICE_UNRELATED_PRODUCT_CHANGED');
@@ -88,11 +91,23 @@ async function confirmCoCareRemoval(page){
  await expect(confirmation).toBeHidden();
 }
 async function openCoCareQuote(page,config){
+ const scope=serviceScope(config);
+ return openScopedCoQuote(page,config,new URL(scope.api).origin+'/tokocommercewebservices/v2/co/servicesv2/externalService/'+config.sku);
+}
+function coProgrammeCare(config,info,env=process.env){
+ const contract=require('../../utils/coDstEppCart.cjs');
+ const scoped=contract.assertScope(config,info,'SAM-24938',env);
+ const api='https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/co_epp_agre/';
+ return {
+  open:page=>openScopedCoQuote(page,scoped,api+'servicesv2/externalService/'+scoped.sku),
+  verify:(before,after,quote)=>verifyServiceTotals(before,after,scoped,quote,{market:'CO',currency:'COP'}),
+ };
+}
+async function openScopedCoQuote(page,config,endpoint){
  const item=await presentation.findCartItemBySku(page,config.sku);
  const add=item.getByRole('button',{name:/Servicios Especiales/});await expect(add).toHaveCount(1);
  // The native dialog initially renders only its loading state. Wait for the
  // actual CO quote GET observed in the trace, not an arbitrary delay/reload.
- const scope=serviceScope(config),endpoint=new URL(scope.api).origin+'/tokocommercewebservices/v2/co/servicesv2/externalService/'+config.sku;
  const quoteRead=page.waitForResponse(r=>r.request().method()==='GET'&&new URL(r.url()).origin+new URL(r.url()).pathname===endpoint,{timeout:60000});quoteRead.catch(()=>{});
  await add.click();const response=await quoteRead;
  if(!response.ok()||await response.finished())throw Error('CO_CARE_NATIVE_QUOTE_READ_FAILED');
@@ -124,4 +139,4 @@ async function runCoCareJourney(page,config,{read=readServiceCart,open=openCoCar
  if(!source||source.quantity!==1||source.selectedAddedServices?.length||after.entries.some(e=>e.isServiceEntry)||after.totalPrice?.currencyIso!==scope.currency||after.totalPrice.value!==before.totalPrice.value||JSON.stringify(products(after))!==JSON.stringify(products(before)))throw Error('CART_SERVICE_REMOVAL_NOT_PERSISTED');
  await expect(remove).toHaveCount(0);return {...proof,persisted:true,removed:true,restoredCartTotal:after.totalPrice.value};
 }
-module.exports={serviceScope,requireServiceWrite,servicePrice,serviceEvidence,readServiceCart,prepareCoCareSource,coCareRemoveControl,confirmCoCareRemoval,openCoCareQuote,runCoCareJourney};
+module.exports={serviceScope,requireServiceWrite,servicePrice,serviceEvidence,readServiceCart,prepareCoCareSource,coCareRemoveControl,confirmCoCareRemoval,openCoCareQuote,runCoCareJourney,coProgrammeCare};

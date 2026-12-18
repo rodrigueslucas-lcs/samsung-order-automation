@@ -3658,6 +3658,115 @@
       ],
       "stepsSha256": "c5568e39f1bcc5b78c6cf01510d39e3e096f1a7575fe8cd12d866c353fdf324e",
       "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+    },
+    {
+      "id": "SAM-24935",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/cart-addons.spec.js",
+      "kind": "cart-addons",
+      "block": "cart-addons",
+      "title": "Verify Products purchased together product on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified primary S2 programme account, empty cart and eligible product."
+      ],
+      "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
+      "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943"
+    },
+    {
+      "id": "SAM-24936",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/trade-up.spec.js",
+      "kind": "trade-up",
+      "block": "trade-up",
+      "title": "Verify trade-up cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified primary S2 programme account, empty cart and eligible TV."
+      ],
+      "stepsSha256": "2cef097d16bef981885fd32afd24c2e1a455012d18d0e7077b1ff6f321058772",
+      "expectedSha256": "023b4653e3ff851727ac6a989f73729f4e9dc7bd461f8e9b42ab7fdb18fcb068"
+    },
+    {
+      "id": "SAM-25072",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/pdp-trade.spec.js",
+      "kind": "pdp-trade-in",
+      "block": "pdp-trade-in",
+      "title": "Add Trade-in from BC/PDP page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified PreQA2 PE WMC lane, S2 guest with an empty cart and trade-in eligible product."
+      ],
+      "stepsSha256": "d061fa67590bc9a93ae0c89363ddaabd826496efe59b8bfb2e85d698f4ad2f6a",
+      "expectedSha256": "ec8d373b34233c302b5e450ff5d0490bd002cc821b37ef4654938c11579978dc"
+    },
+    {
+      "id": "SAM-24837",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/profile.spec.js",
+      "kind": "profile-addresses",
+      "block": "profile-addresses",
+      "title": "Add/edit/delete addresses",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified QA Alianzas S2 account, explicit ALLOW_PROFILE_WRITE and reversible address fixture."
+      ],
+      "stepsSha256": "4fe24c1c2a397686b11d7a651e42e7634de7849ed196ed1ae94c7ed675786d46",
+      "expectedSha256": "cb50156822c42a0aba06f0fa48ce5e4a5d922f5912a3baae29575dd43a667981",
+      "writesProfile": true
+    },
+    {
+      "id": "SAM-24938",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/cart-care.spec.js",
+      "kind": "cart-care",
+      "block": "cart-care",
+      "title": "SC+ on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified CO S2 programme, empty cart, eligible CO_EPP_QST_SKU and CO_EPP_QST_PDP_URL plus DST_CO_EPP_CARE_PLAN_SKU."
+      ],
+      "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
+      "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
+    },
+    {
+      "id": "SAM-24897",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/checkout-login.spec.js",
+      "kind": "checkout-login",
+      "block": "checkout-login",
+      "title": "Login from Checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "S2 guest cart, headed Samsung Account sign-in from checkout and verified registered checkout identity."
+      ],
+      "stepsSha256": "57beb20b90f71fb4dfc881cbb90c8e68c106723d66862f90f747129e391d3874",
+      "expectedSha256": "87da4d57875cf8b6dc30ae10f94214394cb896f2047f041ef49107647437a16f"
     }
   ]
 }

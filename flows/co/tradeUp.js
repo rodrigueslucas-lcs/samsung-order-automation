@@ -44,10 +44,20 @@ export async function verifyCoTradeUp(page, base, info, add) {
       test.skip(true, 'CO S1 Trade-up is BLOCKED by known defect SAM-25148: no Trade-up offer for the verified TV in cart.');
       throw error;
     }
+    return source;
+  });
+  return verifyPreparedCoTradeUp(page, config, info, before, () => readCart(page, config));
+}
+
+export async function verifyPreparedCoTradeUp(page, config, info, before, reload, programme = null) {
+  const main = page.getByRole('main');
+  const source = contract.verifyOffer(before, config.sku);
+  const scope = addresses.addressScope(config, {market:'CO',store:programme ? 'EPP' : 'BASE_STORE'});
+  if (programme) programme.assertScope(config, info, 'SAM-24936');
+  await test.step('Open the native Eco Renueva offer for this TV', async () => {
     const offer = main.locator('button[data-an-la="add service:trade-up"]');
     await expect(offer).toBeEnabled({timeout:30000});
     await offer.click();
-    return source;
   });
   const dialog = page.getByRole('dialog');
   await test.step('Select size and brand on the Eco Renueva TV form', async () => {
@@ -73,8 +83,10 @@ export async function verifyCoTradeUp(page, base, info, add) {
     const writes = [];
     const observe = response => {
       const url = new URL(response.url());
-      if (response.request().method() === 'POST' && url.origin === new URL(scope.api).origin &&
-          /^\/tokocommercewebservices\/v2\/co\/users\/current\/carts\/[^/]+\/entries\/\d+\/services$/.test(url.pathname)) {
+      const path = url.origin + url.pathname;
+      if (response.request().method() !== 'POST' || !path.startsWith(scope.api)) return;
+      const match = /^carts\/([^/]+)\/entries\/(\d+)\/services$/.exec(path.slice(scope.api.length));
+      if (match && (!programme || programme.matchesService(match[1], match[2], before, source))) {
         writes.push(response.status());
       }
     };
@@ -90,7 +102,8 @@ export async function verifyCoTradeUp(page, base, info, add) {
     }
   });
   return test.step('Verify the persisted TV attachment and its own delete control', async () => {
-    const after = await readCart(page, config);
+    const after = await reload();
+    if (programme && after.code !== before.code) throw Error('CO_EPP_TRADE_UP_CART_CHANGED');
     const proof = contract.verifyService(before, after, config.sku);
     const remove = main.getByRole('button', {name:/^(?:Remove|Eliminar) ECO RENUEVA$/i});
     await expect(remove).toBeVisible({timeout:30000});
