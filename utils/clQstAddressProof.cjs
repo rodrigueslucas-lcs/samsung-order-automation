@@ -106,7 +106,10 @@ function createClQstDestinationProof(){
 // the exact persisted address ID, lines and home delivery after selection.
 async function proveClSavedCheckout(page, reads, expected) {
   if (!expected?.id) throw Error('CL_SAVED_ADDRESS_ID_REQUIRED');
-  await expect(page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"] app-payment-modes')).toBeVisible();
+  // CL #30 rendered the shell while the payment request was still pending.
+  const panel = page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"] app-payment-modes');
+  const s2 = new URL(page.url()).origin === 'https://stg2.shop.samsung.com';
+  await expect(panel).toBeVisible(s2 ? { timeout: 30_000 } : {});
   return createClQstDestinationProof().prove(page, reads, expected);
 }
 module.exports={createClQstDestinationProof,proveClSavedCheckout,watchClDeliveryReminder,openClDeliveryAddress};
