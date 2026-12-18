@@ -158,7 +158,7 @@ function limitConcurrency(maximum) {
     finally { const next = pending.shift(); if (next) next(); else active--; }
   };
 }
-async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MARKET_SLOTS), publish = true, retrySecurityBlocked = false, env = process.env, onEvent = () => {} } = {}, { verify = verifyIdentity, recover = recoverIdentity, resume = resumeIdentity, captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser, browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed, finalize = packageAndPublishMarket, acquireMarket = acquireMarketLease, readState = readCheckpoint, saveState = saveCheckpoint, hash = fileHash, log = console.log, now = Date.now, reapVerifiers=async()=>({tracked:0,active:0,closed:0,absent:0,unproven:0}) } = {}) {
+async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MARKET_SLOTS), publish = true, retrySecurityBlocked = false, verifyOnly = false, env = process.env, onEvent = () => {} } = {}, { verify = verifyIdentity, recover = recoverIdentity, resume = resumeIdentity, captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser, browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed, finalize = packageAndPublishMarket, acquireMarket = acquireMarketLease, readState = readCheckpoint, saveState = saveCheckpoint, hash = fileHash, log = console.log, now = Date.now, reapVerifiers=async()=>({tracked:0,active:0,closed:0,absent:0,unproven:0}) } = {}) {
   const target = normalizeEnvironment(environment);
   let processCleanup;try{processCleanup=await reapVerifiers();}catch{processCleanup={unproven:1};}
   if (!Array.isArray(markets) || !markets.length || markets.some(m => !MARKET_SLOTS[m])) throw new Error('Unsupported keep-alive market scope.');
@@ -207,7 +207,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
           if(['HEALTHY','RECOVERED'].includes(identity.status)) {
             record.state.securityBlocks={...record.state.securityBlocks};
             delete record.state.securityBlocks[slot];
-          } else if(identity.status==='NEEDS_REFRESH'&&require('./authSecurityRecovery.cjs').canRetrySecurityDenial({
+          } else if(!verifyOnly&&identity.status==='NEEDS_REFRESH'&&require('./authSecurityRecovery.cjs').canRetrySecurityDenial({
             observedAt:denial.at,automaticAttemptedAt:record.state.securityReview?.[slot]?.automaticAttemptedAt,
             operatorRequested:retrySecurityBlocked,now:now(),
           })) {
@@ -228,6 +228,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         }
       }
 
+      if(verifyOnly)return;
       const primaryPending=record=>!record.state?.securityBlocks?.primary&&record.checked.some(i=>i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.humanPending||((record.state?.human?.primary||record.state?.pendingClose?.primary)&&!['HEALTHY','RECOVERED'].includes(i.status))));
       let waiting=targets.filter(r=>!r.failed).flatMap(record=>record.checked.map((identity,index)=>({record,identity,index}))).filter(({identity})=>identity.slot===slot&&identity.status==='NEEDS_REFRESH');
       if(!waiting.length)return;

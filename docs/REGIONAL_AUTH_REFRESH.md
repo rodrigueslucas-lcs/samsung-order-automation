@@ -278,7 +278,9 @@ EPP verification now has a bounded pool of two independent checks. Interactive r
 Final observed S2 runtime: Base Store six identities HEALTHY; EPP pymesmx, pe_membership_vip, co_epp_agre and alianzas all independently authenticated and entitled. A subsequent four-market EPP one-shot with refresh disabled returned KEEP_ALIVE_OK for all four; no Account login was opened. The post-use dedicated-browser inventory contained no auth windows. Governance baseline: 1381 PASS; final affected-contract and parallel-health validation: 200 PASS after the last lifecycle changes. This does not promise that Samsung cannot expire or deny a future authorization.
 ## Recovery after a prolonged host pause
 
-The Base Store one-shot rechecks Jenkins activity and runs at most one immediate verify-first cycle when a completed cycle took over 20 minutes. Reviewed security retries are excluded. This does not bypass provider security or guarantee that a server-side session never expires.
+Base Store rechecks Jenkins activity and runs at most one immediate verify-first cycle after an interruption longer than 20 minutes. Reviewed security retries are excluded. Scheduled S2 treats an observed human wait within the 75-minute task budget separately.
+
+When a scheduled S2 cycle spans a 15-minute trigger, Base Store and EPP can run one extra verification after releasing the original leases. It covers markets that were busy or finished successfully at least 12 minutes earlier, allowing three minutes for initial checks. The task checks Jenkins again and acquires the usual leases. This extra pass cannot open a login or resume a challenge. Other markets retain their results. A build can defer maintenance until the next trigger. Samsung still controls session expiry and MFA.
 
 EPP FIRST recovery is independent by market (four dedicated profiles and leases). A human gate in one market no longer starves other FIRST markets. SECOND remains a separate phase and requires a completed, fresh FIRST report, including fresh per-identity timestamps where recorded.
 

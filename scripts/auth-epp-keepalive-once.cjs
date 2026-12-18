@@ -3,6 +3,7 @@ const path=require('node:path');
 const {runCycle}=require('../utils/eppKeepAlive.cjs');
 const {jenkinsBuildsIdle,availableAuthMarkets}=require('../utils/authJenkinsActivity.cjs');
 const {writeJsonAtomically}=require('../utils/atomicJson');
+const {missedMarkets,replaceMarkets}=require('../utils/authMissedCycle.cjs');
 function parseArgs(args){
   const result={environment:'S2',markets:['MX','PE','CO','CL'],slot:'primary',allowRefresh:false,publish:false,repairDashboard:false};
   for(const arg of args){
@@ -37,7 +38,7 @@ async function main({argv=process.argv.slice(2),env=process.env,cycle=runCycle,a
   const regional=args.markets.length===regionalMarkets.length&&regionalMarkets.every(market=>args.markets.includes(market));
   const scope=regional?'':'-'+[...args.markets].sort().join('-').toLowerCase();
   const summaryFile=path.join(dir,'epp-last-cycle-'+args.environment.toLowerCase()+'-'+args.slot+scope+'.json');
-  const cycleStartedAt=new Date().toISOString(),progress=new Map();
+  const started=Date.now(),cycleStartedAt=new Date(started).toISOString(),progress=new Map();
   const onProgress=r=>{
     log('[EPP]['+r.market+']['+args.environment+']['+(args.slot==='second'?'SECOND':'FIRST')+'] '+r.status+(/^[A-Z_0-9]+$/.test(r.reason||'')?' · '+r.reason:''));
     if(!args.markets.includes(r.market)||!/^[A-Z_]{1,40}$/.test(r.status||''))return;
@@ -58,6 +59,22 @@ async function main({argv=process.argv.slice(2),env=process.env,cycle=runCycle,a
     summary.ok=false;
     summary.identities.push(...deferred);
     summary.identities.sort((a,b)=>args.markets.indexOf(a.market)-args.markets.indexOf(b.market));
+  }
+  if(argv.includes('--scheduled') && args.environment==='S2' && !summary.processCleanup?.unproven){
+    const completed=new Map(),busy=new Set();
+    for(const row of summary.identities){
+      if(row.status==='BUSY')busy.add(row.market);
+      if(['KEEP_ALIVE_OK','REFRESHED'].includes(row.status)&&!row.humanPending)
+        completed.set(row.market,Date.parse(progress.get(row.market)?.observedAt));
+    }
+    const due=await missedMarkets({markets:args.markets,started,now:Date.now,completed,busy,activity,env});
+    if(due.length){
+      log('[EPP] Missed interval, verify only: '+due.join(','));
+      const extra=await cycle({...args,markets:due,allowRefresh:false,env,onProgress},{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers});
+      summary.identities=replaceMarkets(summary.identities,extra.identities,due);
+      summary.processCleanup=extra.processCleanup;
+      summary.ok=extra.ok&&summary.identities.every(row=>['KEEP_ALIVE_OK','REFRESHED'].includes(row.status));
+    }
   }
   log('[EPP] Owned verifier cleanup: '+JSON.stringify(summary.processCleanup||{}));
   summary.identities=summary.identities.map(row=>progress.get(row.market)?.status===row.status?{...row,observedAt:progress.get(row.market).observedAt}:row);

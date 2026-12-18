@@ -3,6 +3,7 @@ const { runKeepAliveCycle, MARKET_SLOTS } = require('../utils/authKeepAliveRunne
 const { publisherEnvironment } = require('../utils/jenkinsPublisherConfig.cjs');
 const { jenkinsBuildsIdle, availableAuthMarkets } = require('../utils/authJenkinsActivity.cjs');
 const { beginCycle } = require('../utils/authOperationsStore.cjs');
+const { missedMarkets, replaceMarkets } = require('../utils/authMissedCycle.cjs');
 const { writeJsonAtomically } = require('../utils/atomicJson');
 function parseArgs(argv, env = process.env) {
   let publish = env.AUTH_KEEPALIVE_PUBLISH !== '0';
@@ -41,8 +42,17 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
     return 3;
   }
   const cycleStartedAt = now();
+  const completed = new Map();
+  let humanWait = false;
+  const onEvent = event => {
+    if (event.status === 'HUMAN_REQUIRED') humanWait = true;
+    if (event.kind === 'bundle' && event.status === 'READY') completed.set(event.market, now());
+    bestEffort(()=>observation?.event(event));
+  };
+  const options = { environment: args.environment, publish: args.publish, env: runtimeEnv, onEvent };
+  const cleanup = {reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers};
   let summary;
-  try { summary = await cycle({ environment: args.environment, markets: available, publish: args.publish, retrySecurityBlocked:args.retrySecurityBlocked===true, env: runtimeEnv, onEvent:event=>bestEffort(()=>observation?.event(event)) },{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers}); }
+  try { summary = await cycle({ ...options, markets: available, retrySecurityBlocked:args.retrySecurityBlocked===true },cleanup); }
   catch (error) { bestEffort(() => observation?.finish(null,'FAILED')); throw error; }
   for (const market of args.markets.filter(m => !available.includes(m))) {
     const rows = MARKET_SLOTS[market].map(slot => ({market, slot, environment:args.environment, status:'BUSY', attempts:0}));
@@ -52,6 +62,25 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
     summary.ok = false;
     log('[auth:keepalive] '+market.toUpperCase()+' BUSY: running or queued Jenkins job. No session change.');
   }
+  const scheduledS2 = args.scheduled && args.environment === 'S2';
+  // An interactive wait within the task's 75-minute budget is not a host pause.
+  const interrupted = now() - cycleStartedAt > (scheduledS2 && humanWait ? 75 : 20) * 60000;
+  if (scheduledS2 && !interrupted && !summary.processCleanup?.unproven) {
+    try {
+      const busy = new Set((summary.busy || []).map(row => row.market));
+      const due = await missedMarkets({ ...options, markets:args.markets, started:cycleStartedAt, now, completed, busy, activity });
+      if (due.length) {
+        log('[auth:keepalive] Missed interval, verify only: ' + due.join(','));
+        const extra = await cycle({ ...options, markets:due, verifyOnly:true },cleanup);
+        for (const key of ['identities','finalized','blocking','busy']) {
+          summary[key] = replaceMarkets(summary[key],extra[key],due);
+        }
+        summary.processCleanup = extra.processCleanup;
+        summary.ok = extra.ok && !summary.busy.length && !summary.blocking.length &&
+          summary.finalized.every(row=>row.status==='READY');
+      }
+    } catch (error) { bestEffort(()=>observation?.finish(null,'FAILED')); throw error; }
+  }
   log('[auth:keepalive] Owned verifier cleanup: '+JSON.stringify(summary.processCleanup||{}));
   if (save) {
     const output = path.resolve('test-results/auth-keepalive', `last-cycle-${args.environment.toLowerCase()}${args.markets.length === 4 ? '' : '-' + [...args.markets].sort().join('-')}.json`);
@@ -60,7 +89,7 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
   bestEffort(() => observation?.finish(summary));
   // A paused host can resume after every child deadline and invalidate the
   // pre-pause proof. Release the old cycle first, then run verify-first once.
-  if (resumeReplay && !args.retrySecurityBlocked && now() - cycleStartedAt > 20 * 60000) {
+  if (resumeReplay && !args.retrySecurityBlocked && interrupted) {
     log('[auth:keepalive] Prolonged cycle interruption; immediate bounded verify-first recovery.');
     return main({argv,env,cycle,activity,configure,log,save,reporter,saveSummary,now,resumeReplay:false});
   }

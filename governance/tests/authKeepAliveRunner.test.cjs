@@ -75,6 +75,19 @@ function cycleFixture(status = 'HEALTHY') {
   };
   return { calls, deps, saved };
 }
+test('missed interval checks never initiate login, consume security retries or resume human prompts', async () => {
+  const s = cycleFixture('NEEDS_REFRESH');
+  const denial = {reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:'2026-01-01T00:00:00Z'};
+  s.saved.set('pe',{securityBlocks:{primary:denial}});
+  s.saved.set('co',{human:{second:true}});
+  const result = await runKeepAliveCycle({verifyOnly:true},s.deps);
+  assert.equal(result.ok,false);
+  assert.equal(s.calls.filter(c=>c.startsWith('verify:')).length,6);
+  assert.equal(s.calls.filter(c=>c.startsWith('release:')).length,4);
+  assert.ok(!s.calls.some(c=>/^(refresh|resume|finalize):/.test(c)));
+  assert.deepEqual(s.saved.get('pe').securityBlocks.primary,denial);
+  assert.equal(s.saved.get('co').human.second,true);
+});
 test('all six HEALTHY identities verify in parallel without login, package each market and release leases last', async () => {
   const s = cycleFixture(); const result = await runKeepAliveCycle({}, s.deps);
   assert.equal(result.ok, true); assert.equal(result.identities.length, 6); assert.equal(result.finalized.length, 4);
