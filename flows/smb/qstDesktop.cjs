@@ -8,7 +8,18 @@ function inspectLayout(waitFor = null) {
     return rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < innerWidth &&
       node.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
   };
-  const images = [...document.images].filter(visible);
+  // CO S2 injects one 1x1 tracking beacon into body at Contact and a second
+  // at Delivery. Keep their loading state separate from storefront images.
+  const telemetryPixels = [];
+  const images = [...document.images].filter(visible).filter(img => {
+    if (window.location?.origin !== 'https://stg2.shop.samsung.com' || window.location.pathname !== '/co/checkout/one' ||
+        img.parentElement !== document.body || img.alt || img.title || img.className ||
+        !(img.currentSrc || img.src).startsWith('https://tracking.linksegurohike.com/')) return true;
+    const rect = img.getBoundingClientRect();
+    if (rect.width !== 1 || rect.height !== 1) return true;
+    telemetryPixels.push({ complete: img.complete, loaded: Boolean(img.naturalWidth && img.naturalHeight) });
+    return false;
+  });
   const broken = images.filter(img => !img.complete || !img.naturalWidth || !img.naturalHeight);
   const stretched = images.filter(img => {
     const style = getComputedStyle(img);
@@ -73,7 +84,7 @@ function inspectLayout(waitFor = null) {
     largestGap = Math.max(largestGap,box.top - previous);
     previous = Math.max(previous,box.bottom);
   }
-  return { width:innerWidth, height:innerHeight, images:images.length, broken:broken.map(img=>images.indexOf(img)), imageFailures,
+  return { width:innerWidth, height:innerHeight, images:images.length, broken:broken.map(img=>images.indexOf(img)), imageFailures, telemetryPixels,
     stretched:stretched.map(img=>images.indexOf(img)), footer:footer.length, copyright, overflow, residue,
     clipped:clipped.length, clippedBoxes:clipped.map(el=>[el.tagName,el.clientWidth,el.scrollWidth,el.clientHeight]),
     scrollWidth:document.documentElement.scrollWidth, overflowX:getComputedStyle(document.documentElement).overflowX,

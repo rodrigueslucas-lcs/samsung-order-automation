@@ -32,6 +32,35 @@ test('an unobserved journey never passes', () => {
   assert.throws(() => desktopJourney().verify(), /toEqual/);
 });
 
+test('CO S2 checkout reports 1x1 body beacons separately while real image defects still fail', () => {
+  const body = { innerText: '' };
+  const beacon = {
+    complete: true, currentSrc: 'https://tracking.linksegurohike.com/pixel?private=value',
+    parentElement: body, alt: '', title: '', className: '', naturalWidth: 0, naturalHeight: 0,
+    checkVisibility: () => true, getBoundingClientRect: () => ({ left:0, right:1, width:1, height:1 }),
+  };
+  const fixture = {
+    document: { body, images:[beacon], documentElement:{ scrollWidth:390, clientWidth:390 }, querySelectorAll: () => [] },
+    window: { location:{ origin:'https://stg2.shop.samsung.com', pathname:'/co/checkout/one' } },
+    navigator:{ maxTouchPoints:1 }, innerWidth:390, innerHeight:844,
+    getComputedStyle: () => ({}), performance: { getEntriesByName: () => [] },
+  };
+  const inspect = () => require('node:vm').runInNewContext('(' + inspectLayout.toString() + ')()', fixture);
+  const result = inspect();
+  assert.deepEqual(problems('payment', result, { mobile:true }), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.telemetryPixels)), [{ complete:true, loaded:false }]);
+  assert.doesNotMatch(JSON.stringify(result), /linksegurohike|private/);
+  for (const change of [{ parentElement:{} }, { alt:'Product' }, { className:'product' }, { title:'Product' },
+    { currentSrc:'https://tracking.linksegurohike.com.example/pixel' },
+    { getBoundingClientRect: () => ({ left:0, right:16, width:16, height:16 }) }]) {
+    fixture.document.images = [beacon, { ...beacon, ...change }];
+    assert.deepEqual(problems('payment', inspect(), { mobile:true }), ['broken images']);
+  }
+  fixture.document.images = [beacon];
+  fixture.window.location.pathname = '/co/cart';
+  assert.deepEqual(problems('cart', inspect(), { mobile:true }), ['broken images']);
+});
+
 test('broken images preserve failing indices and only disclose browser-visible status, never resource names', () => {
   const image = (source, complete = true) => ({
     complete, currentSrc: source, src: source, getAttribute: () => source,

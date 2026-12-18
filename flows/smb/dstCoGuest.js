@@ -5,14 +5,16 @@ import shipping from '../co/shippingReadiness.cjs';
 import home from '../../utils/coQstSavedSelection.cjs';
 import transition from '../co/deliveryTransition.cjs';
 import reminder from '../co/notificationReminder.cjs';
+import scheduled from '../co/mobileScheduledDelivery.cjs';
 
-async function selectHomeAndProceed(page, delivery, validateHome, allowSameDay) {
+async function selectHomeAndProceed(page, delivery, validateHome, allowSameDay, info) {
   const dismissAndClick = async (target, item) => {
     await reminder.dismissCoNotificationReminder(target);
     await item.click();
   };
   await expect(delivery.locator('ul.delivery_list').filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
-  await home.selectHomeDeliveryGroups(page, delivery, dismissAndClick, { allowSameDay });
+  const scheduledDefault = allowSameDay && await scheduled.hasOnlyScheduledDefault(page, delivery, info);
+  if (!scheduledDefault) await home.selectHomeDeliveryGroups(page, delivery, dismissAndClick, { allowSameDay });
   for (const [name, text] of [
     ['termsAndCondition', /Acepto los.*T[eé]rminos\s*&\s*Condiciones/i],
     ['termsAndCondition2', /Autorizo a SAMSUNG ELECTRONICS COLOMBIA.*datos personales/i],
@@ -32,6 +34,7 @@ async function selectHomeAndProceed(page, delivery, validateHome, allowSameDay) 
     await dismissAndClick(page, next);
   }
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/, { timeout: 60000 });
+  if (scheduledDefault) await scheduled.verifyScheduledTransition(page, info);
   if (!validateHome) return;
   // Check the collapsed delivery summary, not an editable field or the invoice.
   const address = delivery.locator('.address__formatted-address').filter({ visible: true }).first();
@@ -85,7 +88,7 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
   await delivery.locator('input[name="sameAsShipping"]').check();
   await observeLayout('delivery');
   if (validateHome || selectHome) await selectHomeAndProceed(page, delivery, validateHome,
-    selectHome && !validateHome && config.environment === 'S2' && allowSameDay);
+    selectHome && !validateHome && config.environment === 'S2' && allowSameDay, shippingDiagnostics);
   else await continueCoDstPayment(page, config, { market: 'CO', store: 'BASE_STORE' });
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
   await observeLayout('payment');
