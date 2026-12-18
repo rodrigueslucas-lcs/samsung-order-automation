@@ -16,7 +16,59 @@ test('native XML parser verifies every product, namespace, usable image link and
  const {chromium}=require('@playwright/test');const browser=await chromium.launch({headless:true});
  try{const page=await browser.newPage();const valid=await page.evaluate(shoppingFeedProof,rss(item()+item('http://images.example.test/two.png')));assert.deepEqual(valid,{products:2,imageLinks:2,descriptions:2});
   for(const xml of ['<html><body>Maintenance</body></html>','<rss><channel></rss>',rss(''),rss(item().replace('g:image_link','wrong:image_link')),rss(item('javascript:alert(1)')),rss(item('https://images.example.test/x',' ')),rss(item()+item('https://images.example.test/x','')),`<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///ignored">]>${rss(item())}`])await assert.rejects(page.evaluate(shoppingFeedProof,xml));
+  const report = await page.evaluate(shoppingFeedProof, {
+    xml: rss(item() + item('not-an-image', '')), reportErrors: true,
+  });
+  assert.deepEqual(report, {
+    products: 2, imageLinks: 1, descriptions: 1,
+    errors: {
+      DST_FEED_IMAGE_LINK_INVALID: { count: 1, examples: [] },
+      DST_FEED_DESCRIPTION_REQUIRED: { count: 1, examples: [] },
+    },
+  });
+  await assert.rejects(page.evaluate(shoppingFeedProof, { xml: '<rss>', reportErrors: true }), /DST_FEED_XML_INVALID/);
  }finally{await browser.close();}
+});
+test('PE invalid product counts are attached before failure and never recorded as success', async () => {
+  const source = fs.readFileSync('flows/smb/dstShoppingFeed.js', 'utf8')
+    .replace(/^import .*;\r?\n/gm, '').replace(/export (?=(?:async )?function)/g, '');
+  const report = {
+    products: 3, imageLinks: 3, descriptions: 2,
+    errors: { DST_FEED_DESCRIPTION_REQUIRED: { count: 1, examples: ['ABC-123'] } },
+  };
+  const calls = [];
+  const run = vm.runInNewContext(source + '\nrunShoppingFeed;', {
+    process: { env: { DST_ENVIRONMENT: 'S2' } },
+    feed: { shoppingFeedUrl, shoppingFeedProof },
+    expect: value => ({ toBe: expected => assert.equal(value, expected) }),
+    evidence: { recordBusinessEvidence: () => calls.push('success') },
+  });
+  const request = {
+    get: async url => ({
+      status: () => 200,
+      text: async () => url.endsWith('getcookie.html') ? 'You can access pages now' : 'opaque feed data',
+    }),
+    dispose: async () => calls.push('dispose'),
+  };
+  const page = { evaluate: async (parser, payload) => {
+    assert.equal(parser, shoppingFeedProof);
+    assert.equal(payload.reportErrors, true);
+    assert.equal(payload.xml, 'opaque feed data');
+    return report;
+  } };
+  const browser = { newContext: async () => ({
+    newPage: async () => page, close: async () => calls.push('close'),
+  }) };
+  const info = { attach: async (name, attachment) => {
+    assert.equal(attachment.contentType, 'application/json');
+    assert.deepEqual(JSON.parse(attachment.body), {
+      market: 'PE', environment: 'S2', id: 'SAM-25054', status: 200, ...report,
+    });
+    calls.push(name);
+  } };
+  await assert.rejects(run({ newContext: async () => request }, browser, info, 'PE', 'SAM-25054'),
+    /DST_FEED_DESCRIPTION_REQUIRED/);
+  assert.deepEqual(calls, ['shopping-feed-counts', 'close', 'dispose']);
 });
 test('feed requests do not redirect/login and owned API/browser resources close even on rejected content',async()=>{
  const source=fs.readFileSync('flows/smb/dstShoppingFeed.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export (?=(?:async )?function)/g,'');

@@ -40,11 +40,12 @@ export async function runShoppingFeed(requestFactory, browser, info, market, id)
     if (xml.length > 32 * 1024 * 1024) throw new Error('DST_FEED_SIZE_LIMIT_REQUIRES_REVIEW');
     context ??= await browser.newContext({ storageState: { cookies: [], origins: [] } });
     const page = await context.newPage();
-    const proof = await page.evaluate(feed.shoppingFeedProof, xml);
+    const proof = await page.evaluate(feed.shoppingFeedProof, { xml, reportErrors: true });
     await info.attach('shopping-feed-counts', {
       contentType: 'application/json',
       body: JSON.stringify({ market, environment, id, status: response.status(), ...proof }),
     });
+    if (proof.errors) throw new Error(JSON.stringify(proof));
     evidence.recordBusinessEvidence(info, { suite: 'DST', market, store: 'BASE_STORE', environment, zephyrId: id, ...proof });
   } finally {
     try { await context?.close(); } finally { if (!mxGuest) await request?.dispose(); }

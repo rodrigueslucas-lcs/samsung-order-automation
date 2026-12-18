@@ -15,7 +15,8 @@ function shoppingFeedUrl(market, environment, env = process.env) {
 
 // Executed in an empty, owned browser document for the native XML parser.
 // No feed markup is inserted into the page and no image link is requested.
-function shoppingFeedProof(xml) {
+function shoppingFeedProof(input) {
+  const xml = typeof input === 'string' ? input : input?.xml;
   if (typeof xml !== 'string' || /<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('DST_FEED_XML_INVALID');
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
   if (doc.getElementsByTagName('parsererror').length || !['rss','RDF','feed'].includes(doc.documentElement.localName)) throw new Error('DST_FEED_XML_INVALID');
@@ -45,7 +46,12 @@ function shoppingFeedProof(xml) {
     if (!description || !description.textContent.replace(/<[^>]*>/g,'').trim()) record('DST_FEED_DESCRIPTION_REQUIRED', item);
     else counts.descriptions++;
   }
-  if (invalid.size) throw new Error(JSON.stringify({ ...counts, errors: Object.fromEntries(invalid) }));
+  if (invalid.size) {
+    const report = { ...counts, errors: Object.fromEntries(invalid) };
+    // The runner needs the sanitized report before it fails the test.
+    if (input?.reportErrors === true) return report;
+    throw new Error(JSON.stringify(report));
+  }
   return counts;
 }
 
