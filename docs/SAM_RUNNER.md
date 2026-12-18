@@ -16,6 +16,8 @@ npm run dst -- --market=cl --store=base-store --env=S1 --list
 
 Acrescente `--list` para conferir a seleção sem abrir navegador, reservar contas ou submeter pedidos. `--env=S1` usa apenas S1. A disponibilidade de massa, programas e sessões varia por ambiente. `--debug` abre o Playwright Inspector. Combinar `--headless` com qualquer modo visual é inválido.
 
+Em execuções individuais com relatório, confira o arquivo `sam-run.json` ao lado de `results.json`. Ele registra o modo solicitado, a intervenção manual e o código de saída sem copiar dados de sessão. Para reproduzir um PASS local com navegador aberto, confira o mesmo SAM e ambiente, o modo `headed`, saída zero e resultado `passed` no Playwright. Confirme o pedido nos cenários que exigem compra. A listagem serve apenas para localizar o teste.
+
 ## Pagamentos locais em S2
 
 Execute **uma linha por vez**. Cada comando com `--new-order` autoriza uma nova compra de teste em S2. Selecione só o caso que pretende executar. A opção `--headed` mostra o navegador. Para conferir apenas a seleção, acrescente `--list`. O modo de listagem desliga os envios.
@@ -31,6 +33,8 @@ npm run sam -- SAM-24912 --env=S2 --new-order --headed
 npm run sam -- SAM-24913 --env=S2 --new-order --headed
 # CO convidado · Addi até a resposta do checkout
 npm run sam -- SAM-24914 --env=S2 --new-order --headed
+# CO convidado · Addi com clique manual em PAGAR AHORA
+npm run sam -- SAM-24914 --env=S2 --headed --new-order --manual-payment
 # MX convidado · PayPal sandbox e Cash
 npm run sam -- SAM-25004 --env=S2 --new-order --headed
 npm run sam -- SAM-25005 --env=S2 --new-order --headed
@@ -51,7 +55,9 @@ O comando vale para um SAM Base Store por vez. Ele habilita os opt-ins do pedido
 
 Cada nova invocação explícita tem seu próprio identificador no terminal e registros independentes. O runner mantém um worker, zero retries e reserva exclusiva por mercado. Os registros antigos continuam disponíveis para conciliação. Se houver dúvida sobre um pagamento, confira o pedido antes de iniciar outra compra. A opção não muda Jenkins, S1, EPP nem as suítes. Para a execução comum sem `--new-order`, os controles anteriores continuam valendo.
 
-Addi continua parcial. O comando permite observar o resultado real de Pagar ahora na loja. Não autoriza contratar crédito no provedor. Uma rejeição ou transição sem confirmação do pedido e do callback termina sem PASS. Cash PE e SafetyPay podem reproduzir RT-806097 e RT-806098. Para conferir o erro da execução atual, abra o relatório indicado na saída.
+**SAM-24914 — Payment using ADDI pay** continua parcial. Escolha apenas uma das duas linhas da Addi. Com `--manual-payment`, aguarde o contorno roxo no botão PAGAR AHORA da seção de parcelas. Clique nele uma vez e confira o resultado. Feche a janela para encerrar. O runner não clica nesse modo e impede um segundo envio pela mesma página. A opção `--pause-before-payment` serve apenas para inspeção. O modo manual usa um carrinho de visitante isolado e pode coexistir com a renovação das sessões registradas.
+
+Uma rejeição ou transição sem confirmação do pedido e do callback termina sem PASS. Não contrate crédito real no provedor. Cash PE e SafetyPay podem reproduzir RT-806097 e RT-806098. Para conferir o erro da execução atual, abra o relatório indicado na saída.
 
 Em CL, se o checkout ainda exibir `Puntos canjeados` de uma compra anterior, o teste mostra o motivo e termina com erro. Uma nova tentativa local tem seu próprio registro. Ela não cancela nem reaproveita o resgate de outro pedido. Confira o ID e o estado do carrinho antes de repetir. No MX, o SAM-25002 ainda tem etapas posteriores ao pedido pendentes e o SAM-25005 ainda depende da confirmação do Mercado Pago.
 
@@ -88,7 +94,7 @@ As suítes DST e o modo `--list` sempre desabilitam pagamentos. Os pedidos DST i
 
 | Mercado | SAMs com ponto de pausa | Momento |
 |---|---|---|
-| CO | SAM-24914 | Painel Addi validado em S2. Ao retomar, a proteção do RT-806107 continua ativa e nenhuma compra é submetida pela automação. |
+| CO | SAM-24914 — Payment using ADDI pay | Para inspecionar, use apenas `--pause-before-payment`. Com `--new-order`, o Resume libera o envio automático. Para clicar pessoalmente, use o modo manual descrito acima. |
 | CO | SAM-24912, SAM-24919 | Antes dos dados do cartão |
 | MX | SAM-25002, SAM-25004 | Antes dos dados do cartão ou do clique no botão PayPal |
 | PE | SAM-25095, SAM-25096, SAM-25097, SAM-25099 | Antes dos dados do cartão ou após validar o painel do método escolhido |

@@ -86,6 +86,22 @@ function verifyResults(run, report) {
   return 0;
 }
 
+function writeLocalResult(run, exitCode) {
+  if (run.list || !run.id || !run.output) return;
+  const file = path.join(run.output, 'results.json');
+  if (!fs.existsSync(file)) return;
+  // Preserve how the operator launched this test. Playwright's JSON alone
+  // does not distinguish a local visible window from a headless session.
+  const metadata = {
+    samId: run.id, market: run.market, environment: run.environment, store: run.store, suite: run.suite,
+    requestedMode: run.debug ? 'debug' : run.headed ? 'headed' : 'headless',
+    newOrder: Boolean(run.env.LOCAL_SAM_ORDER_RUN), manualPayment: Boolean(run.env.SAM_MANUAL_PAYMENT),
+    inspectionPause: Boolean(run.env.SAM_PAUSE_BEFORE_PAYMENT),
+    exitCode, report: 'results.json', finishedAt: new Date().toISOString(),
+  };
+  fs.writeFileSync(path.join(run.output, 'sam-run.json'), JSON.stringify(metadata, null, 2) + '\n', {flag:'wx'});
+}
+
 function execute(run) {
   const status = runPlaywright(run);
   if (status === 1 && !run.list && run.id === 'SAM-24914' && run.market === 'CO' &&
@@ -106,9 +122,11 @@ function execute(run) {
       }
     }
   }
-  if (run.list || status !== 0) return status;
+  if (run.list) return status;
   // A skipped Playwright run can exit 0. Require a complete, unique selection.
-  return verifyResults(run, JSON.parse(fs.readFileSync(path.join(run.output, 'results.json'), 'utf8')));
+  const exitCode = status || verifyResults(run, JSON.parse(fs.readFileSync(path.join(run.output, 'results.json'), 'utf8')));
+  writeLocalResult(run, exitCode);
+  return exitCode;
 }
 
 if (require.main === module) {
@@ -120,4 +138,4 @@ if (require.main === module) {
     process.exitCode = error.code === 'AUTH_BUSY' ? 73 : 2;
   }
 }
-module.exports = { execute, verifyResults, acquireForSam };
+module.exports = { execute, verifyResults, acquireForSam, writeLocalResult };

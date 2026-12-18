@@ -6,6 +6,30 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('individual results retain the requested browser mode, never environment or credentials', t => {
+  const { writeLocalResult } = require('../../scripts/run-sam.cjs');
+  const fs = require('node:fs');
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'sam-mode-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const run = plan(['sam','SAM-24914','--env=S2','--manual-payment','--new-order'],{UNRELATED:'do-not-copy'});
+  run.output = root;
+  const file = path.join(root,'sam-run.json');
+  writeLocalResult(run,1);
+  assert.equal(fs.existsSync(file),false);
+  fs.writeFileSync(path.join(root,'results.json'),'{}');
+  writeLocalResult({...run,list:true},0);
+  assert.equal(fs.existsSync(file),false);
+  writeLocalResult(run,1);
+  const raw = fs.readFileSync(file,'utf8');
+  assert.ok(!raw.includes('do-not-copy') && !raw.includes(run.env.LOCAL_SAM_ORDER_RUN));
+  const meta = JSON.parse(raw);
+  assert.equal(meta.requestedMode,'headed');
+  assert.equal(meta.manualPayment,true);
+  assert.equal(meta.exitCode,1);
+  assert.equal(meta.samId,'SAM-24914');
+  assert.throws(()=>writeLocalResult(run,0),{code:'EEXIST'});
+});
+
 test('CO S2 Addi guest order can coexist with keep-alive, never another Addi or ordinary market owner', t => {
   const {acquireForSam} = require('../../scripts/run-sam.cjs');
   const {acquireMarketLease, registerLeaseProcess} = require('../../utils/authMarketLease.cjs');

@@ -4839,9 +4839,13 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/sam/co/s2/3e9b36e3-a8b9-4c4f-b77d-b5f039809fd5/results.json",
+        "commit": "f05c7c1ec06244e349a028aadd1fa317d47f0bf4",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "command": "npm run sam -- SAM-24914 --env=S2 --headed --new-order",
+        "note": "Operator run failed before submission. Two Addi components matched PAGAR AHORA. No provider result or order. Selector fix 80d136fa needs a new staging execution."
       },
       "manualEvidence": [
         {
