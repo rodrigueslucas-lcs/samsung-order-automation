@@ -1,6 +1,31 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),{EventEmitter}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {closeOwnedAuthBrowser,disconnectAuthBrowser,launchAuthVerifier}=require('../../utils/authBrowserTermination.cjs');
 const {registerVerifier,reapOrphanedVerifiers}=require('../../utils/authVerifierRegistry.cjs');
+test('a verifier released between directory listing and read is already gone',async t=>{
+  const f=registry();
+  try {
+    const file=path.join(f.folder,'a1.json');
+    fs.writeFileSync(file,'{}');
+    const read=fs.readFileSync;
+    t.mock.method(fs,'readFileSync',function(name,...args){
+      if(name===file)fs.unlinkSync(file);
+      return read.call(this,name,...args);
+    });
+    const r=await reapOrphanedVerifiers({platform:'win32',folder:f.folder,
+      probe:()=>assert.fail('no browser ownership to inspect'),stop:()=>assert.fail('no browser to stop')});
+    assert.equal(r.unproven,0);
+    assert.equal(r.absent,1);
+  } finally {f.cleanup();}
+});
+test('a corrupt verifier journal still fails closed',async()=>{
+  const f=registry();
+  try {
+    fs.writeFileSync(path.join(f.folder,'a1.json'),'{');
+    const r=await reapOrphanedVerifiers({platform:'win32',folder:f.folder});
+    assert.equal(r.unproven,1);
+    assert.equal(r.absent,0);
+  } finally {f.cleanup();}
+});
 function browser(){const b=new EventEmitter();b.isConnected=()=>!b.ended;b.newBrowserCDPSession=async()=>({send:async()=>{b.ended=true;b.emit('disconnected');}});return b;}
 const profileDir=path.resolve('playwright/profiles/epp/fixture/s2-mx-qa'),owner={pid:12345,createdAt:'2026-12-02T10:00:00Z'};
 test('graceful closure waits for actual disconnect and removes its event listener',async()=>{const b=browser();assert.equal(await closeOwnedAuthBrowser(b,{timeoutMs:30}),true);assert.equal(b.listenerCount('disconnected'),0);});

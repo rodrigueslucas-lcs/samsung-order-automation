@@ -27,7 +27,16 @@ async function reapOrphanedVerifiers({platform=process.platform,folder=directory
     const file=path.join(folder,name);let release;
     try{release=require('./authMarketLease.cjs').acquireMarketLease('mx','S1',{directory:path.join(folder,'.cleanup',name),env:{}});}catch{continue;}
     try{
-      const item=JSON.parse(fs.readFileSync(file,'utf8'));result.tracked++;
+      let journal;
+      try { journal=fs.readFileSync(file,'utf8'); }
+      catch(error) {
+        // The owning verifier releases its journal on exit, independently of
+        // this directory scan. Only a missing entry at read time is benign.
+        if(error.code!=='ENOENT')throw error;
+        result.absent++;
+        continue;
+      }
+      const item=JSON.parse(journal);result.tracked++;
       if(item.schema!==1||!verifierProfile(item.profile)||!Number.isInteger(item.pid)||!Number.isInteger(item.ownerPid)||item.pid<1||item.ownerPid<1||!Number.isFinite(Date.parse(item.createdAt))||!Number.isFinite(Date.parse(item.ownerCreatedAt))){result.unproven++;continue;}
       const state=await probe(item.profile,{includeListeners:false,ownerPid:item.ownerPid});
       if((state?.known!==true&&!(state?.targetKnown===true&&state.browsers?.length===1))||!Array.isArray(state.browsers)){result.unproven++;continue;}
