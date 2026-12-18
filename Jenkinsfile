@@ -32,7 +32,7 @@ pipeline {
     choice(name: 'EVIDENCE_MODE', choices: env.JOB_BASE_NAME ==~ /Samsung-SMB-(MX|PE|CO|CL)/ ? ['screenshots-trace-video', 'screenshots-trace'] : ['screenshots-trace', 'screenshots-trace-video'], description: 'Evidence capture. Video requires FFmpeg on the Jenkins agent.')
     choice(name: 'AUTH_SOURCE', choices: ['session-bundle', 'legacy-files'], description: 'MX authenticated session source. session-bundle is the default and consumes the single ephemeral bundle managed by auth:refresh:mx + auth:publish:jenkins; legacy-files remains available only as a fallback.')
     string(name: 'P1_TARGET_IDS', defaultValue: '', description: 'Optional MX/PE/CL/CO official-p1 stabilization filter. Comma/space separated active SAM IDs. Leave empty for the full market P1.')
-    string(name: 'CL_ORDER_CODE', defaultValue: '', description: 'Optional CL order from the selected environment, verified in SHIPPING_REQUESTED, for SAM-24831. Never reuse an S2 order as S1 test data.')
+    string(name: 'CL_ORDER_CODE', defaultValue: '', description: 'SAM-24831 uses this SHIPPING_REQUESTED reference only in CL S1. S2 requires a new authorized guest order and checks its status after 5 to 10 minutes.')
   }
 
   environment {

@@ -26,8 +26,13 @@ export async function placeMxEmailOrder(browser, info) {
   return placeGuestOrder(browser, info, 'SAM-25008');
 }
 
-async function placeGuestOrder(browser, info, id) {
-  const scope = { 'SAM-24997': 'HOME', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
+export async function placeMxProcessOrder(browser, info, id, verify) {
+  if (id !== 'SAM-25012' || typeof verify !== 'function') throw Error('MX_ORDER_PROCESS_BO_REQUIRED');
+  return placeGuestOrder(browser, info, id, verify);
+}
+
+async function placeGuestOrder(browser, info, id, verify) {
+  const scope = { 'SAM-25012': 'PROCESS', 'SAM-24997': 'HOME', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
   const env = process.env;
   if (!scope || env.DST_DIRECT_ORDER_ID !== id || env.DST_ENVIRONMENT !== 'S2' ||
       env.TEST_MARKET !== 'MX' || env.TEST_STORE !== 'BASE_STORE' || env.TEST_SUITE !== 'DST' ||
@@ -63,6 +68,7 @@ async function placeGuestOrder(browser, info, id) {
     await expect(page).toHaveURL(url => url.origin === origin && url.pathname === '/mx/checkout/one' &&
       url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
     hold.begin();
+    const submitted = Date.now();
     const { orderCode } = await payment.placeOrderAndCapture();
     await payment.validateMxOrderConfirmation(orderCode);
     const publicCode = orderCode.split('_')[0];
@@ -72,7 +78,7 @@ async function placeGuestOrder(browser, info, id) {
     const proof = { suite: 'DST', market: 'MX', store: 'BASE_STORE', environment: 'S2',
       zephyrId: id, orderCode: publicCode, createdInThisExecution: true, confirmationValidated: true, ...delivery };
     evidence.recordBusinessEvidence(info, proof);
-    if (scope === 'CONFIRMATION' || scope === 'EMAIL') {
+    if (scope === 'CONFIRMATION' || scope === 'EMAIL' || scope === 'PROCESS') {
       // The public number is rendered separately from any internal suffix.
       // Reject a prefix of a different order, or a code seen only in the URL.
       await expect(receipt).toContainText(new RegExp('\\b' + publicCode + '(?:_\\d+)?\\b'));
@@ -88,6 +94,7 @@ async function placeGuestOrder(browser, info, id) {
       }
       evidence.recordBusinessEvidence(info, { ...proof, orderNumberVisible:true, confirmationEmailMatched:true });
     }
+    if (scope === 'PROCESS') await verify(orderCode, submitted);
     if (scope !== 'REVIEW') return hold.confirmed(orderCode);
     const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los |la |las )?(?:pedidos?|[o\u00f3]rdenes|orden)$|^Review (?:the )?orders?$/i;
     const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });

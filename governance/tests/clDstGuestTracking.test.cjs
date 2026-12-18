@@ -134,7 +134,11 @@ test('CL UPP binds setup, one held financial request and fraud check to the same
     {checksum:'other'}, {initialSubmit:true}, {submitOrderEnabled:false}, {isFraudSubmit:true}]) {
     assert.equal(await send({ ...final, ...change }), false);
   }
+  assert.equal(guard.submittedAt(), undefined);
+  const before = Date.now();
   const payment = await send(final);
+  const submittedAt = guard.submittedAt();
+  assert.ok(before <= submittedAt && submittedAt <= Date.now());
   assert.ok(payment);
   assert.equal(await send(final), false);
   assert.equal(await send({ ...fraud, amount:1 }), false);
@@ -145,5 +149,6 @@ test('CL UPP binds setup, one held financial request and fraud check to the same
   assert.equal(matches(init), false);
   assert.equal(matches(payment), true);
   assert.equal(matches(check), false);
+  assert.equal(guard.submittedAt(), submittedAt);
   assert.equal(holds, 1);
 });

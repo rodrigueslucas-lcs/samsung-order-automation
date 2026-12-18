@@ -9,6 +9,7 @@ function singleGuestSubmit(hold) {
   let submitPath;
   let armed = false;
   let submitted;
+  let submittedAt;
   let initial;
   let fraudSent = false;
   let armedQuote;
@@ -59,6 +60,7 @@ function singleGuestSubmit(hold) {
           body.submitOrderEnabled !== false && body.initialSubmit !== true;
       if (!submitted && valid && body.isFraudSubmit !== true) {
         submitted = request;
+        submittedAt = Date.now();
         return intercept.continue();
       }
     }
@@ -103,7 +105,8 @@ function singleGuestSubmit(hold) {
     return !!submitted && (!initial || response.request() === submitted) && response.request().method() === 'POST' &&
       url.origin === origin && url.pathname === submitPath;
   }
-  return { observe, verifyQuote, route, arm, matchesSubmit, allowPanelReopen, sent: () => !!submitted };
+  return { observe, verifyQuote, route, arm, matchesSubmit, allowPanelReopen,
+    sent: () => !!submitted, submittedAt: () => submittedAt };
 }
 
 module.exports = { singleGuestSubmit };

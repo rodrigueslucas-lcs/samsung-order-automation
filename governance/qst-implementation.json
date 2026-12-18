@@ -7167,10 +7167,8 @@
       "sourcePriority": "Critical",
       "title": "Order Process",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Configured existing Shipping Requested order is read; causal new-order processing and required elapsed-time status transition remain missing."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",

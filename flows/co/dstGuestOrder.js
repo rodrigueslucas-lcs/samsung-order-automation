@@ -35,8 +35,9 @@ class CoDebitPayment extends MarketPaymentPage {
   }
 }
 
-export async function placeCoDstGuestOrder(browser, info, id) {
-  if (!['SAM-24916','SAM-24917','SAM-24907','SAM-24908','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
+export async function placeCoDstGuestOrder(browser, info, id, verify) {
+  if (!['SAM-24921','SAM-24916','SAM-24917','SAM-24907','SAM-24908','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
+  if (id === 'SAM-24921' && typeof verify !== 'function') throw Error('CO_ORDER_PROCESS_BO_REQUIRED');
   const config = coConfig.getCoQstConfig();
   if (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/co/' ||
@@ -62,6 +63,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     });
     let preparedPath;
     let armed = false;
+    let submitted;
     let sent = 0;
     await context.route(/\/(?:submitOrder|placeOrder|orders)(?:[/?]|$)/i, async route => {
       const request = route.request();
@@ -80,6 +82,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
         if (armed && !sent && preparedPath === url.pathname && body?.paymentModeCode === 'co-UPPMercadoCC' &&
             body.submitOrderEnabled === true && body.initialSubmit !== true) {
           sent++;
+          submitted = Date.now();
           return route.continue();
         }
       }
@@ -95,7 +98,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/co\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT/);
     const Payment = isDebit ? CoDebitPayment : MarketPaymentPage;
     const payment = new Payment(page, { market: 'CO' });
-    if (box || isDebit || pickup || id === 'SAM-24907' || id === 'SAM-24918') {
+    if (box || isDebit || pickup || id === 'SAM-24921' || id === 'SAM-24907' || id === 'SAM-24918') {
       // Hosted UPP fields can arrive after the generic 30s payment-mode
       // race. Expand once and wait for the guest field, never reselect it.
       const panel = payment.creditCardOption;
@@ -153,6 +156,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
       const proof = await box.verify(publicCode, info);
       evidence.recordBusinessEvidence(info, { zephyrId:id, orderCode:publicCode, ...proof });
     }
+    if (id === 'SAM-24921') await verify(created.orderCode, submitted);
     hold.confirmed(created.orderCode);
   } finally {
     pickup?.stop();

@@ -4018,6 +4018,42 @@
       ],
       "stepsSha256": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
       "expectedSha256": "7377231784e183faea33d08ea49f7391ec4d06a3e7d0d98af72abb8cc7cb2085"
+    },
+    {
+      "id": "SAM-24921",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/order-process.spec.js",
+      "kind": "order-process",
+      "block": "order-process",
+      "title": "Order Process",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct guest S2 only, valid BackOffice admin order search, both submission flags and sandbox card. Requires Shipping Requested within 5 to 10 minutes of a new order."
+      ],
+      "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+      "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+    },
+    {
+      "id": "SAM-25012",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/order-process.spec.js",
+      "kind": "order-process",
+      "block": "order-process",
+      "title": "Order Process",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct guest S2 only, valid BackOffice admin order search, both submission flags and sandbox card. Requires Shipping Requested within 5 to 10 minutes of a new order."
+      ],
+      "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+      "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
     }
   ]
 }

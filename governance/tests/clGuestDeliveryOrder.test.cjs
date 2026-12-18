@@ -63,7 +63,7 @@ test('CL capture fails closed on navigation, missing order, repeated detach or u
   assert.deepEqual(timeout.calls, ['capture']);
 });
 
-function run(overrides = {}, info = {}, id = 'SAM-24817', callback) {
+function run(overrides = {}, info = {}, id = 'SAM-24817', callback, verifyProcessing) {
   const env = { ...config, ...overrides };
   const hold = {
     submissionHold(market, environment, scope) {
@@ -73,13 +73,30 @@ function run(overrides = {}, info = {}, id = 'SAM-24817', callback) {
       return { assertClear: () => { throw Error('pending hold ' + id); } };
     },
   };
-  const flow = vm.runInNewContext(source + '\nrunClGuestOrder;', {
+  const flow = vm.runInNewContext(source + '\nguestCheckout;', {
     process:{ env }, clConfig:{getClQstConfig:() => clConfig.getClQstConfig(env)}, submission:hold,
     guards:{requirePaymentSubmitOptIn:()=>guards.requirePaymentSubmitOptIn(env),
       requireOptIn:(key, action)=>guards.requireOptIn(key, action, env)},
   });
-  return flow({}, info, id, callback);
+  return flow({}, info, id, callback, verifyProcessing);
 }
+
+test('SAM-24831 requires a BO verifier, CL S2 QST and a fresh guest hold before checkout', async () => {
+  const id = 'SAM-24831';
+  const cfg = { BACKOFFICE_ENV:'s2', TEST_MARKET:'CL', TEST_SUITE:'P1/QST', TEST_STORE:'BASE_STORE' };
+  const info = { title:id + ' @qst' };
+  const execute = (changes, testInfo = info, verify = assert.fail) =>
+    run({ ...cfg, ...changes }, testInfo, id, undefined, verify);
+  for (const change of [{ BACKOFFICE_ENV:'s1' }, { TEST_MARKET:'MX' }, { TEST_STORE:'EPP' },
+      { TEST_SUITE:'DST' }, { CL_QST_ENVIRONMENT:'S1' }]) await assert.rejects(execute(change), /BLOCKED/);
+  await assert.rejects(execute({}, info, null), /BLOCKED/);
+  await assert.rejects(execute({}, { ...info, retry:1 }), /BLOCKED/);
+  await assert.rejects(execute({}, { ...info, repeatEachIndex:1 }), /BLOCKED/);
+  await assert.rejects(execute({}, { title:'SAM-24817 @qst' }), /BLOCKED/);
+  await assert.rejects(execute({ ALLOW_ORDER_SUBMIT:'0' }), /ALLOW_ORDER_SUBMIT/);
+  await assert.rejects(execute({ ALLOW_PAYMENT_SUBMIT:'0' }), /ALLOW_PAYMENT_SUBMIT/);
+  await assert.rejects(execute({}), /pending hold SAM-24831/);
+});
 
 test('CL home order needs S2, exact storefront, both permissions and the matching durable hold', async () => {
   for (const flag of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT']) {

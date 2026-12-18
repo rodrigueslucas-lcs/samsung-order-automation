@@ -14,6 +14,9 @@ import { reachClPickupPayment } from './clGuestPickup';
 import { verifyClGuestOpinion } from './dstGuestOpinion';
 import offer from '../../utils/clInstallmentOffer.cjs';
 import policy from './dstGuestSubmit.cjs';
+import { withShippingCheck } from '../smb/boShippingWindow';
+import shipping from '../../utils/boShippingWindow.cjs';
+import adminCredentials from '../../utils/backofficeAdminCredentials';
 
 const base = 'https://stg2.shop.samsung.com/cl/';
 
@@ -145,7 +148,32 @@ async function verifyClReceipt(box, orderCode, info) {
     senderMatched:true, confirmationSubject:true, orderInMessage:true });
 }
 
+export async function verifyClOrderProcess(browser, info) {
+  const id = 'SAM-24831';
+  guards.requirePaymentSubmitOptIn();
+  guards.requireOptIn('ALLOW_ORDER_SUBMIT', 'Order submit');
+  const auth = adminCredentials.getBackOfficeAdminCredentials();
+  await withShippingCheck(browser, info, auth, async verify => {
+    const started = Date.now();
+    await guestCheckout(browser, info, id, undefined, async ({ orderCode, submitted, confirmed }) => {
+      if (!(started <= submitted && confirmed <= Date.now()))
+        throw Error('CL_ORDER_PROCESS_CURRENT_CONFIRMATION_REQUIRED_NO_RETRY');
+      const finalStatus = await verify(shipping.statusWindow(orderCode, submitted, confirmed));
+      evidence.recordBusinessEvidence(info, { zephyrId:id, market:'CL', environment:'S2',
+        suite:'QST', store:'BASE_STORE', orderCode, createdInThisExecution:true, finalStatus });
+    });
+  });
+}
+
 export async function runClGuestOrder(browser, info, id, prepareTracking) {
+  return guestCheckout(browser, info, id, prepareTracking);
+}
+
+async function guestCheckout(browser, info, id, prepareTracking, verifyProcessing) {
+  const processing = id === 'SAM-24831' && !prepareTracking && typeof verifyProcessing === 'function' &&
+    info.title?.startsWith(id + ' ') && process.env.CL_QST_ENVIRONMENT === 'S2' &&
+    process.env.BACKOFFICE_ENV === 's2' && process.env.TEST_MARKET === 'CL' &&
+    ['BASE_STORE', 'SMB'].includes(process.env.TEST_STORE) && process.env.TEST_SUITE === 'P1/QST';
   const receipt = id === 'SAM-24827' && !prepareTracking && info.title?.startsWith(id + ' ') &&
     process.env.CL_QST_ENVIRONMENT === 'S2' && process.env.DST_ENVIRONMENT === 'S2' &&
     process.env.DST_DIRECT_ORDER_ID === id && process.env.VALIDATE_ORDER_EMAIL === '1' &&
@@ -162,7 +190,8 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
   const config = homeDelivery && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
     ? { ...baseConfig, sku:baseConfig.paymentSku, pdpUrl:baseConfig.paymentPdpUrl }
     : baseConfig;
-  if ((!tracking && !homeDelivery && !pickup && !opinion && !installments && !receipt) ||
+  if ((!tracking && !homeDelivery && !pickup && !opinion && !installments && !receipt && !processing) ||
+      (verifyProcessing && !processing) ||
       config.environment !== 'S2' || config.baseUrl.href !== base ||
       config.setupUrl.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
       !/^[A-Z0-9-]+$/.test(config.sku) || config.pdpUrl.href !== base + 'p/' + config.sku ||
@@ -267,12 +296,13 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
       evidence.recordBusinessEvidence(info, { market:'CL', environment:'S2', suite:tracking || opinion || receipt ? 'DST' : 'QST', store:'BASE_STORE',
         zephyrId:id, orderCode, createdInThisExecution:true });
       await info.attach('CL-confirmed-order', { body: await captureClOrderNumber(page, number), contentType:'image/png' });
-      return result;
+      return processing ? { orderCode: result.orderCode, submitted: guard.submittedAt(), confirmed: Date.now() } : result;
     });
     // Keep the hold if any required post-order check fails. Never place a
     // second order to recover tracking or a missing control on the receipt.
     if (opinion) await verifyClGuestOpinion(page, info, created.orderCode.split('_')[0]);
     if (tracking) await verifyTracking(created);
+    if (processing) await verifyProcessing(created);
     if (receipt) await test.step('Match the Samsung confirmation email to the same CL order',
       () => verifyClReceipt(box, created.orderCode, info));
     hold.confirmed(created.orderCode);

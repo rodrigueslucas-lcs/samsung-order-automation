@@ -3,7 +3,7 @@ import MarketPaymentPage from '../../../../../pages/MarketPaymentPage';
 import clTestCard from '../../../../../utils/clTestCard.cjs';
 import clRewardsOrder from '../../../../../flows/cl/clRewardsOrder.cjs';
 import rewardsReadback from '../../../../../flows/smb/rewardsReadback.cjs';
-import { runClGuestOrder, validateClGuestHomeOrder, validateClGuestPickupOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
+import { runClGuestOrder, validateClGuestHomeOrder, validateClGuestPickupOrder, verifyClOrderProcess } from "../../../../../flows/cl/clGuestDeliveryOrder";
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
 import clCheckoutEdit from '../../../../../flows/cl/clCheckoutEdit.cjs';
@@ -857,13 +857,16 @@ test.describe("CL QST - Base Store Official P1", () => {
     console.log(`[cl-qst] ${cfg.environment} BackOffice order and product search validated: ${orderCode}`);
   });
 
-  test("SAM-24831 @qst @cl @base-store @backoffice - Order Process", async ({ page }) => {
+  test("SAM-24831 @qst @cl @base-store @backoffice - Order Process", {
+    tag: config().environment === "S2" ? ["@destructive", "@guest"] : [],
+  }, async ({ page, browser }, info) => {
     const cfg = config();
+    if (cfg.environment === "S2") return verifyClOrderProcess(browser, info);
     const environment = cfg.environment.toLowerCase();
     process.env.BACKOFFICE_ENV = environment;
     const credentials = getBackOfficeAdminCredentials({ ...process.env, BACKOFFICE_ENV: environment });
     test.skip(!credentials.password, `Shared ${cfg.environment} BackOffice Admin credentials are required.`);
-    const orderCode = String(process.env.CL_QST_ORDER_CODE || (cfg.environment === "S2" ? "CL261008-78229903" : "")).trim();
+    const orderCode = String(process.env.CL_QST_ORDER_CODE || "").trim();
     test.skip(!orderCode, "Set CL_QST_ORDER_CODE to a verified CL S1 order in SHIPPING_REQUESTED; the S2 reference must not be reused in S1.");
     expect(orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/i);
     const backOffice = new BackOfficeSearchPage(page);
