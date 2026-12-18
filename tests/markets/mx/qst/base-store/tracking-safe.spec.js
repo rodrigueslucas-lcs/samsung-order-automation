@@ -64,6 +64,7 @@ async function createFreshGuestOrder(page, mxConfig) {
     // Tracking needs a guest order, not the optional scheduled appliance service.
     await reachMxGuestStandardPayment(page, mxConfig, email, {
       delivery: mxConfig.sku === "SM-S936BDBMLTM" ? "STANDARD_OR_NEXT_DAY" : "STANDARD",
+      waitForGroupDefaults: mxConfig.sku === "SM-S936BDBMLTM",
       acceptProductConditions: true,
     });
     const payment = new MarketPaymentPage(page, { market: "MX", cardPanel: "credit" });

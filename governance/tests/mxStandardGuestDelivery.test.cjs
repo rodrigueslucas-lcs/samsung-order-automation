@@ -51,3 +51,24 @@ test('product-condition acceptance requires explicit opt-in and one checkbox per
 test('ambiguous duplicate group is rejected before any selection or Continue',async()=>fixture({groups:2,duplicate:true},async(p,c,s)=>{await assert.rejects(select(p,c),/GROUP_AMBIGUOUS/);assert.equal(s.posts,0);assert.equal(s.invoices,0);assert.match(p.url(),/CHECKOUT_STEP_DELIVERY/)}));
 test('a rejected delivery update cannot authorize Continue',async()=>fixture({status:500},async(p,c,s)=>{await assert.rejects(select(p,c));assert.equal(s.posts,1);assert.equal(s.invoices,0);assert.match(p.url(),/CHECKOUT_STEP_DELIVERY/)}));
 test('missing Standard and unsupported S1 cannot manufacture a selection',async()=>{await fixture({groups:0},async(p,c)=>assert.rejects(select(p,c)));await fixture({origin:'https://stg.shop.samsung.com'},async(p,c,s)=>{await assert.rejects(select(p,c),/S2_DELIVERY_REQUIRED/);assert.equal(s.posts,0)})});
+test('MX tracking retains Next Day selected by the late deliverymodes response for both groups', async () => {
+  await fixture({groups:2}, async (p,c,s) => {
+    await p.evaluate(() => {
+      for (const i of [0,1]) {
+        const label = document.createElement('label');
+        label.className='delivery-mode-tab-label';
+        label.innerHTML='<input type="radio" name="group'+i+'delivery_mode_option">Entrega Día Siguiente';
+        document.body.append(label);
+        setTimeout(() => { label.querySelector('input').checked=true; }, 300+i*200);
+      }
+    });
+    await select(p,c,{delivery:'STANDARD_OR_NEXT_DAY',waitForGroupDefaults:true,
+      verifyDelivery:async({delivery,choices})=>{
+        assert.equal(delivery,'NEXT_DAY');
+        assert.equal(choices.length,2);
+        for (const {radio} of choices) assert.ok(await radio.isChecked());
+      }});
+    assert.equal(s.posts,0);
+    assert.equal(s.invoices,1);
+  });
+});

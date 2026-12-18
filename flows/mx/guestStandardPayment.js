@@ -19,7 +19,22 @@ export async function selectMxStandardDeliveryAndContinue(page,checkout,{deliver
     const offered=page.locator('label.delivery-mode-tab-label')
       .filter({hasText:/Entrega (?:Estándar|Día Siguiente)/}).filter({visible:true});
     await expect(offered.first()).toBeVisible({timeout:30000});
-    delivery=await offered.filter({hasText:names.STANDARD}).count() ? 'STANDARD' : 'NEXT_DAY';
+    if(waitForGroupDefaults){
+      // The second deliverymodes GET can replace an optimistic click. Read
+      // the final radio groups before selecting a mode or retaining a default.
+      const modes=page.locator('label.delivery-mode-tab-label:visible input[type="radio"]');
+      await expect.poll(()=>modes.evaluateAll(nodes=>{
+        const groups=new Set(nodes.map(n=>n.name));
+        return groups.size>0 && [...groups].every(group=>group &&
+          nodes.filter(n=>n.name===group && n.checked).length===1);
+      }),{timeout:30000,message:'MX checkout must load every delivery default'}).toBe(true);
+      const selectedNext=await modes.evaluateAll(nodes=>{
+        const selected=nodes.filter(n=>n.checked);
+        return selected.length>0 && selected.every(n=>/Entrega Día Siguiente/.test(n.closest('label')?.textContent));
+      });
+      if(selectedNext)delivery='NEXT_DAY';
+    }
+    if(delivery==='STANDARD_OR_NEXT_DAY')delivery=await offered.filter({hasText:names.STANDARD}).count() ? 'STANDARD' : 'NEXT_DAY';
     console.log('[mx-delivery] Selected available home delivery: '+delivery);
   }
   if(!names[delivery])throw Error('MX_DELIVERY_MODE_NOT_APPROVED');
@@ -70,6 +85,12 @@ export async function selectMxStandardDeliveryAndContinue(page,checkout,{deliver
     for(const condition of await conditions.all()){
       if(!await condition.isChecked())await condition.check();
       await expect(condition).toBeChecked();
+    }
+  }
+  if(waitForGroupDefaults) {
+    for(const {radio,group} of choices){
+      await expect(radio).toHaveAttribute('name',group);
+      await expect(radio).toBeChecked();
     }
   }
   await checkout.selectNoInvoice();
