@@ -247,3 +247,35 @@ test('a CL FIRST challenge does not hold an independently verified MX pair or st
     for (const action of ['finalize','release']) assert.equal(s.calls.filter(v=>v===action+':'+market).length,1);
   }
 });
+
+for (const deferred of [true, false]) {
+  test('CO SECOND ' + (deferred ? 'deferred' : 'recovered') + ' releases independently of MX QR', async () => {
+    const s = cycleFixture();
+    let scan;
+    const qr = new Promise(resolve => { scan = resolve; });
+    s.deps.verify = async identity => ({
+      ...identity,
+      status: identity.slot === 'second' || (deferred && identity.market === 'co') ? 'NEEDS_REFRESH' : 'HEALTHY',
+    });
+    s.deps.recover = async identity => {
+      s.calls.push('login:' + identity.market + ':' + identity.slot);
+      if (identity.market === 'mx') await qr;
+      return identity.slot === 'primary' ? { ...identity, status:'FAILED', humanPending:true }
+        : { ...identity, status:'RECOVERED' };
+    };
+    const running = runKeepAliveCycle({markets:['mx','co']}, s.deps);
+    try {
+      for (let i=0; i<50 && !s.calls.includes('release:co'); i++) await new Promise(resolve=>setImmediate(resolve));
+      assert.ok(s.calls.includes('login:mx:second'));
+      assert.ok(!s.calls.includes('release:mx'));
+      assert.equal(s.calls.includes('login:co:second'), !deferred);
+      assert.equal(s.calls.includes('finalize:co'), !deferred);
+      assert.ok(s.calls.includes('release:co'));
+    } finally { scan(); }
+    const result = await running;
+    assert.equal(result.ok, !deferred);
+    assert.equal(result.identities.find(i=>i.market==='co' && i.slot==='second').status,
+      deferred ? 'WAITING_PRIMARY' : 'RECOVERED');
+    for (const market of ['co','mx']) assert.equal(s.calls.filter(v=>v==='release:'+market).length, 1);
+  });
+}

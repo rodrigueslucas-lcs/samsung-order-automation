@@ -376,8 +376,12 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
     await Promise.all(records.map(finishPrimaryOnly));
     const pending = records.filter(r=>!r.finished);
     await verifySlot('second', pending.filter(r=>!ready.includes(r)));
-    await recoverSlot('second', pending);
-    await Promise.all(pending.map(finishMarket));
+    // A deferred or completed SECOND must release its own market even when
+    // another market is still waiting for a QR. Keep the FIRST phase barrier.
+    await Promise.all(pending.map(async record=>{
+      await recoverSlot('second', [record]);
+      await finishMarket(record);
+    }));
   } finally {
     for(const record of records)for(const handle of Object.values(record.resumeHandles||{}))try{await handle.dispose();}catch{}
     for(const record of records)try{record.release?.();}catch{record.final={market:record.market,status:'LEASE_RELEASE_FAILED',published:false};}
