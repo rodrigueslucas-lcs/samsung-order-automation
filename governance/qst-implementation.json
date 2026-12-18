@@ -5461,10 +5461,8 @@
       "sourcePriority": "Critical",
       "title": "My Orders page",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Current/previous order sections and the official causal/order prerequisite are not fully covered by opening existing history."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
@@ -5479,9 +5477,34 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "Samsung-SMB-CL/28/test-results/jenkins/cl-qst/allure-results/819b0034-11e4-4809-85e6-6b2249d6144b-result.json",
+        "commit": "7dc4bd738e3b8a1484770b64a3bfb381999c0184",
+        "environment": "S2",
+        "job": "Samsung-SMB-CL",
+        "build": 28,
+        "verificationType": "CANONICAL_JENKINS_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": false,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-18T01:08:03.945Z",
+        "orderCode": "CL261217-79097932_2",
+        "resultSha256": "12e7b8bae051dfc336a9a0c25ada2bc3e15256a5456c6378c6a22b3469d06122"
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Current/previous order sections and the official causal/order prerequisite are not fully covered by opening existing history."
+          ],
+          "reason": "Before registered order placement, previous order proof and exact search"
+        }
+      ],
+      "implementationEvidence": {
+        "component": "tests/markets/cl/qst/base-store/official-p1.spec.js#SAM-24786",
+        "reason": "Registered purchase, confirmation, earlier and new orders visible together, exact search including suffix."
       }
     },
     {
@@ -6185,18 +6208,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797372440619/runtime-summary.json",
-        "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+        "status": "PASS",
+        "evidence": "Samsung-SMB-CL/28/test-results/jenkins/cl-qst/allure-results/036b3932-b4f6-4e04-91a6-3b4885af31e2-result.json",
+        "commit": "7dc4bd738e3b8a1484770b64a3bfb381999c0184",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "job": "Samsung-SMB-CL",
+        "build": 28,
+        "verificationType": "CANONICAL_JENKINS_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
-        "workingTreeExecution": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": false,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-15T22:07:23.006Z",
-        "implementationStatusUnchanged": true,
-        "failureType": "ENVIRONMENT_ERROR"
+        "manualIntervention": false,
+        "at": "2026-12-18T01:15:06.345Z",
+        "resultSha256": "9936c897907e07789b7609aefdfbbd23c7b00eb27cd20b3fe2f97e53d604fa47",
+        "reason": "Saved two different Hybris records for delivery and billing, matched both to cart destinations and cleaned up the owned pair."
       },
       "implementationHistory": [
         {
@@ -6235,6 +6261,20 @@
           "workingTreeExecution": true,
           "rawEvidenceAvailable": true,
           "at": "2026-12-15T18:36:06.214Z",
+          "implementationStatusUnchanged": true,
+          "failureType": "ENVIRONMENT_ERROR"
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-priority/continuation-20261215/cl-profile-1797372440619/runtime-summary.json",
+          "commit": "4d188c9ec61af6d8aa149c4eae53f74f619716f3",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-15T22:07:23.006Z",
           "implementationStatusUnchanged": true,
           "failureType": "ENVIRONMENT_ERROR"
         }
