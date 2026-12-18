@@ -1,6 +1,7 @@
 const { expect } = require('@playwright/test');
 const { watchAddressReads } = require('../../utils/dstAddressContracts.cjs');
 const { clCareEvidence: linkedCare } = require('../cl/careFlows.cjs');
+const vip = require('../../utils/peDstEppCart.cjs');
 
 function quoteFromPlan(text) {
   const lines = text.split(/\r?\n/).map(line => line.trim());
@@ -32,14 +33,6 @@ async function addPeCare(page, cfg) {
     throw Error('PE_CARE_STAGING_CART_REQUIRED');
   }
   const api = 'https://' + cfg.environment.toLowerCase() + '-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/pe/';
-  function observe(method, match) {
-    const response = page.waitForResponse(r => {
-      const u = new URL(r.url());
-      return r.request().method() === method && match(u.origin + u.pathname);
-    }, { timeout: 60000 });
-    response.catch(() => {});
-    return response;
-  }
   async function readCart() {
     const reads = watchAddressReads(page, cfg, { market: 'PE', store: 'BASE_STORE' });
     try {
@@ -51,6 +44,27 @@ async function addPeCare(page, cfg) {
   }
 
   const before = await readCart();
+  return applyCare(page, cfg, before, readCart, api, url =>
+    url.startsWith(api + 'users/current/carts/') && /\/entries\/\d+\/services$/.test(url));
+}
+
+async function addPeEppCare(page, cfg, info, before, readCart) {
+  vip.assertScope(cfg, info, 'SAM-25120');
+  await expect(page).toHaveURL(cfg.cartUrl.href);
+  vip.checkSource(before, cfg.sku, before.code);
+  return applyCare(page, cfg, before, readCart, vip.api, url => vip.matchesCartAction(url, before, 'service'));
+}
+
+async function applyCare(page, cfg, before, readCart, api, matchesService) {
+  function observe(method, match) {
+    const response = page.waitForResponse(r => {
+      const u = new URL(r.url());
+      return r.request().method() === method && match(u.origin + u.pathname);
+    }, { timeout: 60000 });
+    response.catch(() => {});
+    return response;
+  }
+
   expect(before.entries).toHaveLength(1);
   const [source] = before.entries;
   expect(source.product.code).toBe(cfg.sku);
@@ -73,14 +87,19 @@ async function addPeCare(page, cfg) {
   await expect(terms).toBeChecked();
   const submit = dialog.getByRole('button', { name: 'Agregar al carrito', exact: true });
   await expect(submit).toBeEnabled();
-  const applied = observe('POST', url => url.startsWith(api + 'users/current/carts/') && /\/entries\/\d+\/services$/.test(url));
+  const applied = observe('POST', matchesService);
   await submit.click();
   const response = await applied;
   expect(response.status()).toBe(200);
   expect(await response.finished()).toBeNull();
   await expect(dialog).toBeHidden();
 
-  const proof = provePeCare(await readCart(), cfg.sku, quote, before.totalPrice);
+  const after = await readCart();
+  if (api === vip.api && (after.code !== before.code ||
+      after.entries?.find(row => row.product?.code === cfg.sku)?.entryNumber !== source.entryNumber)) {
+    throw Error('PE_EPP_CARE_SOURCE_CHANGED');
+  }
+  const proof = provePeCare(after, cfg.sku, quote, before.totalPrice);
   await expect(main.getByText(cfg.sku, { exact: true })).toBeVisible();
   await expect(main.getByText(quote.label, { exact: true }).first()).toBeVisible();
   const remove = main.getByRole('button', { name: 'Remove Servicios Adicionales', exact: true });
@@ -89,4 +108,4 @@ async function addPeCare(page, cfg) {
   return { ...proof, persisted: true, serviceDeleteIcon: true };
 }
 
-module.exports = { quoteFromPlan, provePeCare, addPeCare };
+module.exports = { quoteFromPlan, provePeCare, addPeCare, addPeEppCare };

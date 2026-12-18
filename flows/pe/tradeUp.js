@@ -2,6 +2,8 @@ import {expect, test} from '@playwright/test';
 import peConfig from '../../config/markets/pe';
 import {withPeTradeCart} from './tradeCart';
 import evidence from './tradeUpEvidence.cjs';
+import desktopViewport from '../../utils/desktopViewport.cjs';
+import vip from '../../utils/peDstEppCart.cjs';
 
 export function peTradeUpConfig(env = process.env) {
   // The normal Flip6 fixture offers trade-in only. PE Trade-up is Ecocanje.
@@ -72,20 +74,21 @@ async function ecocanjeQuote(dialog) {
   return {next, discount};
 }
 
-async function confirmEcocanje(dialog, next, readCart) {
+async function confirmEcocanje(dialog, next, readCart, vipSource) {
   const page = dialog.page();
   const servicePosts = [];
   function observe(response) {
     const url = new URL(response.url());
     if (response.request().method() === 'POST' &&
-        url.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-        /^\/tokocommercewebservices\/v2\/pe\/users\/current\/carts\/[^/]+\/entries\/\d+\/services$/.test(url.pathname)) {
+        (vipSource ? vip.matchesCartAction(url.origin + url.pathname, vipSource, 'service') :
+          url.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
+          /^\/tokocommercewebservices\/v2\/pe\/users\/current\/carts\/[^/]+\/entries\/\d+\/services$/.test(url.pathname))) {
       servicePosts.push(response.status());
     }
   }
   page.on('response',observe);
   try {
-    await assessEcocanje(page,dialog,next);
+    await assessEcocanje(page,dialog,next,vipSource);
     // The assessment can dismiss the dialog before the service POST ends.
     // Keep the page alive until the cart renders the applied value.
     const main = page.getByRole('main');
@@ -119,12 +122,13 @@ async function confirmEcocanje(dialog, next, readCart) {
   }
 }
 
-async function assessEcocanje(page,dialog,next) {
+async function assessEcocanje(page,dialog,next,vipSource) {
   const assessment = page.waitForResponse(response => {
     const url = new URL(response.url());
     return response.request().method() === 'POST' &&
-      url.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-      /^\/tokocommercewebservices\/v2\/pe\/users\/current\/carts\/[^/]+\/assessment\/TRADE_UP\/json$/.test(url.pathname);
+      (vipSource ? vip.matchesCartAction(url.origin + url.pathname, vipSource, 'assessment') :
+        url.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
+        /^\/tokocommercewebservices\/v2\/pe\/users\/current\/carts\/[^/]+\/assessment\/TRADE_UP\/json$/.test(url.pathname));
   }, {timeout:60000});
   const [response] = await Promise.all([assessment, next.click()]);
   expect(response.status()).toBe(200);
@@ -144,9 +148,21 @@ export async function verifyPeTradeUp(page, cfg) {
     throw Error('BLOCKED: PE_TRADE_UP_S2_SIMULATOR_REQUIRED');
   }
   // On short desktops the nested selector scrolls behind the dialog wrapper.
-  await page.setViewportSize({width:1440,height:1000});
+  await desktopViewport.setDesktopViewport(page, {width:1440,height:1000});
   return withPeTradeCart(page,cfg,async ({readCart}) => {
     const before = await readCart();
+    return applyEcocanje(page, cfg, before, readCart, false);
+  });
+}
+
+export async function verifyPeEppTradeUp(page, cfg, info, before, readCart) {
+  vip.assertScope(cfg, info, 'SAM-25121');
+  await expect(page).toHaveURL(cfg.cartUrl.href);
+  vip.checkSource(before, cfg.sku, before.code);
+  return applyEcocanje(page, cfg, before, readCart, true);
+}
+
+async function applyEcocanje(page, cfg, before, readCart, epp) {
     const dialog = await test.step('Identify Trade-up and select Samsung OLED TVs in Ecocanje', async () => {
       try { return await openEcocanje(page, cfg, before); }
       catch (error) {
@@ -169,7 +185,7 @@ export async function verifyPeTradeUp(page, cfg) {
     });
     const {next,discount} = await test.step('Validate the synthetic QA serial, quote and terms gate', () =>
       ecocanjeQuote(dialog));
-    await test.step('Apply Ecocanje to the cart once', () => confirmEcocanje(dialog,next,readCart));
+    await test.step('Apply Ecocanje to the cart once', () => confirmEcocanje(dialog,next,readCart,epp ? before : null));
     return test.step('Prove the linked Trade-up and quoted PEN discount after reload',async () => {
       const main = page.getByRole('main');
       // Capture the native applied state before the reload can clear it.
@@ -199,8 +215,12 @@ export async function verifyPeTradeUp(page, cfg) {
       await test.info().attach('PE Ecocanje cart after reload',{body:await main.screenshot({animations:'disabled'}),contentType:'image/png'});
       evidence.verifyLinkedDiscount(before, after, cfg.sku, discount);
       await expect(main.getByText(/Samsung OLED TVs/i).first()).toBeVisible();
-      await expect(main.getByRole('button',{name:/(Remove|Eliminar).*(Ecocanje|Trade[- ]?Up)/i})).toBeEnabled();
+      const remove = main.getByRole('button',{name:/(Remove|Eliminar).*(Ecocanje|Trade[- ]?Up)/i});
+      await expect(remove).toBeEnabled();
+      if (epp) {
+        await expect(remove).toBeVisible();
+        await expect(remove.locator('mat-icon svg:visible')).toHaveCount(1);
+      }
       return {sku:cfg.sku,service:'TRADE_UP',discount,currency:'PEN',persisted:true,serialStrategy:'SYNTHETIC_QA_FORMAT'};
     });
-  });
 }

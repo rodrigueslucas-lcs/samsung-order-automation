@@ -1,3 +1,4 @@
+import { prepareGalaxyCanje } from '../../../../../flows/mx/cartTrade';
 import { test, expect } from './mx.auth.fixture';
 import { mxQstCart, openMxService, openMxQstPdp } from '../../qst/base-store/mxQstFlows';
 import ProductPage from '../../../../../pages/ProductPage';
@@ -25,27 +26,9 @@ test('SAM-24983 @dst @mx @base-store @p2 @registered - Add Galaxy Canje and veri
   });
   const dialog = page.getByRole('dialog').filter({ visible: true });
   const next = dialog.getByRole('button', { name: 'Continuar', exact: true });
-  await test.step('Select Samsung Galaxy A01 Core and confirm its condition', async () => {
-    await openMxService(page, 'Galaxy Canje');
-    await dialog.getByText('Samsung', { exact: true }).filter({ visible: true }).click();
-    await dialog.getByText('GALAXY A01 CORE', { exact: true }).click();
-    await dialog.getByRole('region', { name: 'Seleccione la capacidad' }).getByText('16GB', { exact: true }).click();
-    await dialog.getByText('Red', { exact: true }).click();
-    await next.click();
-    await expect(dialog).toContainText(/Samsung\s*\|\s*GALAXY A01 CORE\s*\|\s*16GB\s*\|\s*Red/i);
-    const yes = dialog.locator('label.condition-radio__button').filter({ hasText: /^\s*S[ií]\s*$/i });
-    await yes.click();
-    await expect(yes.locator('input')).toBeChecked();
-    await next.click();
-  });
-  await test.step('Validate the staging IMEI and apply Galaxy Canje once', async () => {
-    const imei = dialog.getByRole('textbox');
-    await imei.fill('517295184717843');
-    await imei.blur();
-    await expect(dialog.getByText(/El IMEI es válido/i)).toBeVisible();
-    await dialog.locator('mat-checkbox .mdc-checkbox').click();
-    await expect(dialog.locator('mat-checkbox input')).toBeChecked();
-    await expect(next).toBeEnabled();
+  await openMxService(page, 'Galaxy Canje');
+  await prepareGalaxyCanje(dialog, next);
+  await test.step('Apply Galaxy Canje once', async () => {
     const events = [];
     const observe = response => {
       const url = new URL(response.url());

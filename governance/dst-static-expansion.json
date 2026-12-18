@@ -1304,11 +1304,9 @@
       "block": "services",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
       "dependencies": [
-        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+        "Verified PE VIP S2 programme, empty cart and eligible French Door SKU with a single native SC+ quote in PEN."
       ],
-      "remainingGap": "SC+ native plan and terms/Add enablement implemented; missing persisted plan/price linkage and dedicated delete-control contract.",
       "stepsSha256": "9f3782bb7dc8733cf0dcef61f74c379776a84d669ccfd9ed680e2e3ec5fb04de",
       "expectedSha256": "7377906a69b2f4b545fd70292b7c0741aa95eaabc05c769ff637af57816008f4"
     },
@@ -3767,6 +3765,78 @@
       ],
       "stepsSha256": "57beb20b90f71fb4dfc881cbb90c8e68c106723d66862f90f747129e391d3874",
       "expectedSha256": "87da4d57875cf8b6dc30ae10f94214394cb896f2047f041ef49107647437a16f"
+    },
+    {
+      "id": "SAM-25027",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/trade-up.spec.js",
+      "kind": "trade-up",
+      "block": "trade-up",
+      "title": "Verify trade-up cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "S2 verified programme FIRST, empty cart, eligible programme SKU and matching PDP URL. No order or payment."
+      ],
+      "stepsSha256": "2cef097d16bef981885fd32afd24c2e1a455012d18d0e7077b1ff6f321058772",
+      "expectedSha256": "023b4653e3ff851727ac6a989f73729f4e9dc7bd461f8e9b42ab7fdb18fcb068"
+    },
+    {
+      "id": "SAM-25028",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/trade-in.spec.js",
+      "kind": "trade-in",
+      "block": "trade-in",
+      "title": "Verfiy trade-in on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "S2 verified programme FIRST, empty cart, eligible programme SKU and matching PDP URL. No order or payment."
+      ],
+      "stepsSha256": "323587b435771963eb5e9119e6e6ec1be6ef177f24698b83e4a4667f7ccad9d4",
+      "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+    },
+    {
+      "id": "SAM-25118",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/cart-addons.spec.js",
+      "kind": "cart-addons",
+      "block": "cart-addons",
+      "title": "Verify Products purchased together product on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "S2 verified programme FIRST, empty cart, eligible programme SKU and matching PDP URL. No order or payment."
+      ],
+      "stepsSha256": "2f77cc86d28798e37b383346ed878d610397f8ebd2ef769fe1e4fbd534b21e80",
+      "expectedSha256": "64282954498e2316bf24c4fb3898ef264fdca0e4e79315812b1d3f8922075943"
+    },
+    {
+      "id": "SAM-25121",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/trade-up.spec.js",
+      "kind": "trade-up",
+      "block": "trade-up",
+      "title": "Verfiy Trade-up on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "S2 verified programme FIRST, empty cart, eligible programme SKU and matching PDP URL. No order or payment."
+      ],
+      "stepsSha256": "c24edb90cf0bacf29ec46b6bd84af01f015fd688280e29f6d73ece4ad62aa9c5",
+      "expectedSha256": "6df883842c35c775e6f79b994e008e8dd38a2e8f58ee6f768e587a73f7448e96"
     }
   ]
 }
