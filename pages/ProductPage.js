@@ -1,5 +1,6 @@
 import BasePage from './BasePage';
 import productPdpReadiness from '../utils/productPdpReadiness.cjs';
+import peAddResponse from '../utils/peAddResponse.cjs';
 
 export default class ProductPage extends BasePage {
   constructor(page, options = {}) {
@@ -27,6 +28,10 @@ export default class ProductPage extends BasePage {
     const scopedPdp = /^\/(mx|pe)\/p\//.test(new URL(this.pdpUrl).pathname);
     const reads = scopedPdp && typeof this.page.on === 'function'
       ? productPdpReadiness.watchProductPdpReads(this.page, this.pdpUrl) : null;
+    const peAdd = reads && this.cartReadback && waitForCartMutation &&
+      this.pdpUrl === `https://stg2.shop.samsung.com/pe/p/${this.sku}` &&
+      this.cartUrl === 'https://stg2.shop.samsung.com/pe/cart'
+      ? peAddResponse.watchPeAdd(this.page, this.sku) : null;
     try {
     const isCartMutation = (request) =>
       request.method() === 'POST' &&
@@ -51,7 +56,7 @@ export default class ProductPage extends BasePage {
     // is still absent after a fresh cart readback.
     const maxAttempts = 2;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      if (attempt > 1 && await cartAlreadyHasSku({ timeout: 8000, refresh: true })) {
+      if (attempt > 1 && !peAdd && await cartAlreadyHasSku({ timeout: 8000, refresh: true })) {
         diagnostics?.push({ attempt, checkpoint: 'recovered-from-cart-readback', url: this.page.url() });
         return;
       }
@@ -146,6 +151,7 @@ export default class ProductPage extends BasePage {
         })).catch(() => null),
       });
       await addButton.scrollIntoViewIfNeeded();
+      peAdd?.beforeClick();
       try {
         await addButton.click({ timeout: 8000 });
       } catch (error) {
@@ -177,7 +183,9 @@ export default class ProductPage extends BasePage {
         }
         throw new Error(`Configured PDP add-to-cart returned HTTP ${outcome.response.status()}.`);
       }
-      if (this.cartReadback && outcome?.response) {
+      if (peAdd) {
+        await peAdd.confirm(outcome?.response);
+      } else if (this.cartReadback && outcome?.response) {
         if (await outcome.response.finished()) throw new Error(`${marketLabel} Add response was interrupted; Add will not be repeated.`);
         const body = await outcome.response.json();
         if (body.statusCode !== 'success' || body.entry?.product?.code !== this.sku) {
@@ -199,7 +207,7 @@ export default class ProductPage extends BasePage {
         throw new Error(`AUTOMATION_RECOVERY_EXHAUSTED: cart did not contain ${this.sku} after one bounded refresh/retry cycle: ${failure}.`);
       }
     }
-    } finally { reads?.dispose(); }
+    } finally { peAdd?.dispose(); reads?.dispose(); }
   }
 
   async validateProductLoaded() {
