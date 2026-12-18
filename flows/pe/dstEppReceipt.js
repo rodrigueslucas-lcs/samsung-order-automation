@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { completePeEppCheckout } from '../eppPeCheckout';
+import { verifyPeEppHomeDelivery } from './dstEppDelivery';
 import { submitPeEppCard } from '../eppMxCardPayment';
 import { validateExistingEppCardOrder } from '../eppCardConfirmation';
 import attempts from '../../utils/eppOrderAttempt.cjs';
@@ -14,8 +15,9 @@ import causal from '../../utils/eppCausalOrderReadback.cjs';
 import assertions from '../../utils/eppBusinessAssertions.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
-export async function reviewPeEppReceipt(page, info) {
-  const id = 'SAM-25142';
+export async function placePeEppOrder(page, info, id) {
+  if (!['SAM-25133', 'SAM-25142'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
+  const homeDelivery = id === 'SAM-25133';
   const config = dstEppConfiguration('PE');
   receipts.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -54,10 +56,14 @@ export async function reviewPeEppReceipt(page, info) {
     const reader = await causal.createEppReadbackFromCartResponse(page, config, response);
     const code = policy.requirePurchase(await cartReads.read('cart'), config.sku, initial);
     await cart.proceedToAuthenticatedCheckout();
-    // Only the final receipt action is captured. The checkout includes private fields.
+    // Capture only the action or delivery method. The checkout includes private fields.
     const capture = async () => {};
-    const blocker = await completePeEppCheckout(page, config, capture);
-    if (blocker) throw Error('BLOCKED: ' + blocker.reason);
+    if (homeDelivery) {
+      await verifyPeEppHomeDelivery(page, config, cartReads, info);
+    } else {
+      const blocker = await completePeEppCheckout(page, config, capture);
+      if (blocker) throw Error('BLOCKED: ' + blocker.reason);
+    }
     await expect(page).toHaveURL(url => url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
     const started = Date.now();
     const result = await submitPeEppCard(page, config, capture, {
@@ -74,15 +80,18 @@ export async function reviewPeEppReceipt(page, info) {
     const orderCode = policy.confirmedOrder(result, record, runId, started);
     assertions.assertStoreRoute(page.url(), config, /^orderConfirmation/);
     await expect(page.getByText(orderCode, { exact: true }).first()).toBeVisible();
+    const proof = { zephyrId: id, market: 'PE', store: 'EPP', suite: 'DST', environment: 'S2',
+      orderCode, createdInThisExecution: true };
+    if (homeDelivery) {
+      evidence.recordBusinessEvidence(info, { ...proof, homeDeliveryVerified: true });
+      return;
+    }
     const main = page.getByRole('main');
     const name = policy.reviewLabel;
     const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
     await expect(review).toBeVisible({ timeout: 30000 });
     await info.attach('PE EPP Revisar pedidos', { body: await review.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
-    evidence.recordBusinessEvidence(info, {
-      zephyrId: id, market: 'PE', store: 'EPP', suite: 'DST', environment: 'S2',
-      orderCode, createdInThisExecution: true, reviewOrderVisible: true,
-    });
+    evidence.recordBusinessEvidence(info, { ...proof, reviewOrderVisible: true });
   } finally {
     cartReads.stop();
     identity.stop();

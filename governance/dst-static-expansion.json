@@ -3370,6 +3370,42 @@
       ],
       "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
       "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e"
+    },
+    {
+      "id": "SAM-25133",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "home-delivery",
+      "block": "home-delivery",
+      "title": "Validate home delivery",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+      "expectedSha256": "4b17181cb6312c28a01f5a2a351809fd61df2f7637c3b45689c762788d83c642"
+    },
+    {
+      "id": "SAM-24987",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/checkout-login.spec.js",
+      "kind": "checkout-login",
+      "block": "checkout-login",
+      "title": "Login from Checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "S2 guest cart and interactive Samsung Account login in headed mode. Verify authenticated return to checkout."
+      ],
+      "stepsSha256": "57beb20b90f71fb4dfc881cbb90c8e68c106723d66862f90f747129e391d3874",
+      "expectedSha256": "87da4d57875cf8b6dc30ae10f94214394cb896f2047f041ef49107647437a16f"
     }
   ]
 }
