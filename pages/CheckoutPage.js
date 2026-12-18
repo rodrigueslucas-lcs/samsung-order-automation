@@ -1,4 +1,5 @@
 import BasePage from "./BasePage";
+import peGuestContact from '../utils/peGuestContactResponse.cjs';
 
 export default class CheckoutPage extends BasePage {
   constructor(page, { storefront = null } = {}) {
@@ -50,11 +51,13 @@ export default class CheckoutPage extends BasePage {
     await visible;
   }
 
-  async fillCustomerData(customer) {
+  async fillCustomerData(customer, { guestEmail } = {}) {
     await this.page.waitForURL(/CHECKOUT_STEP_CONTACT_INFO/, {
       timeout: 30000,
     });
     await this.waitForPeCustomerForm();
+    const isolatedS2 = guestEmail && !this.peApiSite &&
+      new URL(this.page.url()).origin === 'https://stg2.shop.samsung.com';
     for (let attempt = 0; attempt < 2; attempt += 1) {
       await this.firstNameInput.fill(customer.firstName);
       await this.lastNameInput.fill(customer.lastName);
@@ -79,7 +82,7 @@ export default class CheckoutPage extends BasePage {
       }
 
       await this.screenshot("04-customer-info");
-      await this.submitPeContact();
+      await this.submitPeContact(isolatedS2 ? { guestEmail, customer } : undefined);
 
       const deliveryReached = await this.page
         .getByRole("tabpanel", { name: "Envío", exact: true })
@@ -97,7 +100,7 @@ export default class CheckoutPage extends BasePage {
       if (errorText) {
         throw new Error(`PE Contact Info rejected configured customer data: ${errorText}`);
       }
-      if (attempt === 1 || !/CHECKOUT_STEP_CONTACT_INFO/.test(this.page.url())) {
+      if (isolatedS2 || attempt === 1 || !/CHECKOUT_STEP_CONTACT_INFO/.test(this.page.url())) {
         throw new Error(`Checkout did not advance from Contact Info after ${attempt + 1} attempt(s); current URL: ${this.page.url()}.`);
       }
       await this.page.reload({ waitUntil: "domcontentloaded" });
@@ -111,7 +114,7 @@ export default class CheckoutPage extends BasePage {
     await this.screenshot("05-delivery-step");
   }
 
-  async submitPeContact() {
+  async submitPeContact(guest) {
     const storefront = new URL(this.page.url());
     const apiHost = this.peApiOrigin || ({
       'stg.shop.samsung.com': 'https://s1-smb-api-cdn.ecom-stg.samsung.com',
@@ -131,6 +134,7 @@ export default class CheckoutPage extends BasePage {
           target.pathname === `/tokocommercewebservices/v2/${this.peApiSite || 'pe'}/users/current/carts/current/checkout/update`;
       }, { timeout: 120000 }).then(async response => {
         if (!response.ok()) throw new Error(`PE Contact update returned HTTP ${response.status()}; Contact will not be resubmitted.`);
+        if (guest) return peGuestContact.confirmGuestContact(this.page, response, guest);
         if (await response.finished()) throw new Error('PE Contact update was interrupted; Contact will not be resubmitted.');
       }),
       this.customerContinueButton.click(),

@@ -90,6 +90,8 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
   });
 
   const guest = new GuestLoginPage(page);
+  const guestEmail = options.trackingInbox
+    ? options.trackingInbox + '@mailinator.com' : `pe-qst-${Date.now()}@mailinator.com`;
   if (options.observeDesktop) {
     await expect(page.locator('input[type=email]:visible').first()).toBeVisible({timeout:30000});
     await options.observeDesktop('guest');
@@ -98,10 +100,10 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
     if (options.trackingInbox) {
       if (!/^SAM-2510[02] /.test(testInfo.title) || config.environment !== 'S2' ||
           !/^pe-[a-f0-9]{20}$/.test(options.trackingInbox)) throw Error('PE_TRACK_INBOX_SCOPE');
-      await guest.checkoutAsGuest(options.trackingInbox + '@mailinator.com');
+      await guest.checkoutAsGuest(guestEmail);
     } else {
       await captureBusinessExchange(page, testInfo, "Guest Checkout Session", () =>
-        guest.checkoutAsGuest(`pe-qst-${Date.now()}@mailinator.com`)
+        guest.checkoutAsGuest(guestEmail)
       );
     }
   });
@@ -115,7 +117,7 @@ export async function reachPeGuestDelivery(page, config, options = {}) {
     const customer = options.trackingInbox && testInfo.title.startsWith('SAM-25100 ')
       ? { firstName:'Prueba', lastName:'Automatizada', phone:'900000000', documentType:'DNI', documentNumber:'12345678' }
       : testData.customer;
-    const contact = () => checkout.fillCustomerData(customer);
+    const contact = () => checkout.fillCustomerData(customer, { guestEmail });
     if (options.trackingInbox) await contact();
     else await captureBusinessExchange(page, testInfo, "Checkout Contact", contact);
   });
