@@ -1,6 +1,6 @@
-// An unrelated, suspended tab can stall Playwright's browser-wide CDP attach.
-// Own one blank tab in the existing PreQA profile. Never touch other targets.
-const { once } = require('node:events');
+// Borrow the authenticated WMC browser without launching another profile.
+// Keep CDP traffic on Playwright's transport and close only the tab created here.
+const { chromium } = require('@playwright/test');
 const { setTimeout: delay } = require('node:timers/promises');
 
 async function withSearchTab(run) {
@@ -9,50 +9,25 @@ async function withSearchTab(run) {
       endpoint.pathname !== '/' || endpoint.username || endpoint.password || !endpoint.port) {
     throw Error('Expected a local PreQA Chrome endpoint');
   }
-  const request = (path, method = 'GET') => fetch(endpoint.origin + path, {
-    method, redirect: 'error', signal: AbortSignal.timeout(15000),
-  });
-  const response = await request('/json/new?about:blank', 'PUT');
-  if (!response.ok) throw Error('Could not open PreQA search tab');
-  const target = await response.json();
-  if (!/^[a-f0-9]+$/i.test(target.id) || target.type !== 'page' || target.url !== 'about:blank')
-    throw Error('Unexpected PreQA tab identity');
-  let socket;
+  const browser = await chromium.connectOverCDP(endpoint.origin, { timeout: 7000 });
+  let page;
   try {
-    socket = new WebSocket('ws://' + endpoint.host + '/devtools/page/' + target.id);
-    await once(socket, 'open', { signal: AbortSignal.timeout(15000) });
-    let serial = 0;
-    async function send(method, params = {}) {
-      const id = ++serial;
-      const signal = AbortSignal.timeout(15000);
-      socket.send(JSON.stringify({ id, method, params }));
-      while (true) {
-        const [event] = await once(socket, 'message', { signal });
-        const reply = JSON.parse(event.data);
-        if (reply.id !== id) continue;
-        if (reply.error) throw Error('PreQA command failed at ' + method);
-        return reply.result;
-      }
-    }
-    async function read(fn) {
-      const reply = await send('Runtime.evaluate', { expression: '(' + fn.toString() + ')()', returnByValue: true });
-      if (reply.exceptionDetails) throw Error('Could not inspect PreQA ' + fn.name);
-      return reply.result.value;
-    }
-    async function click(point) {
-      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased'])
-        await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
-    }
-    async function screenshot() {
-      const result = await send('Page.captureScreenshot', { format: 'png' });
-      return Buffer.from(result.data, 'base64');
-    }
-    return await run({ send, read, click, screenshot });
+    const context = browser.contexts()[0];
+    if (!context) throw Error('PreQA CO browser context unavailable');
+    page = await context.newPage();
+    await page.bringToFront();
+    return await run({
+      open: () => page.goto('https://p6-pre-qa2.samsung.com/co/', { waitUntil: 'domcontentloaded', timeout: 60000 }),
+      typeQuery: text => page.keyboard.insertText(text),
+      results: () => page.waitForURL(url => url.origin === 'https://p6-pre-qa2.samsung.com' &&
+        url.pathname === '/co/aisearch/' && url.searchParams.get('searchvalue') === 'refrigerador',
+        { waitUntil: 'domcontentloaded', timeout: 60000 }),
+      read: fn => page.evaluate(fn),
+      click: ({ x, y }) => page.mouse.click(x, y),
+      screenshot: () => page.screenshot({ type: 'png' }),
+    });
   } finally {
-    try { socket?.close(); } finally {
-      const closed = await request('/json/close/' + target.id);
-      if (!closed.ok && closed.status !== 404) throw Error('Could not close the PreQA search tab');
-    }
+    try { await page?.close(); } finally { await browser.close(); }
   }
 }
 
@@ -66,8 +41,8 @@ async function until(read, check, description) {
   throw Error('PreQA CO did not show ' + description);
 }
 
-async function search({ send, read, click }) {
-  await send('Page.navigate', { url: 'https://p6-pre-qa2.samsung.com/co/' });
+async function search({ open, read, click, typeQuery, results }) {
+  await open();
   const magnifier = await until(read, function magnifier() {
     if (location.origin !== 'https://p6-pre-qa2.samsung.com' || location.pathname !== '/co/' ||
         document.readyState !== 'complete') return;
@@ -78,7 +53,7 @@ async function search({ send, read, click }) {
   }, 'the home page magnifier');
   await click(magnifier);
   await until(read, () => document.activeElement?.id === 'gnb-search-keyword', 'the focused search box');
-  await send('Input.insertText', { text: 'refrigerador' });
+  await typeQuery('refrigerador');
   const submit = await until(read, function submit() {
     const el = document.querySelector('button.srd19-gnb-search__btn-search');
     if (!el?.offsetWidth || document.querySelector('#gnb-search-keyword')?.value !== 'refrigerador') return;
@@ -86,6 +61,7 @@ async function search({ send, read, click }) {
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   }, 'the refrigerator query');
   await click(submit);
+  await results();
 }
 
 function listing() {
