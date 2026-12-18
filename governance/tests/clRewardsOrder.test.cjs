@@ -62,3 +62,38 @@ test('only a matching redeemed CL local journal can resume before payment', () =
   journal.beginClFollowup(page,opts).submitting();
   assert.throws(()=>journal.beginClFollowup(page,opts),/NOT_REDEEMED/);
 });
+
+test('CL Rewards saves the visible error and scoped response without payment data, even before a failed readback', async () => {
+  const {EventEmitter} = require('node:events');
+  const {observeClRewardsSubmit} = require('../../flows/cl/clRewardsOrder.cjs');
+  const page = new EventEmitter();
+  const attachments = [];
+  const info = { attach:async (name,data) => attachments.push({name,...data}) };
+  const alert = { filter:()=>alert, first:()=>alert, waitFor:async()=>{}, scrollIntoViewIfNeeded:async()=>{} };
+  page.getByText = () => alert;
+  page.locator = selector => selector;
+  page.screenshot = async ({mask}) => {
+    assert.ok(mask[0].includes('iframe'));
+    return Buffer.from('alert');
+  };
+  const finish = observeClRewardsSubmit(page,info);
+  const emit = (market,mode,method='POST') => page.emit('response', {
+    request:()=>({method:()=>method}),
+    url:()=> 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/'+market+'/users/current/carts/current/paymentmodes/'+mode+'/submitOrder?private',
+    status:()=>200, json:async()=>({type:'submitOrderDataWsDto',code:601,details:'private'}),
+  });
+  emit('co','cl-mercadoCC');
+  emit('cl','cl-mercadoCC','GET');
+  emit('cl','cl-flowKhipu');
+  emit('cl','cl-UPPMercadoCC');
+  emit('cl','cl-mercadoCC');
+  await finish('601');
+  assert.equal(page.listenerCount('response'),0);
+  assert.equal(attachments.length,2);
+  assert.equal(attachments[0].contentType,'image/png');
+  const report = JSON.parse(attachments[1].body);
+  assert.equal(report.capture,'601');
+  assert.equal(attachments[1].body.includes('private'),false);
+  assert.deepEqual(report.steps.map(s=>[s.mode,s.http,s.businessCode]),
+    [['cl-UPPMercadoCC',200,'601'],['cl-mercadoCC',200,'601']]);
+});

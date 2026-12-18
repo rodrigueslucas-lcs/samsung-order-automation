@@ -48,6 +48,43 @@ function verifyCardQuote(before, proof, cart, split, sku, code) {
   return net;
 }
 
+// Preserve the direct-card response before the order history check can
+// replace it with a reconciliation error. Never archive the payment payload.
+function observeClRewardsSubmit(page, info) {
+  const steps = [];
+  const pending = [];
+  let screenshot;
+  const record = response => {
+    if (response.request().method() !== 'POST') return;
+    const url = new URL(response.url());
+    if (url.origin !== 'https://s2-smb-api-cdn.ecom-stg.samsung.com') return;
+    const match = /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/(cl-UPPMercadoCC|cl-mercadoCC)\/submitOrder$/i.exec(url.pathname);
+    if (!match) return;
+    const step = {mode:match[1], http:response.status(), at:new Date().toISOString()};
+    steps.push(step);
+    pending.push(response.json().then(data => {
+      if (data?.type === 'submitOrderDataWsDto' && /^\d{3}$/.test(String(data.code))) {
+        step.businessCode = String(data.code);
+      }
+    }).catch(() => {}));
+    screenshot ??= (async () => {
+      const alert = page.getByText(/Hubo un inconveniente con el medio de pago/i).filter({visible:true}).first();
+      await alert.waitFor({state:'visible', timeout:5000});
+      await alert.scrollIntoViewIfNeeded({timeout:1500});
+      const body = await page.screenshot({timeout:4000, mask:[page.locator('iframe, input, textarea')]});
+      await info.attach('CL Rewards card error', {body,contentType:'image/png'});
+    })().catch(() => {});
+  };
+  page.on('response', record);
+  return async capture => {
+    page.off('response', record);
+    await Promise.all([...pending, screenshot]);
+    await info.attach('CL Rewards card submit', {
+      body:JSON.stringify({steps,capture}),contentType:'application/json',
+    });
+  };
+}
+
 async function completeClRewards({page, observer, sku, payment, card, info}) {
   const { priorCode, record } = journal.clFollowup();
   const { read } = observer;
@@ -108,6 +145,7 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   await info.attach('CL card amount after Rewards', {body:JSON.stringify({sku,cardAmount,currency:'CLP'}),contentType:'application/json'});
   attempt.submitting();
   let observed, capture;
+  const finishEvidence = observeClRewardsSubmit(page, info);
   try {
     const result = await payment.placeOrderAndCapture({
       orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/orders\/[^/]+$/i,
@@ -118,6 +156,8 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   } catch (error) {
     capture = causal.captureFailureReason(error);
     if (!capture) throw error;
+  } finally {
+    await finishEvidence(capture).catch(() => {});
   }
   const code = await confirmRewardsOrder({market:'CL', reader, baseline, observed, priorCode});
   attempt.observe(code);
@@ -129,4 +169,4 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   await info.attach('CL Rewards order readback', {body:JSON.stringify({orderCode:code,capture,cardAmount,sku}),contentType:'application/json'});
   return {orderCode:code, sku, quantity:1, cardAmount, ...proof, rewardsSubmitted:true, paymentSubmitted:true, orderSubmitted:true};
 }
-module.exports = { verifyCart, initialProof, verifySplit, verifyCardQuote, completeClRewards };
+module.exports = { verifyCart, initialProof, verifySplit, verifyCardQuote, completeClRewards, observeClRewardsSubmit };
