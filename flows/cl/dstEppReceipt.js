@@ -3,6 +3,7 @@ import { dstEppConfiguration } from '../smb/dstEppContext';
 import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { completeClEppCheckout } from '../eppClCheckout';
+import { prepareClEppHomeDelivery } from './dstEppDelivery';
 import { submitClEppCard } from '../eppMxCardPayment';
 import paymentCart from './paymentCart.cjs';
 import admission from '../../utils/dstEppReceipt.cjs';
@@ -39,7 +40,7 @@ async function readCurrentCart(page, observed) {
 }
 
 export async function runClEppReceipt(page, info, id) {
-  if (!['SAM-24838', 'SAM-24868'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
+  if (!['SAM-24838', 'SAM-24859', 'SAM-24868'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
   const config = dstEppConfiguration('CL');
   admission.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -73,8 +74,15 @@ export async function runClEppReceipt(page, info, id) {
     await cart.proceedToAuthenticatedCheckout();
     // Capture only the isolated receipt CTA, never customer or payment fields.
     const capture = async () => {};
-    const blocker = await completeClEppCheckout(page, config, capture);
-    if (blocker) throw Error('BLOCKED: ' + blocker.reason);
+    const home = id === 'SAM-24859';
+    let validateDelivery;
+    if (home) {
+      validateDelivery = await prepareClEppHomeDelivery(page, config, info);
+      validateDelivery(await readCurrentCart(page, added));
+    } else {
+      const blocker = await completeClEppCheckout(page, config, capture);
+      if (blocker) throw Error('BLOCKED: ' + blocker.reason);
+    }
     assertions.assertStoreRoute(page.url(), config, /^checkout\//);
     await expect(page).toHaveURL(url => url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
     const started = Date.now();
@@ -82,7 +90,9 @@ export async function runClEppReceipt(page, info, id) {
       async beforeSubmit() {
         const baseline = await reader.beforeSubmit();
         await requireIdentity();
-        receipt.assertCart(await readCurrentCart(page, added), config.sku, cartCode);
+        const current = await readCurrentCart(page, added);
+        receipt.assertCart(current, config.sku, cartCode);
+        if (home) validateDelivery(current);
         return baseline;
       },
       afterSubmit: baseline => reader.afterSubmit(baseline),
@@ -92,19 +102,23 @@ export async function runClEppReceipt(page, info, id) {
     const orderCode = receipt.confirmedOrder(result, record, runId, started);
     assertions.assertStoreRoute(page.url(), config, /^orderConfirmation/);
     await expect(page.getByText(orderCode, { exact: true }).first()).toBeVisible();
+    const checks = {};
     if (previous) {
       await verifyEppOrderHistory(page, config, info, previous, record.orderCode);
+      Object.assign(checks, { previousOrderVisible: true, currentOrderVisible: true });
+    } else if (home) {
+      Object.assign(checks, { homeDelivery: true, deliveryTermsChecked: true, collapsedAddressValidated: true });
     } else {
       const main = page.getByRole('main');
       const name = receipt.reviewLabel;
       const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
       await expect(review).toBeVisible({ timeout: 30000 });
       await info.attach('CL EPP review order', { body: await review.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+      checks.reviewOrderVisible = true;
     }
     evidence.recordBusinessEvidence(info, {
       zephyrId: id, market: 'CL', environment: 'S2', store: 'EPP', suite: 'DST',
-      orderCode, createdInThisExecution: true,
-      ...(previous ? { previousOrderVisible: true, currentOrderVisible: true } : { reviewOrderVisible: true }),
+      orderCode, createdInThisExecution: true, ...checks,
     });
   } finally {
     identity.stop();

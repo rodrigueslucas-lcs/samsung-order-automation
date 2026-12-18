@@ -31,7 +31,7 @@ function enforceEppPayment(condition, reason, cfg) {
 
 // Discovery alone cannot pass a payment case. A proven market adapter may
 // continue only under the explicit payment-submit opt-in below.
-export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null}={}) {
+export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,coHomeProof}={}) {
   const proof=server.watchEppServerProof(page.context(),cfg,{expectedEmail:session.getPrimaryEppCredentials(cfg).email});
   const cash=cfg.market==='MX'&&kind==='cash'?watchMxEppCashDetails(page,cfg):null;
   let observedCartResponse;
@@ -92,7 +92,7 @@ export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProvi
         return prerequisite;
       }
     }else if(cfg.market==='CO'){
-      const prerequisite=await coCheckout.completeCoEppCheckout(page,cfg,capture);
+      const prerequisite=await coCheckout.completeCoEppCheckout(page,cfg,capture,coHomeProof);
       if(prerequisite)return prerequisite;
     }else if(cfg.market==='PE'){
       const prerequisite=await completePeEppCheckout(page,cfg,capture);

@@ -80,7 +80,7 @@ async function acceptCoEppCheckoutTerms(page,{qaRecipient=false,env=process.env}
   return null;
 }
 
-async function completeCoEppCheckout(page,cfg,capture=async()=>{}){
+async function completeCoEppCheckout(page,cfg,capture=async()=>{},homeProof){
   assertCoEppCheckout(page,cfg);
   const contact=runtime.getEppContact(cfg);
   if(!contact)return {status:'BLOCKED',reason:'MISSING_EPP_CONTACT_DATA',stage:'CONTACT',detail:'Controlled CO contact data is not configured.'};
@@ -94,12 +94,15 @@ async function completeCoEppCheckout(page,cfg,capture=async()=>{}){
   const savedAddress=page.locator('input[name="addressOptionShipping"][value="SAVED_ADDRESS"]');
   const addressReady=await savedAddress.waitFor({state:'attached',timeout:10000}).then(()=>true,()=>false);
   if(addressReady&&await savedAddress.isChecked())await selectCoEppStandardDelivery(page,cfg);
+  else if(homeProof)throw Error('CO_EPP_SAVED_HOME_REQUIRED');
   else await selectCoEppPickupDelivery(page,cfg);
   const blocked=await acceptCoEppCheckoutTerms(page,{qaRecipient});
   if(blocked){await capture('co-epp-required-consent');return blocked;}
+  if(homeProof)await homeProof.selected();
   await page.getByRole('button',{name:'Continuar con el pago',exact:true}).click();
   await expect(page).toHaveURL(url=>url.searchParams.get('step')==='CHECKOUT_STEP_PAYMENT',{timeout:60000});
   assertions.assertStoreRoute(page.url(),cfg,/^checkout\//);
+  if(homeProof)await homeProof.collapsed();
   await capture('co-epp-payment-reached');
   return null;
 }

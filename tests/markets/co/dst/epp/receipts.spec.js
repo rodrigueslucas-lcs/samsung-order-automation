@@ -7,6 +7,7 @@ import sessions from '../../../../../utils/eppSession.cjs';
 import { runEppPaymentPrerequisiteCase } from '../../../../../flows/eppPaymentPrerequisites';
 import { validateMxEppConfirmation } from '../../../../../flows/eppMxCardPayment';
 import receipt from '../../../../../flows/co/dstEppReceipt.cjs';
+import { watchCoHomeDelivery } from '../../../../../flows/co/dstEppDelivery';
 import evidence from '../../../../../reporting/evidence/evidenceContext';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block' });
@@ -36,7 +37,13 @@ async function verifyReceipt(page, info, id) {
     ]);
     receipt.assertEmptyCart(response.ok() ? await response.json() : null);
   });
-  await runEppPaymentPrerequisiteCase(page, cfg, { kind: 'card' });
+  const coHomeProof = id === 'SAM-24948' ? watchCoHomeDelivery(page, cfg, info) : undefined;
+  try {
+    await runEppPaymentPrerequisiteCase(page, cfg, { kind: 'card', coHomeProof });
+    coHomeProof?.assertComplete();
+  } finally {
+    coHomeProof?.stop();
+  }
   const orderCode = receipt.confirmedCoReceipt(cfg, process.env.EPP_RUN_ID);
   await validateMxEppConfirmation(page, cfg, orderCode);
   const number = page.getByText(orderCode.split('_')[0], { exact: true }).filter({ visible: true }).first();
@@ -59,6 +66,10 @@ async function verifyReceipt(page, info, id) {
 test('SAM-24928 @dst @co @epp @p2 @registered @destructive - My Orders page', async ({ page }, info) => {
   test.setTimeout(720000);
   await verifyReceipt(page, info, 'SAM-24928');
+});
+
+test('SAM-24948 @dst @co @epp @p2 @registered @destructive - Validate home delivery', async ({ page }, info) => {
+  await verifyReceipt(page, info, 'SAM-24948');
 });
 
 test('SAM-24955 @dst @co @epp @p2 @registered @destructive - Order confirmation screen', async ({ page }, info) => {

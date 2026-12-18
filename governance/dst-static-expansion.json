@@ -3478,6 +3478,60 @@
       ],
       "stepsSha256": "97463656395ce0ba1d9ef142497c2b621d866772255574a7a10f368f83417b1e",
       "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+    },
+    {
+      "id": "SAM-24850",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/desktop.spec.js",
+      "kind": "desktop-ui",
+      "block": "desktop-ui",
+      "title": "UI validation in desktop view",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified primary programme account on S2."
+      ],
+      "stepsSha256": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
+      "expectedSha256": "df1389762620ff73fbc26da5d2e3886996c3f990468b4622afefdfc6caf7c28b"
+    },
+    {
+      "id": "SAM-24859",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "home-delivery",
+      "block": "home-delivery",
+      "title": "Validate home delivery",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+      "expectedSha256": "4b17181cb6312c28a01f5a2a351809fd61df2f7637c3b45689c762788d83c642"
+    },
+    {
+      "id": "SAM-24948",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "home-delivery",
+      "block": "home-delivery",
+      "title": "Validate home delivery",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "5b1e79e3add1a3a43d82759f60650cf7cd421565c8082cb7ea166a4879a483f6",
+      "expectedSha256": "4b17181cb6312c28a01f5a2a351809fd61df2f7637c3b45689c762788d83c642"
     }
   ]
 }

@@ -9,6 +9,8 @@ const receipts = {
   'SAM-24955': ['CO', 'order-confirmation'],
   'SAM-24957': ['CO', 'review-order'],
   'SAM-25142': ['PE', 'review-order'],
+  'SAM-24859': ['CL', 'home-delivery'],
+  'SAM-24948': ['CO', 'home-delivery'],
   'SAM-25133': ['PE', 'home-delivery'],
 };
 
