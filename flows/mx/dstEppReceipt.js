@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
+import { watchMxHomeDelivery } from './dstEppDelivery';
 import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
 import { openEppStore } from '../eppStorefront';
 import { runEppPaymentPrerequisiteCase } from '../eppPaymentPrerequisites';
@@ -43,7 +44,13 @@ export async function placeMxEppReceipt(page, info, id) {
     }
     return route.fallback();
   });
-  await runEppPaymentPrerequisiteCase(page, config, { kind: 'card' });
+  const mxHomeProof = id === 'SAM-25040' ? watchMxHomeDelivery(page, config, info) : undefined;
+  try {
+    await runEppPaymentPrerequisiteCase(page, config, { kind: 'card', mxHomeProof });
+    mxHomeProof?.assertComplete();
+  } finally {
+    mxHomeProof?.stop();
+  }
   const receipt = attempts.confirmedEppOrderForRun(config, runId);
   if (receipt?.kind !== 'card' || receipt.status !== 'CONFIRMED' ||
       receipt.runId !== runId || !/^MX\d{6}-\d{8}(?:_\d+)?$/.test(receipt.orderCode)) {

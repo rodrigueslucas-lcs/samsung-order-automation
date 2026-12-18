@@ -1,6 +1,5 @@
-const { problems } = require('../flows/smb/qstDesktop.cjs');
+const layout = require('./dstEppDesktop.cjs');
 
-const stages = ['home', 'plp', 'pdp', 'cart', 'contact', 'delivery', 'payment'];
 const root = 'https://stg2.shop.samsung.com/cl/multistore/alianzas/alianzas/';
 
 function assertScope(config, info, env = process.env) {
@@ -15,19 +14,4 @@ function assertScope(config, info, env = process.env) {
   }
 }
 
-function findings(stage, data) {
-  const issues = problems(stage, data);
-  if (!data.visibleElements) issues.push('empty page');
-  if (stage === 'plp' && !data.images) issues.push('missing images');
-  return issues;
-}
-
-function validateJourney(rows) {
-  if (rows.length !== stages.length || rows.some(({ stage }, index) => stage !== stages[index])) {
-    throw Error('CL_EPP_DESKTOP_INCOMPLETE_JOURNEY');
-  }
-  const errors = rows.flatMap(({ stage, issues }) => issues.map(issue => stage + ' - ' + issue));
-  if (errors.length) throw Error('CL_EPP_DESKTOP_VISUAL_FAILURE ' + errors.join(', '));
-}
-
-module.exports = { assertScope, findings, validateJourney };
+module.exports = { assertScope, findings: layout.findings, validateJourney: rows => layout.validateJourney(rows, 'CL') };

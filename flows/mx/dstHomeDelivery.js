@@ -4,7 +4,7 @@ import { reachMxGuestStandardPayment } from './guestStandardPayment';
 const deliveryStep = '[data-activestepname="CHECKOUT_STEP_DELIVERY"]';
 
 // Compare whole words and numbers, without retaining the address in the report.
-function matchesDestination(rendered, expected) {
+export function matchesDestination(rendered, expected) {
   const words = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const normalized = ' ' + words(rendered) + ' ';

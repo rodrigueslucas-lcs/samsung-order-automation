@@ -239,7 +239,7 @@ export default class MxCheckoutPage extends BasePage {
     await this.page.getByText(/Total/i).first().waitFor({ state: "visible" });
   }
 
-  async selectDeliveryAndContinue() {
+  async selectDeliveryAndContinue(verifyStandard) {
     if (new URL(this.page.url()).hostname === "stg2.shop.samsung.com") {
       const scheduledDelivery = this.page.getByText(/^Entrega Programada(?:\s*Tooltip)?$/i).filter({ visible: true }).first();
       const scheduledLayout = await scheduledDelivery
@@ -257,6 +257,7 @@ export default class MxCheckoutPage extends BasePage {
             return input?.type === 'radio' && input.matches(':enabled');
           }));
       if (scheduledLayout && !standardAvailable) {
+        if (verifyStandard) throw new Error("MX EPP Standard selection required before checkout.");
         await this.selectS2ScheduledDeliveryAndContinue();
         return;
       }
@@ -390,6 +391,7 @@ export default class MxCheckoutPage extends BasePage {
       if(await save.count()&&await save.isChecked())await save.uncheck({force:true});
       if(await save.count()&&await save.isChecked())throw new Error('EPP checkout must not persist the delivery address.');
     }
+    if (verifyStandard) await verifyStandard(selectedDeliveryMode, acknowledgement);
     const resolveContinueButton = async () => {
       const buttons = this.page
         .getByRole("button", { name: /^Continuar$/i })

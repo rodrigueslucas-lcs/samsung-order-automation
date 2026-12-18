@@ -11,6 +11,7 @@ const receipts = {
   'SAM-25142': ['PE', 'review-order'],
   'SAM-24859': ['CL', 'home-delivery'],
   'SAM-24948': ['CO', 'home-delivery'],
+  'SAM-25040': ['MX', 'home-delivery'],
   'SAM-25133': ['PE', 'home-delivery'],
 };
 

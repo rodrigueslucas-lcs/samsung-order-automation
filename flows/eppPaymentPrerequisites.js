@@ -31,7 +31,7 @@ function enforceEppPayment(condition, reason, cfg) {
 
 // Discovery alone cannot pass a payment case. A proven market adapter may
 // continue only under the explicit payment-submit opt-in below.
-export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,coHomeProof}={}) {
+export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,coHomeProof,mxHomeProof}={}) {
   const proof=server.watchEppServerProof(page.context(),cfg,{expectedEmail:session.getPrimaryEppCredentials(cfg).email});
   const cash=cfg.market==='MX'&&kind==='cash'?watchMxEppCashDetails(page,cfg):null;
   let observedCartResponse;
@@ -83,8 +83,9 @@ export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProvi
       await checkout.waitForRegisteredAddressModes();
       const fresh=page.getByRole('radio',{name:/Nueva direcci[oó]n|New address/i}).filter({visible:true}).first();
       await expect(fresh).toBeVisible({timeout:30000});await fresh.check({force:true});await expect(fresh).toBeChecked();
-      await checkout.fillDelivery(data.delivery,{registered:true});
-      await checkout.selectDeliveryAndContinue();
+      const lookup=await checkout.fillDelivery(data.delivery,{registered:true});
+      await checkout.selectDeliveryAndContinue(mxHomeProof?.selected);
+      if(mxHomeProof)await mxHomeProof.collapsed(data.delivery,lookup);
     }else if(cfg.market==='CL'){
       const prerequisite=await completeClEppCheckout(page,cfg,capture);
       if(prerequisite){
