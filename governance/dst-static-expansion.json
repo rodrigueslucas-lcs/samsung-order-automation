@@ -3262,6 +3262,114 @@
       ],
       "stepsSha256": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
       "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+    },
+    {
+      "id": "SAM-24868",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "review-order",
+      "block": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e"
+    },
+    {
+      "id": "SAM-24955",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "order-confirmation",
+      "block": "order-confirmation",
+      "title": "Order confirmation screen",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541"
+    },
+    {
+      "id": "SAM-24957",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "review-order",
+      "block": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e"
+    },
+    {
+      "id": "SAM-25047",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "order-confirmation",
+      "block": "order-confirmation",
+      "title": "Order confirmation screen",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "de03300a9d234b30ebce844af063cecc8fa313890a86b7d2ccd94dbfa3102541"
+    },
+    {
+      "id": "SAM-25049",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "review-order",
+      "block": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e"
+    },
+    {
+      "id": "SAM-25142",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "review-order",
+      "block": "review-order",
+      "title": "Review the Order button  on order confirmation screen",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "a229e44a1c0b5af75741dcd741d1a9806585b377145d969b373e527d60035b2e"
     }
   ]
 }

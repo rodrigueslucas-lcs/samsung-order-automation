@@ -1,0 +1,14 @@
+import { test } from '../../../../../utils/eppTestFixtures';
+import { placeMxEppReceipt } from '../../../../../flows/mx/dstEppReceipt';
+
+test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block' });
+
+test('SAM-25047 @dst @mx @epp @p2 @destructive - Order confirmation screen', async ({ page }, info) => {
+  test.setTimeout(600000);
+  await placeMxEppReceipt(page, info, 'SAM-25047');
+});
+
+test('SAM-25049 @dst @mx @epp @p2 @destructive - Review the Order button on order confirmation screen', async ({ page }, info) => {
+  test.setTimeout(600000);
+  await placeMxEppReceipt(page, info, 'SAM-25049');
+});

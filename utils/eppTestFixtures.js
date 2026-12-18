@@ -6,7 +6,9 @@ import serverProof from "./eppServerProof.cjs";
 import navigationGuard from './eppNavigationGuard.cjs';
 
 function configuration(testInfo) {
-  const market = testInfo.file.replace(/\\/g, "/").match(/\/markets\/(mx|pe|co|cl)\/qst\/epp\//)?.[1]?.toUpperCase();
+  const owner = testInfo.file.replace(/\\/g, "/").match(/\/markets\/(mx|pe|co|cl)\/(qst\/epp\/|dst\/epp\/receipts\.spec\.js$)/);
+  const market = owner?.[1].toUpperCase();
+  if (owner?.[2].startsWith('dst/') && process.env.TEST_SUITE !== 'DST') throw new Error('DST EPP runner required.');
   if (!market || (process.env.TEST_MARKET && process.env.TEST_MARKET !== market)) throw new Error("EPP market ownership does not match the selected runtime.");
   return eppConfig.getEppConfig(market);
 }
@@ -42,7 +44,8 @@ export const test = base.extend({
       await eppSession.installEppSessionStorage(context, config, session.sessionStorage);
       const proof = serverProof.watchEppServerProof(context, config);
       const id = testInfo.title.match(/SAM-\d+/)?.[0];
-      evidenceContext.recordBusinessEvidence(testInfo, { zephyrId: id, officialTitle: testInfo.title.split(' - ').at(-1), feature: testInfo.title.split(' - ').at(-1), market, store: "EPP", suite: "QST", environment: config.environment });
+      const suite = /[\\/]dst[\\/]epp[\\/]/.test(testInfo.file) ? 'DST' : 'QST';
+      evidenceContext.recordBusinessEvidence(testInfo, { zephyrId: id, officialTitle: testInfo.title.split(' - ').at(-1), feature: testInfo.title.split(' - ').at(-1), market, store: "EPP", suite, environment: config.environment });
     try { await use(guard); }
     finally {
       try {

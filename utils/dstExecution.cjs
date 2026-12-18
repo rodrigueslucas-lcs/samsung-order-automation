@@ -22,7 +22,8 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
   const ids = [...new Set(String(options['--ids'] || env.DST_TARGET_IDS || '').split(/[\s,;]+/).filter(Boolean))];
   if (!ids.length) throw new Error('DST_TARGET_REQUIRED: explicit official IDs; full campaigns remain disabled.');
   validateSources();
-  const official = loadOfficialInventory().markets[market].contexts[store].rows;
+  // Only the pilot fallback consumes the legacy template inventory.
+  let official;
   const cases = ids.map(id => {
     // New DST definitions were reconciled against the current detailed export.
     // The legacy QST inventory has priority drift (e.g. CO SAM-24882); it must
@@ -32,6 +33,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
       if (reviewed.priority !== priority) throw new Error(`DST_OFFICIAL_SELECTION_MISMATCH: ${id}`);
       return reviewed;
     }
+    official ??= loadOfficialInventory().markets[market].contexts[store].rows;
     const row = official.find(row => (row.officialId || row.sourceRowKey) === id);
     if (!row || row.priority !== priority) throw new Error(`DST_OFFICIAL_SELECTION_MISMATCH: ${id}`);
     const entry = phase2.cases.find(entry => entry.id === id && entry.market === market && entry.store === store);
@@ -64,9 +66,15 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'CL' && directId === 'SAM-24828' && cases[0].kind === 'guest-opinion') ||
     (market === 'CL' && directId === 'SAM-24829' && cases[0].kind === 'track-order')
   );
-  const submit = !options.list && orderCase && options['--ids'] === directId &&
-    store === 'BASE_STORE' && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
+  const receipt = cases.length === 1 && require('./dstEppReceipt.cjs').isReceipt(cases[0]);
+  const submit = !options.list && ((store === 'BASE_STORE' && orderCase) || receipt) &&
+    directId === cases[0].id && options['--ids'] === directId &&
+    priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
     env.ALLOW_ORDER_SUBMIT === '1' && env.ALLOW_PAYMENT_SUBMIT === '1';
+  if (store === 'EPP') {
+    delete childEnv.EPP_RUN_ID;
+    if (submit) childEnv.EPP_RUN_ID = require('node:crypto').randomUUID();
+  }
   for (const candidate of ['MX', 'PE', 'CO', 'CL']) {
     delete childEnv[`${candidate}_QST_ENVIRONMENT`];
     childEnv[`${candidate}_AUTH_AUTO_RENEW`] = '0';

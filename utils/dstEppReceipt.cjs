@@ -1,0 +1,31 @@
+const receipts = {
+  'SAM-25047': ['MX', 'order-confirmation'],
+  'SAM-25049': ['MX', 'review-order'],
+  'SAM-24868': ['CL', 'review-order'],
+  'SAM-24955': ['CO', 'order-confirmation'],
+  'SAM-24957': ['CO', 'review-order'],
+  'SAM-25142': ['PE', 'review-order'],
+};
+
+function isReceipt(entry) {
+  const contract = receipts[entry.id];
+  return entry.store === 'EPP' && Array.isArray(contract) && contract[0] === entry.market && contract[1] === entry.kind;
+}
+
+function assertReceiptRun(info, config, id, env = process.env) {
+  const [market, kind] = receipts[id] || [];
+  const program = { MX: 'pymesmx', CL: 'alianzas', PE: 'pe_membership_vip', CO: 'co_epp_agre' }[market];
+  const root = 'https://stg2.shop.samsung.com/' + market?.toLowerCase() + '/multistore/' + program + '/' + program + '/';
+  if (!program || config.market !== market || config.program !== program || config.environment !== 'S2' ||
+      config.authSlot !== 'primary' || config.rootUrl.href !== root || config.cartUrl.href !== root + 'cart' ||
+      env.TEST_STORE !== 'EPP' || env.TEST_SUITE !== 'DST' || env.DST_PRIORITY !== 'P2' ||
+      env.TEST_MARKET !== market || env.DST_ENVIRONMENT !== 'S2' || env.ENVIRONMENT !== 'S2' ||
+      env.DST_DIRECT_ORDER_ID !== id || env.ALLOW_PAYMENT_SUBMIT !== '1' || env.ALLOW_ORDER_SUBMIT !== '1' ||
+      env.EPP_RESUME_PENDING_ORDER === '1' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(env.EPP_RUN_ID) ||
+      !info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex ||
+      !isReceipt({ id, market, kind, store: 'EPP' })) {
+    throw Error('BLOCKED: DST_EPP_DIRECT_S2_RECEIPT_REQUIRED');
+  }
+}
+
+module.exports = { isReceipt, assertReceiptRun };
