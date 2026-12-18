@@ -3244,6 +3244,24 @@
       ],
       "stepsSha256": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
       "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+    },
+    {
+      "id": "SAM-24877",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/my-orders.spec.js",
+      "kind": "my-orders",
+      "block": "my-orders",
+      "title": "My Orders page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only with both submit flags, authenticated CO account with previous orders, empty cart and a sandbox card."
+      ],
+      "stepsSha256": "b47134a02ab05f5f070ab5408bbb9f44da3729a6447023f94b3f5995f42e4a9b",
+      "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
     }
   ]
 }
