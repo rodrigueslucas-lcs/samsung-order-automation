@@ -5,6 +5,7 @@ import {checkMobileCheckout} from '../../../../../flows/smb/qstMobileCheckout';
 import {selectDstSavedAddress as selectCoSavedAddress,dstShippingFixture as coNewShippingFixture} from '../../../../../flows/smb/dstAddressJourney';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {runCoGuestRewards} from '../../../../../flows/co/guestRewards';
+import { verifyDstGuestIdentity } from '../../../../../flows/smb/dstGuestRewards';
 import pilotSafety from '../../../../../utils/dstPilot.cjs';
 import coRewardsOrder from '../../../../../flows/co/coRewardsOrder.cjs';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
@@ -920,13 +921,20 @@ test("SAM-24925 @qst @co @base-store @registered - Mobile Sticky checkout",async
   const cfg=getCoQstConfig();
   await checkMobileCheckout(browser,info,'CO',getCoAuthState(),page=>cart(page,{...cfg,setupUrl:null}));
 });
-test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser,page:guest},i)=>{
+test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser},i)=>{
   evidence(i,"SAM-24914");
   const cfg=getCoQstConfig();
   const s2=cfg.environment==='S2';
-  const {context,page,delivery}=s2?{page:guest,delivery:guest.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]')}:await coRegisteredDelivery(browser);
+  const registered=s2?null:await coRegisteredDelivery(browser);
+  const context=registered?.context || await browser.newContext({
+    storageState:{cookies:[],origins:[]},serviceWorkers:'block',
+    ...desktopViewport.desktopOptions({width:1440,height:900}),
+  });
   try{
+    const page=registered?.page || await context.newPage();
+    const delivery=registered?.delivery || page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
     if(s2)await test.step('Use the permitted guest checkout with one A34 and enter delivery details',async()=>{
+      await verifyDstGuestIdentity(page,cfg,'CO');
       const approved=getCoQstConfig({...process.env,CO_QST_SKU:'SM-A346MLVELTC',CO_QST_PDP_URL:new URL('/co/p/SM-A346MLVELTC',cfg.baseUrl).href});
       const email=`co-qst-${Date.now()}@mailinator.com`;
       const guestCart=await cart(page,approved);

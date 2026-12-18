@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { plan } = require('../utils/samRunner.cjs');
-const { acquireMarketLease } = require('../utils/authMarketLease.cjs');
+const { acquireMarketLease, leaseDirectory } = require('../utils/authMarketLease.cjs');
 const { executeRun } = require('./run-epp-qst.cjs');
 
 function acquireForSam(run, {
@@ -10,6 +10,29 @@ function acquireForSam(run, {
   sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms),
   log = console.log, waitMs = 180000,
 } = {}) {
+  const guestAddi = run.id === 'SAM-24914' && run.environment === 'S2' && run.market === 'CO' &&
+    run.store === 'BASE_STORE' && run.suite === 'QST' && run.cases?.length === 1 &&
+    run.cases[0].id === run.id && run.env.LOCAL_SAM_ORDER_RUN && !run.env.CI &&
+    !run.env.JENKINS_URL && !run.env.BUILD_TAG && !run.env.AUTH_MARKET_LEASE;
+  if (guestAddi) {
+    // Always serialize direct Addi attempts, even across a keep-alive
+    // handoff. Keep the same parent directory for shared order holds.
+    const dir = path.resolve(leaseDirectory(run.env), '..', path.basename(leaseDirectory(run.env)) + '-GuestAddi');
+    const guest = acquire('co', 'S2', { directory: dir });
+    let market;
+    try {
+      market = acquire('co', 'S2');
+    } catch (error) {
+      if (error.code !== 'AUTH_BUSY' || !error.keepAlive) {
+        guest();
+        throw error;
+      }
+      log('[sam] CO S2 Addi is using an isolated guest cart while keep-alive verifies registered sessions.');
+    }
+    const release = () => { try { market?.(); } finally { guest(); } };
+    release.env = guest.env;
+    return release;
+  }
   const deadline = now() + waitMs;
   let waiting = false;
   for (;;) {

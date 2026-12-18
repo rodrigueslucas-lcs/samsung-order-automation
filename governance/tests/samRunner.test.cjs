@@ -6,6 +6,33 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('CO S2 Addi guest order can coexist with keep-alive, never another Addi or ordinary market owner', t => {
+  const {acquireForSam} = require('../../scripts/run-sam.cjs');
+  const {acquireMarketLease, registerLeaseProcess} = require('../../utils/authMarketLease.cjs');
+  const fs = require('node:fs');
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'addi-sam-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const env = {AUTH_COORDINATION_DIR:path.join(root,'leases')};
+  const run = plan(['sam','SAM-24914','--env=S2','--new-order'],env);
+  const opts = {acquire:(m,s,o)=>acquireMarketLease(m,s,{env,...o}),log:()=>{},waitMs:0};
+  const maintenance = acquireMarketLease('co','S2',{env,purpose:'keepalive'});
+  const active = acquireForSam(run,opts);
+  const leave = registerLeaseProcess(active.env);
+  assert.notEqual(active.env.AUTH_COORDINATION_DIR,env.AUTH_COORDINATION_DIR);
+  assert.equal(path.dirname(active.env.AUTH_COORDINATION_DIR),root);
+  assert.throws(()=>acquireForSam(run,opts),{code:'AUTH_BUSY'});
+  maintenance();
+  assert.throws(()=>acquireForSam(run,opts),{code:'AUTH_BUSY'});
+  leave();
+  active();
+  const other = acquireMarketLease('co','S2',{env});
+  assert.throws(()=>acquireForSam(run,opts),{code:'AUTH_BUSY'});
+  other();
+  const normal = acquireForSam(run,opts);
+  assert.throws(()=>acquireMarketLease('co','S2',{env}),{code:'AUTH_BUSY'});
+  normal();
+});
+
 test('DST individual order selection stays disabled for discovery, suites and incomplete gates', () => {
   const granted = {ALLOW_ORDER_SUBMIT:'1', ALLOW_PAYMENT_SUBMIT:'1', DST_ENVIRONMENT:'S2'};
   const selected = ['sam','SAM-24916'];
