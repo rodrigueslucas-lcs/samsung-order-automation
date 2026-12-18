@@ -249,6 +249,9 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
       const finishTransfer = transferHold && transferReadback.observeTransfer(page, testInfo);
       try { result = await payment.placeOrderAndCapture(kind === "transfer" || flowCard ? {
         submitResponsePathPattern: /^\/tokocommercewebservices\/v2\/cl\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/cl-[^/]+\/submitOrder$/i,
+      } : reader ? {
+        observeSubmittedOrder: (getSubmit, signal) =>
+          clCausalReadback.observeClCardOrder(getSubmit, signal, reader, baseline),
       } : {}); }
       catch (error) {
         const rejection = finishTransfer && await finishTransfer();
@@ -259,6 +262,11 @@ export async function executeClPaymentOrder(browser, testInfo, { reachDelivery, 
         result = await clCausalReadback.confirmClCreatedOrder(page, reader, baseline, reason);
       }
       if (finishTransfer) await finishTransfer();
+      if (result.outcome === 'CAUSAL_ORDER_OBSERVED') {
+        const receipt = await clCausalReadback.showClReceipt(page, result.orderCode);
+        result.finalUrl = receipt.href;
+        result.outcome = 'CAUSAL_ORDER_CONFIRMED_AFTER_EARLY_READ';
+      }
       expect(result.orderCode).toMatch(/^CL\d{6}-\d{8}(?:_\d+)?$/i);
       const publicOrderCode = result.orderCode.replace(/_\d+$/, "");
       if (new URL(page.url()).hostname === "sandbox.flow.cl") {

@@ -40,6 +40,25 @@ function captureFailureReason(error) {
   if (/^The single registered-card submit completed with TIMEOUT, but no order number was observable\. Do not retry blindly\./.test(error?.message)) return 'TIMEOUT';
   return null;
 }
+// CL #30 stayed on checkout for the entire 120s even with a new order.
+// Read history independently of the browser, never navigate from a losing race.
+async function observeClCardOrder(getSubmit, signal, reader, baseline, delay = require('node:timers/promises').setTimeout) {
+  for (let attempt = 0; attempt < 6 && !signal.aborted; attempt++) {
+    await delay(attempt ? 15000 : 25000, undefined, { signal });
+    const response = getSubmit();
+    if (!response || signal.aborted || !response.url().startsWith(api + '/users/')) continue;
+    let result;
+    try {
+      result = await reader.afterSubmit(baseline);
+    } catch {
+      // A transient GET failure cannot replace the regular receipt or timeout.
+      continue;
+    }
+    if (result && !signal.aborted) return { type: 'CAUSAL_ORDER_OBSERVED', orderCode: result.orderCode };
+  }
+  // No proof. Let the ordinary UI, rejection and timeout paths decide.
+  return new Promise(() => {});
+}
 async function confirmClCreatedOrder(page, reader, baseline, reason = '601') {
   assertClOrderReadRoute(page);
   let result;
@@ -63,4 +82,4 @@ async function showClReceipt(page, orderCode) {
     .filter({ visible: true }).first().waitFor({ timeout: 30000 });
   return url;
 }
-module.exports = { showClReceipt, isClCartResponse, createClReadbackFromCartResponse, confirmClCreatedOrder, captureFailureReason };
+module.exports = { observeClCardOrder, showClReceipt, isClCartResponse, createClReadbackFromCartResponse, confirmClCreatedOrder, captureFailureReason };

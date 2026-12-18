@@ -2,6 +2,41 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const {createClReadbackFromCartResponse,confirmClCreatedOrder}=require('../../flows/cl/causalOrderReadback.cjs');
 const api='https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl';
 const code='CL261119-12345678_261119120000';
+const {observeClCardOrder}=require('../../flows/cl/causalOrderReadback.cjs');
+test('CL early observation uses only GET after a matching submit and never navigates itself',async()=>{
+ const f=fixture(),reader=await createClReadbackFromCartResponse(f.page,f.response),before=await reader.beforeSubmit();
+ const delays=[];
+ let response;
+ const result=await observeClCardOrder(()=>response,new AbortController().signal,reader,before,async ms=>{
+  delays.push(ms);
+  if(delays.length===2) response={url:()=>api.replace('/cl','/pe')+'/users/current/carts/x/paymentmodes/cl-UPPMercadoCC/submitOrder'};
+  if(delays.length===3) response={url:()=>api+'/users/current/carts/x/paymentmodes/cl-UPPMercadoCC/submitOrder'};
+  if(delays.length===4) f.submit();
+ });
+ assert.deepEqual(delays,[25000,15000,15000,15000]);
+ assert.deepEqual(result,{type:'CAUSAL_ORDER_OBSERVED',orderCode:code});
+ assert.equal(f.calls.length,4);
+ assert.ok(f.calls.every(url=>url.startsWith(api+'/users/current/orders')));
+});
+test('CL observer is cancelled when UI or rejection wins before initial read',async()=>{
+ const controller=new AbortController();
+ const watch=observeClCardOrder(()=>assert.fail('no polling after cancellation'),controller.signal,{},new Set());
+ controller.abort();
+ await assert.rejects(watch,{name:'AbortError'});
+});
+test('CL observer yields to normal timeout on ambiguous history or failed GET',async()=>{
+ const f=fixture({multiple:true}),reader=await createClReadbackFromCartResponse(f.page,f.response),before=await reader.beforeSubmit();
+ f.submit();
+ let reads=0;
+ const observe=observeClCardOrder(()=>({url:()=>api+'/users/current/carts/x/paymentmodes/cl-UPPMercadoCC/submitOrder'}),
+  new AbortController().signal,{afterSubmit:async baseline=>{
+   if(++reads===1) throw Error('GET unavailable');
+   return reader.afterSubmit(baseline);
+  }},before,async()=>{});
+ assert.equal(await Promise.race([observe,new Promise(resolve=>setImmediate(()=>resolve('timeout')))]),'timeout');
+ assert.equal(reads,6);
+ assert.equal(f.calls.includes('UI'),false);
+});
 function fixture({route='https://stg2.shop.samsung.com/cl/checkout/one',order={},site='cl',multiple=false,old=false,uiFails=false}={}){
  let submitted=false;const calls=[];let current=route;
  const detail={code,placed:Date.now(),status:{code:'TEMPORARY'},entries:[{product:{code:'QA'},quantity:1}],totalPrice:{value:100},...order};

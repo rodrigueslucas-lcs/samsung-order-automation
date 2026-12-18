@@ -601,6 +601,7 @@ export default class PaymentPage extends BasePage {
     orderCodePattern = /\bMX\d{6}-\d{8}(?:_\d+)?\b/i,
     orderResponsePathPattern = null,
     submitResponsePathPattern = null,
+    observeSubmittedOrder = null,
     peUpp = false,
   } = {}) {
     requirePaymentSubmitOptIn();
@@ -631,6 +632,8 @@ export default class PaymentPage extends BasePage {
     const submitRejection = new Promise((resolve) => {
       resolveSubmitRejection = resolve;
     });
+    const observation = observeSubmittedOrder ? new AbortController() : null;
+    let submitted;
     const recordResponse = (response) => {
       // PE #24 had an HTTP 200 submitOrder followed by a rejected UPP capture.
       // Do not treat the provisional order reference as a receipt.
@@ -665,6 +668,7 @@ export default class PaymentPage extends BasePage {
       if (submitResponsePathPattern && response.ok() &&
         response.request().method() === "POST" &&
         submitResponsePathPattern.test(new URL(response.url()).pathname)) {
+        if (observation) submitted = response;
         response.text().then((text) => {
           const data = JSON.parse(text);
           if (data.type === "submitOrderDataWsDto" && String(data.code) === "601") {
@@ -698,8 +702,15 @@ export default class PaymentPage extends BasePage {
         }
       }
       await this.placeOrderButton.click();
+      // Only callers with a pre-submit baseline can supply a read-only observer.
+      // The response may arrive during click(), or later while the UI settles.
+      const observations = [];
+      if (observation) {
+        observations.push(observeSubmittedOrder(() => submitted, observation.signal));
+      }
       outcome = await Promise.race([
         submitRejection,
+        ...observations,
         this.page.waitForURL(/confirmation|confirmacion|order-confirmation|checkout\/order|success/i, {
           timeout: 120000,
         }).then(() => ({ type: "CONFIRMATION" })).catch(() => ({ type: "TIMEOUT" })),
@@ -717,6 +728,7 @@ export default class PaymentPage extends BasePage {
         this.page.waitForTimeout(120000).then(() => ({ type: "TIMEOUT" })),
       ]);
     } finally {
+      observation?.abort();
       this.page.off("response", recordResponse);
       this.page.off("requestfailed", recordRequestFailure);
     }
