@@ -51,6 +51,38 @@ test('Payment URL alone is insufficient: await the native controls before choosi
  const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"></section><script>setTimeout(()=>{document.querySelector("section").innerHTML=\'<app-payment-mode-rewards><div class="rewards-amount"><b class="bold-text">14.840</b></div><input id="rewards-input-field" aria-invalid="false"><button onclick="window.financial=1">Canjear Puntos Rewards</button></app-payment-mode-rewards>\'},200)</script>'}));await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');assert.equal((await rewards.prepareRewardsPayment(page,'CL')).amount,50);assert.equal(await page.evaluate(()=>window.financial),undefined);}finally{await browser.close();}
 });
 
+test('CL #30 selects only the settled Rewards form, independently of DOM order',async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  const page=await browser.newPage();
+  const form=(kind,balance,cap)=>`<app-payment-mode-rewards class="${kind}">
+    <div class="rewards-amount"><p class="bold-text">${balance}</p></div>
+    <div class="rewards-amount"><p class="bold-text">${cap}</p></div>
+    <form><input id="rewards-input-field" aria-invalid="false" oninput="this.nextElementSibling.disabled=false">
+    <button disabled type="button" onclick="window.financial=true">Canjear Puntos Rewards</button></form>
+   </app-payment-mode-rewards>`;
+  await page.route('https://stg2.shop.samsung.com/**',r=>r.fulfill({contentType:'text/html',body:'<section data-activestepname="CHECKOUT_STEP_PAYMENT"></section>'}));
+  await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+  const ready=form('ready','14.840','1.000.000'), stale=form('stale',' ','NaN');
+  for(const html of [ready+stale,stale+ready]){
+   await page.locator('section').evaluate((el,s)=>el.innerHTML=s,html);
+   const proof=await rewards.prepareRewardsPayment(page,'CL');
+   assert.equal(proof.amount,50);
+   assert.equal(await page.locator('.ready input').inputValue(),'50');
+   assert.equal(await page.locator('.stale input').inputValue(),'');
+   const active=rewards.activeRewardsForm(page,'CL');
+   assert.equal(await active.getByRole('button',{name:proof.action,exact:true}).isEnabled(),true);
+   // One unresolved amount still disqualifies the duplicate. If both settle,
+   // the locator must expose the ambiguity before any financial action.
+   await page.locator('.stale .bold-text').last().evaluate(el=>el.textContent='1.000.000');
+   assert.equal(await active.count(),1);
+   await page.locator('.stale .bold-text').first().evaluate(el=>el.textContent='14.840');
+   assert.equal(await active.count(),2);
+   assert.equal(await page.evaluate(()=>window.financial),undefined);
+  }
+ } finally {await browser.close();}
+});
+
 test('CL shows a prior redemption instead of a new form without reusing it',async()=>{
  const browser=await chromium.launch({headless:true});
  try {

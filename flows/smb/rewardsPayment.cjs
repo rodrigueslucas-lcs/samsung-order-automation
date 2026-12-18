@@ -5,11 +5,21 @@ function rewardsPaymentScope(page,market){
  if(!['CO','CL'].includes(market)||url.origin!=='https://stg2.shop.samsung.com'||url.pathname!==`/${market.toLowerCase()}/checkout/one`||url.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
  return {market,amount:market==='CO'?1:50,unit:market==='CO'?'POINT':'CLP'};
 }
+function activeRewardsForm(page,market){
+ const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
+ const visibleInput=page.locator('#rewards-input-field').filter({visible:true});
+ const forms=payment.locator('app-payment-mode-rewards').filter({has:visibleInput});
+ if(market!=='CL')return forms;
+ // CL #30 rendered two expanded forms with identical inputs and actions.
+ // The stale copy had a blank balance and a NaN cap. Resolve this live
+ // locator again at redemption and require uniqueness at both boundaries.
+ const amounts=page.locator('.rewards-amount .bold-text');
+ return forms.filter({has:amounts,hasNot:amounts.filter({hasText:/^\D*$|NaN/i})});
+}
 async function prepareRewardsPayment(page,market){
  const scope=rewardsPaymentScope(page,market);
  const payment=page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"]');
- const visibleInput=page.locator('#rewards-input-field').filter({visible:true});
- const rewards=payment.locator('app-payment-mode-rewards').filter({has:visibleInput});
+ const rewards=activeRewardsForm(page,market);
  const input=rewards.locator('#rewards-input-field');
  const toggle=payment.getByRole('button',{name:/^Samsung Rewards/i}).filter({visible:true});
  // Payment route changes before the native paymentmodes GET finishes.
@@ -23,8 +33,6 @@ async function prepareRewardsPayment(page,market){
  if(!await payment.locator('#rewards-input-field').filter({visible:true}).count()){
   await expect(toggle).toHaveCount(1);await toggle.click();
  }
- // CL renders an informational Rewards component beside the actual form.
- // Bind only the component owning the visible native input, never an arbitrary first.
  await expect(rewards).toHaveCount(1,{timeout:30000});await expect(rewards).toBeVisible({timeout:30000});await expect(input).toHaveCount(1);await expect(input).toBeVisible({timeout:30000});
  // CL #26 displayed NaN in the active form while the informational panel
  // was loading. CO also replaces the pristine form when its balance arrives.
@@ -56,4 +64,4 @@ async function prepareRewardsPayment(page,market){
  // component. Preparing it is safe; clicking it requires separate approval.
  return {...scope,action,amountEntered:true,nativeFormValid:true,financialActionEnabled:true,rewardsSubmitted:false,paymentSubmitted:false,orderSubmitted:false};
 }
-module.exports={rewardsPaymentScope,prepareRewardsPayment};
+module.exports={rewardsPaymentScope,activeRewardsForm,prepareRewardsPayment};

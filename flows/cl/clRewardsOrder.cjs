@@ -1,6 +1,6 @@
 const { expect } = require('@playwright/test');
 const journal = require('../../utils/rewardsOrderAttempt.cjs');
-const { prepareRewardsPayment } = require('../smb/rewardsPayment.cjs');
+const { prepareRewardsPayment, activeRewardsForm } = require('../smb/rewardsPayment.cjs');
 const { createRewardsReader, confirmRewardsOrder } = require('../smb/rewardsReadback.cjs');
 const causal = require('./causalOrderReadback.cjs');
 const cartPath = '/users/current/carts/current';
@@ -77,8 +77,8 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
     if (previous.splitRemainingAmountInt != null || previous.redeemPoints != null)
       throw Error('CL_REWARDS_PRIOR_SPLIT_RECONCILE');
     before = initialProof(await read(cartPath + '/paymentmodes/cl-rewardsPaymentMode/details?lang=es_CL&curr=CLP'), total);
-    const active = page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"] app-payment-mode-rewards')
-      .filter({has:page.locator('#rewards-input-field').filter({visible:true})});
+    const active = activeRewardsForm(page, 'CL');
+    await expect(active).toHaveCount(1);
     const action = active.getByRole('button', {name:prepared.action, exact:true});
     await expect(action).toBeEnabled();
     await expect(active.locator('#rewards-input-field')).toHaveValue(/^\s*\$?\s*50\s*$/);
