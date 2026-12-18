@@ -23,6 +23,7 @@ async function validatePaymentMode({ page, mxConfig, testInfo, id, label, nested
       await test.step("Reach MX guest payment step with an offered home delivery mode", async () => {
         await reachMxGuestStandardPayment(page, mxConfig, "mx.qst.sam-25005@example.com", {
           delivery: "STANDARD_OR_NEXT_DAY", acceptProductConditions: true,
+          waitForGroupDefaults: mxConfig.sku === "SM-S936BDBMLTM",
         });
       });
       await test.step("Select Paga en efectivo and verify the Mercado Pago quote", async () => {
@@ -45,6 +46,16 @@ async function validatePaymentMode({ page, mxConfig, testInfo, id, label, nested
         recordBusinessEvidence(testInfo, { paymentMode: title, ...quote });
       });
       const hold = holds.submissionHold("MX", "S2", id);
+      if (hold.hasRetainedMxCashAttempt()) {
+        await testInfo.attach("Historical MX Cash reconciliation", {
+          contentType: "application/json",
+          body: JSON.stringify({
+            startedAt: "2026-12-15T13:26:04.102Z", backendReference: "MX261215-79072355",
+            providerStatus: 500, submitOrderCode: 601, confirmationValidated: false, resubmitted: false,
+          }),
+        });
+        test.skip(true, "BLOCKED: MX S2 SAM-25005 payment outcome unconfirmed for the 15 Dec Mercado Pago 500 / checkout 601. Reconcile before resubmitting.");
+      }
       hold.assertClear();
       test.skip(process.env.ALLOW_PAYMENT_SUBMIT !== "1" || process.env.ALLOW_ORDER_SUBMIT !== "1",
         "Cash selection verified. An order requires explicit payment and order opt-in.");

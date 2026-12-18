@@ -74,6 +74,17 @@ function submissionHold(market, environment, id, env = process.env) {
       prior.source === 'CO22-response-lost' && prior.registeredAt === '2026-12-16T12:40:24.920Z' &&
       Object.keys(prior).length === 5;
   }
-  return { assertClear, begin, confirmed, recordKnownRejection, assertNoKnownRejection, hasRetainedCo22Attempt };
+  function hasRetainedMxCashAttempt() {
+    if (market !== 'MX' || environment !== 'S2' || id !== 'SAM-25005') return false;
+    let prior;
+    try { prior = JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (error) { if (error.code === 'ENOENT') return false; throw error; }
+    // Only the attempt correlated with the Mercado Pago 500 in Kibana.
+    return prior?.market === market && prior.environment === environment && prior.id === id &&
+      prior.source === 'MX_S2_CASH_601_UNRECONCILED' && prior.startedAt === '2026-12-15T13:26:04.102Z' &&
+      typeof prior.attempt === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(prior.attempt) &&
+      Object.keys(prior).length === 6;
+  }
+  return { assertClear, begin, confirmed, recordKnownRejection, assertNoKnownRejection, hasRetainedCo22Attempt, hasRetainedMxCashAttempt };
 }
 module.exports = { submissionHold };

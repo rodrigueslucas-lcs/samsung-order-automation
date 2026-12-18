@@ -21,6 +21,7 @@ function createAuthState({
   authenticatedMenuSelector = null,
   profileMenuReadySelector = null,
   profileMenuOpenAttempts = 1,
+  keepAlive = process.env.AUTH_KEEPALIVE === "1",
   storefrontDismissTextName = null,
   navigationTimeoutMs = null,
 }) {
@@ -207,8 +208,13 @@ function createAuthState({
     if (profileMenuTrigger === "hover" && profileMenuOpenAttempts > 1) await page.mouse.move(0, 0);
     await page.keyboard.press("Escape");
 
+    const verifyActiveMenu = keepAlive && hostname === "stg2.shop.samsung.com" &&
+      authenticatedMenuSelector?.startsWith('[role="menu"].profile-menu');
+    const activeMenu = selector => page.locator(verifyActiveMenu
+      ? selector + ':not(.mat-menu-panel-exit-animation):not(.mat-menu-panel-animating)'
+      : selector).filter({ visible: true }).last();
     const menuRoot = authenticatedMenuSelector
-      ? page.locator(authenticatedMenuSelector).filter({ visible: true }).last()
+      ? activeMenu(authenticatedMenuSelector)
       : null;
     const logout = menuRoot
       ? menuRoot.getByText(logoutTextName, { exact: false }).filter({ visible: true }).last()
@@ -217,7 +223,7 @@ function createAuthState({
         : page.getByText(logoutTextName, { exact: false }).filter({ visible: true }).last();
 
     const menuReady = profileMenuReadySelector
-      ? page.locator(profileMenuReadySelector).filter({ visible: true }).last()
+      ? activeMenu(profileMenuReadySelector)
       : menuRoot;
 
     if (profileMenuTrigger === "hover") {
@@ -246,7 +252,9 @@ function createAuthState({
       }
     }
 
-    if (menuRoot && await menuRoot.locator('[data-an-la="login"]')
+    // In a fresh S2 verifier the anonymous header can render first. Allow the
+    // normal logout wait to finish before deciding a new login is necessary.
+    if (!verifyActiveMenu && menuRoot && await menuRoot.locator('[data-an-la="login"]')
       .filter({ visible: true }).first().isVisible().catch(() => false)) {
       throw Object.assign(new Error(`The saved ${label} storefront session is signed out. ${AUTH_REFRESH_INSTRUCTION}`), { code: "AUTH_SIGNED_OUT" });
     }
@@ -255,6 +263,10 @@ function createAuthState({
       .waitFor({ state: "visible", timeout: authenticatedMenuSelector ? 5000 : 30000 })
       .then(() => true)
       .catch(() => false);
+    if (authenticated && verifyActiveMenu &&
+        await menuRoot.locator('[data-an-la="login"]').filter({ visible: true }).count()) {
+      throw Object.assign(new Error('Ambiguous storefront profile controls.'), { code: 'AUTH_NOT_PROVEN' });
+    }
     if (!authenticated) {
       const signedOut = menuRoot
         ? await menuRoot.locator('[data-an-la="login"]').filter({ visible: true }).count().catch(() => 0)

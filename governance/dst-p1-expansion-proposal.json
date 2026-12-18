@@ -14899,12 +14899,19 @@
       "sensitiveSourceValuesRedacted": false,
       "qstOwner": {
         "file": "tests/markets/mx/qst/base-store/payment-modes-safe.spec.js",
-        "line": 64,
-        "sourceSha256": "9779297ba73a4f082ae8e429d80a1532d848b127599f9e6df64fe437646114a0",
+        "line": 142,
+        "sourceSha256": "0baf2d5e9dd6eb63f12dacda9093e2ecffbabbbce4204b1de552c0414cc9f13a",
+        "sourceRevisions": [
+          {
+            "previousSha256": "9779297ba73a4f082ae8e429d80a1532d848b127599f9e6df64fe437646114a0",
+            "currentSha256": "0baf2d5e9dd6eb63f12dacda9093e2ecffbabbbce4204b1de552c0414cc9f13a",
+            "reason": "S2 Cash waits for delivery group defaults and identifies the retained 15 December attempt after verifying the live quote. Payment remains unconfirmed."
+          }
+        ],
         "reviewSurface": "LEXICAL_OWNER_AND_FILE_IMPORTS_NOT_SEMANTIC_PROOF",
         "explicitStepLabels": [],
         "observedMethodCalls": [],
-        "directConditionalSkip": false,
+        "directConditionalSkip": true,
         "fileLevelReuseCandidates": [
           "reporting/evidence/evidenceContext.js",
           "utils/qstEvidenceMetadata.js",

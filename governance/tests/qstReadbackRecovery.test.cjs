@@ -6,6 +6,29 @@ const fs = require('node:fs');
 const { watchAddressReads } = require('../../utils/dstAddressContracts.cjs');
 const { submissionHold } = require('../../utils/qstSubmissionHold.cjs');
 
+test('only the correlated MX S2 Cash attempt is recognized as a retained blocker', t => {
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'mx-cash-'));
+  const env = { AUTH_COORDINATION_DIR: path.join(dir, 'leases') };
+  const file = path.join(dir, 'QstSubmissionHolds', 'S2-MX-SAM-25005.json');
+  const hold = submissionHold('MX', 'S2', 'SAM-25005', env);
+  assert.equal(hold.hasRetainedMxCashAttempt(), false);
+  fs.mkdirSync(path.dirname(file));
+  t.after(() => { fs.unlinkSync(file); fs.rmdirSync(path.dirname(file)); fs.rmdirSync(dir); });
+  const prior = { market: 'MX', environment: 'S2', id: 'SAM-25005', source: 'MX_S2_CASH_601_UNRECONCILED',
+    startedAt: '2026-12-15T13:26:04.102Z', attempt: require('node:crypto').randomUUID() };
+  for (const change of [{}, { startedAt: 'later' }, { attempt: '' }, { source: '601' },
+    { id: 'SAM-25004' }, { market: 'PE' }, { environment: 'S1' }, { extra: true }]) {
+    const state = JSON.stringify({ ...prior, ...change });
+    fs.writeFileSync(file, state);
+    assert.equal(hold.hasRetainedMxCashAttempt(), Object.keys(change).length === 0);
+    assert.throws(hold.assertClear, /reconciliation/);
+    assert.throws(hold.begin, /reconciliation/);
+    assert.equal(fs.readFileSync(file, 'utf8'), state);
+  }
+  fs.writeFileSync(file, '{');
+  assert.throws(hold.hasRetainedMxCashAttempt, SyntaxError);
+});
+
 for (const [market, id, key, type] of [
   ['CL', 'SAM-24813', 'addresses', 'NullPointerError'],
   ['CO', 'SAM-24910', 'cart', 'JaloObjectNoLongerValidError'],

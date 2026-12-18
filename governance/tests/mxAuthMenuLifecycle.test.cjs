@@ -18,6 +18,34 @@ async function fixture(run,{signedOut=false}={}){
   await run(actualMxAuth(),page);
  }finally{await browser.close();}
 }
+async function verifyStagingMenu(page) {
+ const {createAuthState}=require('../../utils/authState');
+ const auth=createAuthState({
+  authStatePath:'unused', sessionStoragePath:'unused', hostname:'stg2.shop.samsung.com',
+  validationUrl:page.url(), label:'S2 PE', profileMenuTrigger:'hover',
+  authenticatedMenuSelector:'[role="menu"].profile-menu',
+  profileMenuReadySelector:'[role="menu"].profile-menu:not(.mat-menu-panel-animating)',
+  keepAlive:true,
+ });
+ return auth.validateCurrentPageAuthenticated(page);
+}
+test('S2 keep-alive waits for the active profile to finish rendering before requesting a login',()=>fixture(async(_,page)=>{
+ await page.locator('.mat-menu-panel-exit-animation').evaluate(el=>el.remove());
+ await page.locator('button[aria-label="My Profile"]').evaluate(el=>{
+  el.addEventListener('mouseenter',()=>setTimeout(()=>{
+   document.querySelector('#active').innerHTML='<button>Cerrar sesión</button>';
+  },700),{once:true});
+ });
+ await verifyStagingMenu(page);
+},{signedOut:true}));
+test('S2 keep-alive cannot accept mixed profile controls as proof of identity',()=>fixture(async(_,page)=>{
+ await page.locator('#active').evaluate(el=>el.insertAdjacentHTML('beforeend','<button>Cerrar sesión</button>'));
+ await assert.rejects(verifyStagingMenu(page),{code:'AUTH_NOT_PROVEN'});
+},{signedOut:true}));
+test('S2 keep-alive rejects a persistent sign-in control even during a closing logout animation',()=>fixture(async(_,page)=>{
+ await page.locator('.mat-menu-panel-exit-animation').evaluate(el=>el.innerHTML='<button>Cerrar sesión</button>');
+ await assert.rejects(verifyStagingMenu(page),{code:'AUTH_SIGNED_OUT'});
+},{signedOut:true}));
 test('MX auth proves logout in the active menu while an old visible menu is closing',()=>fixture(async(auth,page)=>{await auth.validateCurrentPageAuthenticated(page);}));
 test('a closing old logout cannot authenticate the active signed-out menu',()=>fixture(async(auth,page)=>{
  await page.locator('.mat-menu-panel-exit-animation').evaluate(el=>el.innerHTML='<button>Cerrar sesión</button>');
