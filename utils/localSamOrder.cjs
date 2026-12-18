@@ -29,7 +29,9 @@ function configure(selection, env) {
   delete env.CL_REWARDS_RESUME_AT;
   if (rewards) {
     env[market + '_REWARDS_AFTER_ORDER'] = selection.cases[0].currentRuntime.orderCode;
-    if (market === 'CO' && !env.CO_QST_SKU && !env.CO_QST_PDP_URL) env.CO_QST_SKU = 'RF32CG5910B1CO';
+    if (market === 'CO' && !env.CO_QST_SKU && !env.CO_QST_PDP_URL) {
+      env.CO_QST_SKU = require('../config/markets/co.js').getCoQstConfig({ CO_QST_ENVIRONMENT: selection.env }).sku;
+    }
   }
 }
 function runId(market, environment, id, env = process.env) {

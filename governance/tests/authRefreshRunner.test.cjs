@@ -30,7 +30,7 @@ async function scenario({ market = 'mx', environment = 'S2', slot = 'primary', s
   const result = refreshAuth({ market, environment, slot, env, publishScript: `publish-${market}` }, {
     log: line => output.push(line), acquireMarket: () => () => {}, acquire: () => () => released++,
     securityGate:async()=>null,
-    captureBrowser: async () => null,
+    captureBrowser: async () => null, checkpoints: { readCheckpoint: () => ({}) },
     runChild: async (script, actualEnv, options) => { calls.push({ script, env: actualEnv, options }); return statuses.shift() ?? 0; },
   });
   let error; try { await result; } catch (failure) { error = failure; }
@@ -71,6 +71,40 @@ test('closed pre-password human-gate authorization renews once, never loops or p
  assert.ok(repeated.error);assert.equal(repeated.calls.length,2);assert.doesNotMatch(repeated.output,/READY/);
  const manual=await scenario({slot:'second',manual:true,statuses:[76]});
  assert.ok(manual.error);assert.equal(manual.calls.length,1);
+});
+
+test('expired authorization reconciles the unchanged old marker only after verification and proven profile exit', async () => {
+  for (const mode of ['closed', 'unknown', 'changed', 'lost', 'failed', 'unverified']) {
+    const original = 'a'.repeat(64), replacement = 'b'.repeat(64), second = 'c'.repeat(64);
+    let state = { pendingClose: { primary: original, second }, publishedContentHash: 'keep' };
+    const calls = [];
+    const statuses = [mode === 'lost' ? 75 : 76, 0, mode === 'unverified' ? 20 : 0, 0];
+    const work = refreshAuth({ market: 'mx', environment: 'S2', env: {} }, {
+      acquireMarket: () => () => {}, acquire: () => () => {}, log() {}, securityGate: async () => null,
+      checkpoints: {
+        readCheckpoint: () => structuredClone(state),
+        saveCheckpoint: (market, environment, next) => { calls.push('save'); state = next; },
+      },
+      captureBrowser: async () => ({
+        fingerprint: replacement, dispose() {},
+        closeVerified: async () => { calls.push('close'); return mode !== 'failed'; },
+      }),
+      browserClosed: async identity => {
+        assert.equal(identity.slot, 'primary');
+        calls.push('probe');
+        if (mode === 'changed') state.pendingClose.primary = 'd'.repeat(64);
+        return mode !== 'unknown';
+      },
+      runChild: async script => { calls.push(script); return statuses.shift(); },
+    });
+    if (mode === 'unverified') await assert.rejects(work);
+    else await work;
+    assert.equal(state.pendingClose.second, second);
+    assert.equal(state.publishedContentHash, 'keep');
+    assert.equal(state.pendingClose.primary, mode === 'closed' ? undefined : mode === 'changed' ? 'd'.repeat(64) : original);
+    if (mode === 'closed') assert.deepEqual(calls.slice(2), ['scripts/auth-verify-mx.cjs', 'close', 'probe', 'save', 'scripts/auth-package-mx.cjs']);
+    else assert.ok(!calls.includes('save'));
+  }
 });
 
 test('human verification stops before verify/package without a false READY', async () => {

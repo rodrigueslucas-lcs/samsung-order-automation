@@ -10,10 +10,9 @@ function httpsUrl(value, name) {
   return url;
 }
 
-// Controlled CO Base Store product used as the default candidate in both staging
-// environments. Environment-specific overrides remain supported when an S1/S2
-// catalog differs: CO_QST_SKU and/or CO_QST_PDP_URL.
+// Keep the S1 fixture independent from S2 stock changes.
 const DEFAULT_CO_QST_SKU = "RF32CG5910B1CO";
+const DEFAULT_CO_S2_QST_SKU = "RT53DG6220S9CO";
 
 function getCoQstConfig(environment = process.env) {
   const envName = targetEnvironment(environment);
@@ -31,7 +30,8 @@ function getCoQstConfig(environment = process.env) {
   if (setupUrl.origin !== baseUrl.origin) {
     throw new Error("CO_SETUP_URL must stay on the CO storefront origin.");
   }
-  const sku = String(environment.CO_QST_SKU || DEFAULT_CO_QST_SKU).trim();
+  const sku = String(environment.CO_QST_SKU ||
+    (envName === "S2" ? DEFAULT_CO_S2_QST_SKU : DEFAULT_CO_QST_SKU)).trim();
   if (!sku) throw new Error(`CO_QST_SKU is required for CO ${envName} Base Store execution.`);
 
   const pdpUrl = environment.CO_QST_PDP_URL

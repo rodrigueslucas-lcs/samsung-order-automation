@@ -75,6 +75,8 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   runChild = runAuthChild, acquire = acquireRefreshLock, log = console.log,
   captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser,
   acquireMarket = require('./authMarketLease.cjs').acquireMarketLease,
+  browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed,
+  checkpoints = require('./authKeepAliveRunner.cjs'),
   securityGate = require('./authBrowserLifecycle.cjs').authBrowserSecurityGate,
   recordSecurity = require('./authBrowserLifecycle.cjs').recordAuthSecurityBlock,
 } = {}) {
@@ -86,6 +88,7 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   const releaseMarket = acquireMarket(market, environment, { env });
   let release;
   let ownedBrowser;
+  let expiredFingerprint;
   let loginStarted = false, completed = false, humanRequired = false, verifiedClosed = false;
   try {
     env = { ...env, ...releaseMarket.env };
@@ -110,6 +113,9 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
       // ended at the human gate before any password. A live human gate,
       // security denial and unclassified provider failure never restart.
       if (phase === 'login' && [75,76].includes(status) && !manual) {
+        if (status === 76) {
+          expiredFingerprint = checkpoints.readCheckpoint(market, environment).pendingClose?.[slot];
+        }
         report(status === 76 ? 'Human-gate authorization ended and its window closed; requesting fresh authorization once.' : 'Browser/page was lost; reconnecting once to the same dedicated profile.');
         status = await runChild(script, env, { label, log: report, timeoutMs, interactive: true });
       }
@@ -128,7 +134,15 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
       if (phase === 'verify' && ownedBrowser) {
         const closed = await ownedBrowser.closeVerified();
         verifiedClosed = true;
-        if (closed === true) reconcileVerifiedClose({ market, environment, slot }, ownedBrowser.fingerprint);
+        if (closed === true) {
+          const identity = { market, environment, slot };
+          const matched = reconcileVerifiedClose(identity, ownedBrowser.fingerprint, checkpoints);
+          // Exit 76 may mean only the rejected tab closed. A replacement
+          // browser's close alone cannot prove that the old profile exited.
+          if (!matched && expiredFingerprint && await browserClosed(identity) === true) {
+            reconcileVerifiedClose(identity, expiredFingerprint, checkpoints);
+          }
+        }
         report('Verified dedicated Chrome closed; packaging/publication are independent.');
       }
       if (phase === 'login' && !(market === 'co' && env.CO_STOREFRONT_URL && new URL(env.CO_STOREFRONT_URL).hostname === 'p6-pre-qa2.samsung.com')) {
