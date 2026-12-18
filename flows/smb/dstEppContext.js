@@ -1,3 +1,4 @@
+import desktopViewport from '../../utils/desktopViewport.cjs';
 import { expect } from '@playwright/test';
 import eppConfig from '../../config/markets/epp';
 import sessionStore from '../../utils/eppSession.cjs';
@@ -36,7 +37,7 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
   const forbidden = [];
   try {
     const session = sessionStore.loadEppSession(config);
-    context = await browser.newContext({ storageState: session.storageState, viewport: { width: 1440, height: 1000 },
+    context = await browser.newContext({ storageState: session.storageState, ...desktopViewport.desktopOptions({ width: 1440, height: 1000 }),
       ...(market === 'MX' ? {serviceWorkers:'block'} : {}) });
     guard = await navigation.installEppNavigationGuard(context, config);
     await context.route('**/*', async route => {

@@ -1,12 +1,12 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 import mxQstScope from './utils/mxQstScope.cjs';
+import desktopViewport from './utils/desktopViewport.cjs';
 
 const allureEnabled = process.env.ENABLE_ALLURE === '1';
 const videoEnabled = process.env.PW_VIDEO === '1';
 const traceAll = process.env.PW_TRACE === '1';
-const headless = process.env.MX_QST_HEADLESS === '1' ||
-  (!!process.env.CI && process.env.MX_QST_HEADLESS !== '0');
+const headless = !desktopViewport.nativeDesktop();
 const mxOfficialP1 = process.env.TEST_MARKET === 'MX' && process.env.TEST_SUITE === 'P1/QST';
 const mxPreqaFirst = mxOfficialP1 && process.env.MX_QST_ENVIRONMENT === 'S2';
 const mxPreqaPattern = /SAM-(?:24964|24968|24969)\b/;
@@ -39,7 +39,10 @@ const peAuthenticatedPriorityFiles = [
   '**/markets/pe/qst/base-store/*registered*.spec.js',
 ];
 
-const chromiumUse = { ...devices['Desktop Chrome'] };
+const chromiumUse = {
+  ...devices['Desktop Chrome'],
+  ...(!headless ? desktopViewport.desktopOptions(null, true) : {}),
+};
 const peProjectUse = { ...chromiumUse };
 
 export default defineConfig({
@@ -78,7 +81,9 @@ export default defineConfig({
     headless,
     // Recording must not silently change the validated CO storefront browser.
     channel: coOfficialP1 || !videoEnabled ? 'chrome' : undefined,
-    viewport: { width: 1440, height: 900 },
+    ...(headless ? { viewport: { width: 1440, height: 900 } } : {
+      launchOptions: { args: ['--start-maximized'], devtools: false },
+    }),
     screenshot: 'on',
     video: videoEnabled
       ? { mode: 'on', size: { width: 1280, height: 800 } }

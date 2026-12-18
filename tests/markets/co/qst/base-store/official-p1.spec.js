@@ -1,3 +1,4 @@
+import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import { verifyCoTradeUp } from '../../../../../flows/co/tradeUp';
 import coQstSavedSelection from '../../../../../utils/coQstSavedSelection.cjs';
 import {checkMobileCheckout} from '../../../../../flows/smb/qstMobileCheckout';
@@ -485,7 +486,7 @@ if(id==="SAM-24909"){
   return;
 }
 if(id==="SAM-24911"){
-  await page.setViewportSize({width:1440,height:720});
+  await desktopViewport.setDesktopViewport(page, {width:1440,height:720});
   const cartTop=page.getByText(/Tienes\s+\d+\s+Producto(?:\(s\)|s)?\s+en\s+tu\s+carrito/i).first();
   await expect(cartTop).toBeVisible();
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
@@ -559,7 +560,7 @@ test("SAM-24880 @qst @co @base-store - Add product from BC Page",async({browser}
 test("SAM-24882 @qst @co @base-store - Cart page UI",async({page},i)=>runCanonicalCase("SAM-24882",page,i));
 test("SAM-24883 @qst @co @base-store - Increase decrease delete quantity",async({page},i)=>runCanonicalCase("SAM-24883",page,i));
 test("SAM-24886 @qst @co @base-store @guest - Verify rewards text as Guest User",async({browser},info)=>{
-  const cfg=getCoQstConfig(),context=await browser.newContext({storageState:{cookies:[],origins:[]},viewport:{width:1920,height:1080}});const prohibited=[];
+  const cfg=getCoQstConfig(),context=await browser.newContext({storageState:{cookies:[],origins:[]},...desktopViewport.desktopOptions({width:1920,height:1080})});const prohibited=[];
   try{
     await context.route('**/*',route=>{const r=route.request(),u=new URL(r.url());if(pilotSafety.isFinancialSubmission(r.method(),r.url())||!['GET','HEAD','OPTIONS'].includes(r.method())&&/cronjobs?|backoffice|\/users\/[^/]+\/addresses(?:\/|$)/i.test(u.pathname)||r.isNavigationRequest()&&u.hostname==='account.samsung.com'){prohibited.push('financial-profile-admin-login');return route.abort('blockedbyclient');}return route.fallback();});
     const page=await context.newPage();await coNotificationReminder.installCoNotificationReminder(page);

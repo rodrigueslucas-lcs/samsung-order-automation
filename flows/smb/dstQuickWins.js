@@ -1,3 +1,4 @@
+import desktopViewport from '../../utils/desktopViewport.cjs';
 import { expect, devices } from '@playwright/test';
 import mxConfig from '../../utils/mxConfig';
 import peConfig from '../../config/markets/pe';
@@ -31,7 +32,7 @@ const markets = {
 export function dstContextOptions({ mobile = false } = {}) {
   return mobile
     ? { ...devices['Pixel 5'], viewport: { width: 390, height: 844 } }
-    : { viewport: { width: 1440, height: 1000 } };
+    : desktopViewport.desktopOptions({ width: 1440, height: 1000 });
 }
 
 export async function validateDstRegisteredIdentity(page, auth, { mobile = false } = {}) {

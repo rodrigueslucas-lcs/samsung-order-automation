@@ -1,3 +1,4 @@
+import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import { verifyPeHomeOrder } from '../../../../../flows/pe/homeDeliveryOrder';
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
@@ -53,7 +54,7 @@ test("SAM-25079 @qst @pe @base-store @safe @reuse - UI validation in desktop vie
   const config = base.environment === 'S2' && base.sku === peConfigModule.PROVEN_PE_QST_ST2_SKU &&
     !process.env.PE_QST_PDP_URL && !base.guestDeliveryModeCode
     ? { ...base, guestDeliveryModeCode:'pe-NORMAL2-0to1KG' } : base;
-  await page.setViewportSize({width:1440,height:900});
+  await desktopViewport.setDesktopViewport(page, {width:1440,height:900});
   const journey = desktop.desktopJourney(page,testInfo,config);
   recordOfficialEvidence(testInfo, "SAM-25079");
 

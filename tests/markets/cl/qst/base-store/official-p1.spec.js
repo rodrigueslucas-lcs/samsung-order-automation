@@ -1,3 +1,4 @@
+import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import MarketPaymentPage from '../../../../../pages/MarketPaymentPage';
 import clTestCard from '../../../../../utils/clTestCard.cjs';
 import clRewardsOrder from '../../../../../flows/cl/clRewardsOrder.cjs';
@@ -39,7 +40,6 @@ import desktop from "../../../../../flows/smb/qstDesktop.cjs";
 import { executeClPaymentOrder, continueClRegisteredDeliveryToPayment, completeClRegisteredContact as completeClContact } from "../../../../../flows/cl/paymentFlows";
 import clCareFlows from "../../../../../flows/cl/careFlows.cjs";
 import clPaymentCart from "../../../../../flows/cl/paymentCart.cjs";
-import authBrowserWindow from "../../../../../utils/authBrowserWindow.cjs";
 
 const test = base.extend({
   qstBusinessScenario: [async ({}, use, testInfo) => {
@@ -112,7 +112,7 @@ test.describe("CL QST - Base Store Official P1", () => {
     try {
     if (observePage) await observePage(page, cfg);
     if (singleItem) {
-      await page.setViewportSize({ width: 1920, height: 1080 });
+      await desktopViewport.setDesktopViewport(page, { width: 1920, height: 1080 });
       await getClAuthState().validateCurrentPageAuthenticated(page);
     }
     if (paymentProduct || singleItem) await clPaymentCart.prepareClPaymentCart(page, cfg);
@@ -148,8 +148,7 @@ test.describe("CL QST - Base Store Official P1", () => {
       const accountHosts = new Set(["account.samsung.com", "sts.secsso.net", "wds.samsung.com"]);
       const context = await browser.newContext({
         storageState: { cookies: state.cookies.filter(cookie => accountHosts.has(cookie.domain.replace(/^\./, ""))), origins: [] },
-        viewport: { width: 1440, height: 900 },
-        deviceScaleFactor: 1,
+        ...desktopViewport.desktopOptions({ width: 1440, height: 900 }),
       });
       const page = await context.newPage();
       try {
@@ -257,7 +256,7 @@ test.describe("CL QST - Base Store Official P1", () => {
       const auth = getClAuthState();
       const context = await browser.newContext({
         storageState: CL_AUTH_STATE_PATH,
-        viewport: { width: 1920, height: 1080 },
+        ...desktopViewport.desktopOptions({ width: 1920, height: 1080 }),
       });
       try {
         await auth.applyAuthSessionStorage(context);
@@ -464,16 +463,6 @@ test.describe("CL QST - Base Store Official P1", () => {
   test("SAM-24804 @qst @cl @base-store - SC+ on cart page", async ({ page }, testInfo) => {
     const cfg = config();
     test.skip(!cfg.scPlusSku || !cfg.scPlusPlanSku, "An eligible CL Samsung Care+ PDP SKU and plan are required for this environment.");
-    await test.step("Prepare the maximized CL desktop window without clipping the service dialog", async () => {
-      if (["1", "true"].includes(String(process.env.CI).toLowerCase()) || process.env.MX_QST_HEADLESS === "1") return;
-      await authBrowserWindow.prepareAuthBrowserWindow(page);
-      const cdp = await page.context().newCDPSession(page);
-      try {
-        await cdp.send("Emulation.clearDeviceMetricsOverride");
-        const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
-        await page.setViewportSize(viewport);
-      } finally { await cdp.detach(); }
-    });
     const careConfig = { ...cfg, sku: cfg.scPlusSku, pdpUrl: new URL(`/cl/p/${cfg.scPlusSku}`, cfg.baseUrl.origin) };
     await test.step("Open the eligible CL PDP and add its quantity-one product to cart", () =>
       addConfiguredProductToClCart(page, careConfig)
@@ -488,7 +477,7 @@ test.describe("CL QST - Base Store Official P1", () => {
 
   test("SAM-24806 @qst @cl @base-store - UI validation in desktop view", async ({ page }, testInfo) => {
     test.setTimeout(480000);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await desktopViewport.setDesktopViewport(page, { width: 1440, height: 900 });
     const storefront = await home(page);
     const cfg = storefront.environment === 'S2' && !process.env.CL_QST_SKU && !process.env.CL_QST_PDP_URL
       ? { ...storefront, sku: storefront.paymentSku, pdpUrl: storefront.paymentPdpUrl }
@@ -816,7 +805,7 @@ test.describe("CL QST - Base Store Official P1", () => {
   test("SAM-24821 @qst @cl @base-store - Verify Back to Top", async ({ page }) => {
     await test.step("Validate CL verify back to top", async () => {
       const { cfg } = await cart(page);
-      await page.setViewportSize({ width: 1920, height: 1080 });
+      await desktopViewport.setDesktopViewport(page, { width: 1920, height: 1080 });
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       const control = page.getByRole("button", { name: /Volver al inicio|Back to top|Volver arriba|Ir arriba|Subir/i })
         .or(page.getByRole("link", { name: /Volver al inicio|Back to top|Volver arriba|Ir arriba|Subir/i }))
@@ -928,7 +917,7 @@ test.describe("CL QST - Base Store Official P1", () => {
       let page;
       if (redeem && rewardsAttempts.clFollowup().record) {
         ({context,page}=await authenticatedPage(browser,config()));
-        await page.setViewportSize({width:1920,height:1080});
+        await desktopViewport.setDesktopViewport(page, {width:1920,height:1080});
         await getClAuthState().validateCurrentPageAuthenticated(page);
         observer=rewardsReadback.observeCheckout(page,'CL');
         await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT',

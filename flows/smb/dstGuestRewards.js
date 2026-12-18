@@ -1,3 +1,4 @@
+import desktopViewport from '../../utils/desktopViewport.cjs';
 import { expect } from '@playwright/test';
 import mxConfig from '../../utils/mxConfig';
 import peConfig from '../../config/markets/pe';
@@ -76,7 +77,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
   await assertDstCommerceAvailable(config);
   // No stored identity, refresh, session export or borrowed account/cart.
   const mobile = id === mobileId || id === stickyId;
-  const device = mobile ? dstContextOptions({ mobile: true }) : { viewport: { width: 1440, height: 1000 } };
+  const device = mobile ? dstContextOptions({ mobile: true }) : desktopViewport.desktopOptions({ width: 1440, height: 1000 });
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, ...device });
   const prohibited = [];
   try {

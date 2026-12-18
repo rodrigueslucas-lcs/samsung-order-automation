@@ -1,3 +1,4 @@
+import desktopViewport from '../../utils/desktopViewport.cjs';
 import { test, expect } from '@playwright/test';
 import { reachMxGuestStandardPayment } from './guestStandardPayment';
 import PaymentPage from '../../pages/PaymentPage';
@@ -10,7 +11,7 @@ export async function completeMxPaypalOrder(browser, config, testInfo) {
   const hold = require('../../utils/qstSubmissionHold.cjs').submissionHold('MX', config.environment, 'SAM-25004');
   hold.assertClear();
   await test.step('Verify the sandbox buyer in an isolated credential-safe process',()=>sandboxAuth.ensurePaypalSandboxBuyer());
-  const context = await browser.newContext({storageState:paypalAttempt.loadBuyerState(),viewport:{width:1440,height:900}});
+  const context = await browser.newContext({storageState:paypalAttempt.loadBuyerState(),...desktopViewport.desktopOptions({width:1440,height:900})});
   const page = await context.newPage();
   let cart;
   const reads = [];

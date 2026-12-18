@@ -1,3 +1,4 @@
+import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import tooltipBusiness from "../../../../../utils/eppBusinessAssertions.cjs";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext.js";
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
@@ -15,7 +16,7 @@ test("SAM-25001 @qst @mx @base-store @safe - Back to Top returns the cart to the
   await test.step("Prepare the MX cart in desktop layout", async () => {
     // The desktop global footer (and its Back-to-Top control) is not rendered by
     // MX S1 in the compact 1280x720 runner layout used by the default project.
-    await page.setViewportSize({ width: 1920, height: 1080 });
+    await desktopViewport.setDesktopViewport(page, { width: 1920, height: 1080 });
     await prepareMxQstCart(page, mxConfig);
 
     const cartReminder = page.locator('[class*="ins-custom-cart-reminder-container"]:visible').last();

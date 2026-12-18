@@ -1,3 +1,4 @@
+import desktopViewport from '../../utils/desktopViewport.cjs';
 import { expect } from '@playwright/test';
 import { dstEppConfiguration, withDstEpp } from '../smb/dstEppContext';
 import { measure } from '../smb/dstEppDesktop';
@@ -24,7 +25,7 @@ export async function runPeEppDesktop(browser, info) {
   desktop.assertScope(dstEppConfiguration('PE'), info);
   await withDstEpp(browser, info, 'PE', 'SAM-25124', async ({ page, config, addCart }) => {
     desktop.assertScope(config, info);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await desktopViewport.setDesktopViewport(page, { width: 1440, height: 900 });
     const rows = [];
     const observe = stage => measure(page, config, info, rows, stage);
     if (page.url() !== config.rootUrl.href) await openEppStore(page, { ...config, entryUrl: config.rootUrl });

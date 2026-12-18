@@ -1,3 +1,4 @@
+import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import {peTradeUpConfig, verifyPeTradeUp} from '../../../../../flows/pe/tradeUp';
 import peCare from '../../../../../flows/pe/cartCare.cjs';
 import { verifyPeTradeIn } from '../../../../../flows/pe/tradeIn';
@@ -248,7 +249,7 @@ test.describe("PE QST - official safe gap reconciliation", () => {
     await test.step("Prepare PE cart with controlled product", () =>
       addConfiguredProductToPeCart(page, cfg)
     );
-    await page.setViewportSize({ width: 1920, height: 1080 });
+    await desktopViewport.setDesktopViewport(page, { width: 1920, height: 1080 });
     await page.waitForFunction(() => {
       window.scrollTo(0, document.documentElement.scrollHeight);
       return /Volver al inicio|Back to top|Volver arriba|Ir arriba|Subir/i.test(document.body.innerText);
