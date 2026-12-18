@@ -39,3 +39,31 @@ test('only CO S2 current-user data can prove registered identity', () => {
     assert.equal(isRegistered(user), false);
   }
 });
+
+test('CO checkout invokes the existing primary login exactly once and reports the human gate', async () => {
+  const {signInAtCheckout} = require('../../utils/dstCoCheckoutLogin.cjs');
+  const page = {url:()=> 'https://account.samsung.com/iam/signin'};
+  let calls=0;
+  const opts = {env:{}, credentials:scope=>{
+    assert.deepEqual(scope,{market:'co',slot:'primary'});
+    return {configured:true};
+  }, log:()=>{}, complete:async (p,options)=>{
+    calls++;
+    assert.equal(p,page);
+    assert.equal(options.hostname,'stg2.shop.samsung.com');
+    assert.equal(options.credentials.configured,true);
+    options.log('CAPTCHA/MFA requires human completion.');
+  }};
+  assert.equal((await signInAtCheckout(page,opts)).operatorAssisted,true);
+  assert.equal(calls,1);
+  for (const env of [{CO_AUTH_MANUAL:'1'},{CO_AUTH_SLOT:'second'}]) {
+    assert.equal((await signInAtCheckout(page,{...opts,env,credentials:()=>assert.fail()})).operatorAssisted,true);
+  }
+  await assert.rejects(signInAtCheckout({url:()=> 'https://account.samsung.com.invalid/iam/'},opts), /ORIGIN_REQUIRED/);
+  assert.equal(calls,1);
+  await assert.rejects(signInAtCheckout(page,{...opts,complete:async()=>{
+    throw Object.assign(Error('sensitive argument'), {code:'AUTH_SECURITY_BLOCKED'});
+  }}), e=>e.message==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED');
+  await assert.rejects(signInAtCheckout(page,{...opts,complete:async()=>{throw Error('sensitive argument')}}),
+    e=>e.message==='CO_CHECKOUT_SIGN_IN_FAILED');
+});

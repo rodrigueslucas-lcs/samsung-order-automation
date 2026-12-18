@@ -10,7 +10,10 @@ const source=fs.readFileSync('flows/smb/dstCartPromotions.js','utf8').replace(/^
 function fixture({action='bogo',models=[base('MXN')],visible=true,deleteVisible=true,code='SYNTHETIC-VALID',market='MX',giftLabelCount=1}={}){
  const calls=[];const node=(present=visible)=>({visible:present,count:giftLabelCount,getByText(){return node()},getByPlaceholder(){return node()},or(){return this},first(){return this},filter(){return this},locator(){return this},getByRole(role){return node(role==='button'?deleteVisible:visible)},async fill(value){calls.push(value==='INVALID-QA-COUPON-999'?'invalid':'valid')},async click(){calls.push('apply')}});
  const page={getByRole:()=>node(),getByText:()=>node()},cart={sku:'SOURCE',orderSummaryTitle:node()};let index=0;
- const expect=value=>({toEqual:expected=>assert.deepEqual(JSON.parse(JSON.stringify(value)),JSON.parse(JSON.stringify(expected))),async toHaveCount(n){assert.equal(value.count,n)},async toBeVisible(){assert.equal(value.visible,true)}});
+ const expect=value=>({toEqual:expected=>assert.deepEqual(JSON.parse(JSON.stringify(value)),JSON.parse(JSON.stringify(expected))),async toHaveCount(n){assert.equal(value.count,n)},async toBeVisible(options){
+   if(value===cart.orderSummaryTitle && action==='vat') calls.push('summary-'+(options?.timeout ?? 'default'));
+   assert.equal(value.visible,true);
+ }});
  const api=vm.runInNewContext(source+'\nrefreshCommercialCart=async()=>models[Math.min(index++,models.length-1)];({runCartPromotionCase})',{URL,expect,models,index:0,bogo:{validateBogoCart},presentation:{findCartItemBySku:async()=>node()},runtime:{getEppRuntimeData:()=>null},process:{env:{DST_MX_VALID_VOUCHER:code}},priceRow:async(p,label,tax)=>{assert.ok(label.test('IVA'));calls.push('tax-'+tax.value)}});
  return{calls,run:()=>api.runCartPromotionCase(page,cart,{environment:'S2'},{market,store:'BASE_STORE',action,deleteControl:true})};
 }
@@ -19,7 +22,13 @@ test('BOGO requires public meaningful message, visible gift and required native 
  for(const options of [{visible:false},{deleteVisible:false},{giftLabelCount:0},{models:[{...base('MXN'),promotions:[]}]},{models:[{...base('MXN'),promotions:['Envío gratis']}]}])await assert.rejects(fixture(options).run());
 });
 test('VAT requires monetary backend readback in market currency and the actual summary tax row',async()=>{
- const model={totalTax:{value:18,currencyIso:'PEN'}};const valid=fixture({action:'vat',market:'PE',models:[model]});await valid.run();assert.deepEqual(valid.calls,['tax-18']);
+ const model={totalTax:{value:18,currencyIso:'PEN'}};
+ const valid=fixture({action:'vat',market:'PE',models:[model]});
+ await valid.run();
+ assert.deepEqual(valid.calls,['summary-30000','tax-18']);
+ const other=fixture({action:'vat',market:'MX',models:[{totalTax:{value:16,currencyIso:'MXN'}}]});
+ await other.run();
+ assert.deepEqual(other.calls,['summary-default','tax-16']);
  for(const totalTax of [undefined,{value:-1,currencyIso:'PEN'},{value:18,currencyIso:'COP'}])await assert.rejects(fixture({action:'vat',market:'PE',models:[{totalTax}]}).run(),/VAT_READBACK_INVALID/);
  await assert.rejects(fixture({action:'vat',market:'PE',models:[model],visible:false}).run());
 });

@@ -6,7 +6,7 @@ import pilot from '../../../../../utils/dstPilot.cjs';
 import policy from '../../../../../utils/dstCoCheckoutLogin.cjs';
 import evidence from '../../../../../reporting/evidence/evidenceContext';
 
-// The operator enters credentials directly in Samsung Account. Capture only the two storefront controls.
+// Samsung Account may require a human challenge. Capture only the two storefront controls.
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 
 test('SAM-24897 @dst @co @base-store @p2 - Login from Checkout page', async ({ browser }, info) => {
@@ -52,7 +52,7 @@ test('SAM-24897 @dst @co @base-store @p2 - Login from Checkout page', async ({ b
     });
     await login.click();
     await expect.poll(() => accountReached, { timeout: 60000, message: 'Samsung Account login reached' }).toBe(true);
-    console.log('[CO checkout] Complete Samsung Account sign-in in this window. Do not place an order.');
+    const { operatorAssisted } = await policy.signInAtCheckout(page);
     await expect.poll(() => policy.checkout(new URL(page.url())), { timeout: 180000, message: 'Return to CO checkout' }).toBe(true);
     const title = page.locator('.checkout-steps__title-heading:visible').filter({ hasText: /Detalles del cliente|Opciones de entrega/i }).first();
     await expect(title).toBeVisible({ timeout: 30000 });
@@ -61,7 +61,7 @@ test('SAM-24897 @dst @co @base-store @p2 - Login from Checkout page', async ({ b
     expect(denied).toEqual([]);
     await info.attach('CO authenticated checkout', { body: await title.screenshot(), contentType: 'image/png' });
     evidence.recordBusinessEvidence(info, { zephyrId: 'SAM-24897', market: 'CO', store: 'BASE_STORE', suite: 'DST',
-      environment: 'S2', startedAsGuest: true, registeredCheckout: true, operatorAssisted: true });
+      environment: 'S2', startedAsGuest: true, registeredCheckout: true, operatorAssisted });
   } finally {
     await context.close();
   }

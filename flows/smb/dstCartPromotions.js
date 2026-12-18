@@ -34,7 +34,9 @@ export async function runCartPromotionCase(page, cart, config, entry) {
   if (entry.action === 'vat') {
     const tax = model.totalTax;
     if (!tax || tax.currencyIso !== currencies[entry.market] || !Number.isFinite(tax.value) || tax.value < 0) throw new Error('DST_VAT_READBACK_INVALID');
-    await expect(cart.orderSummaryTitle).toBeVisible();
+    // PE can render the totals with empty headings until translations arrive after reload.
+    const localizedSummary = entry.market === 'PE' && entry.store === 'BASE_STORE';
+    await expect(cart.orderSummaryTitle).toBeVisible(localizedSummary ? { timeout: 30000 } : {});
     const panel = cart.orderSummaryTitle.locator('xpath=ancestor::cx-cart-totals-v2[1]');
     await priceRow(panel, /VAT|IGV|IVA|Impuestos?/i, tax);
     return;
