@@ -3,6 +3,11 @@ import { placeMxEppReceipt } from '../../../../../flows/mx/dstEppReceipt';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block' });
 
+test('SAM-25019 @dst @mx @epp @p2 @destructive - My Orders page', async ({ page }, info) => {
+  test.setTimeout(720000);
+  await placeMxEppReceipt(page, info, 'SAM-25019');
+});
+
 test('SAM-25047 @dst @mx @epp @p2 @destructive - Order confirmation screen', async ({ page }, info) => {
   test.setTimeout(600000);
   await placeMxEppReceipt(page, info, 'SAM-25047');

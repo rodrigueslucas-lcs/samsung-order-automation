@@ -1,4 +1,8 @@
 const receipts = {
+  'SAM-25019': ['MX', 'my-orders'],
+  'SAM-24838': ['CL', 'my-orders'],
+  'SAM-24928': ['CO', 'my-orders'],
+  'SAM-25111': ['PE', 'my-orders'],
   'SAM-25047': ['MX', 'order-confirmation'],
   'SAM-25049': ['MX', 'review-order'],
   'SAM-24868': ['CL', 'review-order'],

@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
+import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { completePeEppCheckout } from '../eppPeCheckout';
 import { verifyPeEppHomeDelivery } from './dstEppDelivery';
@@ -16,7 +17,7 @@ import assertions from '../../utils/eppBusinessAssertions.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
 export async function placePeEppOrder(page, info, id) {
-  if (!['SAM-25133', 'SAM-25142'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
+  if (!['SAM-25111', 'SAM-25133', 'SAM-25142'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
   const homeDelivery = id === 'SAM-25133';
   const config = dstEppConfiguration('PE');
   receipts.assertReceiptRun(info, config, id);
@@ -38,6 +39,7 @@ export async function placePeEppOrder(page, info, id) {
   try {
     await openEppStore(page, { ...config, entryUrl: config.pdpUrl }, { identityProof: identity });
     await requireIdentity();
+    const previous = id === 'SAM-25111' ? await readPreviousEppOrders(page, config, info) : null;
     await page.goto(config.cartUrl.href, { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(config.cartUrl.href);
     const initial = policy.requireEmptyCart(await cartReads.read('cart'));
@@ -82,6 +84,11 @@ export async function placePeEppOrder(page, info, id) {
     await expect(page.getByText(orderCode, { exact: true }).first()).toBeVisible();
     const proof = { zephyrId: id, market: 'PE', store: 'EPP', suite: 'DST', environment: 'S2',
       orderCode, createdInThisExecution: true };
+    if (previous) {
+      await verifyEppOrderHistory(page, config, info, previous, record.orderCode);
+      evidence.recordBusinessEvidence(info, { ...proof, currentOrderVisible: true, previousOrderVisible: true });
+      return;
+    }
     if (homeDelivery) {
       evidence.recordBusinessEvidence(info, { ...proof, homeDeliveryVerified: true });
       return;

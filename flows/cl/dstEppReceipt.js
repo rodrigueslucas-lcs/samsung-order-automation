@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
+import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { completeClEppCheckout } from '../eppClCheckout';
 import { submitClEppCard } from '../eppMxCardPayment';
@@ -37,8 +38,8 @@ async function readCurrentCart(page, observed) {
   throw Error('BLOCKED: CL_EPP_CART_NOT_READABLE');
 }
 
-export async function runClEppReceipt(page, info) {
-  const id = 'SAM-24868';
+export async function runClEppReceipt(page, info, id) {
+  if (!['SAM-24838', 'SAM-24868'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
   const config = dstEppConfiguration('CL');
   admission.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -58,6 +59,7 @@ export async function runClEppReceipt(page, info) {
   try {
     await openEppStore(page, { ...config, entryUrl: config.pdpUrl }, { identityProof: identity });
     await requireIdentity();
+    const previous = id === 'SAM-24838' ? await readPreviousEppOrders(page, config, info) : null;
     // Do not invoke the QST cart cleanup or normalize a second shopper's quantity.
     const initial = await observeCart(page, config, target);
     const code = receipt.assertCart(await initial.json());
@@ -90,14 +92,19 @@ export async function runClEppReceipt(page, info) {
     const orderCode = receipt.confirmedOrder(result, record, runId, started);
     assertions.assertStoreRoute(page.url(), config, /^orderConfirmation/);
     await expect(page.getByText(orderCode, { exact: true }).first()).toBeVisible();
-    const main = page.getByRole('main');
-    const name = receipt.reviewLabel;
-    const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
-    await expect(review).toBeVisible({ timeout: 30000 });
-    await info.attach('CL EPP review order', { body: await review.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+    if (previous) {
+      await verifyEppOrderHistory(page, config, info, previous, record.orderCode);
+    } else {
+      const main = page.getByRole('main');
+      const name = receipt.reviewLabel;
+      const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });
+      await expect(review).toBeVisible({ timeout: 30000 });
+      await info.attach('CL EPP review order', { body: await review.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+    }
     evidence.recordBusinessEvidence(info, {
       zephyrId: id, market: 'CL', environment: 'S2', store: 'EPP', suite: 'DST',
-      orderCode, reviewOrderVisible: true, createdInThisExecution: true,
+      orderCode, createdInThisExecution: true,
+      ...(previous ? { previousOrderVisible: true, currentOrderVisible: true } : { reviewOrderVisible: true }),
     });
   } finally {
     identity.stop();

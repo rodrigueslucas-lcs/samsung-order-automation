@@ -1,6 +1,9 @@
 import { test, expect } from '../../../../../utils/eppTestFixtures';
 import config from '../../../../../config/markets/epp';
 import { openEppStore } from '../../../../../flows/eppStorefront';
+import { readPreviousEppOrders, verifyEppOrderHistory } from '../../../../../flows/smb/dstEppHistory';
+import server from '../../../../../utils/eppServerProof.cjs';
+import sessions from '../../../../../utils/eppSession.cjs';
 import { runEppPaymentPrerequisiteCase } from '../../../../../flows/eppPaymentPrerequisites';
 import { validateMxEppConfirmation } from '../../../../../flows/eppMxCardPayment';
 import receipt from '../../../../../flows/co/dstEppReceipt.cjs';
@@ -12,8 +15,17 @@ test.describe.configure({ retries: 0, timeout: 480000 });
 async function verifyReceipt(page, info, id) {
   const cfg = config.getEppConfig('CO');
   receipt.requireCoReceipt(info, cfg, id);
+  let previous;
   await test.step('Preserve any existing programme cart before starting checkout', async () => {
-    await openEppStore(page, { ...cfg, entryUrl: cfg.pdpUrl });
+    const proof = server.watchEppServerProof(page.context(), cfg, { expectedEmail: sessions.getPrimaryEppCredentials(cfg).email });
+    try {
+      await openEppStore(page, { ...cfg, entryUrl: cfg.pdpUrl }, { identityProof: proof });
+      await proof.settle();
+      if (!proof.accepted()) throw Error('BLOCKED: CO_EPP_PRIMARY_ACCOUNT_REQUIRED');
+    } finally {
+      proof.stop();
+    }
+    if (id === 'SAM-24928') previous = await readPreviousEppOrders(page, cfg, info);
     const [response] = await Promise.all([
       page.waitForResponse(r => {
         const url = new URL(r.url());
@@ -29,6 +41,9 @@ async function verifyReceipt(page, info, id) {
   await validateMxEppConfirmation(page, cfg, orderCode);
   const number = page.getByText(orderCode.split('_')[0], { exact: true }).filter({ visible: true }).first();
   await info.attach('CO EPP order number', { body: await number.screenshot(), contentType: 'image/png' });
+  if (id === 'SAM-24928') {
+    await verifyEppOrderHistory(page, cfg, info, previous, orderCode);
+  }
   if (id === 'SAM-24957') {
     const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los )?(?:pedidos?|[oó]rdenes|orden)$|^Review (?:the )?orders?$/i;
     const main = page.getByRole('main');
@@ -40,6 +55,11 @@ async function verifyReceipt(page, info, id) {
   evidence.recordBusinessEvidence(info, { market: 'CO', environment: 'S2', store: 'EPP', suite: 'DST',
     zephyrId: id, orderCode, createdInThisExecution: true, ...(id === 'SAM-24957' ? { reviewOrderVisible: true } : {}) });
 }
+
+test('SAM-24928 @dst @co @epp @p2 @registered @destructive - My Orders page', async ({ page }, info) => {
+  test.setTimeout(720000);
+  await verifyReceipt(page, info, 'SAM-24928');
+});
 
 test('SAM-24955 @dst @co @epp @p2 @registered @destructive - Order confirmation screen', async ({ page }, info) => {
   await verifyReceipt(page, info, 'SAM-24955');

@@ -4,6 +4,10 @@ import { runClEppReceipt } from '../../../../../flows/cl/dstEppReceipt';
 test.use({ trace: 'off', video: 'off', screenshot: 'off', serviceWorkers: 'block' });
 test.describe.configure({ retries: 0, timeout: 600000 });
 
+test('SAM-24838 @dst @cl @epp @p2 @registered @destructive - My Orders page', async ({ page }, info) => {
+  await runClEppReceipt(page, info, 'SAM-24838');
+});
+
 test('SAM-24868 @dst @cl @epp @p2 @registered @destructive - Review the Order button on order confirmation screen', async ({ page }, info) => {
-  await runClEppReceipt(page, info);
+  await runClEppReceipt(page, info, 'SAM-24868');
 });

@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
+import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
 import { openEppStore } from '../eppStorefront';
 import { runEppPaymentPrerequisiteCase } from '../eppPaymentPrerequisites';
 import { validateMxEppConfirmation } from '../eppMxCardPayment';
@@ -29,6 +30,7 @@ export async function placeMxEppReceipt(page, info, id) {
     identity.stop();
   }
 
+  const previous = id === 'SAM-25019' ? await readPreviousEppOrders(page, config, info) : null;
   // The QST payment adapter can clean a pre-existing cart. DST must start empty,
   // and must never delete a line added by another shopper after the readback.
   if (await mxCart.mxCartScope(page, config).existingSummary({ allowEmpty: true })) {
@@ -51,6 +53,9 @@ export async function placeMxEppReceipt(page, info, id) {
   const result = { zephyrId: id, market: 'MX', store: 'EPP', suite: 'DST', environment: 'S2', orderCode: receipt.orderCode };
   evidence.recordBusinessEvidence(info, result);
   await info.attach('MX EPP confirmed order', { body: JSON.stringify(result), contentType: 'application/json' });
+  if (id === 'SAM-25019') {
+    await verifyEppOrderHistory(page, config, info, previous, receipt.orderCode);
+  }
   if (id === 'SAM-25049') {
     const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los |la |las )?(?:pedidos?|[oó]rdenes|orden)$|^Review (?:the )?orders?$/i;
     const main = page.getByRole('main');

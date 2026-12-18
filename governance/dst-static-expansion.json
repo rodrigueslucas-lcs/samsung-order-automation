@@ -3406,6 +3406,78 @@
       ],
       "stepsSha256": "57beb20b90f71fb4dfc881cbb90c8e68c106723d66862f90f747129e391d3874",
       "expectedSha256": "87da4d57875cf8b6dc30ae10f94214394cb896f2047f041ef49107647437a16f"
+    },
+    {
+      "id": "SAM-24838",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "my-orders",
+      "block": "my-orders",
+      "title": "My Orders page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "97463656395ce0ba1d9ef142497c2b621d866772255574a7a10f368f83417b1e",
+      "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+    },
+    {
+      "id": "SAM-24928",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "my-orders",
+      "block": "my-orders",
+      "title": "My Orders page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "97463656395ce0ba1d9ef142497c2b621d866772255574a7a10f368f83417b1e",
+      "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+    },
+    {
+      "id": "SAM-25019",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "my-orders",
+      "block": "my-orders",
+      "title": "My Orders page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "97463656395ce0ba1d9ef142497c2b621d866772255574a7a10f368f83417b1e",
+      "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
+    },
+    {
+      "id": "SAM-25111",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "my-orders",
+      "block": "my-orders",
+      "title": "My Orders page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, both submit flags, primary programme account, empty cart, sandbox card and no unresolved card submission."
+      ],
+      "stepsSha256": "97463656395ce0ba1d9ef142497c2b621d866772255574a7a10f368f83417b1e",
+      "expectedSha256": "55e130667b42e1be5e99680988630a181bd010d3b6aaf7324dfebff4fa2d4f50"
     }
   ]
 }

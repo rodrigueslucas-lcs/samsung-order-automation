@@ -5,7 +5,7 @@ const { getEppConfig } = require('../../config/markets/epp');
 const { requireCoReceipt, assertEmptyCart, confirmedCoReceipt } = require('../../flows/co/dstEppReceipt.cjs');
 const blank = { confirmedEppOrderForRun: () => null, pendingEppOrderAttempt: () => null };
 
-for (const id of ['SAM-24955', 'SAM-24957']) {
+for (const id of ['SAM-24928', 'SAM-24955', 'SAM-24957']) {
   test(id + ' requires direct S2 CO EPP, an approved programme fixture and a fresh order journal', () => {
     const flags = { ALLOW_PAYMENT_SUBMIT: '1', ALLOW_ORDER_SUBMIT: '1' };
     const run = plan(['sam', id, '--env=S2'], flags);

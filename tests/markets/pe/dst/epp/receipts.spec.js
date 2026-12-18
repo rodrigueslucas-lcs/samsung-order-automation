@@ -3,6 +3,11 @@ import { placePeEppOrder } from '../../../../../flows/pe/dstEppReceipt';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block' });
 
+test('SAM-25111 @dst @pe @epp @p2 @destructive - My Orders page', async ({ page }, info) => {
+  test.setTimeout(600000);
+  await placePeEppOrder(page, info, 'SAM-25111');
+});
+
 test('SAM-25133 @dst @pe @epp @p2 @destructive - Validate home delivery', async ({ page }, info) => {
   test.setTimeout(600000);
   await placePeEppOrder(page, info, 'SAM-25133');
