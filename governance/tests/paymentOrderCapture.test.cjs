@@ -10,13 +10,21 @@ function paymentWithResponses({
   includeOrder = true,
   capture,
   alerts = [],
+  attachments = [],
+  transient = false,
+  firstSubmit,
 } = {}) {
   const source = fs.readFileSync(path.join(__dirname, '../../pages/PaymentPage.js'), 'utf8')
     .replace(/^import .*;\r?\n/gm, '')
     .replace('export default class PaymentPage', 'class PaymentPage');
   const PaymentPage = vm.runInNewContext(`${source}\nPaymentPage;`, {
     BasePage: class {}, destructiveGuards: { requirePaymentSubmitOptIn() {} }, URL,
-    test: { info: () => ({}) }, peEvidence: { capturePaymentAlert: async page => alerts.push(page) },
+    Buffer,
+    test: { info: () => ({ attach: async (_, options) => attachments.push(JSON.parse(options.body)) }) },
+    peEvidence: {
+      capturePaymentAlert: async page => alerts.push(page),
+      paymentAlert: () => ({ isVisible: async () => false, waitFor: () => transient ? Promise.resolve() : new Promise(() => {}) }),
+    },
   });
   const payment = Object.create(PaymentPage.prototype);
   const listeners = new Map();
@@ -26,6 +34,7 @@ function paymentWithResponses({
     ok: () => status >= 200 && status < 300,
     status: () => status,
     request: () => ({ method: () => method }),
+    json: async () => body,
     text: async () => JSON.stringify(typeof body === 'object' ? body : { code: body }),
   });
   payment.screenshot = async () => {};
@@ -41,6 +50,7 @@ function paymentWithResponses({
     scrollIntoViewIfNeeded: async () => {}, waitFor: async () => {}, isEnabled: async () => true,
     click: async () => {
       const record = listeners.get('response');
+      if (firstSubmit) record(response(submitPath, firstSubmit, 200, 'POST'));
       if (capture) record(capture);
       if (submitBody) record(response(submitPath, submitBody, 200, 'POST'));
       if (!includeOrder) return;
@@ -109,4 +119,23 @@ test('PE rejection recognition is scoped to the submit endpoint and exact respon
     const result = await paymentWithResponses(options).placeOrderAndCapture(peCaptureOptions);
     assert.equal(result.orderCode, 'PE261013-64011210');
   }
+});
+
+test('PE UPP captures a transient message and records both submit stages without payloads', async () => {
+  const alerts = [], attachments = [];
+  const submit = { type: 'submitOrderDataWsDto', code: 100, unrelated: 'private' };
+  const capture = {
+    url: () => 'https://up-stg1-api.samsungosp.com/upp-orch-api/v1/transactions/auth-captures',
+    ok: () => true, status: () => 200, request: () => ({ method: () => 'POST' }),
+    json: async () => ({ resultCode: 'Success', unrelated: 'private' }),
+  };
+  const payment = paymentWithResponses({ alerts, attachments, capture, firstSubmit: submit,
+    transient: true, includeOrder: false, submitBody: { ...submit, code: 501 } });
+  await assert.rejects(payment.placeOrderAndCapture({ ...peCaptureOptions, peUpp: true }), /PE_S2_UPP_ALERT.*checkout alert captured/);
+  assert.deepEqual(alerts, [payment.page]);
+  assert.deepEqual(attachments, [[
+    { step: 'submitOrder', http: 200, businessCode: '100' },
+    { step: 'auth-captures', http: 200, resultCode: 'Success' },
+    { step: 'submitOrder', http: 200, businessCode: '501' },
+  ]]);
 });

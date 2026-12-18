@@ -58,8 +58,12 @@ function hasVisibleTextPixels(buffer) {
   return false;
 }
 
+function paymentAlert(page) {
+  return page.getByText(/Lo sentimos, la transacci[oó]n no se puede completar|Something went wrong|Your payment was unable to process|Error procesando el pago/i).filter({ visible: true }).first();
+}
+
 async function capturePaymentAlert(page, info) {
-  const alert = page.getByText(/Lo sentimos, la transacci[oó]n no se puede completar|Something went wrong|Your payment was unable to process|Error procesando el pago/i).filter({ visible: true }).first();
+  const alert = paymentAlert(page);
   await alert.waitFor({ state: 'visible', timeout: 5000 });
   // Capture just the native message, without the customer's address or payment fields.
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -73,4 +77,4 @@ async function capturePaymentAlert(page, info) {
   throw Error('CHECKOUT_ALERT_NOT_RENDERED');
 }
 
-module.exports = { checkRetainedPayment, capturePaymentAlert, hasVisibleTextPixels };
+module.exports = { checkRetainedPayment, paymentAlert, capturePaymentAlert, hasVisibleTextPixels };

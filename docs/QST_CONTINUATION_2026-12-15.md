@@ -670,3 +670,11 @@ SAM-25076 passed locally in PE S2 after the automation waited for the Ecocanje i
 All 29 official P1 cases reported. The final result was FAILURE with 25 PASS, 1 FAIL and 3 BLOCKED. SAM-25016 reproduced an inline mobile delivery CTA (0/1/0). SAM-25004 and SAM-25005 retained earlier payment reconciliation holds. Neither hold proves a new PayPal or Cash failure.
 
 SAM-25010 selected Standard while the second deliverymodes GET was still pending. Both groups then rendered Next Day. No order was submitted in the failed Jenkins case. The fix waits for the default of each group and retains a valid Next Day selection when every group already has it. The local command MX_QST_TRACKING_CREATE_ORDER=1 npm run sam -- SAM-25010 --env=S2 --new-order --headless passed in 2.6 minutes, including confirmation and guest tracking of MX261218-79108104. See test-results/sam/mx/s2/3c606730-9286-425d-ab24-c01338af6e8f/results.json. A full Jenkins rerun requires a fresh two-account bundle.
+
+### PE S2 registered card and MX S2 order history follow-up on 18 December
+
+PE SAM-25057 (My Orders page) used UN65DU8200GXPE with delivery to Miraflores for one diagnostic run. The preparation and cart matched at PEN 2836.76. One click produced two submitOrder calls around one UPP auth-captures call. All returned HTTP 200. The checkout remained on payment without a visible receipt. A GET proved the new matching item and total on PE261218-79107853_9. The order was TEMPORARY and the payment outcome was unproven. The 65 matching Kibana records did not establish payment approval. Keep this attempt separate from the earlier HTTP 500. Do not repeat it without reconciliation. The diagnostic SKU and district are not new defaults.
+
+The PE UPP recorder now watches for transient checkout messages and attaches the ordered HTTP stages with allowlisted business codes. This requires runtime verification on a subsequent attempt. Local evidence is under test-results/sam/pe/s2/5d180ec3-32ad-46e4-80af-c1f34bcde359 and test-results/qst-followup/pe24-order2.
+
+MX DST SAM-24966 (My Orders page) reached the account history after renewed login. The initial cart contained existing products. The test preserved them before checkout. See test-results/dst/mx/base_store/p2/1797611908153-37912/results.json.

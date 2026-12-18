@@ -611,6 +611,9 @@ export default class PaymentPage extends BasePage {
     }
 
     const responses = [];
+    const diagnostics = [];
+    const pendingDiagnostics = [];
+    const uppCaptureUrl = "https://up-stg1-api.samsungosp.com/upp-orch-api/v1/transactions/auth-captures";
     const responseBodies = [];
     const paymentNetworkFailures = [];
     const recordRequestFailure = (request) => {
@@ -631,14 +634,25 @@ export default class PaymentPage extends BasePage {
     const recordResponse = (response) => {
       // PE #24 had an HTTP 200 submitOrder followed by a rejected UPP capture.
       // Do not treat the provisional order reference as a receipt.
-      if (peUpp && response.status() === 500 && response.request().method() === "POST" &&
-          response.url().split("?")[0] === "https://up-stg1-api.samsungosp.com/upp-orch-api/v1/transactions/auth-captures") {
-        response.json().then(data => {
-          if (data.resultCode === "ValidationError" &&
-              data.developerMessage === "Requested Amount not matches with base string given") {
-            resolveSubmitRejection({ type: "UPP_AMOUNT_MISMATCH" });
-          }
-        }).catch(() => {});
+      if (peUpp && response.request().method() === "POST") {
+        const capture = response.url().split("?")[0] === uppCaptureUrl;
+        if (capture || submitResponsePathPattern?.test(new URL(response.url()).pathname)) {
+          // One click can produce submit -> capture -> submit. Preserve order, never payloads.
+          const event = { step: capture ? "auth-captures" : "submitOrder", http: response.status() };
+          diagnostics.push(event);
+          pendingDiagnostics.push(response.json().then(data => {
+            if (!capture && data?.type === "submitOrderDataWsDto" && /^\d{3}$/.test(String(data.code))) {
+              event.businessCode = String(data.code);
+            }
+            if (capture && ["Success", "ValidationError", "Failure"].includes(data?.resultCode)) {
+              event.resultCode = data.resultCode;
+            }
+            if (capture && event.http === 500 && event.resultCode === "ValidationError" &&
+                data.developerMessage === "Requested Amount not matches with base string given") {
+              resolveSubmitRejection({ type: "UPP_AMOUNT_MISMATCH" });
+            }
+          }).catch(() => {}));
+        }
       }
       if (!/payment|checkout|order|placeorder|transaction/i.test(response.url())) return;
       responses.push({
@@ -675,6 +689,14 @@ export default class PaymentPage extends BasePage {
     this.page.on("requestfailed", recordRequestFailure);
     let outcome;
     try {
+      // A transient checkout message can disappear before Playwright captures the timeout.
+      if (peUpp) {
+        const alert = peEvidence.paymentAlert(this.page);
+        if (!await alert.isVisible()) {
+          alert.waitFor({ state: "visible", timeout: 120000 })
+            .then(() => resolveSubmitRejection({ type: "PE_PAYMENT_ALERT" })).catch(() => {});
+        }
+      }
       await this.placeOrderButton.click();
       outcome = await Promise.race([
         submitRejection,
@@ -698,16 +720,31 @@ export default class PaymentPage extends BasePage {
       this.page.off("response", recordResponse);
       this.page.off("requestfailed", recordRequestFailure);
     }
-    if (outcome.type === "UPP_AMOUNT_MISMATCH") {
+    const attachDiagnostics = async () => {
+      if (!diagnostics.length) return;
+      await Promise.all(pendingDiagnostics);
+      await test.info().attach("PE UPP payment steps", {
+        body: Buffer.from(JSON.stringify(diagnostics)), contentType: "application/json",
+      }).catch(() => {});
+    };
+    if (peUpp && ["UPP_AMOUNT_MISMATCH", "PE_PAYMENT_ALERT", "PAYMENT_REJECTED", "ERROR_MESSAGE"].includes(outcome.type)) {
       let evidence = "checkout alert captured";
       try {
         await peEvidence.capturePaymentAlert(this.page, test.info());
       } catch {
         evidence = "checkout alert not captured";
       }
+      await attachDiagnostics();
+      if (outcome.type === "PAYMENT_REJECTED") {
+        throw new Error("Payment submit returned submitOrderDataWsDto business code 601 despite HTTP success. " + evidence + ". Do not retry blindly.");
+      }
+      if (outcome.type !== "UPP_AMOUNT_MISMATCH") {
+        throw new Error("PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_ALERT: " + evidence + ". Reconcile before retry.");
+      }
       throw new Error("PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_AMOUNT_MISMATCH: auth-captures HTTP 500 ValidationError. " +
         "Requested Amount not matches with base string given. " + evidence + ". Reconcile before retry.");
     }
+    if (peUpp) await attachDiagnostics();
     const bodies = await Promise.all(responseBodies);
     let pageText = await this.page.locator("body").innerText({ timeout: 15000 }).catch(() => "");
     let orderCode =
