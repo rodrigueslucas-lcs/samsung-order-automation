@@ -31,6 +31,18 @@ function carePrice(text) {
   return Number(price[1].replaceAll('.', ''));
 }
 
+function buyingToolBundle(models, sku) {
+  const codes = String(models).split(',').map(code => code.trim());
+  // The CL gift selector includes the case as an ordinary product line.
+  // Never accept an arbitrary accessory or infer a free price from its title.
+  const [phone, planSku, accessory] = codes;
+  if (phone !== sku || !/^P-[A-Z0-9-]+$/.test(planSku) ||
+      !(codes.length === 2 || (codes.length === 3 && accessory === 'EF-QF741CTEGWW'))) {
+    throw Error('CL_PDP_SERVICE_INVALID_BUNDLE');
+  }
+  return { planSku, accessory };
+}
+
 function cartSnapshot(cart, fixture, before) {
   if (!Array.isArray(cart?.entries)) throw Error('CL_PDP_SERVICE_CART_READ_REQUIRED');
   if (before) {
@@ -39,17 +51,22 @@ function cartSnapshot(cart, fixture, before) {
     }
     return;
   }
-  const source = cart.entries.filter(row => !row.isServiceEntry && !row.giveAway);
+  const products = cart.entries.filter(row => !row.isServiceEntry);
+  const extras = products.filter(row => row.product?.code !== fixture.sku);
+  if (fixture.accessory && (extras.length !== 1 || extras[0].product?.code !== fixture.accessory ||
+      extras[0].quantity !== 1)) throw Error('CL_PDP_SERVICE_BUNDLE_MISMATCH');
+  const source = products.filter(row => !row.giveAway && (!fixture.accessory || row.product?.code !== fixture.accessory));
   const parent = source[0];
   if (source.length !== 1 || parent.product?.code !== fixture.sku || parent.quantity !== 1 ||
+      cart.entries.filter(row => row.isServiceEntry).length !== 1 ||
       cart.totalPrice?.currencyIso !== 'CLP' || !(cart.totalPrice.value > 0) ||
       parent.selectedAddedServices?.length !== 1) throw Error('CL_PDP_SERVICE_EXPECTED_ONE_PRODUCT_AND_SERVICE');
   const selected = parent.selectedAddedServices[0];
   const planSku = selected.serviceProduct?.code;
-  if (!/^P-[A-Z0-9-]+$/.test(planSku)) throw Error('CL_PDP_CARE_PLAN_REQUIRED');
+  if (!/^P-[A-Z0-9-]+$/.test(planSku) || fixture.planSku && fixture.planSku !== planSku) throw Error('CL_PDP_CARE_PLAN_REQUIRED');
   const proof = clCareEvidence(cart, { sku: fixture.sku, planSku });
   if (proof.servicePrice !== fixture.carePrice) throw Error('CL_PDP_CARE_PRICE_MISMATCH');
-  return proof;
+  return fixture.accessory ? { ...proof, accessory: fixture.accessory, accessoryPrice: extras[0].totalPrice?.value } : proof;
 }
 
-module.exports = { scope, cartSnapshot, isAdd, carePrice, wmc, commerce, site };
+module.exports = { scope, cartSnapshot, isAdd, carePrice, buyingToolBundle, wmc, commerce, site };

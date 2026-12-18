@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { plan } = require('../../utils/samRunner.cjs');
 const { getClQstConfig } = require('../../config/markets/cl');
-const { scope, isAdd, cartSnapshot, carePrice, site, commerce } = require('../../utils/clDstPdpServices.cjs');
+const { scope, isAdd, cartSnapshot, carePrice, buyingToolBundle, site, commerce } = require('../../utils/clDstPdpServices.cjs');
 
 const care = { sku: 'SM-S938BZBOMEA', carePrice: 178990 };
 test('SAM-24801 is scoped to CL S2 Zephyr SKU and never grants a financial or profile write', () => {
@@ -31,6 +31,16 @@ test('PDP allows S2 CL add only, no order, service applied in cart, or cross-mar
   assert.equal(post('https://www.samsung.com' + site + 'addToCart/multi/'), false);
 });
 
+test('The CL gift step must carry the selected phone and one Care+ plan before Add', () => {
+  const sku = 'SM-S938BZKKLTL';
+  const bundle = sku + ',P-GT-HKXXHHBC,EF-QF741CTEGWW';
+  assert.deepEqual(buyingToolBundle(bundle, sku), { planSku:'P-GT-HKXXHHBC', accessory:'EF-QF741CTEGWW' });
+  for (const wrong of [null, sku, sku + ',EF-QF741CTEGWW', bundle + ',P-OTHER', bundle + ',' + sku,
+    bundle.replace(sku, care.sku), bundle.replace('EF-QF741CTEGWW', 'EF-OTHER')]) {
+    assert.throws(() => buyingToolBundle(wrong, sku), /INVALID_BUNDLE/);
+  }
+});
+
 test('CL Care+ uses the full quoted price, a linked service line and exact source phone', () => {
   const quote = carePrice('Robo\n$ 14.915 al mes o $ 178.990');
   assert.equal(quote, 178990);
@@ -39,7 +49,17 @@ test('CL Care+ uses the full quoted price, a linked service line and exact sourc
   const phone = { quantity: 1, product: { code: care.sku }, selectedAddedServices: [service] };
   const line = { quantity: 1, isServiceEntry: true, product: service.serviceProduct, totalPrice: { value: quote } };
   const cart = { entries: [phone, line], totalPrice: { currencyIso: 'CLP', value: 800000 } };
+  const accessory = { quantity:1, giveAway:false, product:{code:'EF-QF741CTEGWW'}, totalPrice:{value:44990} };
+  const bundled = { ...cart, entries:[phone, line, accessory] };
+  const expected = { ...care, accessory:accessory.product.code, planSku:service.serviceProduct.code };
+  assert.equal(cartSnapshot(bundled, expected).accessoryPrice, 44990);
+  assert.throws(() => cartSnapshot(bundled, care));
+  assert.throws(() => cartSnapshot(cart, expected), /BUNDLE_MISMATCH/);
+  for (const row of [{...accessory,quantity:2},{...accessory,product:{code:'EF-OTHER'}}]) {
+    assert.throws(() => cartSnapshot({...cart,entries:[phone,line,row]}, expected), /BUNDLE_MISMATCH/);
+  }
   assert.equal(cartSnapshot(cart, care).planSku, service.serviceProduct.code);
+  assert.throws(() => cartSnapshot(cart, { ...care, planSku:'P-OTHER' }), /PLAN_REQUIRED/);
   assert.throws(() => cartSnapshot(cart, care, true), /PRESERVED/);
   assert.throws(() => cartSnapshot(cart, { ...care, carePrice: quote - 1 }), /PRICE_MISMATCH/);
   for (const entries of [[phone], [phone, phone, line], [line], [{ ...phone, quantity: 2 }, line]]) {
