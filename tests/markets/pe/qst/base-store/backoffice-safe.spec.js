@@ -4,6 +4,7 @@ import evidenceContext from "../../../../../reporting/evidence/evidenceContext";
 import peEvidenceMetadata from "../../../../../utils/qstPeEvidenceMetadata";
 import backofficeCredentials from "../../../../../utils/backofficeAdminCredentials.js";
 import peBackofficeTestData from "../../../../../utils/peBackofficeTestData.js";
+import { verifyPeOrderProcess } from "../../../../../flows/pe/qstOrderProcess";
 
 const { recordBusinessEvidence } = evidenceContext;
 const { getPeQstEvidenceMetadata } = peEvidenceMetadata;
@@ -14,15 +15,8 @@ function requirePeBackOffice(testInfo, zephyrId) {
   const target = (process.env.PE_QST_ENVIRONMENT || "S2").toLowerCase();
   process.env.BACKOFFICE_ENV = target;
   const credentials = getBackOfficeAdminCredentials();
-  test.skip(
-    !credentials.password,
-    `Shared BackOffice ${target.toUpperCase()} Admin credentials are required in playwright/.auth/backoffice-admin-${target}.json or the environment-specific runtime secret.`
-  );
+  if (!credentials.password) throw Error("BLOCKED: PE BackOffice admin credentials required");
   expect(credentials.environment).toBe(target);
-  testInfo.annotations.push({
-    type: "backoffice-admin-user",
-    description: credentials.username,
-  });
   recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata(zephyrId));
   return credentials;
 }
@@ -82,8 +76,20 @@ test.describe("PE QST - BackOffice official coverage", () => {
     });
   });
 
-  test("SAM-25104 @qst @pe @base-store @backoffice @safe @reuse - Order Process Shipping Requested baseline", async ({ page }, testInfo) => {
+  test("SAM-25104 @qst @pe @base-store @backoffice @destructive - Order Process", async ({ browser }, testInfo) => {
     const credentials = requirePeBackOffice(testInfo, "SAM-25104");
+    if (credentials.environment === "s2") {
+      await verifyPeOrderProcess(browser, testInfo, credentials);
+    } else {
+      expect(credentials.environment).toBe("s1");
+      const page = await browser.newPage();
+      try {
+        await verifyReferenceOrder(page, testInfo, credentials);
+      } finally { await page.close(); }
+    }
+  });
+
+  async function verifyReferenceOrder(page, testInfo, credentials) {
     const testData = getPeBackofficeTestData(process.env, { shippingRequested: true });
 
     const orders = new BackOfficeSearchPage(page);
@@ -110,7 +116,7 @@ test.describe("PE QST - BackOffice official coverage", () => {
     });
     testInfo.annotations.push({
       type: "qst-causality-note",
-      description: "This official checkpoint validates the configured PE campaign order in the environment-scoped BackOffice. Fulfillment mutation remains outside this read-only S2 QST.",
+      description: "S1 reference order only. No new S2 order or status transition is claimed.",
     });
-  });
+  }
 });

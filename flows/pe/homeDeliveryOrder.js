@@ -8,6 +8,9 @@ import guards from '../../utils/destructiveGuards';
 import evidence from '../../utils/peBusinessEvidence.cjs';
 import business from '../../reporting/evidence/evidenceContext';
 import { preparePeTracking } from './dstGuestTracking';
+import { reachPePickupPayment } from './dstGuestPickup';
+import pickup from '../../utils/peGuestPickup.cjs';
+import shipping from '../../utils/boShippingWindow.cjs';
 
 const reviewId = 'SAM-25101';
 const emailId = 'SAM-25100';
@@ -29,9 +32,12 @@ async function selectedDelivery(page, checkout, address) {
   }
 }
 
-export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
-  if (!['SAM-25090', reviewId, trackId, emailId].includes(id)) throw Error('PE_HOME_ORDER_SCOPE');
-  if (id !== 'SAM-25090' && (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
+export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090', verifyShipping) {
+  const processOrder = id === 'SAM-25104';
+  if (!['SAM-25090', 'SAM-25104', reviewId, trackId, emailId].includes(id)) throw Error('PE_HOME_ORDER_SCOPE');
+  if (processOrder && (typeof verifyShipping !== 'function' || process.env.TEST_SUITE !== 'P1/QST' ||
+      process.env.TEST_MARKET !== 'PE' || process.env.TEST_STORE !== 'BASE_STORE')) throw Error('PE_BO_CHECK_REQUIRED');
+  if (!processOrder && id !== 'SAM-25090' && (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       process.env.TEST_SUITE !== 'DST' || process.env.TEST_MARKET !== 'PE' || process.env.TEST_STORE !== 'BASE_STORE')) {
     throw Error(id === trackId ? 'BLOCKED: PE_TRACK_DIRECT_S2_REQUIRED' : 'BLOCKED: PE_REVIEW_DIRECT_S2_REQUIRED');
   }
@@ -65,7 +71,21 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
     await expect(page.locator('.cx-summary-label').filter({hasText:/Env[ií]o regular/i,visible:true}).first()).toBeVisible();
     await info.attach('PE selected delivery', {body:await delivery.screenshot({animations:'disabled',mask:[address,page.locator('input, .address__formatted-address')]}),contentType:'image/png'});
   });
-  guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE home order');
+  return submitGuestOrder(page, config, info, id, hold, payment, tracking, verifyShipping);
+}
+
+export async function verifyPePickupOrder(page, config, info) {
+  pickup.assertDirect(config, info);
+  const id = pickup.id;
+  const hold = submission.submissionHold('PE', config.environment, id);
+  hold.assertClear();
+  attempts.assertAvailable(config, { id });
+  const payment = await reachPePickupPayment(page, config, info);
+  return submitGuestOrder(page, config, info, id, hold, payment);
+}
+
+async function submitGuestOrder(page, config, info, id, hold, payment, tracking, verifyShipping) {
+  guards.requireOptIn('ALLOW_ORDER_SUBMIT','PE guest order');
   attempts.assertAvailable(config, {id});
   await payment.selectCreditCard();
   await payment.fillCardData(testData.card);
@@ -79,6 +99,7 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
       orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/orders\/[^/]+$/i,
       submitResponsePathPattern:/^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/pe-mercadoCC\/submitOrder$/i,
   });
+  const submitted = Date.now();
   const result = await test.step('Submit once and capture the new Samsung order', () => tracking
     ? submit()
     : evidence.captureBusinessExchange(page, info, 'Order Submit', submit, {matcher:/submitOrder|\/orders(?:\/|$)/i}));
@@ -87,7 +108,9 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
   expect(new URL(page.url()).origin).toBe(config.baseUrl.origin);
   expect(new URL(page.url()).pathname).toMatch(/^\/pe\//);
   expect(visible.replace(/^PE/i,'').split('_')[0]).toBe(result.orderCode.slice(2).split('_')[0]);
-  const proof = {sku:config.sku, orderCode:result.orderCode, homeDelivery:true, deliveryAddressMatched:true,
+  const confirmed = Date.now();
+  const proof = {sku:config.sku, orderCode:result.orderCode,
+    ...(id === pickup.id ? { storePickup:true, collapsedPickupMatched:true } : { homeDelivery:true, deliveryAddressMatched:true }),
     paymentMode:'pe-mercadoCC', authorizedSubmit:true, confirmationValidated:true};
   await evidence.attachOrderEvidence(info, proof);
   business.recordBusinessEvidence(info, proof);
@@ -103,6 +126,10 @@ export async function verifyPeHomeOrder(page, config, info, id = 'SAM-25090') {
     });
   }
   if (tracking) await tracking.verify(result.orderCode);
+  if (id === 'SAM-25104') {
+    const finalStatus = await verifyShipping(shipping.statusWindow(result.orderCode, submitted, confirmed));
+    business.recordBusinessEvidence(info, { ...proof, finalStatus });
+  }
   journal.confirm(result.orderCode);
   hold.confirmed(result.orderCode);
 }

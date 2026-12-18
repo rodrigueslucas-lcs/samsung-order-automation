@@ -51,6 +51,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'CO' && directId === 'SAM-24917' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
     (market === 'CL' && directId === 'SAM-24827' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
     (market === 'MX' && directId === 'SAM-25008' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
+    (market === 'PE' && directId === 'SAM-25091' && cases[0].kind === 'store-pickup') ||
     (market === 'PE' && directId === 'SAM-25098' && cases[0].kind === 'rewards-payment' && env.ALLOW_REWARDS_REDEEM === '1') ||
     (market === 'PE' && directId === 'SAM-25100' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
     (market === 'PE' && directId === 'SAM-25101' && cases[0].kind === 'review-order') ||
