@@ -41,7 +41,7 @@ async function readCurrentCart(page, observed) {
 }
 
 export async function runClEppReceipt(page, info, id) {
-  if (!['SAM-24838', 'SAM-24859', 'SAM-24861', 'SAM-24868'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
+  if (!['SAM-24838', 'SAM-24859', 'SAM-24861', 'SAM-24868', 'SAM-24870'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
   const config = dstEppConfiguration('CL');
   admission.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -113,7 +113,7 @@ export async function runClEppReceipt(page, info, id) {
       Object.assign(checks, { homeDelivery: true, deliveryTermsChecked: true, collapsedAddressValidated: true });
     } else if (pickup) {
       Object.assign(checks, { storePickup: true, pickupStockVerified: true, collapsedPickupValidated: true });
-    } else {
+    } else if (id === 'SAM-24868') {
       const main = page.getByRole('main');
       const name = receipt.reviewLabel;
       const review = main.getByRole('button', { name }).or(main.getByRole('link', { name })).filter({ visible: true });

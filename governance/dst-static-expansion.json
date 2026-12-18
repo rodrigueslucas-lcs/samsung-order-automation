@@ -3873,6 +3873,78 @@
       ],
       "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
       "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
+    },
+    {
+      "id": "SAM-24870",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "order-process",
+      "block": "order-process",
+      "title": "Order Process",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified S2 EPP FIRST, eligible product, empty cart, both submit grants and sandbox card, no unresolved order. Requires verified EPP_BACKOFFICE_URL mapping to S2, Orders read access and Shipping Requested after 5 to 10 minutes."
+      ],
+      "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+      "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+    },
+    {
+      "id": "SAM-24959",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "order-process",
+      "block": "order-process",
+      "title": "Order Process",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified S2 EPP FIRST, eligible product, empty cart, both submit grants and sandbox card, no unresolved order. Requires verified EPP_BACKOFFICE_URL mapping to S2, Orders read access and Shipping Requested after 5 to 10 minutes."
+      ],
+      "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+      "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+    },
+    {
+      "id": "SAM-25051",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "order-process",
+      "block": "order-process",
+      "title": "Order Process",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified S2 EPP FIRST, eligible product, empty cart, both submit grants and sandbox card, no unresolved order. Requires verified EPP_BACKOFFICE_URL mapping to S2, Orders read access and Shipping Requested after 5 to 10 minutes."
+      ],
+      "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+      "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+    },
+    {
+      "id": "SAM-25144",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "order-process",
+      "block": "order-process",
+      "title": "Order Process",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified S2 EPP FIRST, eligible product, empty cart, both submit grants and sandbox card, no unresolved order. Requires verified EPP_BACKOFFICE_URL mapping to S2, Orders read access and Shipping Requested after 5 to 10 minutes."
+      ],
+      "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
+      "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
     }
   ]
 }

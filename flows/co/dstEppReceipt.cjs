@@ -4,7 +4,7 @@ const scope = 'co_epp_agre';
 
 function requireCoReceipt(info, config, id, env = process.env, journal = attempts) {
   assertReceiptRun(info, config, id, env);
-  if (!['SAM-24928', 'SAM-24948', 'SAM-24949', 'SAM-24955', 'SAM-24957'].includes(id) || config.program !== scope ||
+  if (!['SAM-24928', 'SAM-24948', 'SAM-24949', 'SAM-24955', 'SAM-24957', 'SAM-24959'].includes(id) || config.program !== scope ||
       (config.apiSite && config.apiSite !== scope) || !/^[A-Z0-9-]+$/.test(config.sku || '') ||
       config.pdpUrl?.href !== config.rootUrl.href + 'p/' + config.sku) {
     throw Error('CO_EPP_RECEIPT_PRODUCT_REQUIRED');

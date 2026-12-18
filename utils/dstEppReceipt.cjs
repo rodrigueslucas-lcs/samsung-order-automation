@@ -15,6 +15,10 @@ const receipts = {
   'SAM-24949': ['CO', 'store-pickup'],
   'SAM-25040': ['MX', 'home-delivery'],
   'SAM-25133': ['PE', 'home-delivery'],
+  'SAM-24870': ['CL', 'order-process'],
+  'SAM-24959': ['CO', 'order-process'],
+  'SAM-25051': ['MX', 'order-process'],
+  'SAM-25144': ['PE', 'order-process'],
 };
 
 function isReceipt(entry) {

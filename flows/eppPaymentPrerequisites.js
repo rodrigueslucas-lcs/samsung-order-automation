@@ -122,7 +122,9 @@ export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProvi
 }
 
 export async function runEppPaymentPrerequisiteCase(page,cfg,options){
-  test.setTimeout(420000);
+  // Preserve unlimited runs and longer parent cases (e.g. BO preflight + checkout).
+  const timeout = test.info?.().timeout;
+  if (timeout > 0 && timeout < 420000) test.setTimeout(420000);
   const prior=attempts.pendingEppOrderAttempt(cfg,'card');
   if(options?.kind==='card'&&!options?.confirmationOnly&&process.env.EPP_RESUME_PENDING_ORDER!=='1'&&cfg.market==='MX'&&cfg.environment==='S2'&&cfg.program==='pymesmx'&&prior?.status==='SUBMITTING'&&prior.providerBusinessCode===601){
     // Read-only recovery of a recorded rejection precedes any cart mutation.

@@ -17,7 +17,7 @@ import assertions from '../../utils/eppBusinessAssertions.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
 export async function placePeEppOrder(page, info, id) {
-  if (!['SAM-25111', 'SAM-25133', 'SAM-25142'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
+  if (!['SAM-25111', 'SAM-25133', 'SAM-25142', 'SAM-25144'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
   const homeDelivery = id === 'SAM-25133';
   const config = dstEppConfiguration('PE');
   receipts.assertReceiptRun(info, config, id);
@@ -91,6 +91,10 @@ export async function placePeEppOrder(page, info, id) {
     }
     if (homeDelivery) {
       evidence.recordBusinessEvidence(info, { ...proof, homeDeliveryVerified: true });
+      return;
+    }
+    if (id === 'SAM-25144') {
+      evidence.recordBusinessEvidence(info, proof);
       return;
     }
     const main = page.getByRole('main');

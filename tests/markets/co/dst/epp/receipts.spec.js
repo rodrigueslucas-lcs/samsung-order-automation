@@ -1,3 +1,4 @@
+import { verifyEppOrderProcess } from '../../../../../flows/smb/dstEppOrderProcess';
 import { test, expect } from '../../../../../utils/eppTestFixtures';
 import config from '../../../../../config/markets/epp';
 import { openEppStore } from '../../../../../flows/eppStorefront';
@@ -85,4 +86,8 @@ test('SAM-24955 @dst @co @epp @p2 @registered @destructive - Order confirmation 
 
 test('SAM-24957 @dst @co @epp @p2 @registered @destructive - Review the Order button on order confirmation screen', async ({ page }, info) => {
   await verifyReceipt(page, info, 'SAM-24957');
+});
+
+test('SAM-24959 @dst @co @epp @p2 @registered @destructive @backoffice - Order Process', async ({ browser, page }, info) => {
+  await verifyEppOrderProcess(browser, page, info, 'CO', 'SAM-24959', verifyReceipt);
 });

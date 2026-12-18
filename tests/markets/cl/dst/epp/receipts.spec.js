@@ -1,3 +1,4 @@
+import { verifyEppOrderProcess } from '../../../../../flows/smb/dstEppOrderProcess';
 import { test } from '../../../../../utils/eppTestFixtures';
 import { runClEppReceipt } from '../../../../../flows/cl/dstEppReceipt';
 
@@ -18,4 +19,8 @@ test('SAM-24861 @dst @cl @epp @p2 @registered @destructive - Validate store pick
 
 test('SAM-24868 @dst @cl @epp @p2 @registered @destructive - Review the Order button on order confirmation screen', async ({ page }, info) => {
   await runClEppReceipt(page, info, 'SAM-24868');
+});
+
+test('SAM-24870 @dst @cl @epp @p2 @registered @destructive @backoffice - Order Process', async ({ browser, page }, info) => {
+  await verifyEppOrderProcess(browser, page, info, 'CL', 'SAM-24870', runClEppReceipt);
 });
