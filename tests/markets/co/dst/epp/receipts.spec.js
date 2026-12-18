@@ -8,6 +8,7 @@ import { runEppPaymentPrerequisiteCase } from '../../../../../flows/eppPaymentPr
 import { validateMxEppConfirmation } from '../../../../../flows/eppMxCardPayment';
 import receipt from '../../../../../flows/co/dstEppReceipt.cjs';
 import { watchCoHomeDelivery } from '../../../../../flows/co/dstEppDelivery';
+import { watchCoPickup } from '../../../../../flows/co/dstEppPickup';
 import evidence from '../../../../../reporting/evidence/evidenceContext';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block' });
@@ -37,12 +38,13 @@ async function verifyReceipt(page, info, id) {
     ]);
     receipt.assertEmptyCart(response.ok() ? await response.json() : null);
   });
-  const coHomeProof = id === 'SAM-24948' ? watchCoHomeDelivery(page, cfg, info) : undefined;
+  const coDeliveryProof = id === 'SAM-24948' ? watchCoHomeDelivery(page, cfg, info)
+    : id === 'SAM-24949' ? watchCoPickup(page, cfg, info) : undefined;
   try {
-    await runEppPaymentPrerequisiteCase(page, cfg, { kind: 'card', coHomeProof });
-    coHomeProof?.assertComplete();
+    await runEppPaymentPrerequisiteCase(page, cfg, { kind: 'card', coDeliveryProof });
+    coDeliveryProof?.assertComplete();
   } finally {
-    coHomeProof?.stop();
+    coDeliveryProof?.stop();
   }
   const orderCode = receipt.confirmedCoReceipt(cfg, process.env.EPP_RUN_ID);
   await validateMxEppConfirmation(page, cfg, orderCode);
@@ -60,7 +62,8 @@ async function verifyReceipt(page, info, id) {
     await info.attach('CO EPP review order', { body: await review.screenshot(), contentType: 'image/png' });
   }
   evidence.recordBusinessEvidence(info, { market: 'CO', environment: 'S2', store: 'EPP', suite: 'DST',
-    zephyrId: id, orderCode, createdInThisExecution: true, ...(id === 'SAM-24957' ? { reviewOrderVisible: true } : {}) });
+    zephyrId: id, orderCode, createdInThisExecution: true, ...(id === 'SAM-24957' ? { reviewOrderVisible: true } : {}),
+    ...(id === 'SAM-24949' ? { storePickup: true, collapsedPickupValidated: true } : {}) });
 }
 
 test('SAM-24928 @dst @co @epp @p2 @registered @destructive - My Orders page', async ({ page }, info) => {
@@ -70,6 +73,10 @@ test('SAM-24928 @dst @co @epp @p2 @registered @destructive - My Orders page', as
 
 test('SAM-24948 @dst @co @epp @p2 @registered @destructive - Validate home delivery', async ({ page }, info) => {
   await verifyReceipt(page, info, 'SAM-24948');
+});
+
+test('SAM-24949 @dst @co @epp @p2 @registered @destructive - Validate store pick up delivery option is available on checkout page', async ({ page }, info) => {
+  await verifyReceipt(page, info, 'SAM-24949');
 });
 
 test('SAM-24955 @dst @co @epp @p2 @registered @destructive - Order confirmation screen', async ({ page }, info) => {

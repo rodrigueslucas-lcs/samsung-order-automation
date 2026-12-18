@@ -4,6 +4,7 @@ import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHisto
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { completeClEppCheckout } from '../eppClCheckout';
 import { prepareClEppHomeDelivery } from './dstEppDelivery';
+import { prepareClEppPickup } from './dstEppPickup';
 import { submitClEppCard } from '../eppMxCardPayment';
 import paymentCart from './paymentCart.cjs';
 import admission from '../../utils/dstEppReceipt.cjs';
@@ -40,7 +41,7 @@ async function readCurrentCart(page, observed) {
 }
 
 export async function runClEppReceipt(page, info, id) {
-  if (!['SAM-24838', 'SAM-24859', 'SAM-24868'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
+  if (!['SAM-24838', 'SAM-24859', 'SAM-24861', 'SAM-24868'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
   const config = dstEppConfiguration('CL');
   admission.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -75,9 +76,11 @@ export async function runClEppReceipt(page, info, id) {
     // Capture only the isolated receipt CTA, never customer or payment fields.
     const capture = async () => {};
     const home = id === 'SAM-24859';
+    const pickup = id === 'SAM-24861';
     let validateDelivery;
-    if (home) {
-      validateDelivery = await prepareClEppHomeDelivery(page, config, info);
+    if (home || pickup) {
+      const prepare = pickup ? prepareClEppPickup : prepareClEppHomeDelivery;
+      validateDelivery = await prepare(page, config, info);
       validateDelivery(await readCurrentCart(page, added));
     } else {
       const blocker = await completeClEppCheckout(page, config, capture);
@@ -92,7 +95,7 @@ export async function runClEppReceipt(page, info, id) {
         await requireIdentity();
         const current = await readCurrentCart(page, added);
         receipt.assertCart(current, config.sku, cartCode);
-        if (home) validateDelivery(current);
+        if (validateDelivery) validateDelivery(current);
         return baseline;
       },
       afterSubmit: baseline => reader.afterSubmit(baseline),
@@ -108,6 +111,8 @@ export async function runClEppReceipt(page, info, id) {
       Object.assign(checks, { previousOrderVisible: true, currentOrderVisible: true });
     } else if (home) {
       Object.assign(checks, { homeDelivery: true, deliveryTermsChecked: true, collapsedAddressValidated: true });
+    } else if (pickup) {
+      Object.assign(checks, { storePickup: true, pickupStockVerified: true, collapsedPickupValidated: true });
     } else {
       const main = page.getByRole('main');
       const name = receipt.reviewLabel;

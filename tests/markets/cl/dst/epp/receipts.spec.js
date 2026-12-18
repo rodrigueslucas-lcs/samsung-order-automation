@@ -12,6 +12,10 @@ test('SAM-24859 @dst @cl @epp @p2 @registered @destructive - Validate home deliv
   await runClEppReceipt(page, info, 'SAM-24859');
 });
 
+test('SAM-24861 @dst @cl @epp @p2 @registered @destructive - Validate store pick up delivery option is available on checkout page', async ({ page }, info) => {
+  await runClEppReceipt(page, info, 'SAM-24861');
+});
+
 test('SAM-24868 @dst @cl @epp @p2 @registered @destructive - Review the Order button on order confirmation screen', async ({ page }, info) => {
   await runClEppReceipt(page, info, 'SAM-24868');
 });

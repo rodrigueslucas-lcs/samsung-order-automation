@@ -29,16 +29,10 @@ async function choosePickupArea(page, panel, field, name) {
   await expect(control).toContainText(name);
 }
 
-export async function reachClPickupPayment(page, config, observe, guestEmail) {
-  await reachClGuestDelivery(page, config, observe, guestEmail);
-  const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
-  await test.step('Enter a new address and select the Samsung store pickup tab', async () => {
-    await fillAddress(page, shipping);
+export async function selectClPickupStore(page, shipping) {
     const pickup = shipping.getByRole('tab', { name:/^Retiro en Tienda$/i });
     await pickup.click({ timeout:30000 });
     await expect(pickup).toHaveAttribute('aria-selected', 'true');
-  });
-  await test.step('Choose an in-stock Samsung store and verify the collection window', async () => {
     const panel = shipping.getByRole('tabpanel', { name:/^Retiro en Tienda$/i });
     await choosePickupArea(page, panel, 'region', /Metropolitana de Santiago/i);
     await choosePickupArea(page, panel, 'district', /^Maip[uú]$/i);
@@ -50,6 +44,15 @@ export async function reachClPickupPayment(page, config, observe, guestEmail) {
     await radio.locator('xpath=ancestor::label[1]').click({ timeout:15000 });
     await expect(radio).toBeChecked();
     await expect(panel).toContainText(/Tu pedido estar[aá] listo entre\s+\d+\s+a\s+\d+\s+d[ií]as h[aá]biles/i);
+    return radio;
+}
+
+export async function reachClPickupPayment(page, config, observe, guestEmail) {
+  await reachClGuestDelivery(page, config, observe, guestEmail);
+  const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+  await test.step('Enter a new address and choose an in-stock Samsung store with a collection window', async () => {
+    await fillAddress(page, shipping);
+    const radio = await selectClPickupStore(page, shipping);
     await fillAddress(page, shipping);
     const terms = shipping.getByRole('checkbox', { name:/^Acepto los t[eé]rminos y condiciones de Samsung\.com\/cl/i });
     if (!await terms.isChecked()) await terms.check({ force:true });
@@ -58,6 +61,10 @@ export async function reachClPickupPayment(page, config, observe, guestEmail) {
     await shipping.getByRole('button', { name:/Continuar al pago/i }).click({ timeout:30000 });
     await expect(page).toHaveURL('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_PAYMENT', { timeout:60000 });
   });
+  await verifyClPickupSummary(page, shipping);
+}
+
+export async function verifyClPickupSummary(page, shipping) {
   await test.step('Check the collapsed delivery summary against the selected store', async () => {
     const destination = page.locator('.address-details__delivery-address .address__formatted-address:visible');
     await expect(destination).toHaveText(/^\s*Dorcas,\s*7,\s*Maip[uú],\s*Metropolitana de Santiago,\s*Chile(?:,\s*\d+)?\s*$/i, { timeout:30000 });

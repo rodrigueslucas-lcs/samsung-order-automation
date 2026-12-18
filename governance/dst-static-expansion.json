@@ -3837,6 +3837,42 @@
       ],
       "stepsSha256": "c24edb90cf0bacf29ec46b6bd84af01f015fd688280e29f6d73ece4ad62aa9c5",
       "expectedSha256": "6df883842c35c775e6f79b994e008e8dd38a2e8f58ee6f768e587a73f7448e96"
+    },
+    {
+      "id": "SAM-24861",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "store-pickup",
+      "block": "store-pickup",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified CL S2 Alianzas FIRST, empty cart, eligible Samsung Arauco Maipu SKU and stock, approved delivery and sandbox card, both submit grants. No unresolved submission."
+      ],
+      "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+      "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
+    },
+    {
+      "id": "SAM-24949",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "store-pickup",
+      "block": "store-pickup",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified CO S2 co_epp_agre FIRST, empty cart, eligible SKU and available Casa Samsung Bogota slot, saved QA address, sandbox card and both submit grants. No unresolved submission."
+      ],
+      "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+      "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
     }
   ]
 }
