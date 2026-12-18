@@ -28,18 +28,34 @@ function identityEnv(market, environment, slot, baseEnv = process.env) {
   if (slot === 'second') env[`${upper}_AUTH_MANUAL`] = '1';
   return env;
 }
-function runNodeScript(script, env, { spawnChild = spawn, timeoutMs = 240000, stdout = () => {}, stderr = () => {} } = {}) {
+function runNodeScript(script, env, { spawnChild = spawn, timeoutMs = 240000, stdout = () => {}, stderr = () => {}, verifierCleanupMs = 45000, verifierDrainMs = 2000 } = {}) {
   return new Promise((resolve, reject) => {
     const args = env.AUTH_MARKET_LEASE ? ['scripts/auth-leased-child.cjs', script] : [script];
     const child = spawnChild(process.execPath, args, { env, stdio: ['ignore','pipe','pipe'], windowsHide: true });
     let audit, handoff, lineBuffer = '', errorTail = '', diagnostic = null, structuredIssue = false;
-    let timedOut = false;
-    const timer = setTimeout(() => { timedOut = true; child.kill('SIGTERM'); }, timeoutMs);
+    // Only the short-lived Base Store verifier. Never shorten a human login,
+    // handoff, package or publication on the strength of a line of output.
+    const verifier = env.AUTH_KEEPALIVE === '1' && /^scripts\/auth-verify-(?:co|cl|mx|pe)\.cjs$/.test(script);
+    let timedOut = false, exited = false, cleanupTimer, drainTimer;
+    const expire = () => {
+      if (timedOut || exited) return;
+      timedOut = true;
+      child.kill('SIGTERM');
+    };
+    const timer = setTimeout(expire, timeoutMs);
     // Output is consumed but never retained in returned results/checkpoints.
     child.stdout?.on('data', chunk => {
       const lines = (lineBuffer + String(chunk)).split(/\r?\n/); lineBuffer = lines.pop().slice(-2048);
       for (const line of lines) if (line.startsWith('AUTH_HEALTH_AUDIT ')) {
-        try { const value = JSON.parse(line.slice('AUTH_HEALTH_AUDIT '.length)); if (Number.isInteger(value.accountPages) && value.accountPages >= 0 && typeof value.statePersisted === 'boolean') audit = {accountPages:value.accountPages,statePersisted:value.statePersisted}; } catch {}
+        try {
+          const value = JSON.parse(line.slice('AUTH_HEALTH_AUDIT '.length));
+          if (Number.isInteger(value.accountPages) && value.accountPages >= 0 && typeof value.statePersisted === 'boolean') {
+            audit = {accountPages:value.accountPages,statePersisted:value.statePersisted};
+            // The audit immediately precedes disconnect (5s) and owned server
+            // shutdown (30s). It is not proof that the verifier exited cleanly.
+            if (verifier && !cleanupTimer && !exited) cleanupTimer = setTimeout(expire, verifierCleanupMs);
+          }
+        } catch {}
       }
       else if(line.startsWith('AUTH_HEALTH_ISSUE ')) {
         try { const value = JSON.parse(line.slice('AUTH_HEALTH_ISSUE '.length)); if (VERIFICATION_ISSUES.includes(value.reason)) { diagnostic = value.reason; structuredIssue = true; } } catch {}
@@ -64,9 +80,31 @@ function runNodeScript(script, env, { spawnChild = spawn, timeoutMs = 240000, st
     const stop = signal => child.kill(signal);
     const interrupt = () => stop('SIGINT'), terminate = () => stop('SIGTERM');
     process.once('SIGINT', interrupt); process.once('SIGTERM', terminate);
-    const cleanup = () => { clearTimeout(timer); process.removeListener('SIGINT', interrupt); process.removeListener('SIGTERM', terminate); };
+    const cleanup = () => {
+      clearTimeout(timer); clearTimeout(cleanupTimer); clearTimeout(drainTimer);
+      process.removeListener('SIGINT', interrupt); process.removeListener('SIGTERM', terminate);
+    };
     child.once('error', () => { cleanup(); reject(new Error('Keep-alive child could not start.')); });
-    child.once('close', (code, signal) => { cleanup(); resolve({ code: code ?? 1, signal: signal || null, timedOut, audit, handoff, diagnostic }); });
+    const complete = (code, signal) => {
+      cleanup();
+      if (verifier && timedOut && !structuredIssue) diagnostic = 'VERIFICATION_TIMEOUT';
+      resolve({ code: code ?? 1, signal: signal || null, timedOut, audit, handoff, diagnostic });
+    };
+    child.once('close', complete);
+    if (verifier) child.once('exit', (_code, signal) => {
+      // An inherited Windows pipe can outlive Node. Wait for normal close
+      // first. Only after proven process exit may we abandon our own pipe
+      // readers. A truncated result is never accepted as a healthy session.
+      exited = true;
+      clearTimeout(timer); clearTimeout(cleanupTimer);
+      drainTimer = setTimeout(() => {
+        timedOut = true;
+        child.removeListener('close', complete);
+        child.stdout?.destroy();
+        child.stderr?.destroy();
+        complete(21, signal);
+      }, verifierDrainMs);
+    });
   });
 }
 async function verifyIdentity({ market, environment, slot, env = process.env, attempts = 2 }, { acquire = acquireRefreshLock, runScript = runNodeScript, log = console.log, pause = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
@@ -82,6 +120,10 @@ async function verifyIdentity({ market, environment, slot, env = process.env, at
       if (result.code === 0 && !result.timedOut && !result.signal && result.audit?.statePersisted && result.audit?.accountPages === 0) return { market, environment, slot, status: 'HEALTHY', attempts: attempt, code: 0, audit: result.audit };
       diagnostics.push(result.diagnostic || null); audits.push(result.audit || null);
       outcomes.push(result.timedOut || result.signal ? 21 : result.code === 0 ? 22 : result.code);
+      // A supervisor timeout or an interrupted child cannot confirm logout.
+      // Yield this slot until the next cycle instead of stacking a second
+      // full process deadline on the same market lease.
+      if (result.timedOut || result.signal) break;
       // At logon a failed startup probe can precede a positive signed-out
       // result. Confirm that result once more instead of stranding an expired
       // identity as UNPROVEN for the whole cycle. Only two consecutive
