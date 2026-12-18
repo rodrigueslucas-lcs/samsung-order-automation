@@ -678,3 +678,9 @@ PE SAM-25057 (My Orders page) used UN65DU8200GXPE with delivery to Miraflores fo
 The PE UPP recorder now watches for transient checkout messages and attaches the ordered HTTP stages with allowlisted business codes. This requires runtime verification on a subsequent attempt. Local evidence is under test-results/sam/pe/s2/5d180ec3-32ad-46e4-80af-c1f34bcde359 and test-results/qst-followup/pe24-order2.
 
 MX DST SAM-24966 (My Orders page) reached the account history after renewed login. The initial cart contained existing products. The test preserved them before checkout. See test-results/dst/mx/base_store/p2/1797611908153-37912/results.json.
+
+### CL S2 official P1 build 30 (2026-12-18)
+
+Jenkins reached the 75-minute pipeline limit after Playwright had finished 31 cases. The workspace results.json under test-results/jenkins/cl-qst recorded 26 passes, 3 failures and 2 skips requiring investigation. The summed duration of non-skipped cases grew from 2,525 seconds in build 29 to 3,382 seconds. SAM-24786 (place an order and look up current and previous orders) increased from 187 to 407 seconds. Its trace and those for SAM-24822 (registered card payment) and SAM-24826 (order confirmation screen) each show a 120-second wait before authenticated order reconciliation.
+
+The full unfiltered CL S2 official P1 pipeline now has 120 minutes including report generation. Targeted jobs, EPP and individual test deadlines are unchanged. Check with `node --test governance/tests/coJenkinsLane.test.cjs governance/tests/coJenkinsPreqa.test.cjs`. A completed full run with published reports is still required to verify CI headroom.
