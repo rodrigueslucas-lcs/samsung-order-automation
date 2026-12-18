@@ -17,7 +17,7 @@ function parse(argv) {
   }
   for (const arg of args) {
     const match = /^--(market|store|env|suite)=([a-zA-Z1-2_-]+)$/.exec(arg)
-      || /^--(headed|headless|debug|pause-before-payment|new-order|list)$/.exec(arg);
+      || /^--(headed|headless|debug|pause-before-payment|manual-payment|new-order|list)$/.exec(arg);
     if (!match || Object.hasOwn(opt, match[1])) throw Error('Unknown or repeated option.');
     opt[match[1]] = match[2]?.toUpperCase() || true;
   }
@@ -43,6 +43,13 @@ function parse(argv) {
   if (!selected.length) throw Error('No executable official case in this scope. Check ID, market, store and suite.');
   if (new Set(selected.map(c => c.id)).size !== selected.length) throw Error('Ambiguous official ID.');
   const first = selected[0];
+  if (opt['manual-payment']) {
+    if (opt.id !== 'SAM-24914' || opt.env !== 'S2' || !opt['new-order'] ||
+        opt.headless || opt.debug || opt['pause-before-payment']) {
+      throw Error('The Addi manual mode requires SAM-24914 --env=S2 --new-order --manual-payment without headless, debug or pause.');
+    }
+    opt.headed = true;
+  }
   if (opt['pause-before-payment'] && (!opt.id || !supportsPause(opt.id))) throw Error('No pre-payment checkpoint for this selection. Use a supported single SAM.');
   if (opt['pause-before-payment'] && opt.id === 'SAM-24914' && environment !== 'S2') throw Error('The Addi payment checkpoint requires S2.');
   return { ...opt, suite: first.suite, market: first.market, store: first.store, environment,
@@ -58,6 +65,11 @@ function plan(argv, source = process.env) {
   delete env.DST_TARGET_IDS;
   delete env.PWDEBUG;
   delete env.SAM_PAUSE_BEFORE_PAYMENT;
+  delete env.SAM_MANUAL_PAYMENT;
+  if (selection['manual-payment'] && !list) {
+    if (env.CI || env.JENKINS_URL || env.BUILD_TAG || env.JENKINS_HOME) throw Error('The Addi manual mode is local only.');
+    env.SAM_MANUAL_PAYMENT = id;
+  }
   for (const code of ['MX', 'CL', 'CO', 'PE']) {
     delete env[code + '_QST_TARGET_IDS'];
     delete env[code + '_QST_ENVIRONMENT'];

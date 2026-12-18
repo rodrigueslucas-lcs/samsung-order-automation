@@ -987,31 +987,38 @@ test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay"
           requirePaymentSubmitOptIn();
           if (i.retry || new URL(page.url()).origin !== 'https://stg2.shop.samsung.com')
             throw Error('CO_ADDI_SINGLE_S2_SUBMISSION_REQUIRED');
-          const pay = panel.getByRole('button',{name:/^Pagar ahora$/i});
+          const { addiButton, addiRequest, manualAddi, keepResultOpen } = require('../../../../../utils/coAddiPayment.cjs');
+          const pay = addiButton(panel);
           await expect(pay).toBeEnabled();
           const hold = require('../../../../../utils/qstSubmissionHold.cjs').submissionHold('CO','S2','SAM-24914');
-          hold.begin();
-          const [response] = await Promise.all([
-            page.waitForResponse(r => {
-              const url = new URL(r.url());
-              return r.request().method()==='POST' && url.origin==='https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-                /^\/tokocommercewebservices\/v2\/co\/users\/current\/carts\/[^/]+\/paymentmodes\/co-addipay\/submitOrder$/i.test(url.pathname);
-            },{timeout:60000}),
-            pay.click(),
-          ]);
+          const manual = process.env.SAM_MANUAL_PAYMENT === 'SAM-24914';
+          let response;
+          if (manual) {
+            response = await manualAddi(page, pay, i, hold);
+          } else {
+            hold.begin();
+            [response] = await Promise.all([
+              page.waitForResponse(r => addiRequest(r.request()), { timeout:60000 }),
+              pay.click(),
+            ]);
+          }
           const result = await response.json().catch(()=>null);
           const code = result?.type==='submitOrderDataWsDto' && /^\d{1,4}$/.test(String(result.code)) ? String(result.code) : null;
           const known = code==='601' && result.details==='payment generic error' &&
             result.openPaymentPageInIframe===false &&
             Array.isArray(result.errorMessages) && result.errorMessages.includes('checkout.multi.paymentMethod.addPaymentDetails.paymentError');
           await i.attach('CO Addi submit outcome',{body:JSON.stringify({http:response.status(),code,known}),contentType:'application/json'});
-          if (known) {
-            const alert = page.getByRole('alert').filter({hasText:/paymentError|Error procesando el pago/i}).first();
-            await expect(alert).toBeVisible({timeout:15000});
-            await i.attach('CO Addi payment error',{body:await alert.screenshot(),contentType:'image/png'});
-            throw Error('RT-806107 CO S2 co-addipay submitOrder 601 payment generic error, no iframe');
+          try {
+            if (known) {
+              const alert = page.getByRole('alert').filter({hasText:/paymentError|Error procesando el pago/i}).first();
+              await expect(alert).toBeVisible({timeout:15000});
+              await i.attach('CO Addi payment error',{body:await alert.screenshot(),contentType:'image/png'});
+              throw Error('RT-806107 CO S2 co-addipay submitOrder 601 payment generic error, no iframe');
+            }
+            throw Error('CO ADDI submitOrder HTTP '+response.status()+' code '+(code||'unknown')+'. Provider and callback not verified.');
+          } finally {
+            if (manual) await keepResultOpen(page);
           }
-          throw Error('CO ADDI submitOrder HTTP '+response.status()+' code '+(code||'unknown')+'. Provider and callback not verified.');
         }
         // Campaigns retain the earlier ticket until a separate revalidation.
         test.skip(true,'BLOCKED: CO S2 co-addipay selected. Manual submitOrder 601 payment generic error, no iframe. Submission suspended pending provider revalidation. No automated order.');
