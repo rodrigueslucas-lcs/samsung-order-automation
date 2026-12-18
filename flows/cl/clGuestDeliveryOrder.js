@@ -43,7 +43,13 @@ async function verifyHomeDelivery(page, info, stage) {
     await expect(shipping.locator('input[name="line1"]:visible').first()).toHaveValue('123');
     const terms = shipping.getByRole('checkbox', { name:/^Acepto los t[eé]rminos y condiciones de Samsung\.com\/cl/i });
     await expect(shipping.getByRole('link', { name:/^t[eé]rminos y condiciones$/i })).toBeVisible();
-    if (!await terms.isChecked()) await terms.check({ force:true });
+    // The hidden Material input may be covered during delivery updates.
+    // Use its own visible checkbox target, keeping actionability checks enabled.
+    await expect(terms).toBeEnabled();
+    if (!await terms.isChecked()) {
+      const target = terms.locator('xpath=ancestor::mat-checkbox[1]').locator('.mdc-checkbox');
+      await target.click({ timeout: 15000 });
+    }
     await expect(terms).toBeChecked();
   }
   if (stage === 'payment') {
@@ -92,7 +98,7 @@ async function submitOnce(page, payment, guard, info) {
     receipt = response.json().catch(() => null).then(async body => {
       const businessCode = /^\d{3}$/.test(String(body?.code)) ? String(body.code) : undefined;
       await info.attach('CL-guest-submit-response', {
-        body: JSON.stringify({ method:'POST', endpoint:'cl-mercadoCC/submitOrder',
+        body: JSON.stringify({ method:'POST', endpoint: new URL(response.url()).pathname.split('/').slice(-2).join('/'),
           httpStatus:response.status(), businessCode }),
         contentType:'application/json',
       });
@@ -202,9 +208,46 @@ export async function runClGuestOrder(browser, info, id, prepareTracking) {
         storePickup:true, pickupStockVerified:true, deliveryTermsChecked:true, collapsedAddressValidated:true,
       });
       const method = new MarketPaymentPage(page, { market: 'CL' });
-      await method.selectCreditCard();
-      await expect(method.creditCardOption.locator('img.payment-image.cl-mercadoCC')).toHaveCount(1);
-      await guard.verifyQuote();
+      const panelEvents = [];
+      const isPanel = request => /\/paymentmodes\/cl-(?:UPPMercadoCC|mercadoCC)\/(details|submitOrder)$/.exec(new URL(request.url()).pathname)?.[1];
+      const recordResponse = response => {
+        const stage = isPanel(response.request());
+        if (stage) panelEvents.push({ stage, httpStatus:response.status() });
+      };
+      const recordFailure = request => {
+        const stage = isPanel(request);
+        if (stage) panelEvents.push({ stage, failed:true, blockedByClient:request.failure()?.errorText?.includes('BLOCKED_BY_CLIENT') });
+      };
+      page.on('response', recordResponse);
+      page.on('requestfailed', recordFailure);
+      try {
+        const option = method.creditCardOption;
+        const automatic = pickup && await option.getAttribute('aria-expanded') === 'true';
+        try {
+          await method.selectCreditCard();
+        } catch (error) {
+          // CL pickup can auto-expand and fetch a quote without starting UPP.
+          // The context guard has observed every submission since page creation.
+          if (!automatic || !method.clUppCredit || error.name !== 'TimeoutError' ||
+              await option.getAttribute('aria-expanded') !== 'true' ||
+              await page.locator('iframe[name="cardNumber"], [role="alert"]:visible, .overlay-spinner:visible').count() ||
+              !await guard.allowPanelReopen()) throw error;
+          await option.click();
+          await expect(option).toHaveAttribute('aria-expanded', 'false');
+          await method.selectCreditCard();
+        }
+      } catch (error) {
+        const frames = await page.locator('iframe[name="cardNumber"]').count();
+        await info.attach('CL-guest-card-setup', { contentType:'application/json',
+          body:JSON.stringify({ upp:!!method.clUppCredit, frames, panelEvents }) });
+        throw error;
+      } finally {
+        page.off('response', recordResponse);
+        page.off('requestfailed', recordFailure);
+      }
+      const mode = method.clUppCredit ? 'cl-UPPMercadoCC' : 'cl-mercadoCC';
+      await expect(method.creditCardOption.locator('img.payment-image.' + mode)).toHaveCount(1);
+      expect((await guard.verifyQuote()).mode).toBe(mode);
       await method.fillCardData(card);
       await method.validateCreditCardReady(card);
       return method;

@@ -1,7 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { matchesRole, verifyPair } = require('../../flows/cl/clCheckoutEdit.cjs');
+const { matchesRole, verifyPair, checkoutOwnership, editedPairPersisted, saveCheckoutPair } = require('../../flows/cl/clCheckoutEdit.cjs');
 const { ownedAddressSession } = require('../../utils/dstOwnedAddressWrites.cjs');
+const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/';
 
 const fixtures = [true,false].map(shipping => ({
   shipping, street:'QA AUTOMATION ABCDEFGH', number:'123', commune:'Alhué',
@@ -31,7 +32,6 @@ test('CL Boleta requires distinct saved shipping and billing rows linked by both
 });
 
 test('same-street cleanup retains pre-existing and unrelated IDs, even after partial persistence', async () => {
-  const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/';
   const baseline = [{...rows[1], id:'old'}];
   const unrelated = {...rows[0], id:'another', line2:'another street'};
   for (const added of [rows, [rows[0]], [rows[1]]]) {
@@ -52,5 +52,107 @@ test('same-street cleanup retains pre-existing and unrelated IDs, even after par
     await session.cleanup();
     assert.deepEqual(removed, added.map(row => row.id));
     assert.deepEqual(current, [...baseline, unrelated]);
+  }
+});
+
+test('CL Edit pins both IDs and refuses replacement, partial edits and drift of either role', () => {
+  const original = { ...fixtures[0], apartment:'101' };
+  const changed = { ...original, street:original.street + ' B', number:'124' };
+  const edited = { ...rows[0], line2:changed.street, line1:changed.number, apartment:changed.apartment };
+  const proof = payload => editedPairPersisted(payload, rows, changed, fixtures[1]);
+  assert.equal(proof([rows[1], edited]), true);
+  assert.equal(proof(rows), false);
+  assert.equal(proof([edited, rows[1], {...edited,id:'duplicate'}]), false);
+  const ownership = checkoutOwnership();
+  assert.throws(() => ownership.allowChange(changed), /SCOPE/);
+  ownership.pin(rows);
+  assert.equal(ownership.matches(edited, original), false);
+  ownership.allowChange(changed);
+  assert.equal(ownership.matches(edited, original), true);
+  assert.equal(ownership.matches({...rows[0], apartment:'101'}, original), true);
+  for (const change of [{id:'old'}, {id:'B'}, {line1:'123'}, {line2:original.street},
+    {town:'other'}, {apartment:'other'}, {defaultAddress:true}, {billingAddress:true}]) {
+    const row = { ...edited, ...change };
+    assert.equal(ownership.matches(row, original), false);
+    if (row.id !== 'B') assert.equal(proof([row, rows[1]]), false);
+  }
+  for (const change of [{id:'other'}, {line2:changed.street}, {line1:'124'}, {apartment:'other'}]) {
+    assert.equal(proof([edited, {...rows[1],...change}]), false);
+  }
+});
+
+test('CL checkout edits the saved shipping row only, verifies the new fields and cleans both owned IDs', async () => {
+  const browser = await require('@playwright/test').chromium.launch({headless:true});
+  const previous = process.env.ALLOW_PROFILE_WRITE;
+  try {
+    process.env.ALLOW_PROFILE_WRITE = '1';
+    const page = await browser.newPage();
+    const old = { ...rows[0], id:'old', line2:'Other' };
+    let current = [old];
+    const removed = [];
+    const reads = {
+      scope:{api},
+      addressRequest:()=>({method:()=>'GET',url:()=>api+'addresses',allHeaders:async()=>({})}),
+      read:async key => key === 'addresses' ? current : { ...cart, deliveryAddress:current[1], billingAddress:current[2] },
+    };
+    page.context().request.delete = async url => {
+      const id = url.split('/').at(-1);
+      removed.push(id);
+      current = current.filter(row => row.id !== id);
+      return {ok:()=>true};
+    };
+    const body = `
+      <section data-activestepname="CHECKOUT_STEP_DELIVERY">
+        <div class="address-details"><div class="delivery-item-actions">
+          <a class="actions__edit" href="#" onclick="event.preventDefault();history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY');fetch('${api}carts/current/deliverymodes/options')">Editar</a>
+        </div></div>
+        <app-customer-address-v2>
+          <input type="checkbox" name="saveInAddressBook" checked>
+          <input type="radio" name="addressOptionShipping" value="SAVED_ADDRESS" checked>
+          <app-address-list-v2>
+            <div class="address-box"><input type="radio" value="old"><span class="saved-address__actions">
+              <a class="actions__edit" onclick="window.unrelated=true">Editar</a></span></div>
+            <div class="address-box"><input type="radio" value="S" checked><span id="destination"></span>
+              <span class="saved-address__actions"><a class="actions__edit" onclick="editor.hidden=false">Editar</a></span></div>
+          </app-address-list-v2>
+          <input name="apartment">
+          <div hidden id="editor">
+            <input name="line1" value="123" id="num"><input name="line2" id="street">
+            <mat-select name="regionIso">Metropolitana</mat-select><mat-select name="town">Alhué</mat-select>
+            <button onclick="persist(street.value,num.value).then(() => destination.textContent=street.value+' '+num.value)">Guardar dirección</button>
+          </div>
+        </app-customer-address-v2>
+        <input type="checkbox" checked name="termsAndCondition">
+        <app-billing-address-v2><input type="checkbox" name="companyDetails"><input type="checkbox" checked name="sameAsShipping"></app-billing-address-v2>
+        <button onclick="history.pushState({},'', '?step=CHECKOUT_STEP_PAYMENT')">Continuar al pago</button>
+      </section>`;
+    await page.route('**/*', route => route.fulfill(route.request().url().startsWith(api)
+      ? {body:'{}',headers:{'Access-Control-Allow-Origin':'*'}} : {body,contentType:'text/html; charset=utf-8'}));
+    await page.exposeFunction('persist', (line2, line1) => {
+      current = [old, { ...current[1], line2, line1 }, current[2]];
+    });
+    await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_DELIVERY');
+    const enter = async (page, step, address) => {
+      current = [old, ...rows.map(row => ({...row, line2:address.street, apartment:'101'}))];
+      await page.evaluate(value => { street.value = destination.textContent = value; }, address.street);
+    };
+    let verified = false;
+    const proof = await saveCheckoutPair(page, reads, {...fixtures[0], region:'Metropolitana'}, enter, {
+      edit:true, afterSave:async marker => {
+        assert.equal(marker, current[1].line2);
+        assert.notEqual(marker, current[2].line2);
+        assert.equal(current[1].line1, '124');
+        verified = true;
+      },
+    });
+    assert.equal(verified, true);
+    assert.equal(proof.shippingEditPersistedOnSameId, true);
+    assert.equal(await page.evaluate(() => window.unrelated), undefined);
+    assert.deepEqual(removed, ['S','B']);
+    assert.deepEqual(current, [old]);
+  } finally {
+    if (previous === undefined) delete process.env.ALLOW_PROFILE_WRITE;
+    else process.env.ALLOW_PROFILE_WRITE = previous;
+    await browser.close();
   }
 });

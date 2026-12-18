@@ -14,6 +14,33 @@ async function watchClDeliveryReminder(page) {
   }, {noWaitAfter:true,times:2});
 }
 
+// Both cases reopen Delivery from Payment. Only SAM-24819 selects a new address.
+async function openClDeliveryAddress(page, { editTimeout = 5000 } = {}) {
+  const url = new URL(page.url());
+  if (!['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(url.origin) ||
+      url.pathname !== '/cl/checkout/one' || url.searchParams.get('step') !== 'CHECKOUT_STEP_PAYMENT') {
+    throw Error('CL_QST_NATIVE_PAYMENT_CHECKPOINT_REQUIRED');
+  }
+  // Native CL has separate address and delivery-mode Edit links.
+  const edit = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] .address-details .delivery-item-actions a.actions__edit')
+    .filter({ hasText:/Editar|Edit/i }).filter({ visible:true });
+  await expect(edit).toHaveCount(1, { timeout: editTimeout });
+  // On CL S2 the URL changes before the options request even starts.
+  if (url.origin === 'https://stg2.shop.samsung.com') {
+    const options = page.waitForResponse(response => {
+      const target = new URL(response.url());
+      return response.request().method() === 'GET' &&
+        target.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
+        target.pathname === '/tokocommercewebservices/v2/cl/users/current/carts/current/deliverymodes/options';
+    });
+    const [response] = await Promise.all([options, edit.click()]);
+    if (!response.ok() || await response.finished()) throw Error('CL_DELIVERY_OPTIONS_RELOAD_FAILED');
+  } else await edit.click();
+  await expect(page).toHaveURL(u => u.origin === url.origin && u.pathname === url.pathname &&
+    u.searchParams.get('step') === 'CHECKOUT_STEP_DELIVERY');
+  return url;
+}
+
 // SAM-24819 requires the changed details on checkout AFTER Edit. Native CL
 // renders only its Delivery heading on the initial saved-address Payment view.
 // Keep exact persisted identity/Home proof at both checkpoints and the full
@@ -37,25 +64,7 @@ function createClQstDestinationProof(){
    };
   },
   async edit(page){
-   const url=new URL(page.url());
-   if(!['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(url.origin)||url.pathname!=='/cl/checkout/one'||url.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('CL_QST_NATIVE_PAYMENT_CHECKPOINT_REQUIRED');
-   // Native CL has separate address and delivery-mode Edit links. This
-   // scenario changes the address; never click a saved-profile Edit action.
-   const edit=page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] .address-details .delivery-item-actions a.actions__edit').filter({hasText:/Editar|Edit/i}).filter({visible:true});
-   await expect(edit).toHaveCount(1);
-   // On CL S2 the URL changes before the options request even starts.
-   // Wait for the native reload once, without replaying Edit or changing the address.
-   if (url.origin === 'https://stg2.shop.samsung.com') {
-    const options = page.waitForResponse(response => {
-     const target = new URL(response.url());
-     return response.request().method() === 'GET' &&
-      target.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-      target.pathname === '/tokocommercewebservices/v2/cl/users/current/carts/current/deliverymodes/options';
-    });
-    const [response] = await Promise.all([options, edit.click()]);
-    if (!response.ok() || await response.finished()) throw Error('CL_DELIVERY_OPTIONS_RELOAD_FAILED');
-   } else await edit.click();
-   await expect(page).toHaveURL(url=>url.pathname==='/cl/checkout/one'&&url.searchParams.get('step')==='CHECKOUT_STEP_DELIVERY');
+   const url = await openClDeliveryAddress(page);
    if (url.origin === 'https://stg2.shop.samsung.com') {
     // Start the new form without profile persistence before changing the
     // commune triggers another asynchronous refresh of delivery modes.
@@ -100,4 +109,4 @@ async function proveClSavedCheckout(page, reads, expected) {
   await expect(page.locator('[data-activestepname="CHECKOUT_STEP_PAYMENT"] app-payment-modes')).toBeVisible();
   return createClQstDestinationProof().prove(page, reads, expected);
 }
-module.exports={createClQstDestinationProof,proveClSavedCheckout,watchClDeliveryReminder};
+module.exports={createClQstDestinationProof,proveClSavedCheckout,watchClDeliveryReminder,openClDeliveryAddress};

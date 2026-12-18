@@ -558,8 +558,12 @@ test.describe("CL QST - Base Store Official P1", () => {
         await profile.expandClAddressesUntil(marker);
         await profile.expectQaAddress(marker);
       } : undefined;
-      const proof = await test.step('Save the shared destination and verify two distinct Hybris IDs for Shipping and Billing', () =>
-        clCheckoutEdit.saveCheckoutPair(prepared.page, reads, clShippingFixture(cfg, 'BASE_STORE'), enterClShipping, checkProfile));
+      const edit = id === 'SAM-24811';
+      const proof = await test.step(edit
+        ? 'Save the checkout address, edit its prefilled shipping fields and verify the same ID in Delivery and the address book'
+        : 'Save the shared destination and verify two distinct Hybris IDs for Shipping and Billing', () =>
+        clCheckoutEdit.saveCheckoutPair(prepared.page, reads, clShippingFixture(cfg, 'BASE_STORE'), enterClShipping,
+          { edit, afterSave:checkProfile }));
       evidenceContext.recordBusinessEvidence(info, { market:'CL', suite:'QST', zephyrId:id, ...proof });
     } finally {
       reads?.stop();

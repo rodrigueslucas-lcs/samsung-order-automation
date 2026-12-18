@@ -6088,10 +6088,8 @@
       "sourcePriority": "Critical",
       "title": "Add/Edit saved/new address on checkout page",
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Save/new-address prefix exists; required saved-address Edit/update and resulting checkout persistence remain incomplete."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "45358a6b36be4d7e24c9c861c944f7d24a795ebebf06255cd18d387098dbe022",
@@ -6106,9 +6104,38 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/cl/s2/5a39b648-9968-4f42-ba74-5dbf7fc33636/results.json",
+        "commit": "8d9b4eda4604cfa2c83f08d66aa9dea4679a092e",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-18T02:43:53.492Z",
+        "command": "ALLOW_PROFILE_WRITE=1 ALLOW_PAYMENT_SUBMIT=0 ALLOW_ORDER_SUBMIT=0 npm run sam -- SAM-24811 --env=S2 --headless",
+        "resultSha256": "9ff07dd534b291132f3c25ee6cf74a69ceca933c6420f487f45af02770f2cb6c",
+        "reason": "CL S2 registered checkout saved the address pair, reopened Delivery and edited shipping with prefill, same-ID readback, address book and cleanup verified. No payment."
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Save/new-address prefix exists; required saved-address Edit/update and resulting checkout persistence remain incomplete."
+          ],
+          "reason": "Before native shipping address Edit and same-ID proof on CL S2"
+        }
+      ],
+      "implementationEvidence": {
+        "type": "STATIC_OFFICIAL_CLAUSE_REVIEW",
+        "flow": "flows/cl/clCheckoutEdit.cjs",
+        "assertions": [
+          "CL_QST_38 row 25. Registered checkout per explicit step 1 and address book requirement. The generic Guest precondition contradicts this step.",
+          "Save shipping and billing, reopen Delivery from Payment and validate prefilled shipping fields",
+          "Confirm changed street and house number in Delivery and same address ID in Hybris. Preserve billing and remove only the two test records."
+        ]
       }
     },
     {
@@ -6475,8 +6502,8 @@
       },
       "currentRuntime": {
         "status": "PASS",
-        "evidence": "test-results/sam/cl/s2/7a22bfce-9c84-444f-9bf2-611396cc634f/results.json",
-        "commit": "60a6c210ba0e4a432d6f5edc2b6d096a2f49a34c",
+        "evidence": "test-results/sam/cl/s2/9dcd837e-30ab-4767-851e-02defa4a50d1/results.json",
+        "commit": "8d9b4eda4604cfa2c83f08d66aa9dea4679a092e",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -6484,11 +6511,11 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T04:10:47.220Z",
-        "command": "CL_QST_SKU=SM-S928BZKKLTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24817 --env=S2 --headless",
-        "orderCode": "CL261217-79090252",
-        "resultSha256": "3c8b72ab2ea4ffeb766adc6a8747a5be0832a5562d744bbc698cf83d86552483",
-        "reason": "Guest CL S2, one native card submission, visible receipt for CL261217-79090252 after verifying home delivery and terms."
+        "at": "2026-12-18T02:13:28.898Z",
+        "command": "ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24817 --env=S2 --headless",
+        "orderCode": "CL261217-79098267",
+        "resultSha256": "d641c20bac25d62d98469202e6499a1972fc34d49aba63a0236ced23d6c62c07",
+        "reason": "S2 CL guest. Native UPP card submit HTTP 200 business 100 and visible receipt CL261217-79098267 after verifying home delivery and terms. One financial request, retry 0."
       },
       "implementationHistory": [
         {
@@ -6508,7 +6535,26 @@
         ],
         "profileWrite": false,
         "paymentSubmit": true
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "PASS",
+          "evidence": "test-results/sam/cl/s2/7a22bfce-9c84-444f-9bf2-611396cc634f/results.json",
+          "commit": "60a6c210ba0e4a432d6f5edc2b6d096a2f49a34c",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T04:10:47.220Z",
+          "command": "CL_QST_SKU=SM-S928BZKKLTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24817 --env=S2 --headless",
+          "orderCode": "CL261217-79090252",
+          "resultSha256": "3c8b72ab2ea4ffeb766adc6a8747a5be0832a5562d744bbc698cf83d86552483",
+          "reason": "Guest CL S2, one native card submission, visible receipt for CL261217-79090252 after verifying home delivery and terms."
+        }
+      ]
     },
     {
       "id": "SAM-24818",
@@ -6535,8 +6581,8 @@
       },
       "currentRuntime": {
         "status": "PASS",
-        "evidence": "test-results/sam/cl/s2/d8abedb6-67f8-4c7b-a4f3-024363c9042c/results.json",
-        "commit": "72571bc94d882756ae09168ede586315b8582a15",
+        "evidence": "test-results/sam/cl/s2/4b29b1e4-9102-40d4-9081-7b426a81212a/results.json",
+        "commit": "8d9b4eda4604cfa2c83f08d66aa9dea4679a092e",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -6544,11 +6590,11 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T05:19:55.889Z",
-        "command": "CL_QST_SKU=SM-S918BZKILTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24818 --env=S2 --headless",
-        "orderCode": "CL261217-79090714",
-        "resultSha256": "689c216c36d43720148fe6106b785e2e05728b62c5a24ccaa6c7eb636f413e36",
-        "reason": "Guest CL S2, one native card submission, visible receipt for CL261217-79090714 after verifying store pickup and terms."
+        "at": "2026-12-18T02:50:26.937Z",
+        "command": "ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24818 --env=S2 --headless",
+        "orderCode": "CL261217-79098372",
+        "resultSha256": "1fc007090e2836fbf7780198463eb3bd19a03845cd9670b095223c0ce96a9029",
+        "reason": "S2 CL guest. Native UPP card submit HTTP 200 business 100 and visible receipt CL261217-79098372 after verifying store pickup, availability, terms and the collapsed destination. One financial request, retry 0."
       },
       "implementationHistory": [
         {
@@ -6568,7 +6614,26 @@
         ],
         "profileWrite": false,
         "paymentSubmit": true
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "PASS",
+          "evidence": "test-results/sam/cl/s2/d8abedb6-67f8-4c7b-a4f3-024363c9042c/results.json",
+          "commit": "72571bc94d882756ae09168ede586315b8582a15",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T05:19:55.889Z",
+          "command": "CL_QST_SKU=SM-S918BZKILTL ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24818 --env=S2 --headless",
+          "orderCode": "CL261217-79090714",
+          "resultSha256": "689c216c36d43720148fe6106b785e2e05728b62c5a24ccaa6c7eb636f413e36",
+          "reason": "Guest CL S2, one native card submission, visible receipt for CL261217-79090714 after verifying store pickup and terms."
+        }
+      ]
     },
     {
       "id": "SAM-24819",
@@ -6880,8 +6945,8 @@
       },
       "currentRuntime": {
         "status": "PASS",
-        "evidence": "test-results/sam/cl/s2/e31a6a60-7d5e-45cb-ae12-8830fc2fa262/results.json",
-        "commit": "86f7131890b559b16815e2a2745896eb7f1e0a67",
+        "evidence": "test-results/sam/cl/s2/8760ea15-ca61-43f1-848e-4387cfde6021/results.json",
+        "commit": "8d9b4eda4604cfa2c83f08d66aa9dea4679a092e",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -6889,11 +6954,11 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T07:44:27.218Z",
-        "command": "CL_QST_ENVIRONMENT=S2 CL_QST_SKU=SM-S918BZKILTL CL_TEST_CARD_BRAND=amex ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_PROFILE_WRITE=0 ALLOW_REWARDS_REDEEM=0 PW_TRACE=0 PW_VIDEO=0 PW_SCREENSHOTS=0 npm run sam -- SAM-24824 --env=S2 --headless",
-        "orderCode": "CL261217-79091526",
-        "resultSha256": "9fbd03596126f3d3218a082b07a72356ba7262296a82a3d6245c5eb44a62be27",
-        "reason": "CL guest checkout. Three installments at the one-payment price (total CLP 26480). One sandbox submit, HTTP 200, order number confirmed on the storefront."
+        "at": "2026-12-18T02:17:36.285Z",
+        "command": "ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_REWARDS_REDEEM=0 ALLOW_PROFILE_WRITE=0 npm run sam -- SAM-24824 --env=S2 --headless",
+        "orderCode": "CL261217-79098286",
+        "resultSha256": "ea1abe371a1b275eb1057808239cc587225b63c8ba549deec80b189ff1e0eb00",
+        "reason": "S2 CL guest. Native UPP card submit HTTP 200 business 100 and visible receipt CL261217-79098286 after verifying three installments of CLP 650493 and matching cash, financed and checkout totals of CLP 1951479. One financial request, retry 0."
       },
       "runtimeHistory": [
         {
@@ -6918,6 +6983,23 @@
           "rawPlaywrightStatus": "skipped",
           "financialSubmission": false,
           "reason": "Native installments offered only 1 cuota; official multi-installment interest-free option absent for existing approved CL card. No payment submitted."
+        },
+        {
+          "status": "PASS",
+          "evidence": "test-results/sam/cl/s2/e31a6a60-7d5e-45cb-ae12-8830fc2fa262/results.json",
+          "commit": "86f7131890b559b16815e2a2745896eb7f1e0a67",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T07:44:27.218Z",
+          "command": "CL_QST_ENVIRONMENT=S2 CL_QST_SKU=SM-S918BZKILTL CL_TEST_CARD_BRAND=amex ALLOW_ORDER_SUBMIT=1 ALLOW_PAYMENT_SUBMIT=1 ALLOW_PROFILE_WRITE=0 ALLOW_REWARDS_REDEEM=0 PW_TRACE=0 PW_VIDEO=0 PW_SCREENSHOTS=0 npm run sam -- SAM-24824 --env=S2 --headless",
+          "orderCode": "CL261217-79091526",
+          "resultSha256": "9fbd03596126f3d3218a082b07a72356ba7262296a82a3d6245c5eb44a62be27",
+          "reason": "CL guest checkout. Three installments at the one-payment price (total CLP 26480). One sandbox submit, HTTP 200, order number confirmed on the storefront."
         }
       ]
     },
