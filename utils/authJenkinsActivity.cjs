@@ -16,4 +16,14 @@ async function jenkinsBuildsIdle(env, { request = fetch, markets = ['mx','pe','c
   const queued = queue.items.filter(item => relevant(item.task?.name || '')).map(item => item.task.name);
   return { idle: active.length === 0 && queued.length === 0, active, queued };
 }
-module.exports = { jenkinsBuildsIdle };
+function availableAuthMarkets(markets, activity) {
+  if (activity.idle === true) return markets;
+  if (!Array.isArray(activity.active) || !Array.isArray(activity.queued)) return [];
+  const jobs = [...activity.active, ...activity.queued];
+  // Regional or unrecognized activity cannot be safely assigned to one market.
+  if (!jobs.length || jobs.some(name => typeof name !== 'string' || !/^Samsung-SMB-(MX|PE|CO|CL)$/i.test(name))) return [];
+  const occupied = new Set(jobs.map(name => name.slice(-2).toLowerCase()));
+  const available = markets.filter(market => !occupied.has(market.toLowerCase()));
+  return available.length === markets.length ? [] : available;
+}
+module.exports = { jenkinsBuildsIdle, availableAuthMarkets };

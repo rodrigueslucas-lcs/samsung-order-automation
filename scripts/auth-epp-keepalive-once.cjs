@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {runCycle}=require('../utils/eppKeepAlive.cjs');
-const {jenkinsBuildsIdle}=require('../utils/authJenkinsActivity.cjs');
+const {jenkinsBuildsIdle,availableAuthMarkets}=require('../utils/authJenkinsActivity.cjs');
 const {writeJsonAtomically}=require('../utils/atomicJson');
 function parseArgs(args){
   const result={environment:'S2',markets:['MX','PE','CO','CL'],slot:'primary',allowRefresh:false,publish:false,repairDashboard:false};
@@ -30,7 +30,8 @@ async function main({argv=process.argv.slice(2),env=process.env,cycle=runCycle,a
   if(args.repairDashboard){try{const r=await repair();log('[EPP] Dashboard resources: '+(r.changed?'REPAIRED':'UNCHANGED'));}catch{log('[EPP] Dashboard resource origin UNPROVEN; session safety is unchanged');}}
   // Same Jenkins activity guard as Base Store, but no Base Store auth action.
   const active=await activity(env,{markets:args.markets.map(m=>m.toLowerCase())});
-  if(!active.idle){log('[EPP] BUSY · market builds active; no session operation started');return 3;}
+  const available=availableAuthMarkets(args.markets,active);
+  if(!available.length){log('[EPP] BUSY · no independently available market confirmed');return 3;}
   const dir=path.resolve('test-results/auth-keepalive');fs.mkdirSync(dir,{recursive:true});
   const regionalMarkets=args.slot==='primary'?['MX','PE','CO','CL']:['MX','CO'];
   const regional=args.markets.length===regionalMarkets.length&&regionalMarkets.every(market=>args.markets.includes(market));
@@ -48,7 +49,16 @@ async function main({argv=process.argv.slice(2),env=process.env,cycle=runCycle,a
     try{save(summaryFile,{generatedAt:new Date().toISOString(),cycleStartedAt,state:'RUNNING',environment:args.environment,store:'EPP',identities:[...progress.values()],ok:false});}
     catch{log('[EPP] Progress persistence unavailable; auth outcome is unchanged');}
   };
-  const summary=await cycle({...args,env,onProgress},{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers});
+  const deferred=args.markets.filter(m=>!available.includes(m)).map(market=>({
+    market,environment:args.environment,slot:args.slot,store:'EPP',status:'BUSY',reason:'JENKINS_ACTIVE_OR_QUEUED',
+  }));
+  deferred.forEach(onProgress);
+  const summary=await cycle({...args,markets:available,env,onProgress},{reapVerifiers:require('../utils/authVerifierRegistry.cjs').reapOrphanedVerifiers});
+  if(deferred.length){
+    summary.ok=false;
+    summary.identities.push(...deferred);
+    summary.identities.sort((a,b)=>args.markets.indexOf(a.market)-args.markets.indexOf(b.market));
+  }
   log('[EPP] Owned verifier cleanup: '+JSON.stringify(summary.processCleanup||{}));
   summary.identities=summary.identities.map(row=>progress.get(row.market)?.status===row.status?{...row,observedAt:progress.get(row.market).observedAt}:row);
   for(const r of summary.identities)log(`[EPP][${r.market}][${r.environment}][${r.slot==='second'?'SECOND':'FIRST'}] session=${r.session||'UNPROVEN'} program=${r.program||'UNSUPPORTED'} users/current=${r.proof?.userAccepted?'AUTHENTICATED':'UNPROVEN'} entitlement=${r.proof?.accessAccepted?'VALID':'UNPROVEN'} action=${r.status} reuse=${r.action||'NONE'} reason=${r.reason||'NONE'} source=${r.blockerSource||'CURRENT'}${r.currentReason?' currentReason='+r.currentReason:''}${r.phase?' phase='+r.phase:''}${r.kind?' kind='+r.kind:''}`);

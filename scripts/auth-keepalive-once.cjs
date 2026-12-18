@@ -1,7 +1,7 @@
 const fs = require('node:fs'); const path = require('node:path');
 const { runKeepAliveCycle, MARKET_SLOTS } = require('../utils/authKeepAliveRunner.cjs');
 const { publisherEnvironment } = require('../utils/jenkinsPublisherConfig.cjs');
-const { jenkinsBuildsIdle } = require('../utils/authJenkinsActivity.cjs');
+const { jenkinsBuildsIdle, availableAuthMarkets } = require('../utils/authJenkinsActivity.cjs');
 const { beginCycle } = require('../utils/authOperationsStore.cjs');
 const { writeJsonAtomically } = require('../utils/atomicJson');
 function parseArgs(argv, env = process.env) {
@@ -34,19 +34,11 @@ async function main({ argv = process.argv.slice(2), env = process.env, cycle = r
   try { activityResult = await activity(runtimeEnv, { markets: args.markets }); }
   catch (error) { bestEffort(() => observation?.finish(null, 'FAILED')); throw error; }
   bestEffort(() => observation?.event({kind:'activity',...activityResult}));
-  let available = args.markets;
-  if (!activityResult.idle) {
-    // Regional jobs and incomplete activity cannot safely be narrowed.
-    const jobs = Array.isArray(activityResult.active) && Array.isArray(activityResult.queued)
-      ? [...activityResult.active, ...activityResult.queued] : [];
-    const known = jobs.length > 0 && jobs.every(name => typeof name === 'string' && /^Samsung-SMB-(MX|CO|PE|CL)$/i.test(name));
-    const occupied = new Set(jobs.filter(name => typeof name === 'string').map(name => name.slice(-2).toLowerCase()));
-    available = known ? args.markets.filter(m => !occupied.has(m)) : [];
-    if (!available.length || available.length === args.markets.length) {
-      log('[auth:keepalive] BUSY: no independently available market confirmed.');
-      bestEffort(() => observation?.finish(null,'BUSY'));
-      return 3;
-    }
+  const available = availableAuthMarkets(args.markets, activityResult);
+  if (!available.length) {
+    log('[auth:keepalive] BUSY: no independently available market confirmed.');
+    bestEffort(() => observation?.finish(null,'BUSY'));
+    return 3;
   }
   const cycleStartedAt = now();
   let summary;

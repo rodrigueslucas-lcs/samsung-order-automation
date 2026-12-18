@@ -1,6 +1,27 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {parseArgs,main}=require('../../scripts/auth-epp-keepalive-once.cjs');
+test('an active CL build and queued CO leave MX and PE EPP available in the regional report',async()=>{
+ let report;
+ const code=await main({argv:['--scheduled','--publish','--allow-refresh'],env:{},
+  activity:async()=>({idle:false,active:['Samsung-SMB-CL'],queued:['Samsung-SMB-CO']}),
+  cycle:async options=>{
+   assert.deepEqual(options.markets,['MX','PE']);
+   assert.equal(options.publish,true);
+   return {ok:true,identities:options.markets.map(market=>({market,status:'KEEP_ALIVE_OK'}))};
+  },log(){},save(file,value){assert.ok(file.endsWith('epp-last-cycle-s2-primary.json'));report=value;}});
+ assert.equal(code,3);
+ assert.equal(report.ok,false);
+ assert.deepEqual(report.identities.map(r=>[r.market,r.status]),[
+  ['MX','KEEP_ALIVE_OK'],['PE','KEEP_ALIVE_OK'],['CO','BUSY'],['CL','BUSY']]);
+});
+test('regional, unknown and ambiguous Jenkins activity cannot start EPP maintenance',async()=>{
+ for(const active of [['SAMSUNG-SMB-AUTOMATION'],['unknown'],[],['Samsung-SMB-CO']]){
+  const code=await main({argv:['--markets=MX'],env:{},activity:async()=>({idle:false,active,queued:[]}),
+   cycle:async()=>assert.fail('unexpected maintenance'),log(){},save(){assert.fail('unexpected report');}});
+  assert.equal(code,3);
+ }
+});
 const {buildEppTaskXml,buildTaskXml}=require('../../utils/authKeepAliveTask.cjs');
 const {firstPhaseReady}=require('../../scripts/auth-epp-keepalive-once.cjs');
 const {assertRuntimeEvidence}=require('../../scripts/auth-epp-keepalive-task.cjs');
