@@ -17,11 +17,19 @@ function launch(market,environment,managed,slot='primary'){
    if(name.includes('mxConfig'))return {resolveMxEnvironment:()=>config};
    if(name.includes('config/markets/pe'))return {getPeQstConfig:()=>config};
    if(name.includes('config/markets/co'))return {getCoQstConfig:()=>config};
+   if(name.includes('config/markets/cl'))return {getClQstConfig:()=>config};
    throw Error('Unexpected dependency '+name);
   },
  });
  return {output:output.join('\n'),args};
 }
+for (const environment of ['S1', 'S2']) test('CL ' + environment + ' opens only one managed bootstrap and preserves standalone setup', () => {
+ const host = environment === 'S2' ? 'stg2.shop.samsung.com' : 'stg.shop.samsung.com';
+ const managed = launch('cl', environment, true).args;
+ assert.equal(managed.at(-1), 'about:blank');
+ assert.ok(!managed.some(arg => /getcookie|auto-open-devtools/.test(arg)));
+ assert.equal(launch('cl', environment, false).args.at(-1), 'https://' + host + '/getcookie.html');
+});
 for(const market of ['mx','pe','co'])for(const environment of ['S1','S2'])for(const managed of [false,true])test(`${market} ${environment} ${managed?'managed refresh':'standalone manual'} launch output matches its lifecycle`,()=>{
  const r=launch(market,environment,managed);
  assert.ok(r.args.includes('--start-maximized'));

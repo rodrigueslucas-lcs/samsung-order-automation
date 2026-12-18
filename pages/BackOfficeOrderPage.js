@@ -81,7 +81,8 @@ export default class BackOfficeOrderPage extends BackOfficePage {
     );
 
     const result = this.page.getByRole("row", {
-      name: new RegExp(`Order Nr\\.: ${this.escapeRegExp(orderCode)}`),
+      // Basic search also returns suffixed orders such as _2 and _4.
+      name: new RegExp(`Order Nr\\.: ${this.escapeRegExp(orderCode)}(?:,|$)`),
     });
     await result.waitFor({ state: "visible", timeout: 30000 });
     return result;

@@ -112,9 +112,10 @@ async function exportState(context, page) {
   if (!context) throw new Error("Dedicated CL Chrome has no browser context.");
   await discardRejectedAccountPages(context);
   const existingAccountPage = context.pages().find(candidate => { try { return new URL(candidate.url()).hostname === accountHostname; } catch { return false; } });
-  let page = existingAccountPage || context.pages().slice().reverse().find(candidate => {
+  const bootstrap = require('../utils/authStorefrontReady.cjs').findAuthBootstrapPage(context, { market: 'cl', homeUrl: config.baseUrl.href });
+  let page = existingAccountPage || bootstrap || context.pages().slice().reverse().find(candidate => {
     try { const url = new URL(candidate.url()); return url.origin === config.baseUrl.origin && url.pathname.replace(/\/$/, "") === "/cl"; } catch { return false; }
-  }) || require('../utils/authStorefrontReady.cjs').findAuthBootstrapPage(context, { market: 'cl', homeUrl: config.baseUrl.href }) || await context.newPage();
+  }) || await context.newPage();
   const observePage = candidate => {
     candidate.on("response", async response => {
       const url = new URL(response.url());

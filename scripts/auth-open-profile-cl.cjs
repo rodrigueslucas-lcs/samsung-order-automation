@@ -7,7 +7,8 @@ const slot = String(process.env.CL_AUTH_SLOT || 'primary').toLowerCase();
 if (!['primary', 'second'].includes(slot)) throw new Error('Invalid CL auth slot.');
 const profile = path.resolve(`playwright/profiles/${config.environment.toLowerCase()}-cl-${slot === 'second' ? 'second' : 'qa'}`);
 fs.mkdirSync(profile, { recursive: true });
-const args = [`--user-data-dir=${profile}`, '--remote-debugging-port=0', '--disable-background-mode', '--start-maximized', '--no-first-run', '--no-default-browser-check', '--hide-crash-restore-bubble', '--new-window', config.setupUrl?.href || config.baseUrl.href];
+const initialUrl = process.env.SAMSUNG_AUTH_MANAGED === '1' ? 'about:blank' : config.setupUrl?.href || config.baseUrl.href;
+const args = [`--user-data-dir=${profile}`, '--remote-debugging-port=0', '--disable-background-mode', '--start-maximized', '--no-first-run', '--no-default-browser-check', '--hide-crash-restore-bubble', '--new-window', initialUrl];
 let command, launchArgs = args;
 if (process.platform === 'win32') {
   command = ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe')].filter(Boolean).find(candidate => fs.existsSync(candidate));
