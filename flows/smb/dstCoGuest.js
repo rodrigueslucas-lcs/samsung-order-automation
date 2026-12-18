@@ -6,13 +6,13 @@ import home from '../../utils/coQstSavedSelection.cjs';
 import transition from '../co/deliveryTransition.cjs';
 import reminder from '../co/notificationReminder.cjs';
 
-async function selectHomeAndProceed(page, delivery, validateHome) {
+async function selectHomeAndProceed(page, delivery, validateHome, allowSameDay) {
   const dismissAndClick = async (target, item) => {
     await reminder.dismissCoNotificationReminder(target);
     await item.click();
   };
   await expect(delivery.locator('ul.delivery_list').filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
-  await home.selectHomeDeliveryGroups(page, delivery, dismissAndClick);
+  await home.selectHomeDeliveryGroups(page, delivery, dismissAndClick, { allowSameDay });
   for (const [name, text] of [
     ['termsAndCondition', /Acepto los.*T[eé]rminos\s*&\s*Condiciones/i],
     ['termsAndCondition2', /Autorizo a SAMSUNG ELECTRONICS COLOMBIA.*datos personales/i],
@@ -42,7 +42,7 @@ async function selectHomeAndProceed(page, delivery, validateHome) {
   await expect(page.locator('.cx-summary-label').filter({ hasText: /Eco Renueva|Env[ií]o regular/i, visible: true }).first()).toBeVisible();
 }
 
-export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, selectHome = false, receiptEmail } = {}) {
+export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, selectHome = false, receiptEmail, shippingDiagnostics, allowSameDay = false } = {}) {
   const cart = await addConfiguredProductToCoCart(page, config, { observeLayout });
   await cart.validateProductInCart();
   await observeLayout('cart');
@@ -72,7 +72,7 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
   await contact.getByRole('button', { name: /Continuar con el m[eé]todo de env[ií]o/i }).click();
   const delivery = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
   await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/, { timeout: 60000 });
-  await shipping.waitForCoShippingForm(delivery);
+  await shipping.waitForCoShippingForm(delivery, shippingDiagnostics);
   for (const [field, value] of [['regionIso','Bogota, D.C.'], ['town','BOGOTA, D.C.'], ['line2_a','Carrera'], ['line1','Oficina']]) {
     const select = delivery.locator('mat-select[name="' + field + '"]');
     await select.click();
@@ -84,7 +84,8 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
   }
   await delivery.locator('input[name="sameAsShipping"]').check();
   await observeLayout('delivery');
-  if (validateHome || selectHome) await selectHomeAndProceed(page, delivery, validateHome);
+  if (validateHome || selectHome) await selectHomeAndProceed(page, delivery, validateHome,
+    selectHome && !validateHome && config.environment === 'S2' && allowSameDay);
   else await continueCoDstPayment(page, config, { market: 'CO', store: 'BASE_STORE' });
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
   await observeLayout('payment');

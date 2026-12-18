@@ -26,7 +26,9 @@ const mobileCases = {
   'SAM-24834': ['CL', reachClGuestPayment],
   'SAM-25107': ['PE', (page, cfg, observe) => reachPeGuestPayment(page, cfg, { observeDesktop: observe })],
   'SAM-25015': ['MX', reachMobileMxPayment],
-  'SAM-24924': ['CO', (page, cfg, observe) => reachCoGuestPayment(page, cfg, observe, { selectHome: true })],
+  'SAM-24924': ['CO', (page, cfg, observe, info) => reachCoGuestPayment(page, cfg, observe, {
+    selectHome: true, allowSameDay: true, shippingDiagnostics: info,
+  })],
 };
 
 export async function runDstMobileUi(browser, info, market, id) {
@@ -47,7 +49,8 @@ export async function runDstMobileUi(browser, info, market, id) {
       }
       await journey.observe(stage);
     };
-    await reachPayment(page, config, observe);
+    if (id === 'SAM-24924') await reachPayment(page, config, observe, info);
+    else await reachPayment(page, config, observe);
     await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
     journey.verify();
   });

@@ -40,6 +40,25 @@ test('CO selects every native Home-delivery group, including regular delivery wh
  assert.equal(result.groups,3);assert.equal(await page.locator('input:checked').count(),3);
  }finally{await browser.close()}
 });
+test('CO S2 mobile can opt into same-day home shipping, never scheduled or pickup',async()=>{
+ const { browser, page } = await context();
+ try {
+  const click = async (_, tab) => tab.click();
+  const sameDay = mode(0,'Llega hoy a tu domicilio (Gratis)<br>Recibe tu producto en días hábiles<br>Gratis')
+    .replace('delivery-mode-name-text', 'mobile-copy');
+  const schedule = mode(0,'Agenda tu envío (Gratis)');
+  await page.setContent('<section>'+schedule.replace('</ul>',sameDay.replace('<ul class="delivery_list">',''))+'</section>');
+  const delivery = page.locator('section');
+  await assert.rejects(selectHomeDeliveryGroups(page,delivery,click),/NATIVE_HOME_DELIVERY_REQUIRED/);
+  await selectHomeDeliveryGroups(page,delivery,click,{allowSameDay:true});
+  assert.equal(await delivery.locator('input').first().isChecked(),false);
+  assert.equal(await delivery.locator('input').last().isChecked(),true);
+  for(const offer of [schedule, mode(0,'Recoge hoy en tienda'),mode(0,'Recoge: Llega hoy a tu domicilio (Gratis)'),sameDay.replace('type="radio"','disabled type="radio"')]) {
+   await page.setContent('<section>'+offer+'</section>');
+   await assert.rejects(selectHomeDeliveryGroups(page,delivery,click,{allowSameDay:true}),/NATIVE_HOME_DELIVERY_REQUIRED/);
+  }
+ } finally { await browser.close(); }
+});
 test('CO cannot continue with duplicate groups, unavailable Home delivery or a UI-only selected class without a checked radio',async()=>{
  const{browser,page}=await context();try{
  for(const content of [mode(0,'Eco Renueva')+mode(0,'Eco Renueva'),mode(0,'Recoger en tienda')]){await page.setContent('<section>'+content+'</section>');await assert.rejects(selectHomeDeliveryGroups(page,page.locator('section'),async(p,option)=>option.click()))}

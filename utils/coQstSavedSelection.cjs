@@ -32,7 +32,7 @@ async function editSavedDestination(page){
  await expect(edit).toHaveCount(1);await edit.click();
  await expect(page).toHaveURL(u=>u.origin===url.origin&&u.pathname==='/co/checkout/one'&&u.searchParams.get('step')==='CHECKOUT_STEP_DELIVERY');
 }
-async function selectHomeDeliveryGroups(page,delivery,click){
+async function selectHomeDeliveryGroups(page,delivery,click,{allowSameDay=false}={}){
  const url=new URL(page.url());
  if(!['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(url.origin)||url.pathname!=='/co/checkout/one'||url.searchParams.get('step')!=='CHECKOUT_STEP_DELIVERY')throw Error('CO_QST_NATIVE_DELIVERY_CHECKPOINT_REQUIRED');
  const groups=delivery.locator('ul.delivery_list').filter({visible:true});
@@ -45,8 +45,18 @@ async function selectHomeDeliveryGroups(page,delivery,click){
   // A group without either option fails; pickup/unknown modes are not chosen.
   const candidates=[];
   for(const option of await group.locator(':scope > li').all()){
-   const label=option.locator('.delivery-mode-name-text');if(await label.count()!==1)continue;
-   const text=(await label.innerText()).trim(),rank=/Eco Renueva/i.test(text)?0:/Env[ií]o regular/i.test(text)?1:null;
+   const label=option.locator('.delivery-mode-name-text');
+   const text=await label.count()===1?(await label.innerText()).trim():'';
+   // S2 mobile can offer only scheduled shipping and an explicit home delivery.
+   // Scheduling requires a slot and must never be selected as a generic fallback.
+   // Mobile renders the supporting sentence and price in the same tab.
+   // Bind the whole offer; matching the price or a nested text alone is unsafe.
+   const tab=option.locator('.delivery-mode-tab');
+   const sameDay=allowSameDay && url.hostname==='stg2.shop.samsung.com' &&
+     await tab.count()===1 && await tab.isVisible() &&
+     /^Llega hoy a tu domicilio(?:\s*\(Gratis\))?(?:\s+Recibe tu producto en d[ií]as h[aá]biles)?(?:\s+Gratis)?$/i
+       .test((await tab.innerText()).trim().replace(/\s+/g,' '));
+   const rank=/Eco Renueva/i.test(text)?0:/Env[ií]o regular/i.test(text)?1:sameDay?2:null;
    if(rank===null)continue;
    const radio=option.locator('input[type="radio"]');await expect(radio).toHaveCount(1);await expect(radio).toHaveAttribute('name',names[0]);
    if(await radio.isEnabled())candidates.push({option,radio,rank,checked:await radio.isChecked()});
