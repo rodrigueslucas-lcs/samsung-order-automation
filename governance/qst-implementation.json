@@ -7183,9 +7183,9 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "BLOCKED",
+        "evidence": "test-results/sam/cl/s2/f6654597-5c85-4c07-af8b-d33bcc0ef3e5/results.json",
+        "commit": "e4c64b7efff13284613fdcab8cba86efed1abb43"
       }
     },
     {

@@ -164,12 +164,18 @@ export default class BackOfficePage extends BasePage {
         return;
       }
 
-      await usernameInput.click();
+      // Keep the ZK key and blur events, even when the browser prefilled the form.
+      await usernameInput.fill("");
       await usernameInput.pressSequentially(username, { delay: 35 });
       await usernameInput.press("Tab");
+      await passwordInput.fill("");
       await passwordInput.pressSequentially(password, { delay: 35 });
       await passwordInput.press("Tab");
       await this.waitForZkReady({ timeout: 10000 }).catch(() => {});
+      // Never put the expected or actual credentials in an assertion/report.
+      if (await usernameInput.inputValue() !== username || await passwordInput.inputValue() !== password) {
+        throw new Error("BackOffice login fields changed before Sign In. Credentials were not submitted.");
+      }
       const [loginResponse] = await Promise.all([
         this.page.waitForResponse(response => {
           const target = new URL(response.url());
@@ -185,7 +191,10 @@ export default class BackOfficePage extends BasePage {
       const errorCode = await loginResponse.headerValue("x-bo-login-error-code");
       const rejected = location && new URL(location, this.url).searchParams.has("login_error");
       if (rejected || errorCode !== null) {
-        throw new Error("BackOffice rejected this login attempt; the native authentication response reported login_error. No automatic credential retry.");
+        const signal = [rejected && "Location login_error", errorCode !== null && "x-bo-login-error-code"].filter(Boolean).join(" + ");
+        await test.step(`BackOffice · Sign In rejected (${signal})`, async () => {
+          throw new Error("BackOffice rejected this login attempt; the native authentication response reported login_error. No automatic credential retry.");
+        });
       }
 
       const proceedButton = this.page.getByRole("button", { name: "PROCEED", exact: true });
