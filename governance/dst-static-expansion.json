@@ -3208,6 +3208,24 @@
       "sourcePriority": "High",
       "stepsSha256": "0cf93bc285f962d7dec1a986a224e08fcdc8862910e275ea011cd8b23cc0e1c8",
       "expectedSha256": "a8a83d4ca6aa6cae8c3ced891c955b9d3c27fffa8c087b643a40aa390351c35d"
+    },
+    {
+      "id": "SAM-24983",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/galaxy-canje.spec.js",
+      "kind": "galaxy-canje",
+      "block": "galaxy-canje",
+      "title": "Verfiy trade-in on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "MX S2 registered cart with no existing items and a device with Galaxy Canje."
+      ],
+      "stepsSha256": "323587b435771963eb5e9119e6e6ec1be6ef177f24698b83e4a4667f7ccad9d4",
+      "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
     }
   ]
 }
