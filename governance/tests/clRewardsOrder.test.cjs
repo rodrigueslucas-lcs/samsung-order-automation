@@ -92,8 +92,23 @@ test('CL Rewards saves the visible error and scoped response without payment dat
   assert.equal(attachments.length,2);
   assert.equal(attachments[0].contentType,'image/png');
   const report = JSON.parse(attachments[1].body);
+  assert.equal(report.alertVisible,true);
   assert.equal(report.capture,'601');
   assert.equal(attachments[1].body.includes('private'),false);
   assert.deepEqual(report.steps.map(s=>[s.mode,s.http,s.businessCode]),
     [['cl-UPPMercadoCC',200,'601'],['cl-mercadoCC',200,'601']]);
+});
+
+test('CL card rejection requires a single scoped submit and exhausted reconciliation', () => {
+  const {isClRewardsCardRejection:matches} = require('../../flows/cl/clRewardsOrder.cjs');
+  const error = Error('CL_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY\nCall log');
+  const step = {mode:'cl-mercadoCC',http:200};
+  const proof = {steps:[step],alertVisible:true,capture:'TIMEOUT'};
+  assert.equal(matches(proof,error),true);
+  assert.equal(matches({...proof,alertVisible:false,capture:'601',steps:[{...step,businessCode:'601'}]},error),true);
+  for (const change of [{steps:[]},{steps:[step,step]},{steps:[{...step,http:500}]},
+    {steps:[{...step,mode:'cl-flowKhipu'}]},{steps:[{...step,businessCode:'501'}]},
+    {alertVisible:false},{capture:'CONFIRMATION'}]) assert.equal(matches({...proof,...change},error),false);
+  for (const reason of ['CL_REWARDS_ORDER_ID_MISMATCH_NO_RETRY','REWARDS_ORDER_DEBIT_MISMATCH','Timeout'])
+    assert.equal(matches(proof,Error(reason)),false);
 });

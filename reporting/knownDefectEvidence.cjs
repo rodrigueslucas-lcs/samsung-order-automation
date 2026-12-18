@@ -30,6 +30,10 @@ function matchesKnownDefectEvidence(defect, result) {
       .split(/\r?\n/, 1)[0].replace(/^Error: /, '');
     const single = !(result.errors?.length > 1 || result.errorCount > 1);
     if (defect.jira === 'RT-751761') {
+      if (defect.samId === 'SAM-24825') {
+        return single && ['FAIL', 'FAILED'].includes(String(result.status).toUpperCase()) &&
+          first === 'CL_S2_REWARDS_CARD_REJECTED_AFTER_50_POINTS: Mercado Pago rejected the balance. No confirmed order. Do not resubmit.';
+      }
       return single && defect.samId === 'SAM-24823' &&
         first.startsWith('KNOWN DEFECT RT-751761: CL S2 cannot currently complete order creation/confirmation');
     }

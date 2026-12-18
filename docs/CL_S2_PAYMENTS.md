@@ -4,6 +4,20 @@ The official cases remain in `tests/markets/cl/qst/base-store/official-p1.spec.j
 Shared execution is in `flows/cl/paymentFlows.js`. S1/S2 remains runtime configuration.
 Runtime evidence below covers S2 only; S1 execution has not been validated by this change.
 
+## CL S2 Rewards and direct card rejection (2026-12-18)
+
+SAM-24825 (Payment using Rewards) records a masked checkout alert and a
+sanitized submit summary. After a proven 50-point redemption, RT-751761
+applies only to a single CL Mercado Pago direct card submit with HTTP 200,
+a 601 rejection or the specific payment alert with no business code,
+and no confirmed order after history reconciliation. The submission hold
+remains in place. Reconcile the attempt before any further payment.
+
+The separate manual Checkout Pro error about a test participant needs
+buyer and seller setup verification. It does not establish a direct card
+rejection. Timeouts alone, other payment methods, conflicting identity
+or amount evidence and multiple failures remain outside this mapping.
+
 ## CL S2 transfer and Rewards (2026-12-16)
 
 SAM-24823 now checks the live transfer path. CL #26 skipped it before checkout

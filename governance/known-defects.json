@@ -186,6 +186,20 @@
       "notes": "Historical RT-751761 remains OPEN; its blanket CL S2 card-order outage premise was superseded by the canonical SAM-24822 confirmed order CL261214-79066377. SAM-24824 no longer skips before execution: revalidate its own explicitly offered interest-free installments and causal order. Do not infer ticket resolution or waive unrelated failures. Bank-transfer quarantines remain separate."
     },
     {
+      "market": "CL",
+      "environment": "S2",
+      "store": "BASE_STORE",
+      "samId": "SAM-24825",
+      "jira": "RT-751761",
+      "url": "https://jira.secext.samsung.net/browse/RT-751761",
+      "title": "[RT][CL][STG2] Credit/Debit Card payment cannot be completed with Mercado Pago test cards",
+      "classification": "KNOWN_DEFECT",
+      "status": "OPEN",
+      "priority": "Critical",
+      "rootCause": "Environment Issue",
+      "notes": "Only a proven direct card rejection after redemption of 50 CL Rewards points with no confirmed order qualifies. Preserve submission hold. Excludes Checkout Pro, other methods, standalone timeouts and Rewards prerequisites."
+    },
+    {
       "market": "CO",
       "environment": "S2",
       "store": "BASE_STORE",

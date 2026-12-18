@@ -8,7 +8,7 @@ const registry = require("../../governance/known-defects.json");
 const paymentFlow = fs.readFileSync(path.join(root, "flows/cl/paymentFlows.js"), "utf8");
 const clSpec = fs.readFileSync(path.join(root, "tests/markets/cl/qst/base-store/official-p1.spec.js"), "utf8");
 
-const blockedIds = ["SAM-24823", "SAM-24824"];
+const blockedIds = ["SAM-24823", "SAM-24824", "SAM-24825"];
 
 function findDefect(samId) {
   return registry.defects.find((defect) =>
@@ -37,13 +37,25 @@ test("CL S2 revalidates bank transfer with the shared submission hold instead of
   assert.match(paymentFlow, /await completeClFlowSandbox[\s\S]*getByText\(publicOrderCode[\s\S]*transferHold\.confirmed\(result.orderCode\)/);
 });
 
-test("SAM-24825 keeps its independent Rewards prerequisite blocker", () => {
-  assert.match(clSpec, /SAM-24825 @partial[\s\S]{0,300}confirmedAttempt/);
-  assert.doesNotMatch(paymentFlow, /CL_S2_RT_751761_BLOCKED_IDS[\s\S]{0,200}"SAM-24825"/);
+test("SAM-24825 scopes the RT to CL S2 direct card rejection after Rewards", () => {
+  assert.match(clSpec, /SAM-24825 @qst[\s\S]*clRewardsOrder\.completeClRewards/);
+  const {activeKnownDefects} = require("../../scripts/annotate-known-defects-dashboard.cjs");
+  const row = {samId:"SAM-24825",status:"FAIL",errorCount:1,
+    error:"Error: CL_S2_REWARDS_CARD_REJECTED_AFTER_50_POINTS: Mercado Pago rejected the balance. No confirmed order. Do not resubmit."};
+  const matched = (overrides, scope={}) => activeKnownDefects({
+    market:"CL",environment:"S2",store:"BASE_STORE",...scope,tests:[{...row,...overrides}],
+  },registry);
+  assert.deepEqual(matched({}).map(x=>x.defect.jira),["RT-751761"]);
+  for (const override of [{status:"PASS"},{status:"BLOCKED"},{errorCount:2},{samId:"SAM-24824"},
+    {error:"Timeout"},{error:"CL_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY"},
+    {error:"CL_REWARDS_MINIMUM_UNPROVEN"},{error:"CL_REWARDS_ORDER_ID_MISMATCH_NO_RETRY"}])
+    assert.equal(matched(override).length,0);
+  for (const scope of [{environment:"S1"},{market:"CO"},{store:"EPP"}])
+    assert.equal(matched({},scope).length,0);
 });
 
 test("normal CL card and confirmation execute alongside installments and transfer", () => {
-  assert.match(clSpec, /"SAM-24824", .*"installments"/);
+  assert.match(clSpec, /SAM-24824 @destructive[\s\S]{0,300}runClGuestOrder\(browser, info, 'SAM-24824'\)[\s\S]{0,180}kind: "installments"/);
   for (const id of ["SAM-24822", "SAM-24826"]) {
     assert.equal(findDefect(id), undefined, 'new failures in reactivated scenarios must not be masked by the old blanket defect');
   }

@@ -53,7 +53,7 @@ function verifyCardQuote(before, proof, cart, split, sku, code) {
 function observeClRewardsSubmit(page, info) {
   const steps = [];
   const pending = [];
-  let screenshot;
+  let screenshot, alertVisible = false;
   const record = response => {
     if (response.request().method() !== 'POST') return;
     const url = new URL(response.url());
@@ -70,6 +70,7 @@ function observeClRewardsSubmit(page, info) {
     screenshot ??= (async () => {
       const alert = page.getByText(/Hubo un inconveniente con el medio de pago/i).filter({visible:true}).first();
       await alert.waitFor({state:'visible', timeout:5000});
+      alertVisible = true;
       await alert.scrollIntoViewIfNeeded({timeout:1500});
       const body = await page.screenshot({timeout:4000, mask:[page.locator('iframe, input, textarea')]});
       await info.attach('CL Rewards card error', {body,contentType:'image/png'});
@@ -80,9 +81,19 @@ function observeClRewardsSubmit(page, info) {
     page.off('response', record);
     await Promise.all([...pending, screenshot]);
     await info.attach('CL Rewards card submit', {
-      body:JSON.stringify({steps,capture}),contentType:'application/json',
+      body:JSON.stringify({steps,capture,alertVisible}),contentType:'application/json',
     });
+    return {steps,capture,alertVisible};
   };
+}
+
+function isClRewardsCardRejection(proof, error) {
+  if (!proof || proof.steps.length !== 1 ||
+      !/^CL_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY(?:\r?\n|$)/.test(error.message)) return false;
+  const [step] = proof.steps;
+  if (step.http !== 200 || !/^cl-(?:UPPMercadoCC|mercadoCC)$/i.test(step.mode)) return false;
+  if (step.businessCode === '601') return proof.capture === '601';
+  return !step.businessCode && proof.capture === 'TIMEOUT' && proof.alertVisible === true;
 }
 
 async function completeClRewards({page, observer, sku, payment, card, info}) {
@@ -144,7 +155,7 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
     throw Error('CL_REWARDS_QUOTE_CHANGED');
   await info.attach('CL card amount after Rewards', {body:JSON.stringify({sku,cardAmount,currency:'CLP'}),contentType:'application/json'});
   attempt.submitting();
-  let observed, capture;
+  let observed, capture, submission;
   const finishEvidence = observeClRewardsSubmit(page, info);
   try {
     const result = await payment.placeOrderAndCapture({
@@ -157,9 +168,17 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
     capture = causal.captureFailureReason(error);
     if (!capture) throw error;
   } finally {
-    await finishEvidence(capture).catch(() => {});
+    submission = await finishEvidence(capture).catch(() => null);
   }
-  const code = await confirmRewardsOrder({market:'CL', reader, baseline, observed, priorCode});
+  let code;
+  try {
+    code = await confirmRewardsOrder({market:'CL', reader, baseline, observed, priorCode});
+  } catch (error) {
+    if (!observed && isClRewardsCardRejection(submission, error)) {
+      throw Error('CL_S2_REWARDS_CARD_REJECTED_AFTER_50_POINTS: Mercado Pago rejected the balance. No confirmed order. Do not resubmit.', {cause:error});
+    }
+    throw error;
+  }
   attempt.observe(code);
   if (!observed) {
     await causal.showClReceipt(page, code);
@@ -169,4 +188,4 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   await info.attach('CL Rewards order readback', {body:JSON.stringify({orderCode:code,capture,cardAmount,sku}),contentType:'application/json'});
   return {orderCode:code, sku, quantity:1, cardAmount, ...proof, rewardsSubmitted:true, paymentSubmitted:true, orderSubmitted:true};
 }
-module.exports = { verifyCart, initialProof, verifySplit, verifyCardQuote, completeClRewards, observeClRewardsSubmit };
+module.exports = { verifyCart, initialProof, verifySplit, verifyCardQuote, completeClRewards, observeClRewardsSubmit, isClRewardsCardRejection };
