@@ -15,7 +15,7 @@ function fixture(initial = []) {
   let entries = initial;
   page.goto = async () => {};
   page.waitForResponse = async filter => {
-    const response = {request:() => req('', 'GET'), status:() => 200, json:async () => ({ entries })};
+    const response = {request:() => req('', 'GET'), status:() => 200, json:async () => ({ code:'owned', entries })};
     assert.equal(filter(response), true);
     return response;
   };
@@ -65,4 +65,38 @@ test('uncertain add or changed cart stops before cleanup', async () => {
   assert.throws(() => ownedLine(undefined,'TEST'), /CART_READ_REQUIRED/);
   assert.equal(ownedLine([item,{...item,entryNumber:4,giveAway:true,totalPrice:{value:0}}], 'TEST'), 3);
   assert.throws(() => ownedLine([item], 'OTHER'), /OWNERSHIP_CHANGED/);
+});
+
+for (const care of [true,false]) {
+  test('restore only the verified MX EPP ' + (care ? 'linked plan' : 'additional product'), async () => {
+    const {scope,add,set} = fixture();
+    const cart = await scope.add(add);
+    const parent = care ? {...item,selectedAddedServices:[{serviceProduct:{code:'EXTRA'}}]} : item;
+    const extra = {...item,entryNumber:4,product:{code:'EXTRA'},isServiceEntry:care};
+    scope.confirmAddition(await scope.readCart(), 'EXTRA', care ? 'cart-care' : 'cart-addons');
+    set([parent,extra]);
+    assert.equal(scope.allowDelete(req('/entries/4','DELETE')), false);
+    const clear = cart.clearMxCartAndConfirmEmpty;
+    cart.clearMxCartAndConfirmEmpty = async () => {
+      assert.equal(scope.allowDelete(req('/entries/5','DELETE')), false);
+      assert.equal(scope.allowDelete(req('/entries/4','DELETE')), !care);
+      assert.equal(scope.allowDelete(req('/entries/4','DELETE')), false);
+      await clear();
+    };
+    await scope.restore();
+  });
+}
+
+test('a changed cart, mismatched SKU or unlinked care never grants an additional delete', async () => {
+  for (const kind of ['cart-care','cart-addons']) {
+    const {scope,add,set} = fixture();
+    await scope.add(add);
+    const before = await scope.readCart();
+    assert.throws(()=>scope.confirmAddition(before, 'TEST', kind), /NOT_OWNED/);
+    scope.confirmAddition(before, 'EXTRA', kind);
+    const extra = {...item,entryNumber:5,product:{code:kind==='cart-care'?'EXTRA':'OTHER'},isServiceEntry:kind==='cart-care'};
+    set([item,extra]);
+    await assert.rejects(scope.restore(), /OWNERSHIP_CHANGED/);
+    assert.equal(scope.allowDelete(req('/entries/5','DELETE')), false);
+  }
 });

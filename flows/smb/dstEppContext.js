@@ -87,7 +87,7 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
       return new CartPage(page, { cartUrl: config.cartUrl.href, storefront: config, sku: product.sku });
     };
     try {
-      await run({ page, config, readback, addCart });
+      await run({ page, config, readback, addCart, scope });
     } finally {
       if (readSummary) {
         const totals = page.locator('cx-cart-totals-v2:visible').first();

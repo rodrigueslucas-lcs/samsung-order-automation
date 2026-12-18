@@ -30,7 +30,7 @@ async function selectDeviceAttribute(dialog, label, value) {
   await expect(region).toBeHidden({timeout:15000});
 }
 
-async function applyTradeUp(page, dialog) {
+async function applyTradeUp(page, dialog, site, before, entryNumber) {
   await test.step('Identify the Samsung TV being recycled and confirm the service', async () => {
     await selectDeviceAttribute(dialog, /^Selecciona tamaño$/i, /^32” ~ 43”$/);
     await selectDeviceAttribute(dialog, /^Selecciona marca$/i, /^Samsung$/i);
@@ -52,9 +52,11 @@ async function applyTradeUp(page, dialog) {
     const writes = [];
     const observe = response => {
       const url = new URL(response.url());
+      const path = /^\/tokocommercewebservices\/v2\/([^/]+)\/users\/current\/carts\/([^/]+)\/entries\/(\d+)\/services$/.exec(url.pathname);
       if (response.request().method() === 'POST' &&
           url.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-          /^\/tokocommercewebservices\/v2\/cl\/users\/current\/carts\/[^/]+\/entries\/\d+\/services$/.test(url.pathname)) {
+          path && path[1] === site && (site === 'cl' ||
+            (['current',before.code].includes(path[2]) && Number(path[3]) === entryNumber))) {
         writes.push(response.status());
       }
     };
@@ -78,10 +80,18 @@ export async function verifyClTradeUp(page, base, info) {
   const before = await test.step('Add an eligible CL TV to an isolated guest cart', async () => {
     const cart = await addConfiguredProductToClCart(page, config);
     await cart.validateProductInCart();
-    const model = await services.readServiceCart(page, config);
-    contract.verifyOffer(model, config.sku);
-    return model;
+    return services.readServiceCart(page, config);
   });
+  await verifyPreparedClTradeUp(page, config, info, before, () => services.readServiceCart(page, config), 'SAM-24802');
+}
+
+export async function verifyPreparedClTradeUp(page, config, info, before, readCart, id) {
+  const epp = id === 'SAM-24846';
+  const cart = epp ? 'https://stg2.shop.samsung.com/cl/multistore/alianzas/alianzas/cart' : 'https://stg2.shop.samsung.com/cl/cart';
+  if ((!epp && id !== 'SAM-24802') || !info.title.startsWith(id + ' ') || config.cartUrl.href !== cart ||
+      (epp && (!before.code || config.program !== 'alianzas'))) throw Error('CL_TRADE_UP_CART_SCOPE_REQUIRED');
+  await expect(page).toHaveURL(cart);
+  const source = contract.verifyOffer(before, config.sku);
   const dialog = page.getByRole('dialog');
   await test.step('Open the native Trade-up offer on the TV', async () => {
     // CL localizes both Trade-in and Trade-up as "Recicla y Ahorra".
@@ -92,18 +102,19 @@ export async function verifyClTradeUp(page, base, info) {
     await expect(dialog.getByRole('heading',{name:'Recicla tu producto',exact:true})).toBeVisible({timeout:30000});
   });
   try {
-    await applyTradeUp(page, dialog);
+    await applyTradeUp(page, dialog, epp ? 'alianzas' : 'cl', before, source.entryNumber);
   } catch (error) {
     if (await dialog.isVisible()) {
-      await info.attach('CL Trade-up dialog before leaving the guest cart', {
-        body: await page.screenshot({animations:'disabled',mask:[dialog.getByRole('textbox')]}),
+      await info.attach('CL Trade-up dialog before leaving the cart', {
+        body: await dialog.screenshot({animations:'disabled',mask:[dialog.getByRole('textbox')]}),
         contentType:'image/png',
       });
     }
     throw error;
   }
   await test.step('Verify the linked Trade-up after reload and its dedicated removal control', async () => {
-    const after = await services.readServiceCart(page, config);
+    const after = await readCart();
+    if (epp && after.code !== before.code) throw Error('CL_TRADE_UP_CART_CHANGED');
     const serviceSummary = service => ({
       kind: service.serviceType, quantity: service.quantity,
       sku: service.serviceProduct?.code, parentSku: service.orderEntry?.product?.code,
@@ -128,8 +139,8 @@ export async function verifyClTradeUp(page, base, info) {
       body: await remove.screenshot({animations:'disabled'}), contentType:'image/png',
     });
     evidence.recordBusinessEvidence(info, {
-      market:'CL', store:'BASE_STORE', suite:'DST', zephyrId:'SAM-24802',
-      identity:'guest', ...proof, removeControlVisible:true,
+      market:'CL', store:epp ? 'EPP' : 'BASE_STORE', suite:'DST', zephyrId:id,
+      identity:epp ? 'registered' : 'guest', ...proof, removeControlVisible:true,
     });
   });
 }

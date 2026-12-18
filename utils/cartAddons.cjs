@@ -7,6 +7,18 @@ function addonSku(href, source, market) {
   return sku;
 }
 
+function programmeAddonSku(href, config) {
+  const { rootUrl, sku, market } = config;
+  const url = new URL(href, rootUrl);
+  if (config.environment !== 'S2' || url.origin !== 'https://stg2.shop.samsung.com' ||
+      url.origin !== rootUrl.origin || url.username || url.password || url.search || url.hash ||
+      !url.pathname.startsWith(rootUrl.pathname)) {
+    throw Error('CART_ADDON_PROGRAMME_LINK_REQUIRED');
+  }
+  const path = url.pathname.slice(rootUrl.pathname.length);
+  return addonSku('/' + market.toLowerCase() + '/' + path.replace(/\/$/, ''), sku, market);
+}
+
 function verifyAddonLines(cart, source, addon, market) {
   const expected = addon ? [source, addon] : [source];
   if (new Set(expected).size !== expected.length || !Array.isArray(cart.entries) ||
@@ -27,4 +39,4 @@ function cartValue(price, market) {
     Number.isFinite(price.value) && price.value > 0 && (market !== 'CL' || Number.isSafeInteger(price.value));
 }
 
-module.exports = { currencies, together, addonSku, verifyAddonLines };
+module.exports = { currencies, together, addonSku, programmeAddonSku, verifyAddonLines };
