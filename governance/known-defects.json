@@ -13,7 +13,7 @@
       "status": "OPEN",
       "priority": "Critical",
       "rootCause": "TBD",
-      "notes": "Operator-confirmed CO S2 manual Addi submitOrder, code 601 payment generic error, checkout.multi.paymentMethod.addPaymentDetails.paymentError, openPaymentPageInIframe=false, no confirmation. Automation confirms co-addipay and the expanded Addi panel then stops before submission. Only that retained manual rejection is covered. Excludes PSE/Cobre, unrelated errors and missing methods. Revalidate after remediation and reconciliation."
+      "notes": "CO S2 co-addipay submitOrder, code 601 payment generic error, checkout.multi.paymentMethod.addPaymentDetails.paymentError, openPaymentPageInIframe=false, no confirmation. Campaigns retain the manually confirmed rejection after panel verification. Explicit local --new-order checks a single POST and visible alert. Excludes PSE/Cobre, unrelated errors and missing methods."
     },
     {
       "market": "PE",

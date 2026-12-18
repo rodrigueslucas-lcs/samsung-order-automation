@@ -88,6 +88,24 @@ function verifyResults(run, report) {
 
 function execute(run) {
   const status = runPlaywright(run);
+  if (status === 1 && !run.list && run.id === 'SAM-24914' && run.market === 'CO' &&
+      run.store === 'BASE_STORE' && run.environment === 'S2' && run.env.LOCAL_SAM_ORDER_RUN) {
+    // Explain the verified defect locally. Never convert a rejected order to a PASS.
+    const file = path.join(run.output, 'results.json');
+    if (fs.existsSync(file)) {
+      const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const defect = require('../governance/known-defects.json').defects.find(d =>
+        d.jira === 'RT-806107' && d.status === 'OPEN');
+      const { isAddiRejection } = require('./co-qst-exit-policy.cjs');
+      const specs = suite => [...(suite.specs || []), ...(suite.suites || []).flatMap(specs)];
+      const cases = specs(report);
+      const results = cases[0]?.tests?.[0]?.results;
+      if (!report.errors?.length && cases.length === 1 && cases[0].title.startsWith(run.id + ' ') &&
+          cases[0].tests.length === 1 && results?.length === 1 && isAddiRejection(results[0], defect)) {
+        console.error('[sam] KNOWN DEFECT', defect.url, 'Addi 601. No confirmed order.');
+      }
+    }
+  }
   if (run.list || status !== 0) return status;
   // A skipped Playwright run can exit 0. Require a complete, unique selection.
   return verifyResults(run, JSON.parse(fs.readFileSync(path.join(run.output, 'results.json'), 'utf8')));

@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const { activeKnownDefects } = require('./annotate-known-defects-dashboard.cjs');
+const { matchesKnownDefectEvidence } = require('../reporting/knownDefectEvidence.cjs');
 
 function readAttachmentText(attachment) {
   if (attachment?.body) return Buffer.from(attachment.body, 'base64').toString('utf8');
@@ -33,6 +34,19 @@ function isCoLogoutCartDefect(result, readText = readAttachmentText) {
   } catch { return false; }
 }
 
+function isAddiRejection(result, defect, readText = readAttachmentText) {
+  if (!defect || result.status !== 'failed' || result.errors?.length !== 1 ||
+      !matchesKnownDefectEvidence(defect, result)) return false;
+  const attachments = result.attachments || [];
+  const outcomes = attachments.filter(a => a.name === 'CO Addi submit outcome' && a.contentType === 'application/json');
+  if (outcomes.length !== 1 || !attachments.some(a => a.name === 'CO Addi payment error' &&
+      a.contentType === 'image/png' && (a.body || a.path))) return false;
+  try {
+    const outcome = JSON.parse(readText(outcomes[0]));
+    return outcome.http === 200 && outcome.code === '601' && outcome.known === true;
+  } catch { return false; }
+}
+
 function failedResults(report) {
   const rows = [];
   const visit = node => {
@@ -48,9 +62,13 @@ function failedResults(report) {
 }
 
 function evaluateCoCampaignExit({ runtime, report, phases, registry, targeted = false, sessionGateFailed = false, readText }) {
-  const active = activeKnownDefects(runtime, registry).some(({ defect }) =>
+  const known = activeKnownDefects(runtime, registry);
+  const active = known.some(({ defect }) =>
     defect.samId === 'SAM-24896' && defect.jira === 'RT-752445');
-  const accepted = row => active && row.samId === 'SAM-24896' && isCoLogoutCartDefect(row.result, readText);
+  const addi = known.find(({ defect, test }) => defect.jira === 'RT-806107' && test.status === 'FAIL')?.defect;
+  const accepted = row => row.samId === 'SAM-24914'
+    ? isAddiRejection(row.result, addi, readText)
+    : active && row.samId === 'SAM-24896' && isCoLogoutCartDefect(row.result, readText);
   const failures = failedResults(report);
   const knownDefectIds = [...new Set(failures.filter(accepted).map(row => row.samId))];
   const unexpected = failures.some(row => !accepted(row));
@@ -63,4 +81,4 @@ function evaluateCoCampaignExit({ runtime, report, phases, registry, targeted = 
   return { exitCode: infrastructure || unexpected || failedRuntime || missing ? 1 : 0, knownDefectIds };
 }
 
-module.exports = { evaluateCoCampaignExit, isCoLogoutCartDefect };
+module.exports = { evaluateCoCampaignExit, isCoLogoutCartDefect, isAddiRejection };

@@ -10,6 +10,33 @@ const row = { samId: 'SAM-24914', status: 'SKIPPED-BLOCKED', blockedReason };
 const runtime = { market: 'CO', environment: 'S2', store: 'BASE_STORE', tests: [row] };
 const defect = registry.defects.find(d => d.jira === 'RT-806107');
 
+test('automated CO Addi rejection requires a single matching error, POST result and alert', () => {
+  const message = 'Error: RT-806107 CO S2 co-addipay submitOrder 601 payment generic error, no iframe';
+  const failed = { samId: 'SAM-24914', status: 'FAIL', error: message, errorCount: 1 };
+  const automated = { ...runtime, tests: [failed] };
+  assert.deepEqual(activeKnownDefects(automated, registry), [{ defect, test: failed }]);
+  assert.ok(matchesKnownDefectEvidence(defect, { status: 'failed', statusDetails: { message } }));
+  for (const change of [{ errorCount: 2 }, { error: message.replace('601','501') },
+    { error: message.replace('co-addipay','co-cobrePse') }, { errors:[{message:'teardown'}] },
+    { error: '601 payment generic error' }, { status: 'PASS' }]) {
+    assert.deepEqual(activeKnownDefects({ ...runtime, tests:[{ ...failed, ...change }] }, registry), []);
+  }
+  const outcome = data => ({ name:'CO Addi submit outcome', contentType:'application/json',
+    body:Buffer.from(JSON.stringify({ http:200, code:'601', known:true, ...data })).toString('base64') });
+  const alert = { name:'CO Addi payment error', contentType:'image/png', body:'iVBORw==' };
+  const evaluate = (attachments, change = {}) => {
+    const result = { status:'failed', errors:[{ message }], error:{ message }, attachments, ...change };
+    const report = { specs:[{ title:'SAM-24914 @qst', tests:[{ results:[result] }] }], errors:[] };
+    return evaluateCoCampaignExit({ runtime:automated, report, phases:[{status:1, report}], registry });
+  };
+  assert.deepEqual(evaluate([outcome(), alert]), {exitCode:0, knownDefectIds:['SAM-24914']});
+  for (const attachments of [[outcome()], [alert], [outcome({http:500}),alert],
+    [outcome({known:false}),alert], [outcome({code:'301'}),alert], [outcome(),outcome(),alert]]) {
+    assert.equal(evaluate(attachments).exitCode, 1);
+  }
+  assert.equal(evaluate([outcome(),alert], { errors:[{message},{message:'other'}] }).exitCode, 1);
+});
+
 test('Addi retained manual rejection is visible to Executive and Allure without a PASS or new submission', () => {
   assert.deepEqual(activeKnownDefects(runtime, registry), [{ defect, test: row }]);
   assert.equal(defect.url, 'https://jira.secext.samsung.net/browse/RT-806107');

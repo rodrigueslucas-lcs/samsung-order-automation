@@ -16,12 +16,20 @@ function matchesKnownDefectEvidence(defect, result) {
       message === 'CO S1 cart footer loaded, but no Back to Top control rendered. Verify manually on /co/cart after scrolling to the bottom.';
   }
   if (defect.jira === 'RT-806107') {
-    // The S2 test records this exact hold only after checking the native Addi panel.
-    // The provider rejection was reproduced manually. Never infer it from a new failure.
+    if (defect.market !== 'CO' || defect.environment !== 'S2' ||
+        defect.store !== 'BASE_STORE' || defect.samId !== 'SAM-24914') return false;
+    // The explicit local order emits this only after the scoped POST, rejection
+    // tuple and visible alert have all been checked. Keep the old hold distinct.
+    if (['FAIL','FAILED'].includes(String(result.status).toUpperCase())) {
+      const signature = 'RT-806107 CO S2 co-addipay submitOrder 601 payment generic error, no iframe';
+      const matches = text => typeof text === 'string' &&
+        text.split(/\r?\n/, 1)[0].replace(/^Error: /, '') === signature;
+      return !result.blockedReason && !(result.errorCount > 1 || result.errors?.length > 1) &&
+        matches(result.error?.message || result.error || result.statusDetails?.message) &&
+        (!result.errors?.length || matches(result.errors[0]?.message || result.errors[0]));
+    }
     const reason = result.blockedReason || result.statusDetails?.message;
-    return defect.market === 'CO' && defect.environment === 'S2' &&
-      defect.store === 'BASE_STORE' && defect.samId === 'SAM-24914' &&
-      ['SKIPPED-BLOCKED', 'BLOCKED', 'SKIPPED'].includes(String(result.status).toUpperCase()) &&
+    return ['SKIPPED-BLOCKED', 'BLOCKED', 'SKIPPED'].includes(String(result.status).toUpperCase()) &&
       !result.error && !result.errors?.length && !result.errorCount &&
       reason === 'BLOCKED: CO S2 co-addipay selected. Manual submitOrder 601 payment generic error, no iframe. Submission suspended pending provider revalidation. No automated order.';
   }
