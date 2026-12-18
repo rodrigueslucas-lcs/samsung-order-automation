@@ -5,6 +5,7 @@ import rewardsReadback from '../../../../../flows/smb/rewardsReadback.cjs';
 import { runClGuestOrder, validateClGuestHomeOrder, validateClGuestPickupOrder } from "../../../../../flows/cl/clGuestDeliveryOrder";
 import { addListedVariantToCart } from '../../../../../flows/smb/qstPdpCart';
 import clQstAddressProof from '../../../../../utils/clQstAddressProof.cjs';
+import clCheckoutEdit from '../../../../../flows/cl/clCheckoutEdit.cjs';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import rewardsAttempts from '../../../../../utils/rewardsOrderAttempt.cjs';
 import {clShippingFixture,enterClShipping} from '../../../../../flows/smb/dstClAddresses';
@@ -541,10 +542,36 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   });
 
-  test("SAM-24811 @destructive @qst @cl @base-store @registered - Add/Edit saved/new address on checkout page", async ({ browser }) => {
+  async function proveClS2AddressPair(browser, info, cfg, id) {
+    addressContracts.requireProfileWrite();
+    let context, reads;
+    try {
+      const prepared = await clRegisteredDelivery(browser, {
+        observePage(page, current) {
+          reads = addressContracts.watchAddressReads(page, current, { market:'CL', store:'BASE_STORE', suite:'QST', id });
+        },
+      });
+      context = prepared.context;
+      const checkProfile = id === 'SAM-24811' ? async marker => {
+        const profile = new ProfilePage(prepared.page, { origin:cfg.baseUrl.origin, market:'cl' });
+        await profile.openAddressManagement();
+        await profile.expandClAddressesUntil(marker);
+        await profile.expectQaAddress(marker);
+      } : undefined;
+      const proof = await test.step('Save the shared destination and verify two distinct Hybris IDs for Shipping and Billing', () =>
+        clCheckoutEdit.saveCheckoutPair(prepared.page, reads, clShippingFixture(cfg, 'BASE_STORE'), enterClShipping, checkProfile));
+      evidenceContext.recordBusinessEvidence(info, { market:'CL', suite:'QST', zephyrId:id, ...proof });
+    } finally {
+      reads?.stop();
+      await context?.close();
+    }
+  }
+
+  test("SAM-24811 @destructive @qst @cl @base-store @registered - Add/Edit saved/new address on checkout page", async ({ browser }, info) => {
     test.skip(process.env.ALLOW_PROFILE_WRITE !== "1", "Set ALLOW_PROFILE_WRITE=1 for the CL checkout address lifecycle.");
     test.skip(!hasClAuthState(), "CL authenticated state is required.");
     const cfg = config();
+    if (cfg.environment === 'S2') return proveClS2AddressPair(browser, info, cfg, 'SAM-24811');
     const context = await browser.newContext({ storageState: CL_AUTH_STATE_PATH });
     const sessionState = JSON.parse(fs.readFileSync(CL_AUTH_SESSION_STORAGE_PATH, "utf8"));
     await context.addInitScript(({ hostname, state }) => {
@@ -630,6 +657,7 @@ test.describe("CL QST - Base Store Official P1", () => {
   test("SAM-24813 @qst @cl @base-store @registered @profile-write - Save option for reg user",async({browser},info)=>{
     addressContracts.requireProfileWrite();
     const cfg=config();let reads,context;
+    if (cfg.environment === 'S2') return proveClS2AddressPair(browser, info, cfg, 'SAM-24813');
     try{
       const prepared=await clRegisteredDelivery(browser,{observePage:(page,current)=>{reads=addressContracts.watchAddressReads(page,current,{market:'CL',store:'BASE_STORE',suite:'QST',id:'SAM-24813'});}});
       context=prepared.context;
