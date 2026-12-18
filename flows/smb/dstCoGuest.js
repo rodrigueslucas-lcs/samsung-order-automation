@@ -45,7 +45,8 @@ async function selectHomeAndProceed(page, delivery, validateHome, allowSameDay, 
   await expect(page.locator('.cx-summary-label').filter({ hasText: /Eco Renueva|Env[ií]o regular/i, visible: true }).first()).toBeVisible();
 }
 
-export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, selectHome = false, receiptEmail, shippingDiagnostics, allowSameDay = false } = {}) {
+export async function reachCoGuestPayment(page, config, observeLayout, { validateHome = false, selectHome = false, receiptEmail, shippingDiagnostics, allowSameDay = false, pickup = null } = {}) {
+  if (pickup && (validateHome || selectHome || receiptEmail || allowSameDay)) throw Error('CO_DST_CONFLICTING_DELIVERY_OPTIONS');
   const cart = await addConfiguredProductToCoCart(page, config, { observeLayout });
   await cart.validateProductInCart();
   await observeLayout('cart');
@@ -87,9 +88,11 @@ export async function reachCoGuestPayment(page, config, observeLayout, { validat
   }
   await delivery.locator('input[name="sameAsShipping"]').check();
   await observeLayout('delivery');
+  if (pickup) await pickup.select(delivery);
   if (validateHome || selectHome) await selectHomeAndProceed(page, delivery, validateHome,
     selectHome && !validateHome && config.environment === 'S2' && allowSameDay, shippingDiagnostics);
   else await continueCoDstPayment(page, config, { market: 'CO', store: 'BASE_STORE' });
   await expect(page).toHaveURL(/CHECKOUT_STEP_PAYMENT/);
+  if (pickup) await pickup.collapsed();
   await observeLayout('payment');
 }

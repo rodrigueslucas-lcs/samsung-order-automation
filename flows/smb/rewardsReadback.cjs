@@ -1,7 +1,7 @@
 const { expect } = require('@playwright/test');
 const cartPath = '/users/current/carts/current';
 function observeCheckout(page, market) {
-  if (!['CL', 'CO'].includes(market)) throw Error('REWARDS_READ_SCOPE_REQUIRED');
+  if (!['CL', 'CO', 'PE'].includes(market)) throw Error('REWARDS_READ_SCOPE_REQUIRED');
   const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/' + market.toLowerCase();
   let cartResponse;
   const observe = response => {

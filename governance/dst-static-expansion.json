@@ -3945,6 +3945,79 @@
       ],
       "stepsSha256": "1801bde73451eb3862fa1d3b8dadb9604dd1be061b31dbfead0520e437e8309d",
       "expectedSha256": "be9626485e613e54783f98abfac9d1ff8626efd427c5cfda931fff33460aa8df"
+    },
+    {
+      "id": "SAM-24908",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/store-pickup.spec.js",
+      "kind": "store-pickup",
+      "block": "store-pickup",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Individual S2 only with ALLOW_ORDER_SUBMIT=1, ALLOW_PAYMENT_SUBMIT=1, a pickup-eligible SKU and location, sandbox card and a clear shared submission hold."
+      ],
+      "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+      "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
+    },
+    {
+      "id": "SAM-25110",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/profile.spec.js",
+      "kind": "profile-addresses",
+      "block": "profile-addresses",
+      "title": "Add/edit/delete addresses",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified QA PE Membership VIP S2 primary account, explicit ALLOW_PROFILE_WRITE and isolated reversible address fixture."
+      ],
+      "stepsSha256": "4fe24c1c2a397686b11d7a651e42e7634de7849ed196ed1ae94c7ed675786d46",
+      "expectedSha256": "cb50156822c42a0aba06f0fa48ce5e4a5d922f5912a3baae29575dd43a667981",
+      "writesProfile": true
+    },
+    {
+      "id": "SAM-24801",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/base-store/pdp-services.spec.js",
+      "kind": "pdp-care-plus",
+      "block": "pdp-care-plus",
+      "title": "Add SC+ from BC/PDP Page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Dedicated CL PreQA2 WMC tab mapped to S2, Zephyr eligible PDP with Care+ and a verified empty guest cart."
+      ],
+      "stepsSha256": "21146f21ba0b08e99fb4a124a9a8c943b5ec9ca26351a586977ce90d91ca39e0",
+      "expectedSha256": "769e6c2fd2d97fdb8ee08ce8474a116c45cc5ea026612560058e02a0c197de14"
+    },
+    {
+      "id": "SAM-25098",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/rewards-payment.spec.js",
+      "kind": "rewards-payment",
+      "block": "rewards-payment",
+      "title": "Payment using Rewards",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Individual S2 only. Verified primary PE account, empty cart, native 10-point minimum, sandbox card, ALLOW_REWARDS_REDEEM=1, ALLOW_ORDER_SUBMIT=1, ALLOW_PAYMENT_SUBMIT=1 and no unresolved attempt."
+      ],
+      "stepsSha256": "c2704be4e9837b4be5dd2953f25cd627490147f786f0f285a9237ee23cef64dd",
+      "expectedSha256": "7377231784e183faea33d08ea49f7391ec4d06a3e7d0d98af72abb8cc7cb2085"
     }
   ]
 }

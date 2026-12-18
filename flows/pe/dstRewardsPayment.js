@@ -1,0 +1,97 @@
+import { expect, test } from '@playwright/test';
+import pe from '../../config/markets/pe';
+import contract from '../../utils/peDstRewardsPayment.cjs';
+import attempts from '../../utils/peCardOrderAttempt.cjs';
+import holds from '../../utils/qstSubmissionHold.cjs';
+import causal from '../../utils/causalOrderReadback.cjs';
+import { testData } from '../../utils/testData';
+import evidence from '../../reporting/evidence/evidenceContext';
+import MarketPaymentPage from '../../pages/MarketPaymentPage';
+import OrderConfirmationPage from '../../pages/OrderConfirmationPage';
+import { verifyExistingPeIdentity } from './existingIdentity';
+import { reachPeRegisteredPayment } from './storefrontCheckout';
+import rewards from '../smb/rewardsPayment.cjs';
+import readback from '../smb/rewardsReadback.cjs';
+
+export async function runPeRewardsPayment(page, info) {
+  const config = pe.getPeQstConfig();
+  contract.assertScope(config, info);
+  const { id, points } = contract;
+  const hold = holds.submissionHold('PE', 'S2', id);
+  hold.assertClear();
+  attempts.assertAvailable(config, { id });
+  await verifyExistingPeIdentity(page, config);
+  await page.keyboard.press('Escape');
+  const observer = readback.observeCheckout(page, 'PE');
+  const { read } = observer;
+  const path = '/users/current/carts/current';
+  const cart = () => read(path + '?fields=FULL');
+  const split = () => read(path + '/rewards/getSplitPaymentRemainingAmount?lang=es_PE&curr=PEN');
+  try {
+    await reachPeRegisteredPayment(page, config, {
+      expectedPaymentMode: /Tarjeta de Crédito \/ Débito/i,
+      requireEmptyCart: async () => {
+        await page.goto(config.cartUrl.href, { waitUntil: 'domcontentloaded' });
+        contract.requireEmpty(await cart());
+      },
+    });
+    const prepared = await rewards.prepareRewardsPayment(page, 'PE');
+    const details = await read(path + '/paymentmodes/pe-rewardsPaymentMode/details?lang=es_PE&curr=PEN');
+    const before = contract.beforeRedemption(await cart(), config.sku, details, await split());
+    const active = rewards.activeRewardsForm(page, 'PE');
+    const submit = active.getByRole('button', { name: prepared.action, exact: true });
+    await test.step('Redeem exactly the native PE minimum and prove the remaining PEN amount', async () => {
+      await expect(submit).toBeEnabled();
+      await expect(active.locator('#rewards-input-field')).toHaveValue(String(points));
+      const maximum = active.locator('mat-checkbox.useRewards input');
+      if (await maximum.count()) await expect(maximum).not.toBeChecked();
+      // Start the persistent hold before the first financial action, including
+      // redemption. Any ambiguous result requires reconciliation before replay.
+      hold.begin();
+      await submit.click();
+      await expect(page.getByText(/Puntos canjeados/i).filter({ visible: true })).toHaveCount(1, { timeout: 60000 });
+      await expect.poll(async () => {
+        const state = await split();
+        if (state?.redeemPoints == null || state.splitRemainingAmountInt == null) return false;
+        contract.verifySplit(before, await cart(), state);
+        return true;
+      }, { timeout: 30000 }).toBe(true);
+    });
+    const payment = new MarketPaymentPage(page, { market: 'PE', requirePeNativeCard: true });
+    await payment.selectCreditCard();
+    await payment.fillCardData(testData.card);
+    await payment.validateCreditCardReady(testData.card);
+    const mode = payment.selectedPeCreditMode;
+    if (!['pe-mercadoCC', 'pe-UPPMercadoCC'].includes(mode)) throw Error('PE_NATIVE_CREDIT_MODE_UNPROVEN');
+    const reader = causal.createCausalOrderReadback({ market: 'PE', site: 'pe' }, {
+      sku: config.sku, expectedTotal: before.remaining / 100,
+      read: async suffix => {
+        const data = await read(suffix);
+        return suffix.startsWith('/users/current/orders/') ? contract.verifyDebit(data, before) : data;
+      },
+    });
+    const baseline = await reader.beforeSubmit();
+    const cardAmount = contract.verifySplit(before, await cart(), await split());
+    const journal = attempts.begin(page, config, { id });
+    const result = await test.step('Submit the verified remainder once with the approved S2 card', () =>
+      payment.placeOrderAndCapture({
+        peUpp: mode === 'pe-UPPMercadoCC',
+        submitResponsePathPattern: new RegExp('^/tokocommercewebservices/v2/pe/users/[^/]+/carts/[^/]+/paymentmodes/' + mode + '/submitOrder$', 'i'),
+        orderResponsePathPattern: /^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/orders(?:\/|$)/i,
+      }));
+    journal.candidate(result.orderCode);
+    const visible = await new OrderConfirmationPage(page).validateOrderCreated();
+    expect(visible).toContain(result.orderCode.split('_')[0].replace(/^PE/, ''));
+    const order = await reader.afterSubmit(baseline);
+    if (!order || order.orderCode.split('_')[0] !== result.orderCode.split('_')[0]) {
+      throw Error('PE_REWARDS_NEW_ORDER_UNPROVEN_NO_RETRY');
+    }
+    journal.observe(order.orderCode);
+    journal.confirm(order.orderCode);
+    hold.confirmed(order.orderCode);
+    evidence.recordBusinessEvidence(info, { market: 'PE', suite: 'DST', store: 'BASE_STORE', zephyrId: id,
+      sku: config.sku, orderCode: order.orderCode, points, cardAmount, currency: 'PEN', confirmationValidated: true });
+  } finally {
+    observer.stop();
+  }
+}

@@ -169,10 +169,12 @@ export async function reachPeGuestPayment(page, config, options = {}) {
 
 export async function reachPeRegisteredDelivery(page, config, options = {}) {
   const testInfo = test.info();
-  const cleanCart = new CartPage(page, { cartUrl: config.cartUrl.href });
-  await test.step("Cart · Reset authenticated cart", () =>
-    cleanCart.clearPeCartAndConfirmEmpty()
-  );
+  if (options.requireEmptyCart) {
+    await test.step("Cart · Verify empty account cart without resetting it", options.requireEmptyCart);
+  } else {
+    const cleanCart = new CartPage(page, { cartUrl: config.cartUrl.href });
+    await test.step("Cart · Reset authenticated cart", () => cleanCart.clearPeCartAndConfirmEmpty());
+  }
   const cart = await addConfiguredProductToPeCart(page, config);
   await options.observeStage?.("cart", page);
   await test.step("Checkout · Continue as registered customer", () =>

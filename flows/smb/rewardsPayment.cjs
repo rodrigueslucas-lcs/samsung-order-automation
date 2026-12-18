@@ -2,7 +2,8 @@ const {expect}=require('@playwright/test');
 
 function rewardsPaymentScope(page,market){
  const url=new URL(page.url());
- if(!['CO','CL'].includes(market)||url.origin!=='https://stg2.shop.samsung.com'||url.pathname!==`/${market.toLowerCase()}/checkout/one`||url.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
+ if(!['CO','CL','PE'].includes(market)||url.username||url.password||url.origin!=='https://stg2.shop.samsung.com'||url.pathname!==`/${market.toLowerCase()}/checkout/one`||url.searchParams.get('step')!=='CHECKOUT_STEP_PAYMENT')throw Error('REWARDS_APPROVED_S2_PAYMENT_REQUIRED');
+ if(market==='PE')return {market,amount:10,unit:'POINT'};
  return {market,amount:market==='CO'?1:50,unit:market==='CO'?'POINT':'CLP'};
 }
 function activeRewardsForm(page,market){
@@ -25,11 +26,11 @@ async function prepareRewardsPayment(page,market){
  // Payment route changes before the native paymentmodes GET finishes.
  const applied=payment.getByText(/Puntos canjeados/i).filter({visible:true});
  await expect.poll(async()=>{
-  if(market==='CL' && await applied.count())return true;
+  if(market!=='CO' && await applied.count())return true;
   return await payment.locator('#rewards-input-field').filter({visible:true}).count()>0 || await toggle.count()>0;
  },{timeout:30000,message:'Native Rewards payment controls must render before form selection'}).toBe(true);
- if(market==='CL' && await applied.count())
-  throw Error('CL_REWARDS_PRIOR_SPLIT_RECONCILE: Puntos canjeados is still visible. No new redemption or payment was submitted.');
+ if(market!=='CO' && await applied.count())
+  throw Error(market+'_REWARDS_PRIOR_SPLIT_RECONCILE: Puntos canjeados is still visible. No new redemption or payment was submitted.');
  if(!await payment.locator('#rewards-input-field').filter({visible:true}).count()){
   await expect(toggle).toHaveCount(1);await toggle.click();
  }

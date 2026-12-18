@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { prepareReceiptInbox } from '../smb/dstOrderEmail';
 import coConfig from '../../config/markets/co';
 import { reachCoGuestPayment } from '../smb/dstCoGuest';
+import { watchCoGuestPickup } from './dstGuestPickup';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import safety from '../smb/dstPilotSafety';
 import reminder from './notificationReminder.cjs';
@@ -35,7 +36,7 @@ class CoDebitPayment extends MarketPaymentPage {
 }
 
 export async function placeCoDstGuestOrder(browser, info, id) {
-  if (!['SAM-24916','SAM-24917','SAM-24907','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
+  if (!['SAM-24916','SAM-24917','SAM-24907','SAM-24908','SAM-24918','SAM-24913'].includes(id) || !info.title.startsWith(id + ' ')) throw Error('CO_DST_ORDER_OUT_OF_SCOPE');
   const config = coConfig.getCoQstConfig();
   if (process.env.DST_DIRECT_ORDER_ID !== id || process.env.DST_ENVIRONMENT !== 'S2' ||
       config.environment !== 'S2' || config.baseUrl.href !== 'https://stg2.shop.samsung.com/co/' ||
@@ -51,6 +52,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
   const isDebit = id === 'SAM-24913';
   const card = isDebit ? debit.loadDebitFixture() : sandbox.getCoTestCard();
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
+  let pickup;
   try {
     const page = await context.newPage();
     const capture = page.screenshot.bind(page);
@@ -86,13 +88,14 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     await reminder.installCoNotificationReminder(page);
     await verifyDstGuestIdentity(page, config, 'CO');
     const box = id === 'SAM-24917' ? await prepareReceiptInbox(page, 'CO') : null;
+    if (id === 'SAM-24908') pickup = watchCoGuestPickup(page, config, info);
     await reachCoGuestPayment(page, config, async stage => {
       if (stage === 'cart') await expect(page.getByRole('textbox', { name: 'Quantity', exact: true })).toHaveValue('1');
-    }, { validateHome: id === 'SAM-24907', receiptEmail:box?.email });
+    }, { validateHome: id === 'SAM-24907', receiptEmail:box?.email, pickup });
     await expect(page).toHaveURL(/^https:\/\/stg2\.shop\.samsung\.com\/co\/checkout\/one\?step=CHECKOUT_STEP_PAYMENT/);
     const Payment = isDebit ? CoDebitPayment : MarketPaymentPage;
     const payment = new Payment(page, { market: 'CO' });
-    if (box || isDebit || id === 'SAM-24907' || id === 'SAM-24918') {
+    if (box || isDebit || pickup || id === 'SAM-24907' || id === 'SAM-24918') {
       // Hosted UPP fields can arrive after the generic 30s payment-mode
       // race. Expand once and wait for the guest field, never reselect it.
       const panel = payment.creditCardOption;
@@ -111,6 +114,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
       });
     }
     if (!preparedPath || sent) throw Error('CO UPP preparation could not be verified. Do not submit.');
+    if (pickup) await pickup.assertReady();
     hold.begin();
     armed = true;
     const created = await payment.placeOrderAndCapture({
@@ -127,7 +131,8 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     await expect(visibleCode).toBeVisible({ timeout: 90000 });
     await info.attach('public-order-number', { body: await visibleCode.screenshot(), contentType: 'image/png' });
     evidence.recordBusinessEvidence(info, { suite: 'DST', market: 'CO', store: 'BASE_STORE', environment: 'S2',
-      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, ...(isDebit ? { paymentType: 'debit_card' } : {}) });
+      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, ...(isDebit ? { paymentType: 'debit_card' } : {}),
+      ...(pickup ? { storePickup: true, collapsedPickupValidated: true } : {}) });
     if (id === 'SAM-24918') {
       const name = /^(?:Revisar|Ver|Consultar) (?:mis |mi |el |los )?(?:pedidos?|[oó]rdenes|orden)$|^Review (?:the )?orders?$/i;
       const main = page.getByRole('main');
@@ -150,6 +155,7 @@ export async function placeCoDstGuestOrder(browser, info, id) {
     }
     hold.confirmed(created.orderCode);
   } finally {
+    pickup?.stop();
     await context.close();
   }
 }

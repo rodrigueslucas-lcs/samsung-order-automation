@@ -51,6 +51,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'CO' && directId === 'SAM-24917' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
     (market === 'CL' && directId === 'SAM-24827' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
     (market === 'MX' && directId === 'SAM-25008' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
+    (market === 'PE' && directId === 'SAM-25098' && cases[0].kind === 'rewards-payment' && env.ALLOW_REWARDS_REDEEM === '1') ||
     (market === 'PE' && directId === 'SAM-25100' && cases[0].kind === 'order-email' && env.VALIDATE_ORDER_EMAIL === '1') ||
     (market === 'PE' && directId === 'SAM-25101' && cases[0].kind === 'review-order') ||
     (market === 'PE' && directId === 'SAM-25102' && cases[0].kind === 'track-order') ||
@@ -62,6 +63,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'CO' && directId === 'SAM-24913' && cases[0].kind === 'debit-card') ||
     (market === 'CO' && directId === 'SAM-24918' && cases[0].kind === 'review-order') ||
     (market === 'CO' && directId === 'SAM-24907' && cases[0].kind === 'home-delivery') ||
+    (market === 'CO' && directId === 'SAM-24908' && cases[0].kind === 'store-pickup') ||
     (market === 'CO' && directId === 'SAM-24916' && cases[0].kind === 'order-confirmation') ||
     (market === 'CL' && directId === 'SAM-24828' && cases[0].kind === 'guest-opinion') ||
     (market === 'CL' && directId === 'SAM-24829' && cases[0].kind === 'track-order')
@@ -84,6 +86,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     ENVIRONMENT: environment, [`${market}_QST_ENVIRONMENT`]: environment, BACKOFFICE_ENV: environment.toLowerCase(),
     ALLOW_PAYMENT_SUBMIT: submit ? '1' : '0', ALLOW_ORDER_SUBMIT: submit ? '1' : '0',
     DST_DIRECT_ORDER_ID: submit ? directId : '',
+    ALLOW_REWARDS_REDEEM: submit && directId === 'SAM-25098' ? '1' : '0',
     ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',
     ENABLE_ALLURE: '0', MX_QST_HEADLESS: env.BROWSER_MODE === 'headed' ? '0' : '1',
     PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(artifact, 'results.json'),
