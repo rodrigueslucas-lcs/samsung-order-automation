@@ -24,6 +24,17 @@ export async function withPeTradeCart(page, cfg, run) {
     return await run({cart, readCart: () => reads.read('cart'), registerService(sku) { linkedServiceSku = sku; }});
   } catch (error) {
     journeyError = error;
+    // The automatic failure screenshot runs after cleanup and shows an empty cart.
+    if (added && cfg.environment === 'S2' && !page.isClosed()) {
+      try {
+        const dialog = page.getByRole('dialog').filter({ visible: true });
+        const target = await dialog.count() === 1 ? dialog : page.getByRole('main');
+        const body = await target.screenshot({ timeout: 4000, animations: 'disabled' });
+        await test.info().attach('PE Trade failure before cleanup', { body, contentType: 'image/png' });
+      } catch {
+        test.info().annotations.push({ type: 'evidence', description: 'PE Trade screenshot unavailable before cleanup' });
+      }
+    }
     throw error;
   } finally {
     try {

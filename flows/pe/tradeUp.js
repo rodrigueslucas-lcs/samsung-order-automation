@@ -19,13 +19,21 @@ async function openEcocanje(page, cfg, cart) {
   await add.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('heading', {name:'Recicla tu equipo con Ecocanje'})).toBeVisible({timeout:30000});
+  // S2 loads the instructions separately. That render resets the brand
+  // accordion if a product was selected while the CMS request was pending.
+  await expect(dialog.locator('.modal__section-title').filter({hasText:/tres simples pasos/i}))
+    .toBeVisible({timeout:30000});
   for (const [name, value] of [['Selecciona el producto','OLED TVs'],['Selecciona la marca','Samsung']]) {
     const header = dialog.getByRole('button', {name, exact:true});
     await expect(header).toBeEnabled({timeout:30000});
     await expect(header).toHaveAttribute('aria-expanded','false');
-    // Some TV variants leave the brand header behind a pointer-intercepting
-    // wrapper. Enter activates the focused Material control without forcing a click.
-    if (name === 'Selecciona la marca') {
+    // In S2 Enter can open the panel while the brand accordion is still
+    // pointer-disabled. The list then remains visible but cannot be selected.
+    if (name === 'Selecciona la marca' && cfg.environment === 'S2') {
+      await expect(dialog.getByRole('progressbar')).toHaveCount(0, {timeout:30000});
+      await expect(header).not.toHaveCSS('pointer-events', 'none', {timeout:30000});
+      await header.click({timeout:30000});
+    } else if (name === 'Selecciona la marca') {
       await expect(dialog.getByRole('progressbar')).toHaveCount(0, {timeout:30000});
       await header.focus();
       await expect(header).toBeFocused();
@@ -78,6 +86,18 @@ async function confirmEcocanje(dialog, next, readCart) {
   page.on('response',observe);
   try {
     await assessEcocanje(page,dialog,next);
+    // The assessment can dismiss the dialog before the service POST ends.
+    // Keep the page alive until the cart renders the applied value.
+    const main = page.getByRole('main');
+    await expect(main.getByText(/Descuento Ecocanje aplicado/i).first()).toBeVisible({timeout:45000});
+    await expect.poll(async () => {
+      const cart = await readCart();
+      const linked = cart.entries?.[0]?.selectedAddedServices || [];
+      return linked.some(s => s.serviceType === 'TRADE_UP');
+    }, {timeout:30000, message:'The cart must link the applied Trade-up before reload'}).toBe(true);
+    await test.info().attach('PE Ecocanje service responses', {
+      body:JSON.stringify({servicePosts}),contentType:'application/json'
+    });
     if (servicePosts.length && (servicePosts.length !== 1 || ![200,201,204].includes(servicePosts[0]))) {
       throw Error('PE_ECOCANJE_UNEXPECTED_SERVICE_WRITE');
     }
