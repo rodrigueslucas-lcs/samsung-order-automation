@@ -17,6 +17,7 @@ test('SAM-24987 @dst @mx @base-store @p2 - Login from Checkout page', async ({ b
       process.env.ALLOW_PAYMENT_SUBMIT === '1' || process.env.ALLOW_ORDER_SUBMIT === '1') {
     throw Error('MX_DST_LOGIN_S2_ONLY');
   }
+  if (process.env.BROWSER_MODE !== 'headed') throw Error('BLOCKED: MX_CHECKOUT_INTERACTIVE_LOGIN_REQUIRES_HEADED');
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
   try {
     const denied = [];
@@ -41,6 +42,7 @@ test('SAM-24987 @dst @mx @base-store @p2 - Login from Checkout page', async ({ b
     await expect(login).toBeVisible({ timeout: 30000 });
     await info.attach('MX checkout login', { body: await login.screenshot(), contentType: 'image/png' });
     let authenticated = false;
+    let currentRead = 0;
     let accountReached = false;
     page.on('framenavigated', frame => {
       if (frame !== page.mainFrame()) return;
@@ -50,12 +52,14 @@ test('SAM-24987 @dst @mx @base-store @p2 - Login from Checkout page', async ({ b
     page.on('response', async response => {
       const url = new URL(response.url());
       if (!accountReached || response.request().method() !== 'GET' || !url.pathname.endsWith('/users/current')) return;
-      authenticated = response.status() === 200 && policy.accountResponse(url, await response.json().catch(() => null));
+      const read = ++currentRead;
+      authenticated = false;
+      const user = response.status() === 200 ? await response.json().catch(() => null) : null;
+      if (read === currentRead) authenticated = policy.accountResponse(url, user);
     });
     await login.click();
     await expect.poll(() => accountReached, { timeout: 60000, message: 'Samsung Account login reached' }).toBe(true);
-    if (process.env.BROWSER_MODE !== 'headed') throw Error('BLOCKED: MX_CHECKOUT_INTERACTIVE_LOGIN_REQUIRES_HEADED');
-    console.log('[MX checkout] Complete Samsung Account sign-in in this window. Do not place an order.');
+    const { operatorAssisted } = await policy.signInAtCheckout(page);
     await expect.poll(() => policy.checkout(new URL(page.url())), { timeout: 180000, message: 'Return to MX checkout' }).toBe(true);
     await expect.poll(() => authenticated, { timeout: 30000, message: 'MX registered user readback after login' }).toBe(true);
     const title = main.getByText(/^(?:Resumen de tu (?:orden|pedido)|M[eé]todo de Entrega|Informaci[oó]n de contacto)$/i).first();
@@ -64,7 +68,7 @@ test('SAM-24987 @dst @mx @base-store @p2 - Login from Checkout page', async ({ b
     expect(denied).toEqual([]);
     await info.attach('MX authenticated checkout', { body: await title.screenshot(), contentType: 'image/png' });
     evidence.recordBusinessEvidence(info, { zephyrId: 'SAM-24987', market: 'MX', store: 'BASE_STORE', suite: 'DST',
-      environment: 'S2', startedAsGuest: true, registeredCheckout: true, operatorAssisted: true });
+      environment: 'S2', startedAsGuest: true, registeredCheckout: true, operatorAssisted });
   } finally {
     await context.close();
   }

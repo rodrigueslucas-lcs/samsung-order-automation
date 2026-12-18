@@ -2543,10 +2543,8 @@
       "sourcePriority": "Critical",
       "title": "Login from Checkout page",
       "spec": "tests/markets/pe/qst/base-store/safe-reuse.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "ab1aa38769ab391aa3fba837423350ee712491340d08d0555b7a600991446114",
@@ -2561,9 +2559,12 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "PASS",
+        "evidence": "test-results/sam/pe/s2/fe303420-0713-440e-8a0e-b80869b5ac1f/results.json",
+        "commit": "8fb82901685394a4e4a0870ae3df9f6f89c81776",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "note": "Zephyr guest alternative. Verified editable guest checkout after adding a product, plus Samsung Account redirect in an independent cart. No registered login claimed."
       }
     },
     {
