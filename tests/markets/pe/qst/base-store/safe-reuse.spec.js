@@ -156,9 +156,10 @@ test("SAM-25081 @qst @pe @base-store @safe @reuse - Checkout button on cart page
   await test.step("Continue from cart to checkout", () => cart.proceedToCheckout());
 });
 
-test("SAM-25080 @qst @pe @base-store @safe @reuse - Login from Checkout page", async ({ page }, testInfo) => {
-  test.setTimeout(180000);
-  const config = requirePeProductConfig();
+test("SAM-25080 @qst @pe @base-store @safe @reuse - Login from Checkout page", async ({ page, browser }, testInfo) => {
+  test.setTimeout(300000);
+  const config = getPeQstConfig();
+  if (!config.sku || !config.pdpUrl) throw Error("PE_CHECKOUT_PRODUCT_REQUIRED");
   recordOfficialEvidence(testInfo, "SAM-25080");
 
   const cart = await test.step("Prepare PE cart with controlled product", () =>
@@ -173,9 +174,36 @@ test("SAM-25080 @qst @pe @base-store @safe @reuse - Login from Checkout page", a
   await test.step("Validate Samsung Account destination", async () => {
     expect(new URL(page.url()).hostname).toBe("account.samsung.com");
   });
-  testInfo.annotations.push({
-    type: "qst-reuse-note",
-    description: "The checkout login action is proven to route to the legitimate Samsung Account flow. No credentials or SSO bypass are automated here.",
+  // Zephyr also permits guest checkout. Prove the landing in a fresh cart
+  // without sharing cookies with the Samsung Account redirect above.
+  await test.step("Continue as guest and verify the PE checkout contact form", async () => {
+    const context = await browser.newContext({
+      ...desktopViewport.desktopOptions({ width: 1440, height: 900 }),
+      storageState: { cookies: [], origins: [] },
+    });
+    try {
+      const guestPage = await context.newPage();
+      const guestCart = await addConfiguredProductToPeCart(guestPage, config);
+      await guestCart.validateProductInCart();
+      await guestCart.proceedToCheckout();
+      const guest = new GuestLoginPage(guestPage);
+      await guest.validateCheckoutLoginPage();
+      await guest.checkoutAsGuest(`pe-qst-${Date.now()}@mailinator.com`);
+      await expect(guestPage).toHaveURL(url =>
+        url.origin === config.baseUrl.origin && url.pathname === "/pe/checkout/one" &&
+        url.searchParams.getAll("step").length === 1 &&
+        url.searchParams.get("step") === "CHECKOUT_STEP_CONTACT_INFO"
+      );
+      const name = guestPage.locator("input[name=firstName]:visible");
+      await expect(name).toBeEditable({ timeout: 60000 });
+      await expect(guestPage.locator("input[name=lastName]:visible")).toBeEditable();
+      await testInfo.attach("PE guest checkout contact form", {
+        body: await guestPage.screenshot(), contentType: "image/png",
+      });
+      testInfo.annotations.push({ type: "checkout-entry", description: "Guest checkout reached. Registered login destination checked separately." });
+    } finally {
+      await context.close();
+    }
   });
 });
 
