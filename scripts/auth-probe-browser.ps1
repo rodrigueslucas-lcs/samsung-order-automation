@@ -11,9 +11,10 @@ try {
     $liveIds = $null
     foreach ($process in $processes) {
         if ([string]::IsNullOrEmpty($process.CommandLine)) {
-            # CIM can retain a row after Chrome exits. An unreadable live process
-            # still prevents launch, even if its handle count was already zero.
-            if ($process.ProcessId -gt 0 -and $null -ne $process.HandleCount -and $process.HandleCount -eq 0) {
+            # A CIM snapshot can still include handles from a Chrome process
+            # that exited during enumeration. An unreadable live PID always
+            # blocks launch, including a PID reused by a different process.
+            if ($process.ProcessId -gt 0 -and $null -ne $process.HandleCount) {
                 if ($null -eq $liveIds) {
                     $liveIds = @([Diagnostics.Process]::GetProcesses().Id)
                 }

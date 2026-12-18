@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { recoverAuthBrowserEndpoint } = require('../../utils/authBrowserEndpoint.cjs');
 
-test('Windows ignores only exited zero-handle CIM rows and keeps unreadable live profiles unverified',
+test('Windows requires PID absence for exited CIM rows even with stale handles and rejects unreadable live profiles',
   { skip: process.platform !== 'win32' }, () => {
     const path = require('node:path');
     const shell = path.join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe');
@@ -13,6 +13,7 @@ test('Windows ignores only exited zero-handle CIM rows and keeps unreadable live
         @{ ProcessId=2147483000; HandleCount=0 },
         @{ ProcessId=$PID; HandleCount=0 },
         @{ ProcessId=2147483000; HandleCount=1 },
+        @{ ProcessId=$PID; HandleCount=998 },
         @{ ProcessId=2147483000 },
         @{ HandleCount=0 }
       )) { & '${script}' -SkipListeners }
@@ -20,7 +21,7 @@ test('Windows ignores only exited zero-handle CIM rows and keeps unreadable live
     const output = require('node:child_process').execFileSync(shell,
       ['-NoProfile', '-NonInteractive', '-Command', command], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
     assert.deepEqual(output.trim().split(/\r?\n/).map(line => JSON.parse(line).known),
-      [true, false, false, false, false]);
+      [true, false, true, false, false, false]);
   });
 
 const folder = require('node:path').resolve('/fixture/s2-mx-qa');

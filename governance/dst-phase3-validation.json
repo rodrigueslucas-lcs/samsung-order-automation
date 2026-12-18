@@ -111,6 +111,13 @@
         "previousSha256": "94d7696e302eafb425b59c49843d653bc7269cb290e7fc60308cecf60450dc44",
         "currentSha256": "98ada9af4b48ff736b69bf9329a0a3dd4ad464cd32d0c10a582d6235b2ca63a0",
         "reason": "Exercise exited Windows CIM rows and ensure unreadable live processes and incomplete snapshots still block launch."
+      },
+      {
+        "file": "governance/tests/authBrowserEndpoint.test.cjs",
+        "previousCommit": "8e5fad44c71b2c45bb5a7323d249607dd0a578da",
+        "previousSha256": "98ada9af4b48ff736b69bf9329a0a3dd4ad464cd32d0c10a582d6235b2ca63a0",
+        "currentSha256": "14e6c06176bfd76c4fb6bea1fcb28d7de89974d5d7a35af4bd4fa0d0370e1b02",
+        "reason": "Cover stale Windows CIM handles after process exit and keep unreadable live Chrome instances ineligible for relaunch."
       }
     ]
   },

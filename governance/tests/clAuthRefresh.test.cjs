@@ -10,7 +10,7 @@ test("CL refresh emits READY only after login, verification and packaging succee
   assert.match(result.output, /READY/);
 });
 
-for (const [status, reason] of [[73, /profile is occupied/], [78, /prerequisite failed/]]) {
+for (const [status, reason] of [[73, /auth profile is busy or its connection could not be verified/], [78, /prerequisite failed/]]) {
   test(`CL refresh stops once for non-retryable exit ${status}, without stack trace or false READY`, async () => {
     const result = await refresh([status]);
     assert.equal(result.calls.length, 1);
