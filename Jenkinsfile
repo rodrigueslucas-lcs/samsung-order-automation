@@ -338,7 +338,16 @@ pipeline {
     }
 
     stage('07 · PreQA2 CDP Preflight') {
-      when { expression { return params.MARKET == 'MX' && params.ENVIRONMENT == 'S2' && params.TEST_SUITE == 'official-p1' } }
+      when { expression {
+        if (params.ENVIRONMENT != 'S2' || params.TEST_SUITE != 'official-p1') return false
+        if (params.MARKET == 'MX') return true
+        // CO navigation and refrigerator facets both use the dedicated WMC browser.
+        return params.MARKET == 'CO' && (!params.P1_TARGET_IDS?.trim() ||
+          params.P1_TARGET_IDS.tokenize(',; \t\r\n').any { it in ['SAM-24875', 'SAM-24879'] })
+      } }
+      environment {
+        PREQA2_MARKET = "${params.MARKET}"
+      }
       steps {
         script {
           def preflightStatus = isUnix()
