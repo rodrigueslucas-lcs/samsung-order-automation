@@ -8,3 +8,20 @@ test('PE refuses a read-only secure field',async()=>fixture({readonly:true},asyn
 test('CL enters an intercepted iframe through validated native keyboard focus',async()=>fixture({covered:true},async(entry,page)=>{entry.marketProfile={code:'CL'};assert.equal(await page.evaluate(()=>document.elementFromPoint(150,45).id),'cover');await entry.typeInMercadoPagoFrame('iframe[name="cardNumber"]','#cardNumber','00001234');assert.equal(await page.frameLocator('iframe[name="cardNumber"]').locator('#cardNumber').inputValue(),'00001234');}));
 test('CL refuses a read-only secure field',async()=>fixture({readonly:true},async(entry,page)=>{entry.marketProfile={code:'CL'};await assert.rejects(entry.typeInMercadoPagoFrame('iframe[name="cardNumber"]','#cardNumber','00001234'));assert.equal(await page.frameLocator('iframe[name="cardNumber"]').locator('#cardNumber').inputValue(),'');}));
 test('MX retains the established pointer-based iframe path',async()=>fixture({},async(entry,page)=>{entry.marketProfile={code:'MX'};await entry.typeInMercadoPagoFrame('iframe[name="cardNumber"]','#cardNumber','00001234');assert.equal(await page.frameLocator('iframe[name="cardNumber"]').locator('#cardNumber').inputValue(),'00001234');}));
+
+test('CL centers an offscreen card host and recovers focus before a single entry', async () => {
+  await fixture({}, async (entry, page) => {
+    entry.marketProfile = { code: 'CL' };
+    const host = page.locator('iframe');
+    const input = page.frameLocator('iframe').locator('#cardNumber');
+    await host.evaluate(el => { el.style.top = '1800px'; });
+    await input.evaluate(el => {
+      el.addEventListener('focus', () => el.blur(), { once: true });
+      el.addEventListener('input', () => { el.dataset.changes = String(Number(el.dataset.changes || 0) + 1); });
+    });
+    await entry.typeInMercadoPagoFrame('iframe', '#cardNumber', '1234');
+    assert.equal(await input.inputValue(), '1234');
+    assert.equal(await input.getAttribute('data-changes'), '4');
+    assert.ok(await host.evaluate(el => el.getBoundingClientRect().bottom <= window.innerHeight));
+  });
+});

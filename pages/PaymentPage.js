@@ -517,8 +517,19 @@ export default class PaymentPage extends BasePage {
       // CO, PE and CL can misplace cross-origin iframe hit testing while
       // scrolling. Native keyboard entry needs no pointer-coordinate retry.
       await expect(input).toBeEditable();
-      await input.focus();
-      await expect(input).toBeFocused();
+      // Scroll the host, not the input inside the payment provider's viewport.
+      // Rewards may remount the frame. Retry focus only, before entering data.
+      const host = this.page.locator(frameSelector);
+      await expect(async () => {
+        await host.evaluate((element) => element.scrollIntoView({
+          block: "center", inline: "nearest", behavior: "instant",
+        }), undefined, { timeout: 2000 });
+        await input.focus({ timeout: 2000 });
+        if (!(await input.evaluate((el) => el.matches(":focus"), undefined, { timeout: 1500 }))) {
+          await input.click({ timeout: 2500 });
+        }
+        await expect(input).toBeFocused({ timeout: 1000 });
+      }).toPass({ timeout: 15000, intervals: [250, 500, 1000] });
     } else {
       await input.click();
     }
