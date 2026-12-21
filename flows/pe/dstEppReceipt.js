@@ -4,6 +4,8 @@ import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHisto
 import { openEppStore, addConfiguredEppProduct } from '../eppStorefront';
 import { completePeEppCheckout } from '../eppPeCheckout';
 import { verifyPeEppHomeDelivery } from './dstEppDelivery';
+import { preparePeEppPickup } from './dstEppPickup';
+import pickup from '../../utils/peDstEppPickup.cjs';
 import { submitPeEppCard } from '../eppMxCardPayment';
 import { validateExistingEppCardOrder } from '../eppCardConfirmation';
 import attempts from '../../utils/eppOrderAttempt.cjs';
@@ -17,8 +19,9 @@ import assertions from '../../utils/eppBusinessAssertions.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
 export async function placePeEppOrder(page, info, id) {
-  if (!['SAM-25111', 'SAM-25133', 'SAM-25142', 'SAM-25144'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
+  if (!['SAM-25111', 'SAM-25133', 'SAM-25134', 'SAM-25142', 'SAM-25144'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
   const homeDelivery = id === 'SAM-25133';
+  const storePickup = id === 'SAM-25134';
   const config = dstEppConfiguration('PE');
   receipts.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -62,6 +65,9 @@ export async function placePeEppOrder(page, info, id) {
     const capture = async () => {};
     if (homeDelivery) {
       await verifyPeEppHomeDelivery(page, config, cartReads, info);
+    } else if (storePickup) {
+      await preparePeEppPickup(page, config, info);
+      pickup.assertPickupCart(await cartReads.read('cart'), config.sku, code);
     } else {
       const blocker = await completePeEppCheckout(page, config, capture);
       if (blocker) throw Error('BLOCKED: ' + blocker.reason);
@@ -72,7 +78,13 @@ export async function placePeEppOrder(page, info, id) {
       async beforeSubmit() {
         const baseline = await reader.beforeSubmit();
         await requireIdentity();
-        policy.requirePurchase(await cartReads.read('cart'), config.sku, code);
+        const current = await cartReads.read('cart');
+        if (storePickup) {
+          assertions.assertStoreRoute(page.url(), config, /^checkout\//);
+          pickup.assertPickupCart(current, config.sku, code);
+        } else {
+          policy.requirePurchase(current, config.sku, code);
+        }
         return baseline;
       },
       afterSubmit: baseline => reader.afterSubmit(baseline),
@@ -87,6 +99,10 @@ export async function placePeEppOrder(page, info, id) {
     if (previous) {
       await verifyEppOrderHistory(page, config, info, previous, record.orderCode);
       evidence.recordBusinessEvidence(info, { ...proof, currentOrderVisible: true, previousOrderVisible: true });
+      return;
+    }
+    if (storePickup) {
+      evidence.recordBusinessEvidence(info, { ...proof, storePickup: true, collapsedPickupMatched: true });
       return;
     }
     if (homeDelivery) {

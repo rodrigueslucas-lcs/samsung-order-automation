@@ -14,6 +14,11 @@ test('SAM-25133 @dst @pe @epp @p2 @destructive - Validate home delivery', async 
   await placePeEppOrder(page, info, 'SAM-25133');
 });
 
+test('SAM-25134 @dst @pe @epp @p2 @registered @destructive - Validate store pick up delivery option is available on checkout page', async ({ page }, info) => {
+  test.setTimeout(600000);
+  await placePeEppOrder(page, info, 'SAM-25134');
+});
+
 test('SAM-25142 @dst @pe @epp @p2 @destructive - Review the Order button on order confirmation screen', async ({ page }, info) => {
   test.setTimeout(600000);
   await placePeEppOrder(page, info, 'SAM-25142');

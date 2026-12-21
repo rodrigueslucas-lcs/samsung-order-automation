@@ -31,7 +31,14 @@ function enforceEppPayment(condition, reason, cfg) {
 
 // Discovery alone cannot pass a payment case. A proven market adapter may
 // continue only under the explicit payment-submit opt-in below.
-export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,coDeliveryProof,mxHomeProof}={}) {
+export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,coDeliveryProof,mxHomeProof,mxPickupProof}={}) {
+  if (mxPickupProof || process.env.DST_DIRECT_ORDER_ID === 'SAM-25041') {
+    if (!mxPickupProof || mxHomeProof || kind !== 'card' || cfg.market !== 'MX' ||
+        cfg.environment !== 'S2' || cfg.program !== 'pymesmx' ||
+        process.env.DST_DIRECT_ORDER_ID !== 'SAM-25041' || !test.info().title.startsWith('SAM-25041 ')) {
+      throw Error('MX_EPP_PICKUP_SCOPE_REQUIRED');
+    }
+  }
   const proof=server.watchEppServerProof(page.context(),cfg,{expectedEmail:session.getPrimaryEppCredentials(cfg).email});
   const cash=cfg.market==='MX'&&kind==='cash'?watchMxEppCashDetails(page,cfg):null;
   let observedCartResponse;
@@ -84,8 +91,12 @@ export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProvi
       const fresh=page.getByRole('radio',{name:/Nueva direcci[oó]n|New address/i}).filter({visible:true}).first();
       await expect(fresh).toBeVisible({timeout:30000});await fresh.check({force:true});await expect(fresh).toBeChecked();
       const lookup=await checkout.fillDelivery(data.delivery,{registered:true});
-      await checkout.selectDeliveryAndContinue(mxHomeProof?.selected);
-      if(mxHomeProof)await mxHomeProof.collapsed(data.delivery,lookup);
+      if (mxPickupProof) {
+        await mxPickupProof.selectAndContinue(checkout, lookup);
+      } else {
+        await checkout.selectDeliveryAndContinue(mxHomeProof?.selected);
+        if(mxHomeProof)await mxHomeProof.collapsed(data.delivery,lookup);
+      }
     }else if(cfg.market==='CL'){
       const prerequisite=await completeClEppCheckout(page,cfg,capture);
       if(prerequisite){
@@ -115,6 +126,10 @@ export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProvi
     const desired=kind==='cash'?/efectivo|cash|oxxo/i:kind==='transfer'?/transfer|banc|spei/i:/tarjeta|cr[eé]dito|d[eé]bito|credit|debit|webpay/i;
     if(!providers.some(label=>desired.test(label)))return blocked('PROVIDER_NOT_AVAILABLE',`No ${kind} provider was offered for the controlled EPP checkout.`,'PAYMENT');
     if(!proof.accepted())return blocked('AUTH_OR_ENTITLEMENT_REQUIRED','EPP identity/entitlement changed before provider continuation.','PROVIDER');
+    if (mxPickupProof) {
+      await mxPickupProof.beforePayment();
+      mxPickupProof.assertComplete();
+    }
     if(onProviderReady)return await onProviderReady(page,cfg,capture,reconciliation);
     if(cash)return await inspectMxEppCash(page,cfg,capture,cash);
     return blocked('PAYMENT_FLOW_NOT_PROVEN','Provider is visible; its EPP backend, approved test-data and confirmation contract must be proven before enabling a submit adapter.','PROVIDER');

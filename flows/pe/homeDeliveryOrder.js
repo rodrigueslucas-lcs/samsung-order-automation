@@ -110,6 +110,8 @@ async function submitGuestOrder(page, config, info, id, hold, payment, tracking,
   expect(visible.replace(/^PE/i,'').split('_')[0]).toBe(result.orderCode.slice(2).split('_')[0]);
   const confirmed = Date.now();
   const proof = {sku:config.sku, orderCode:result.orderCode,
+    // Reconciliation reads the failed test row even when the inbox wait never returns.
+    ...(id === emailId ? { suite:'DST', zephyrId:id, market:'PE', store:'BASE_STORE', environment:config.environment } : {}),
     ...(id === pickup.id ? { storePickup:true, collapsedPickupMatched:true } : { homeDelivery:true, deliveryAddressMatched:true }),
     paymentMode:'pe-mercadoCC', authorizedSubmit:true, confirmationValidated:true};
   await evidence.attachOrderEvidence(info, proof);

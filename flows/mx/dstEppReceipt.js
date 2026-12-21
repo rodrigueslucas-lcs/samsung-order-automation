@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
 import { watchMxHomeDelivery } from './dstEppDelivery';
+import { createMxEppPickupProof } from './dstEppPickup';
 import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
 import { openEppStore } from '../eppStorefront';
 import { runEppPaymentPrerequisiteCase } from '../eppPaymentPrerequisites';
@@ -45,8 +46,9 @@ export async function placeMxEppReceipt(page, info, id) {
     return route.fallback();
   });
   const mxHomeProof = id === 'SAM-25040' ? watchMxHomeDelivery(page, config, info) : undefined;
+  const mxPickupProof = id === 'SAM-25041' ? createMxEppPickupProof(page, config, info) : undefined;
   try {
-    await runEppPaymentPrerequisiteCase(page, config, { kind: 'card', mxHomeProof });
+    await runEppPaymentPrerequisiteCase(page, config, { kind: 'card', mxHomeProof, mxPickupProof });
     mxHomeProof?.assertComplete();
   } finally {
     mxHomeProof?.stop();
@@ -58,6 +60,7 @@ export async function placeMxEppReceipt(page, info, id) {
   }
   await validateMxEppConfirmation(page, config, receipt.orderCode);
   const result = { zephyrId: id, market: 'MX', store: 'EPP', suite: 'DST', environment: 'S2', orderCode: receipt.orderCode };
+  if (mxPickupProof) Object.assign(result, mxPickupProof.assertComplete());
   evidence.recordBusinessEvidence(info, result);
   await info.attach('MX EPP confirmed order', { body: JSON.stringify(result), contentType: 'application/json' });
   if (id === 'SAM-25019') {

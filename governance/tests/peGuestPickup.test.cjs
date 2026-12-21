@@ -1,8 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
-const { expect } = require('@playwright/test');
+const { selectLocation } = require('../../flows/pe/pickupControls.cjs');
 const { plan } = require('../../utils/samRunner.cjs');
 const { scope } = require('../../utils/peCardOrderAttempt.cjs');
 const { id, assertDirect, isPickupUpdate, matchesCollapsed } = require('../../utils/peGuestPickup.cjs');
@@ -53,9 +51,6 @@ test('PE collapsed pickup requires actual pickup wording and the selected store'
 });
 
 test('PE pickup reopens a cascading list after a detached option without replaying the selection', async () => {
-  const source = fs.readFileSync('flows/pe/dstGuestPickup.js', 'utf8');
-  const select = vm.runInNewContext(source.slice(source.indexOf('async function selectLocation'),
-    source.indexOf('export async function reachPePickupPayment')) + '\nselectLocation;', { expect });
   const browser = await require('@playwright/test').chromium.launch();
   try {
     const page = await browser.newPage();
@@ -78,7 +73,7 @@ test('PE pickup reopens a cascading list after a detached option without replayi
         }
       </script>
     `);
-    await select(page, 'pickupStoreSelect-department', 'LIMA');
+    await selectLocation(page, 'pickupStoreSelect-department', 'LIMA');
     assert.deepEqual(await page.evaluate(() => [window.opens, window.actions]), [2, 1]);
   } finally { await browser.close(); }
 });

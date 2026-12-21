@@ -3895,6 +3895,42 @@
       "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
     },
     {
+      "id": "SAM-25041",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "store-pickup",
+      "block": "store-pickup",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified MX S2 pymesmx FIRST, empty cart, pickup stock, QA delivery data, sandbox card and both submit grants. No unresolved submission."
+      ],
+      "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+      "expectedSha256": "5667555b4f02d91b97ce967a3743515aa424ea0f412f88b0c0e6664e9ef2cc76"
+    },
+    {
+      "id": "SAM-25134",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "store-pickup",
+      "block": "store-pickup",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified PE S2 pe_membership_vip FIRST, empty cart, pickup stock, QA delivery data, sandbox card and both submit grants. No unresolved submission."
+      ],
+      "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+      "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
+    },
+    {
       "id": "SAM-24870",
       "market": "CL",
       "store": "EPP",

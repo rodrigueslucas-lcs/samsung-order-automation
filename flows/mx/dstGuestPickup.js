@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { reachMxGuestDelivery } from '../../tests/markets/mx/dst/base-store/mxFlows';
 
-function mxCartWrite(path) {
-  const target = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/mx/users/current/carts/current/' + path;
+function mxCartWrite(path, site = 'mx') {
+  if (!['mx', 'pymesmx'].includes(site)) throw Error('MX_PICKUP_STORE_REQUIRED');
+  const target = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/' + site + '/users/current/carts/current/' + path;
   return response => response.request().method() === 'POST' && response.url().split('?')[0] === target;
 }
 
@@ -20,10 +21,17 @@ async function selectPickupLocation(page, area, key, name) {
 }
 
 export async function verifyMxGuestPickup(page, config, info) {
-  const area = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
   const { checkout } = await reachMxGuestDelivery(page, config, 'mx.dst.pickup.' + Date.now() + '@example.com');
   await checkout.fillDelivery({ postalCode:'01000', street:'Avenida Revolucion', exteriorNumber:'1000' });
-  await expect(page).toHaveURL(config.baseUrl.href + 'checkout/one?step=CHECKOUT_STEP_DELIVERY');
+  return selectMxPickupAndContinue(page, checkout, info, config.baseUrl, 'mx');
+}
+
+export async function selectMxPickupAndContinue(page, checkout, info, root, site) {
+  const epp = site === 'pymesmx';
+  const expected = 'https://stg2.shop.samsung.com/mx/' + (epp ? 'multistore/pymesmx/pymesmx/' : '');
+  if ((!epp && site !== 'mx') || root.href !== expected) throw Error('MX_PICKUP_STORE_REQUIRED');
+  const area = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+  await expect(page).toHaveURL(root.href + 'checkout/one?step=CHECKOUT_STEP_DELIVERY');
   const store = area.locator('label:visible').filter({ has: page.locator('input[name="store_option"]') })
     .filter({ hasText: /Centro de Servicio Samsung Polanco/i })
     .filter({ hasText: /7,\s*Dorcas,\s*Miguel Hidalgo\b/i });
@@ -32,7 +40,7 @@ export async function verifyMxGuestPickup(page, config, info) {
     await expect(tab).toBeVisible({ timeout:30000 });
     await tab.click();
     await selectPickupLocation(page, area, 'region', /^Ciudad de M\u00e9xico$/i);
-    const pickupWrite = mxCartWrite('deliverymodes/updateDeliveryEntriesStorePickup');
+    const pickupWrite = mxCartWrite('deliverymodes/updateDeliveryEntriesStorePickup', site);
     // MX posts a default store on district selection. Do not mistake that
     // acknowledgement for a subsequent explicit store selection.
     const [initial] = await Promise.all([
@@ -41,7 +49,7 @@ export async function verifyMxGuestPickup(page, config, info) {
     ]);
     expect(initial.status(), 'MX default pickup store').toBe(200);
     expect(await initial.finished()).toBeNull();
-    await info.attach('MX pickup locations', {
+    if (!epp) await info.attach('MX pickup locations', {
       body: await area.screenshot({ animations:'disabled', mask:[area.locator('input,.address__formatted-address')] }),
       contentType:'image/png',
     });
@@ -65,7 +73,7 @@ export async function verifyMxGuestPickup(page, config, info) {
   await expect(store.locator('input[name="store_option"]')).toBeChecked();
   await expect(area.locator('input[name="store_option"]:checked')).toHaveCount(1);
   const [updated] = await Promise.all([
-    page.waitForResponse(mxCartWrite('checkout/update'), { timeout:60000 }),
+    page.waitForResponse(mxCartWrite('checkout/update', site), { timeout:60000 }),
     area.getByRole('button', { name:'Continuar', exact:true }).click(),
   ]);
   const addressField = !updated.ok() && (await updated.json().catch(() => null))?.errors
@@ -75,30 +83,34 @@ export async function verifyMxGuestPickup(page, config, info) {
   });
   if (!updated.ok()) {
     await area.scrollIntoViewIfNeeded();
-    await info.attach('MX pickup delivery rejected', {
+    if (!epp) await info.attach('MX pickup delivery rejected', {
       body: await area.screenshot({ animations:'disabled', mask:[area.locator('input,iframe,.address-details,.address__formatted-address')] }),
       contentType:'image/png',
     });
     throw Error('MX pickup checkout/update rejected with HTTP ' + updated.status() + (addressField ? ' invalid ' + addressField : ''));
   }
   expect(await updated.finished()).toBeNull();
-  await expect(page).toHaveURL(config.baseUrl.href + 'checkout/one?step=CHECKOUT_STEP_PAYMENT', { timeout:60000 });
+  await expect(page).toHaveURL(root.href + 'checkout/one?step=CHECKOUT_STEP_PAYMENT', { timeout:60000 });
   await expect(area).toBeVisible();
   await expect(store).toBeHidden();
+  await assertMxPickupSummary(area, epp ? null : info);
+  return { storePickup:true, pickupStoreMatched:true };
+}
+
+export async function assertMxPickupSummary(area, guestInfo) {
   await expect(area.locator('mat-select[name="pickupStoreSelect-region"]:visible')).toHaveCount(0);
   // The MX header renders the store address and pickup notice, not its display name.
   const address = area.locator('.address-details__delivery-address .address__formatted-address:visible');
   const notice = area.locator('.delivery-item-date:visible');
   await expect(address).toBeVisible({ timeout:30000 });
   await expect(notice).toBeVisible({ timeout:30000 });
-  await info.attach('MX collapsed pickup summary', {
+  if (guestInfo) await guestInfo.attach('MX collapsed pickup summary', {
     body: await area.screenshot({ animations:'disabled', mask:[area.locator('input')] }),
     contentType:'image/png',
   });
   await expect.poll(async () => matchesPickupSummary(await notice.innerText(), await address.innerText()), {
     message:'Collapsed delivery must show the pickup notice and the selected Polanco store address', timeout:30000,
   }).toBe(true);
-  return { storePickup:true, pickupStoreMatched:true };
 }
 
 export function matchesPickupSummary(notice, address) {
