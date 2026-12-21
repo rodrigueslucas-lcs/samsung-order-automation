@@ -95,8 +95,12 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
       await info.attach('MX EPP existing cart', { body: JSON.stringify(product), contentType: 'application/json' });
       return new CartPage(page, { cartUrl: config.cartUrl.href, storefront: config, sku: product.sku });
     };
+    let scenarioFailure;
     try {
       await run({ page, config, readback, addCart, scope });
+    } catch (error) {
+      scenarioFailure = error;
+      throw error;
     } finally {
       if (readSummary) {
         const totals = page.locator('cx-cart-totals-v2:visible').first();
@@ -106,7 +110,13 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
           if (body) await info.attach('MX EPP cart summary', { body, contentType: 'image/png' });
         }
       }
-      await scope?.restore();
+      try {
+        await scope?.restore();
+      } catch (cleanupError) {
+        if (!scenarioFailure) throw cleanupError;
+        throw new AggregateError([scenarioFailure, cleanupError],
+          'DST_MX_EPP_CART_RECONCILIATION_REQUIRED: scenario and cleanup both failed');
+      }
     }
     expect(forbidden, 'DST never submits orders/payments or administrative writes').toEqual([]);
   } finally {

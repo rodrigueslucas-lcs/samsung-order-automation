@@ -106,6 +106,10 @@ function mxCartScope(page, config) {
       const line = ownedLine(rows, config.sku);
       if (line === null && deleted) return;
       if (line !== owned || deleted) throw Error('DST_MX_EPP_CART_RECONCILIATION_REQUIRED');
+      // The last hover survives navigation. Keep it away from the header's
+      // flyout as the cart reloads, so the native Remove button stays reachable.
+      const viewport = page.viewportSize();
+      if (viewport) await page.mouse.move(1, viewport.height - 2);
       await cart.clearMxCartAndConfirmEmpty();
       if (!deleted || (await inspect()).length) throw Error('DST_MX_EPP_CART_RECONCILIATION_REQUIRED');
     },

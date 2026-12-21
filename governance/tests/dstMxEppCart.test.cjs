@@ -12,6 +12,9 @@ const req = (path, verb) => ({url:() => apiOrigin + cartPath + path, method:() =
 
 function fixture(initial = []) {
   const page = new EventEmitter();
+  const moves = [];
+  page.viewportSize = () => ({ width: 1440, height: 1000 });
+  page.mouse = { move: async (x, y) => moves.push([x, y]) };
   let entries = initial;
   page.goto = async () => {};
   page.waitForResponse = async filter => {
@@ -24,6 +27,7 @@ function fixture(initial = []) {
     page.emit('response', { request:() => req('/entries', 'POST'), ok:() => true });
     entries = [item];
     return {clearMxCartAndConfirmEmpty: async () => {
+      assert.deepEqual(moves, [[1, 998]], 'leave the navigation before cleanup');
       assert.equal(scope.allowDelete(req('/entries/3','DELETE')), true);
       entries = [];
     }};

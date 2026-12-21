@@ -20,7 +20,8 @@ import { withDstGuestCart } from './dstGuestCart';
 import { runCompleteQuantity } from './dstCartQuantity';
 import { runInvalidAddressCase } from './dstAddressNegative';
 import addressContracts from '../../utils/dstAddressContracts.cjs';
-import { runDstAddressJourney } from './dstAddressJourney';
+import { runDstAddressJourney, selectDstSavedAddress, dstShippingFixture, hasFixture } from './dstAddressJourney';
+import mxSwitch from '../mx/dstEppSwitch.cjs';
 import { runDstSaveAddresses } from './dstSaveAddresses';
 
 export const cartInformationIcons=cartUiAssertions.cartInformationIcons;
@@ -55,7 +56,11 @@ export async function runDstStaticCase(browser, info, entry) {
     page.screenshot = options => screenshot(screenshotSafety.pilotScreenshotOptions(options, info));
     if (['address-roundtrip','save-addresses'].includes(reviewed.kind)) {
       const reads = addressContracts.watchAddressReads(page, config, reviewed);
-      try { return await (reviewed.kind === 'save-addresses' ? runDstSaveAddresses : runDstAddressJourney)(page, config, reviewed, reads, addCart); }
+      try {
+        if (reviewed.kind === 'save-addresses') return await runDstSaveAddresses(page, config, reviewed, reads, addCart);
+        const adapters = mxSwitch.mxEppSwitch(config, reviewed, { selectDstSavedAddress, dstShippingFixture, hasFixture });
+        return await runDstAddressJourney(page, config, reviewed, reads, addCart, adapters);
+      }
       finally { reads.stop(); }
     }
     if (entry.kind === 'account-menu') return accountMenu(page);
