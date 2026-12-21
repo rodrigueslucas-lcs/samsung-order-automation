@@ -127,6 +127,10 @@ Visible email fields are populated once when automatic login is configured. Pass
 
 Run `node scripts/auth-keepalive-once.cjs`. It checks MX PRIMARY/SECOND, PE PRIMARY, CO PRIMARY/SECOND and CL PRIMARY in parallel. Two positively signed-out checks are required before interactive renewal. Network failures and inconclusive UI checks never trigger login. Healthy checks do not open Samsung Account; they persist verified browser and session state before packaging.
 
+The S2 Base Store verifier restores session storage on the first storefront navigation and then lets the store rotate or clear values. The server controls expiry. A verified or recovered FIRST can release its market as soon as the remaining checks and packaging succeed, even during another market's login.
+
+Regional refresh commands follow a matching local keep-alive or regional refresh already in progress. A SECOND request during a manual FIRST waits for FIRST to finish successfully before starting its own login. Repeated requests for the same slot share the result. Jenkins publication still requires confirmation. Live test runs and uncertain owners keep their locks. On Windows, access denied alone cannot free a lock. The process must be confirmed absent.
+
 `--environment=S1` selects S1. `--markets=cl,pe` explicitly limits both Jenkins activity checking and all auth work to those markets. PE/CL have no SECOND keep-alive lane. CO never inherits MX_AUTH_SLOT. `--no-publish` disables publication, without acknowledging unsent changes.
 
 Each market holds a coordination lease through verification, renewal, package and publication. Jenkins auth batches participate in the same lease; an active/queued Samsung build also makes the one-shot exit BUSY before authentication begins. Different markets remain independent. Unknown lock ownership fails closed.

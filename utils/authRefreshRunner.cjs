@@ -19,7 +19,7 @@ function acquireRefreshLock(market, environment, slot, directory = path.resolve(
       try { owner = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
       let alive = !(Number.isFinite(owner?.started)&&owner.started<bootStartedAt-5000);
       if (alive && Number.isInteger(owner?.pid) && owner.pid > 0) {
-        try { process.kill(owner.pid, 0); } catch (error) { if (error.code === 'ESRCH') alive = false; }
+        alive = require('./authMarketLease.cjs').processAlive(owner.pid);
       }
       if (alive || attempt) throw new Error(`${market.toUpperCase()} ${environment} ${slot} refresh is already active. Keep the existing command/window; a second refresh cannot share this profile.`);
       const reaperDirectory=path.join(directory,'.refresh-reapers');
@@ -85,7 +85,17 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   }
   const prefix = `[auth:refresh:${market}]`;
   const report = text => log(`${prefix} ${text}`);
-  const releaseMarket = acquireMarket(market, environment, { env });
+  const regional = !env.AUTH_MARKET_LEASE && env.AUTH_REFRESH_ALL === '1';
+  const releaseMarket = acquireMarket(market, environment, { env, ...(regional ? {purpose:'refresh'} : {}) });
+  // Only the top-level regional refresh reports. Its children already belong
+  // to the same lease, and a keep-alive recovery has its own cycle.
+  let observer;
+  const observe = action => { try { action(); } catch { /* a report cannot decide the login outcome */ } };
+  if (regional) observe(() => {
+    const store = require('./authOperationsStore.cjs');
+    observer = store.beginCycle({markets:[market], environment, origin:'MANUAL_REFRESH'}, {directory:store.dataDirectory(env)});
+    observer.event({market,slot,status:'REFRESHING'});
+  });
   let release;
   let ownedBrowser;
   let expiredFingerprint;
@@ -165,7 +175,19 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
           else if (await ownedBrowser?.closeIdle?.()) report('Ended refresh: idle dedicated Chrome closed.');
         } catch { report('Idle browser cleanup unproven; no unrelated window was closed.'); }
       }
-    } finally { try { await ownedBrowser?.dispose(); } finally { try { release?.(); } finally { releaseMarket(); } } }
+    } finally {
+      try {
+        try { await ownedBrowser?.dispose(); }
+        finally { try { release?.(); } finally { releaseMarket(); } }
+      } catch (error) { completed=false; throw error; }
+      finally {
+        const published = completed && env.JENKINS_AUTH_PUBLISH==='1' && !!publishScript;
+        observe(() => observer?.finish({
+          identities:[{market,slot,status:completed?'RECOVERED':humanRequired?'HUMAN_REQUIRED':'FAILED'}],
+          finalized:[{market,status:completed?'READY':'SKIPPED',published,synchronized:published}],
+        }));
+      }
+    }
   }
 }
 

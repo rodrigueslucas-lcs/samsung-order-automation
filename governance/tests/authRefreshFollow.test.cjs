@@ -1,8 +1,42 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {followActiveRecovery}=require('../../utils/authRefreshFollow.cjs');
 const {refreshAll}=require('../../utils/authRefreshAllRunner.cjs');
+const {refreshAuth}=require('../../utils/authRefreshRunner.cjs');
+
+for (const requestedSlot of ['primary','second']) test('regional FIRST in progress and concurrent '+requestedSlot+' refresh',async t=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'regional-follow-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const env={AUTH_REFRESH_ALL:'1',JENKINS_AUTH_PUBLISH:'1',AUTH_COORDINATION_DIR:path.join(root,'leases'),AUTH_OPERATIONS_DIR:path.join(root,'operations')};
+ let resume,started;
+ const gate=new Promise(resolve=>{resume=resolve;});
+ const active=new Promise(resolve=>{started=resolve;});
+ const work=refreshAuth({market:'mx',slot:'primary',environment:'S2',env,publishScript:'publish-mx'},{
+   acquire:()=>()=>{},securityGate:async()=>null,captureBrowser:async()=>null,log(){},
+   runChild:async()=>{started();await gate;return 0;},
+ });
+ await active;
+ const messages=[];
+ try {
+   const r=await followActiveRecovery('mx','S2',requestedSlot,env,{log:m=>messages.push(m),pause:async()=>{resume();await work;}});
+   assert.ok(messages.some(m=>m.includes('regional refresh')));
+   if(requestedSlot==='primary')assert.equal(r.status,'READY');
+   else assert.equal(r,null,'SECOND must run separately once FIRST has released the market');
+   assert.equal(fs.existsSync(path.join(env.AUTH_COORDINATION_DIR,'s2-mx.lock')),false);
+ } finally {resume();await work;}
+});
 function fixture(states){let time=0,index=0;const logs=[];return{logs,deps:{find:()=>({startedAt:'cycle',read:()=>states[Math.min(index,states.length-1)]}),now:()=>time,pause:async()=>{time+=3000;index++;},log:s=>logs.push(s)}};}
 const cycle=(status,bundle=null,extra={})=>({startedAt:'cycle',state:'RUNNING',identities:[{market:'mx',slot:'second',status}],finalized:bundle?[{market:'mx',...bundle}]:[],...extra});
+
+test('an interrupted manual FIRST never authorizes a queued SECOND through the observer',async()=>{
+ for(const [status,expected] of [['HUMAN_REQUIRED','HUMAN_REQUIRED'],['FAILED','FAILED']]){
+  const read=()=>cycle(null,null,{state:'COMPLETE',identities:[{market:'mx',slot:'primary',status}]});
+  const result=await followActiveRecovery('mx','S2','second',{},{
+   find:()=>({manual:true,startedAt:'cycle',read}),log(){},pause:()=>assert.fail('terminal result'),
+  });
+  assert.equal(result.status,expected);
+ }
+});
 
 test('real observer correlates its live owner PID and rejects unrelated, completed or foreign ownership',()=>{
  const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),{activeRecovery}=require('../../utils/authRefreshFollow.cjs');

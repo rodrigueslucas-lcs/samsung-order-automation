@@ -215,6 +215,8 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
       try {
         record.release=acquireMarket(record.market,target,{env,purpose:'keepalive'});
         record.env={...env,...record.release.env};
+        // Let manual refreshes join as soon as this specific lease exists.
+        notify({market:record.market,environment:target,slot:'primary',status:'VERIFYING'});
         record.beforeHash=hash(sessionBundlePath(record.market,target));
         record.state=readState(record.market,target);
       } catch(error) {fail(record,error.code==='AUTH_BUSY'?'BUSY':'FAILED');}
@@ -412,9 +414,9 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
     await Promise.all(records.map(async record => {
       await verifySlot('primary', [record]);
       if (record.failed) return;
+      await recoverSlot('primary', [record]);
       const first = record.checked.find(i=>i.slot==='primary');
-      if (first.status === 'HEALTHY') {
-        await recoverSlot('primary', [record]); // clears stale security flags only
+      if (['HEALTHY','RECOVERED'].includes(first.status)) {
         verified.add(record);
         if (!MARKET_SLOTS[record.market].includes('second')) {
           await finishMarket(record);
@@ -422,8 +424,6 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
           await finalizeRecords([record]); // close FIRST, never publish half a pair
           await verifyPair(record);
         }
-      } else {
-        await recoverSlot('primary', [record]);
       }
     }));
     await Promise.all(records.map(finishPrimaryOnly));

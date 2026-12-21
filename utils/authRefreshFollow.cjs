@@ -18,8 +18,10 @@ function activeRecovery(market,environment,env=process.env){
   const read=()=>{try{return cleanCycle(JSON.parse(fs.readFileSync(file,'utf8')));}catch{return null;}};
   const cycle=read();
   if(cycle?.ownerPid?cycle.ownerPid!==owner.pid:Math.abs(written-start)>120000)continue;
-  if(cycle?.environment!==environment||cycle.origin!=='KEEPALIVE'||cycle.state!=='RUNNING'||!cycle.identities.some(i=>i.market===market))continue;
-  return{read,startedAt:cycle.startedAt};
+  const manual=owner.purpose==='refresh';
+  if(cycle?.environment!==environment||cycle.origin!==(manual?'MANUAL_REFRESH':'KEEPALIVE')||cycle.state!=='RUNNING'||!cycle.identities.some(i=>i.market===market))continue;
+  if(manual && (cycle.ownerPid!==owner.pid || start < written-5000))continue;
+  return{read,startedAt:cycle.startedAt,manual};
  }
  return null;
 }
@@ -28,10 +30,18 @@ async function followActiveRecovery(market,environment,slot,env=process.env,{fin
  const tracked=find(market,environment,env);if(!tracked)return null;
  const started=now(),limit=Math.min(1800000,Math.max(1000,Number(env.AUTH_REFRESH_FOLLOW_TIMEOUT_MS)||1500000));
  let last='',human=false;
- log(`[${market.toUpperCase()}] FOLLOWING existing keep-alive recovery; no duplicate login will start.`);
+ log(`[${market.toUpperCase()}] FOLLOWING existing ${tracked.manual?'regional refresh':'keep-alive recovery'}; no duplicate login will start.`);
  while(now()-started<limit){
   const cycle=tracked.read();if(!cycle||cycle.startedAt!==tracked.startedAt)return null;
   const identity=cycle.identities.find(i=>i.market===market&&i.slot===slot);
+  // A manual FIRST command services one slot only. Its result can never
+  // stand in for SECOND. Queue until that command has released the market.
+  if(tracked.manual && !identity && cycle.state!=='RUNNING'){
+   if(cycle.identities.some(i=>i.market===market&&i.status==='HUMAN_REQUIRED'))
+    return{market,environment,slot,status:'HUMAN_REQUIRED',code:2,signal:null,elapsedMs:now()-started,followedExisting:true};
+   if(cycle.state==='COMPLETE'&&cycle.identities.some(i=>i.market===market&&i.status==='RECOVERED'))return null;
+   return{market,environment,slot,status:'FAILED',code:1,signal:null,elapsedMs:now()-started,followedExisting:true};
+  }
   const primaryPending=slot==='second'&&cycle.identities.some(i=>i.market===market&&i.slot==='primary'&&(i.status==='HUMAN_REQUIRED'||i.status==='REFRESHING'||i.status==='NEEDS_REFRESH'));
   const phase=primaryPending?'WAITING_FIRST':identity?.status||'WAITING_EXISTING_CYCLE';
   human=phase==='HUMAN_REQUIRED'||primaryPending&&cycle.identities.some(i=>i.market===market&&i.slot==='primary'&&i.status==='HUMAN_REQUIRED');

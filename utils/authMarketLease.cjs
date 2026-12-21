@@ -1,13 +1,24 @@
 const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const crypto = require('node:crypto');
 function leaseDirectory(env = process.env) { return path.resolve(env.AUTH_COORDINATION_DIR || path.join(env.ProgramData || env.PROGRAMDATA || os.tmpdir(), 'SamsungSMB', 'AuthLeases')); }
 function windowsStartMs(pid) {
-  if (process.platform !== 'win32' || pid === process.pid) return null;
+  if (process.platform !== 'win32' || pid === process.pid || !Number.isSafeInteger(pid) || pid <= 0) return null;
   const shell = path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
   const value = require('node:child_process').execFileSync(shell, [
     '-NoProfile', '-NonInteractive', '-Command',
-    `$p = Get-Process -Id ${pid} -ErrorAction Stop; if ($p.StartTime) { ([DateTimeOffset]$p.StartTime).ToUnixTimeMilliseconds() }`
-  ], { windowsHide: true, encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] });
-  return Number(value.trim());
+    `$ErrorActionPreference='Stop'; $all=[Diagnostics.Process]::GetProcesses(); if ($all.Id -notcontains $PID) {exit 1}; if ($all.Id -notcontains ${pid}) {'ABSENT'} else { $p=Get-Process -Id ${pid}; if ($p.StartTime) { ([DateTimeOffset]$p.StartTime).ToUnixTimeMilliseconds() } }`
+  ], { windowsHide: true, encoding: 'utf8', timeout: 12000, stdio: ['ignore', 'pipe', 'ignore'] });
+  return value.trim() === 'ABSENT' ? 'ABSENT' : Number(value.trim()) || null;
+}
+function processAlive(pid, {probe = id => process.kill(id, 0), inspect = windowsStartMs} = {}) {
+  if (!Number.isSafeInteger(pid) || pid <= 0) return true;
+  try { probe(pid); return true; }
+  catch (error) {
+    if (error.code === 'ESRCH') return false;
+    // Windows can keep an exited process object open after the PID has
+    // disappeared from the system process list. EPERM alone proves nothing.
+    if (error.code !== 'EPERM') return true;
+    try { return inspect(pid) !== 'ABSENT'; } catch { return true; }
+  }
 }
 function memberAlive(file, token, alive, startedAt) {
   try {
@@ -18,7 +29,7 @@ function memberAlive(file, token, alive, startedAt) {
     // Never infer death from the age of the lock or an inaccessible process.
     const registered = fs.statSync(file).mtimeMs;
     const start = startedAt(member.pid);
-    return !(Number.isFinite(start) && start > registered + 5000);
+    return start !== 'ABSENT' && !(Number.isFinite(start) && start > registered + 5000);
   } catch { return true; }
 }
 function ownerAlive(folder, current, alive, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs) {
@@ -39,7 +50,7 @@ function busy(owner) {
   if (owner?.hostname === os.hostname() && owner.purpose === 'keepalive') error.keepAlive = true;
   return error;
 }
-function acquireMarketLease(market, environment, { purpose, env = process.env, directory = leaseDirectory(env), pid = process.pid, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs, alive = owner => { try { process.kill(owner, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } } } = {}) {
+function acquireMarketLease(market, environment, { purpose, env = process.env, directory = leaseDirectory(env), pid = process.pid, bootStartedAt = Date.now() - os.uptime() * 1000, startedAt = windowsStartMs, alive = processAlive } = {}) {
   if (!['mx','pe','co','cl'].includes(market) || !['S1','S2'].includes(environment)) throw new Error('Invalid auth market lease identity.');
   fs.mkdirSync(directory, { recursive: true });
   const folder = path.join(directory, `${environment.toLowerCase()}-${market}.lock`);
@@ -66,7 +77,7 @@ function acquireMarketLease(market, environment, { purpose, env = process.env, d
   try { fs.mkdirSync(folder); } catch (e) { if (e.code === 'EEXIST') throw busy(); throw e; }
   fs.mkdirSync(path.join(folder, 'members'));
   const owner = { pid, hostname: os.hostname(), token: crypto.randomUUID() };
-  if (purpose === 'keepalive') owner.purpose = 'keepalive';
+  if (purpose === 'keepalive' || purpose === 'refresh') owner.purpose = purpose;
   try { fs.writeFileSync(file, JSON.stringify(owner), { flag: 'wx', mode: 0o600 }); } catch (e) { fs.rmdirSync(path.join(folder, 'members')); fs.rmdirSync(folder); throw e; }
   const release = () => {
     try {
@@ -95,10 +106,10 @@ function registerLeaseProcess(env = process.env, pid = process.pid) {
   if (!['mx','pe','co','cl'].includes(env.AUTH_MARKET_LEASE_MARKET) || !['S1','S2'].includes(env.AUTH_MARKET_LEASE_ENVIRONMENT)) throw busy();
   const folder = path.join(leaseDirectory(env), String(env.AUTH_MARKET_LEASE_ENVIRONMENT).toLowerCase() + '-' + env.AUTH_MARKET_LEASE_MARKET + '.lock');
   const owner = JSON.parse(fs.readFileSync(path.join(folder, 'owner.json'), 'utf8'));
-  const alive = value => { try { process.kill(value, 0); return true; } catch (e) { return e.code !== 'ESRCH'; } };
+  const alive = processAlive;
   if (owner.token !== env.AUTH_MARKET_LEASE || owner.hostname !== os.hostname() || !ownerAlive(folder, owner, alive)) throw busy();
   const member = path.join(folder, 'members', pid + '-' + crypto.randomUUID() + '.json');
   fs.writeFileSync(member, JSON.stringify({pid, token:owner.token}), {flag:'wx', mode:0o600});
   return () => { try { fs.unlinkSync(member); } catch (e) { if (e.code !== 'ENOENT') throw e; } };
 }
-module.exports = { acquireMarketLease, leaseDirectory, registerLeaseProcess };
+module.exports = { acquireMarketLease, leaseDirectory, registerLeaseProcess, processAlive };

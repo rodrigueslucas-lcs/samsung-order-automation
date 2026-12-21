@@ -1,5 +1,14 @@
 const {test}=require('node:test'); const assert=require('node:assert/strict'); const fs=require('node:fs');const path=require('node:path');const os=require('node:os');
 const {acquireMarketLease,registerLeaseProcess}=require('../../utils/authMarketLease.cjs');
+test('Windows EPERM requires a complete process inventory proving absence', () => {
+  const {processAlive}=require('../../utils/authMarketLease.cjs');
+  const probe=()=>{throw Object.assign(Error('access denied'),{code:'EPERM'});};
+  for(const inspect of [()=>null,()=>Date.now(),()=>{throw Error('timeout');}])
+    assert.equal(processAlive(8860,{probe,inspect}),true);
+  assert.equal(processAlive(8860,{probe,inspect:()=> 'ABSENT'}),false);
+  assert.equal(processAlive(process.pid,{inspect:()=> 'ABSENT'}),true);
+  assert.equal(processAlive(-1,{probe,inspect:()=> 'ABSENT'}),true);
+});
 function fixture(){const directory=fs.mkdtempSync(path.join(os.tmpdir(),'smb-auth-lease-test-'));return {directory,cleanup:()=>fs.rmdirSync(directory)};}
 test('same-boot reused child PID releases only after process start is proven newer than registration', () => {
  const f=fixture(), options={directory:f.directory,env:{}};

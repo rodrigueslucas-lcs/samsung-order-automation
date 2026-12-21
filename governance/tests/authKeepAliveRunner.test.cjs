@@ -17,6 +17,26 @@ test('PE and CL finalize and release while MX and CO SECOND wait for the operato
   for(const market of ['pe','cl'])assert.equal(s.calls.filter(c=>c==='release:'+market).length,1);
 });
 
+test('a recovered CO FIRST and healthy SECOND release CO during a slow MX login',async()=>{
+  const s=cycleFixture();
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  s.deps.verify=async identity=>({...identity,status:identity.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'});
+  s.deps.recover=async identity=>{
+    if(identity.market==='mx')await gate;
+    return {...identity,status:'RECOVERED'};
+  };
+  const running=runKeepAliveCycle({markets:['co','mx']},s.deps);
+  try {
+    for(let tick=0;tick<50&&!s.calls.includes('release:co');tick++)await new Promise(resolve=>setImmediate(resolve));
+    assert.ok(s.calls.includes('finalize:co'));
+    assert.ok(s.calls.includes('release:co'));
+    assert.ok(!s.calls.includes('release:mx'));
+  } finally {release();}
+  assert.equal((await running).ok,true);
+  assert.equal(s.calls.filter(c=>c==='release:co').length,1);
+});
+
 test('startup opens all four FIRST recoveries before any SECOND verification or human wait',async()=>{
   const s=cycleFixture();let release;const gate=new Promise(resolve=>{release=resolve;});
   s.deps.verify=async identity=>{s.calls.push(`verify:${identity.market}:${identity.slot}`);return{...identity,status:identity.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'};};

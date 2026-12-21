@@ -81,11 +81,11 @@ function prune({ directory, now = Date.now(), maxCycles = 3000, maxAgeMs = 30 * 
     if (index < names.length - maxCycles || now - Number(name.slice(6, 19)) > maxAgeMs) fs.rmSync(path.join(directory, name), { force: true });
   }
 }
-function beginCycle({ environment = 'S2', markets = Object.keys(SLOTS) } = {}, { directory = dataDirectory(), now = Date.now, write = writeJsonAtomically } = {}) {
+function beginCycle({ environment = 'S2', markets = Object.keys(SLOTS), origin = 'KEEPALIVE' } = {}, { directory = dataDirectory(), now = Date.now, write = writeJsonAtomically } = {}) {
   if (!['S1', 'S2'].includes(environment)) throw new Error('Invalid auth operations environment.');
   const start = now();
   const file = path.join(directory, `cycle-${start}-${crypto.randomUUID()}.json`);
-  let cycle = { schemaVersion: 1, environment, ownerPid:process.pid, startedAt: new Date(start).toISOString(), finishedAt: null, state: 'RUNNING', identities: [], finalized: [], events: [] };
+  let cycle = { schemaVersion: 1, environment, origin, ownerPid:process.pid, startedAt: new Date(start).toISOString(), finishedAt: null, state: 'RUNNING', identities: [], finalized: [], events: [] };
   const persist = () => { cycle = cleanCycle(cycle); fs.mkdirSync(directory, { recursive: true }); write(file, cycle); };
   persist();
   return {
