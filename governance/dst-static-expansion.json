@@ -2983,6 +2983,22 @@
       "dependencies": ["Direct S2 only with both submit flags, guest sandbox card, verified destination and clear submission hold."]
     },
     {
+      "id": "SAM-24998",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "spec": "tests/markets/mx/dst/base-store/store-pickup.spec.js",
+      "kind": "store-pickup",
+      "title": "Validate store pick up delivery option is available on checkout page",
+      "block": "store-pickup",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "sourcePriority": "High",
+      "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
+      "expectedSha256": "5667555b4f02d91b97ce967a3743515aa424ea0f412f88b0c0e6664e9ef2cc76",
+      "dependencies": ["Direct S2 only with both submit flags, guest sandbox card, selected pickup store confirmed in collapsed delivery summary and clear submission hold."]
+    },
+    {
       "id": "SAM-25007",
       "market": "MX",
       "store": "BASE_STORE",

@@ -59,6 +59,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'MX' && directId === 'SAM-24966' && cases[0].kind === 'my-orders') ||
     (market === 'CO' && directId === 'SAM-24877' && cases[0].kind === 'my-orders') ||
     (market === 'MX' && directId === 'SAM-24997' && cases[0].kind === 'home-delivery') ||
+    (market === 'MX' && directId === 'SAM-24998' && cases[0].kind === 'store-pickup') ||
     (market === 'MX' && directId === 'SAM-25012' && cases[0].kind === 'order-process') ||
     (market === 'CO' && directId === 'SAM-24921' && cases[0].kind === 'order-process') ||
     (market === 'MX' && directId === 'SAM-25007' && cases[0].kind === 'order-confirmation') ||

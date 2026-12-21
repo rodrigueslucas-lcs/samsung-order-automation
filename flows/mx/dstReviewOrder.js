@@ -7,6 +7,7 @@ import MarketPaymentPage from '../../pages/MarketPaymentPage';
 import { reachMxGuestStandardPayment } from './guestStandardPayment';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import { verifyMxHomeDelivery } from './dstHomeDelivery';
+import { verifyMxGuestPickup } from './dstGuestPickup';
 import { prepareReceiptInbox } from '../smb/dstOrderEmail';
 import { reachMxEmailPayment } from './dstOrderEmail';
 
@@ -16,6 +17,10 @@ export async function placeMxReviewOrder(browser, info) {
 
 export async function placeMxHomeDeliveryOrder(browser, info) {
   return placeGuestOrder(browser, info, 'SAM-24997');
+}
+
+export async function placeMxPickupOrder(browser, info) {
+  return placeGuestOrder(browser, info, 'SAM-24998');
 }
 
 export async function placeMxConfirmationOrder(browser, info) {
@@ -32,16 +37,17 @@ export async function placeMxProcessOrder(browser, info, id, verify) {
 }
 
 async function placeGuestOrder(browser, info, id, verify) {
-  const scope = { 'SAM-25012': 'PROCESS', 'SAM-24997': 'HOME', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
+  const scope = { 'SAM-25012': 'PROCESS', 'SAM-24997': 'HOME', 'SAM-24998': 'PICKUP', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
   const env = process.env;
   if (!scope || env.DST_DIRECT_ORDER_ID !== id || env.DST_ENVIRONMENT !== 'S2' ||
       env.TEST_MARKET !== 'MX' || env.TEST_STORE !== 'BASE_STORE' || env.TEST_SUITE !== 'DST' ||
       env.ALLOW_PAYMENT_SUBMIT !== '1' || env.ALLOW_ORDER_SUBMIT !== '1' ||
+      (scope === 'PICKUP' && env.DST_PRIORITY !== 'P2') ||
       (scope === 'EMAIL' && (env.VALIDATE_ORDER_EMAIL !== '1' || env.DST_PRIORITY !== 'P2')) ||
       !info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex) {
     throw Error('BLOCKED: MX_' + (scope || 'UNKNOWN') + '_DIRECT_S2_REQUIRED');
   }
-  const config = mx.getMxConfig({ ...env, MX_QST_SKU: env.MX_QST_SKU || 'SM-S936BDBMLTM' });
+  const config = mx.getMxConfig({ ...env, MX_QST_SKU: env.MX_QST_SKU || (scope === 'PICKUP' ? 'SM-F956BDBMLTM' : 'SM-S936BDBMLTM') });
   const origin = 'https://stg2.shop.samsung.com';
   if (config.environment !== 'S2' || config.baseUrl.href !== origin + '/mx/' ||
       config.bootstrapUrl.href !== origin + '/getcookie.html' || config.cartUrl.href !== origin + '/mx/cart' ||
@@ -54,7 +60,8 @@ async function placeGuestOrder(browser, info, id, verify) {
     const page = await context.newPage();
     await verifyDstGuestIdentity(page, config, 'MX');
     const box = scope === 'EMAIL' ? await prepareReceiptInbox(page, 'MX') : null;
-    const delivery = scope === 'REVIEW' || scope === 'EMAIL' ? null : await verifyMxHomeDelivery(page, config, info);
+    const verifyDelivery = scope === 'PICKUP' ? verifyMxGuestPickup : verifyMxHomeDelivery;
+    const delivery = scope === 'REVIEW' || scope === 'EMAIL' ? null : await verifyDelivery(page, config, info);
     if (scope === 'EMAIL') await reachMxEmailPayment(page, config, box.email);
     if (scope === 'REVIEW') await reachMxGuestStandardPayment(page, config, 'mx.dst.review.' + Date.now() + '@example.com', {
       delivery: 'STANDARD_OR_NEXT_DAY', acceptProductConditions: true,
