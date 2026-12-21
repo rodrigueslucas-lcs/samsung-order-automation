@@ -4845,9 +4845,21 @@
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "command": "npm run sam -- SAM-24914 --env=S2 --headed --new-order",
-        "note": "Operator run failed before submission. Two Addi components matched PAGAR AHORA. No provider result or order. Selector fix 80d136fa needs a new staging execution."
+        "note": "Automatic run failed before submission. Two Addi components matched PAGAR AHORA. The later manual click with the revised selector reached the known rejection. Automated order confirmation remains unproven."
       },
       "manualEvidence": [
+        {
+          "source": "SAM_HEADED_2026-12-18",
+          "method": "CO ADDI",
+          "environment": "S2",
+          "evidence": "test-results/sam/co/s2/a43405e2-187b-47aa-846c-9926999f0752/results.json",
+          "command": "npm run sam -- SAM-24914 --env=S2 --headed --new-order --manual-payment",
+          "status": "FAIL",
+          "knownDefect": "RT-806107",
+          "http": 200,
+          "submitOrderCode": 601,
+          "details": "Payment generic error, no iframe. Manual submission, no confirmed order."
+        },
         {
           "source": "OPERATOR_REPORT_2026-12-09",
           "method": "PSE/COBRE",

@@ -21,13 +21,16 @@ function inspectLayout(waitFor = null) {
     return false;
   });
   const broken = images.filter(img => !img.complete || !img.naturalWidth || !img.naturalHeight);
-  const stretched = images.filter(img => {
+  const imageDistortions = [];
+  images.forEach((img, index) => {
     const style = getComputedStyle(img);
-    if (style.objectFit !== 'fill' || !img.naturalWidth || !img.naturalHeight) return false;
+    if (style.objectFit !== 'fill' || !img.naturalWidth || !img.naturalHeight) return;
     const w = img.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const h = img.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     // Allow one CSS pixel of rounding in either rendered dimension.
-    return Math.abs(w * img.naturalHeight - h * img.naturalWidth) > img.naturalHeight + img.naturalWidth;
+    if (Math.abs(w * img.naturalHeight - h * img.naturalWidth) > img.naturalHeight + img.naturalWidth) {
+      imageDistortions.push({ index, naturalWidth:img.naturalWidth, naturalHeight:img.naturalHeight, width:w, height:h });
+    }
   });
   const text = document.body.innerText;
   const footer = [...document.querySelectorAll('footer, [role=contentinfo]')].filter(visible);
@@ -76,6 +79,25 @@ function inspectLayout(waitFor = null) {
       : status >= 400 ? 'http-error' : 'unusable-image';
     return { index: images.indexOf(img), reason, status };
   });
+  // Collect candidates at the document's right edge only once per failing
+  // snapshot. Off-canvas slides can extend far beyond the real scroll area.
+  // Use structural positions only, never DOM attributes or rendered text.
+  const overflowBoxes = [];
+  if (overflow && !waitFor) {
+    const edge = document.documentElement.scrollWidth;
+    for (const el of document.querySelectorAll('body *')) {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height || Math.abs(rect.right + window.scrollX - edge) > 1 ||
+          !el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})) continue;
+      const path = [];
+      for (let node = el; node && node !== document.body; node = node.parentElement) {
+        path.unshift(Array.prototype.indexOf.call(node.parentElement.children, node) + 1);
+      }
+      overflowBoxes.push({ tag:el.tagName, path, left:Math.round(rect.left + window.scrollX),
+        top:Math.round(rect.top + window.scrollY), width:Math.round(rect.width), height:Math.round(rect.height) });
+      if (overflowBoxes.length === 8) break;
+    }
+  }
   const boxes = [...document.querySelectorAll('h1,h2,h3,h4,p,img,button,label,input,a,li,dt,dd,td,th,span,video')]
     .filter(visible).map(el => el.getBoundingClientRect()).sort((a,b) => a.top - b.top);
   let previous = boxes[0]?.bottom || 0;
@@ -85,7 +107,7 @@ function inspectLayout(waitFor = null) {
     previous = Math.max(previous,box.bottom);
   }
   return { width:innerWidth, height:innerHeight, images:images.length, broken:broken.map(img=>images.indexOf(img)), imageFailures, telemetryPixels,
-    stretched:stretched.map(img=>images.indexOf(img)), footer:footer.length, copyright, overflow, residue,
+    stretched:imageDistortions.map(item=>item.index), imageDistortions, footer:footer.length, copyright, overflow, overflowBoxes, residue,
     clipped:clipped.length, clippedBoxes:clipped.map(el=>[el.tagName,el.clientWidth,el.scrollWidth,el.clientHeight]),
     scrollWidth:document.documentElement.scrollWidth, overflowX:getComputedStyle(document.documentElement).overflowX,
     rootWidth:document.documentElement.clientWidth, visualViewportWidth:window.visualViewport?.width,
