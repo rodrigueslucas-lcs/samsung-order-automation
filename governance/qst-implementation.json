@@ -1617,8 +1617,8 @@
       },
       "currentRuntime": {
         "status": "BLOCKED",
-        "commit": "d14479a7b59dac01a12be351e3d9af5510be4387",
-        "evidence": "test-results/epp/mx/s2/2026-12-17T01-55-52-638Z-89952/results.json",
+        "commit": "cecd5936efc5554600c76fa7b6ca2c65bb3222ff",
+        "evidence": "test-results/epp/mx/s2/2026-12-21T21-34-00-295Z-84788/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -1626,11 +1626,11 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T01:57:09.805Z",
-        "command": "npm run sam -- SAM-25020 --headless",
-        "resultSha256": "a2be2156d5702c1f2c4f4e57780dc060ac01680d5977ff4dbc5b5a125ee4cc79",
-        "reason": "Verified EPP programme home and PDP supplied no staging category link. See docs/EPP_FACETS_VALIDATION.md.",
-        "executionBaseCommit": "7ac519993c4294bdcdf594a018c7714b3aaa414b"
+        "at": "2026-12-21T21:34:05.984Z",
+        "command": "$env:MX_EPP_PROGRAM='pymesmx'; $env:MX_EPP_STOREFRONT_URL='https://stg2.shop.samsung.com/mx/multistore/pymesmx/pymesmx/'; $env:MX_EPP_AUTH_SLOT='primary'; npm run sam -- SAM-25020 --env=S2 --headed",
+        "resultSha256": "37e581461b9925ce0ded4ce8b0665984f9159b1881e182d1919bf5a80d3ad8fa",
+        "reason": "Verified MX S2 pymesmx. No native programme category link to test the facet. No production links followed.",
+        "executionBaseCommit": "cecd5936efc5554600c76fa7b6ca2c65bb3222ff"
       },
       "runtimePrerequisites": [
         {
@@ -1638,6 +1638,25 @@
           "configurationField": "MX_EPP_QST_PLP_URL",
           "status": "NOT_CONFIGURED",
           "canonicalRuntimeNotExecuted": true
+        }
+      ],
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "commit": "d14479a7b59dac01a12be351e3d9af5510be4387",
+          "evidence": "test-results/epp/mx/s2/2026-12-17T01-55-52-638Z-89952/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T01:57:09.805Z",
+          "command": "npm run sam -- SAM-25020 --headless",
+          "resultSha256": "a2be2156d5702c1f2c4f4e57780dc060ac01680d5977ff4dbc5b5a125ee4cc79",
+          "reason": "Verified EPP programme home and PDP supplied no staging category link. See docs/EPP_FACETS_VALIDATION.md.",
+          "executionBaseCommit": "7ac519993c4294bdcdf594a018c7714b3aaa414b"
         }
       ]
     },

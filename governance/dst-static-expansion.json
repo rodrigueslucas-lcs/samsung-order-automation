@@ -1230,25 +1230,61 @@
       "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
     },
     {
+      "id": "SAM-25017",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/login.spec.js",
+      "kind": "epp-login",
+      "block": "epp-login",
+      "title": "Epp Login",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct local S2 headed login with a human operator and an eligible pymesmx QA identity. No restored state or payment."
+      ],
+      "stepsSha256": "ce5cd9f283248ab96e80e50e7a56776826e6786b7ba79e495439aada89d965c3",
+      "expectedSha256": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+    },
+    {
+      "id": "SAM-24926",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/login.spec.js",
+      "kind": "epp-login",
+      "block": "epp-login",
+      "title": "Epp Login",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct local S2 headed login with a human operator and an eligible co_epp_agre QA identity. No restored state or payment."
+      ],
+      "stepsSha256": "ce5cd9f283248ab96e80e50e7a56776826e6786b7ba79e495439aada89d965c3",
+      "expectedSha256": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
+    },
+    {
       "id": "SAM-24854",
       "market": "CL",
       "store": "EPP",
       "priority": "P2",
       "sourcePriority": "High",
-      "spec": "tests/markets/cl/dst/epp/addresses.spec.js",
+      "spec": "tests/markets/cl/dst/epp/checkout-edit.spec.js",
       "kind": "cl-address",
       "action": "edit",
       "title": "Add/Edit saved/new address on checkout page",
       "block": "cl-address",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Existing approved country/programme address fixtures; saved-address scenarios need one pre-existing approved saved address. No fixture provisioning."
+        "Alianzas S2 primary QA account with an empty cart, an eligible SKU, approved delivery and billing data and explicit ALLOW_PROFILE_WRITE. Verify cleanup of both new IDs without payment."
       ],
-      "remainingGap": "New Shipping/Billing and unsaved readbacks implemented; native dual Hybris persistence or Payment-to-Edit updated proof still missing. No profile write.",
       "stepsSha256": "28a65b033534bd0a3c76e1453c1f1fd042e428159e6a34dde2f26a012a5a60d0",
-      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab"
+      "expectedSha256": "760266733cb12e90fe2b61b585cca61deb30cb7d79531995942691200af6a9ab",
+      "writesProfile": true
     },
     {
       "id": "SAM-24848",

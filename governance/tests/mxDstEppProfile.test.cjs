@@ -27,12 +27,19 @@ test('SAM-25018 binds only MX pymesmx FIRST with an explicit profile grant', () 
 });
 
 test('pymesmx profile changes exactly one non-default shipping record and restores originals', () => {
-  const baseline = [{ id: 'original', line1: '1', line2: 'Original', defaultAddress: true }];
+  const baseline = [{ id: 'original', line1: '1', line2: 'Original', shippingAddress: true, defaultAddress: true }];
   const created = { street: 'QA AUTOMATION ABCDEF', number: '1000' };
   const edited = { street: 'QA AUTOMATION GHIJKL', number: '1001' };
-  const row = item => ({ shippingAddress: true, line1: item.number, line2: item.street });
+  const row = item => ({ shippingAddress: true, defaultAddress: false, line1: item.number, line2: item.street });
   for (const records of [[], [{ id: 'none' }], [{ id: 'billing', defaultAddress: true, shippingAddress: false }]]) {
-    assert.throws(() => profile.writePermit(endpoint, records), /EXISTING_DEFAULT_SHIPPING_REQUIRED/);
+    assert.throws(() => profile.writePermit(endpoint, records), /EXISTING_SHIPPING_REQUIRED/);
+  }
+  const noDefault = Array.from({ length: 97 }, (_, i) => ({ id: String(i), shippingAddress: true, defaultAddress: false }));
+  assert.doesNotThrow(() => profile.writePermit(endpoint, noDefault));
+  assert.throws(() => profile.verifyState(noDefault, [{ ...noDefault[0], defaultAddress: true }, ...noDefault.slice(1)]));
+  for (const value of [undefined, null, true, 'false', 0]) {
+    assert.equal(profile.matchesWrite('POST', endpoint, endpoint, { ...row(created), defaultAddress: value }, created), false);
+    assert.equal(profile.matchesWrite('POST', endpoint, endpoint, { ...row(created), defaultShippingAddress: value }, created), false);
   }
   const permit = profile.writePermit(endpoint, baseline);
   permit.arm('create');
@@ -58,4 +65,24 @@ test('pymesmx profile changes exactly one non-default shipping record and restor
   assert.throws(() => profile.verifyState(baseline, []));
   assert.throws(() => profile.verifyState(baseline, [...baseline, body]));
   profile.verifyState(baseline, baseline);
+});
+
+test('only the owned address DELETE crosses the independent MX context guard once', () => {
+  const accepted = new WeakSet();
+  const permit = profile.writePermit(endpoint, [{ id:'other', shippingAddress:true, defaultAddress:false }], accepted);
+  const request = id => ({ method: () => 'DELETE', url: () => endpoint + '/' + id });
+  permit.arm('create');
+  assert.ok(permit.allow('POST', endpoint));
+  permit.arm('edit', 'owned');
+  assert.ok(permit.allow('PATCH', endpoint + '/owned'));
+  permit.arm('delete', 'owned');
+  const other = request('other'), owned = request('owned');
+  assert.equal(permit.allow('DELETE', other.url(), other), false);
+  assert.equal(permit.allow('DELETE', owned.url(), other), false);
+  assert.equal(accepted.delete(other), false);
+  assert.ok(permit.allow('DELETE', owned.url(), owned));
+  assert.equal(accepted.delete(request('owned')), false);
+  assert.equal(accepted.delete(owned), true);
+  assert.equal(accepted.delete(owned), false);
+  assert.equal(permit.allow('DELETE', owned.url(), owned), false);
 });

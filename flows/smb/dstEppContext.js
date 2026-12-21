@@ -37,6 +37,9 @@ export function dstEppConfiguration(market, env = process.env, readData = runtim
 
 export async function withDstEpp(browser, info, market, id, run, { preservePromotionalCart = false } = {}) {
   const config = dstEppConfiguration(market);
+  // The page guard marks only the exact DELETE it accepted for the new
+  // profile address. A URL match alone cannot exempt any other request.
+  const acceptedDeletes = market === 'MX' && id === 'SAM-25018' ? new WeakSet() : undefined;
   const readSummary = market === 'MX' && id === 'SAM-25024';
   const readOnly = market === 'MX' && process.env.DST_MX_EPP_READ_ONLY === '1';
   let protectCart = readSummary || readOnly;
@@ -55,7 +58,8 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
         forbidden.push('write-during-cart-summary');
         return route.abort('blockedbyclient');
       }
-      if (market === 'MX' && request.method() === 'DELETE' && !scope?.allowDelete(request)) {
+      if (market === 'MX' && request.method() === 'DELETE' &&
+          !acceptedDeletes?.delete(request) && !scope?.allowDelete(request)) {
         forbidden.push('unowned-cart-delete');
         return route.abort('blockedbyclient');
       }
@@ -97,7 +101,7 @@ export async function withDstEpp(browser, info, market, id, run, { preservePromo
     };
     let scenarioFailure;
     try {
-      await run({ page, config, readback, addCart, scope });
+      await run({ page, config, readback, addCart, scope, acceptedDeletes });
     } catch (error) {
       scenarioFailure = error;
       throw error;

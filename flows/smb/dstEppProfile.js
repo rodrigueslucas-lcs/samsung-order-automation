@@ -11,7 +11,7 @@ export async function runEppProfile(browser, info, contract, Profile, fixture, f
   const { market } = contract.entry;
   const route = contract.root + 'mypage/profile-setting';
   contract.assertScope(dstEppConfiguration(market), info);
-  await withDstEpp(browser, info, market, contract.entry.id, async ({ page, config }) => {
+  await withDstEpp(browser, info, market, contract.entry.id, async ({ page, config, acceptedDeletes }) => {
     const endpoint = contract.assertScope(config, info);
     const profile = new Profile(page, { origin: config.rootUrl.origin, market: market.toLowerCase(), addressApiUrl: endpoint });
     const marker = () => Array.from({ length: 6 }, () => String.fromCharCode(65 + randomInt(26))).join('');
@@ -28,7 +28,7 @@ export async function runEppProfile(browser, info, contract, Profile, fixture, f
     const guard = async requestRoute => {
       const request = requestRoute.request();
       if (['GET','HEAD','OPTIONS'].includes(request.method())) return requestRoute.fallback();
-      if (!identity.accepted() || page.url() !== route || !permit?.allow(request.method(), request.url())) {
+      if (!identity.accepted() || page.url() !== route || !permit?.allow(request.method(), request.url(), request)) {
         return requestRoute.abort('blockedbyclient');
       }
       return requestRoute.fallback();
@@ -41,7 +41,7 @@ export async function runEppProfile(browser, info, contract, Profile, fixture, f
       await profile.openAddressManagement();
       const read = () => observer.read('addresses');
       const baseline = reads.addresses(await read());
-      permit = contract.writePermit(endpoint, baseline);
+      permit = contract.writePermit(endpoint, baseline, acceptedDeletes);
       await requireOwnedProfile();
       const fixtures = [created, edited];
       if (created.street === edited.street || baseline.some(row => fixtures.some(item =>

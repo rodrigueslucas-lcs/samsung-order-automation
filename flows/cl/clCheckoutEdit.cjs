@@ -3,6 +3,7 @@ const { expect } = require('@playwright/test');
 const contracts = require('../../utils/dstAddressContracts.cjs');
 const { ownedAddressSession } = require('../../utils/dstOwnedAddressWrites.cjs');
 const { openClDeliveryAddress } = require('../../utils/clQstAddressProof.cjs');
+const programme = require('../../utils/clDstEppCheckoutEdit.cjs');
 
 // CL S2, Boleta with "same as shipping": one native Save creates two
 // independent rows. A match on the street alone cannot identify either role.
@@ -57,11 +58,11 @@ function editedPairPersisted(payload, saved, changed, billing) {
     rows.filter(row => row.line2 === changed.street || row.line2 === billing.street).length === 2;
 }
 
-async function editSavedShipping(page, reads, saved, fixtures, changed, ownership) {
+async function editSavedShipping(page, reads, saved, fixtures, changed, ownership, alianzas) {
   const [original, billing] = fixtures;
   if (saved[0].apartment !== original.apartment) throw Error('CL_CHECKOUT_APARTMENT_NOT_PERSISTED');
   // The Payment URL can precede the summary rendered after saving the address pair.
-  await openClDeliveryAddress(page, { editTimeout: 30000 });
+  await openClDeliveryAddress(page, { editTimeout: 30000, alianzas: Boolean(alianzas) });
   const shipping = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"] app-customer-address-v2');
   const mode = shipping.locator('input[name="addressOptionShipping"][value="SAVED_ADDRESS"]');
   await expect(mode).toHaveCount(1);
@@ -88,6 +89,10 @@ async function editSavedShipping(page, reads, saved, fixtures, changed, ownershi
   await expect(number).toHaveValue(changed.number);
   const save = shipping.getByRole('button', { name:/^Guardar(?: cambios| direcci[oó]n)?$/i });
   await expect(save).toBeEnabled();
+  if (alianzas) {
+    programme.assertDelivery(page.url(), reads);
+    await alianzas.verifyOwner();
+  }
   ownership.allowChange(changed);
   const book = reads.scope.api + 'addresses';
   const protect = route => {
@@ -112,10 +117,17 @@ async function editSavedShipping(page, reads, saved, fixtures, changed, ownershi
   }
 }
 
-async function saveCheckoutPair(page, reads, address, enterShipping, { edit = false, afterSave } = {}) {
+async function saveCheckoutPair(page, reads, address, enterShipping, { edit = false, afterSave, alianzas } = {}) {
   contracts.requireProfileWrite();
   const url = new URL(page.url());
-  if (url.origin !== 'https://stg2.shop.samsung.com' || url.pathname !== '/cl/checkout/one' ||
+  if (alianzas) {
+    programme.assertScope(alianzas.config, alianzas.info);
+    programme.assertDelivery(page.url(), reads);
+    if (!edit || typeof alianzas.continueToPayment !== 'function' || typeof alianzas.verifyOwner !== 'function') {
+      throw Error('CL_EPP_CHECKOUT_EDIT_ADAPTER_REQUIRED');
+    }
+    await alianzas.verifyOwner();
+  } else if (url.origin !== 'https://stg2.shop.samsung.com' || url.pathname !== '/cl/checkout/one' ||
       url.searchParams.get('step') !== 'CHECKOUT_STEP_DELIVERY' ||
       reads.scope.api !== 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/cl/users/current/') {
     throw Error('CL_CHECKOUT_ADDRESS_SCOPE_REQUIRED');
@@ -143,33 +155,42 @@ async function saveCheckoutPair(page, reads, address, enterShipping, { edit = fa
     await expect(save).toBeEnabled();
     if (!await save.isChecked()) await save.locator('xpath=ancestor::mat-checkbox[1]').locator('.mdc-checkbox').click();
     await expect(save).toBeChecked();
-    const option = step.locator('input[name="group0delivery_mode_option"]:visible').first();
-    if (await option.count()) {
-      await option.locator('xpath=ancestor::mat-radio-button[1]').click();
-      await expect(option).toBeChecked();
+    if (alianzas) {
+      programme.assertDelivery(page.url(), reads);
+      await alianzas.verifyOwner();
+      await alianzas.continueToPayment(step, save);
+    } else {
+      const option = step.locator('input[name="group0delivery_mode_option"]:visible').first();
+      if (await option.count()) {
+        await option.locator('xpath=ancestor::mat-radio-button[1]').click();
+        await expect(option).toBeChecked();
+      }
+      const terms = step.locator('input[name="termsAndCondition"]:visible');
+      if (!await terms.isChecked()) await terms.check({ force: true });
+      await expect(terms).toBeChecked();
+      const billing = step.locator('app-billing-address-v2');
+      await expect(billing.locator('input[name="companyDetails"]')).not.toBeChecked();
+      await expect(billing.locator('input[name="sameAsShipping"]')).toBeChecked();
+      await expect(save).toBeChecked();
+      const next = page.getByRole('button', { name: /Continuar al pago/i });
+      await expect(next).toBeEnabled({ timeout: 30000 });
+      await next.click();
     }
-    const terms = step.locator('input[name="termsAndCondition"]:visible');
-    if (!await terms.isChecked()) await terms.check({ force: true });
-    await expect(terms).toBeChecked();
-    const billing = step.locator('app-billing-address-v2');
-    await expect(billing.locator('input[name="companyDetails"]')).not.toBeChecked();
-    await expect(billing.locator('input[name="sameAsShipping"]')).toBeChecked();
-    await expect(save).toBeChecked();
-    const next = page.getByRole('button', { name: /Continuar al pago/i });
-    await expect(next).toBeEnabled({ timeout: 30000 });
-    await next.click();
     await expect(page).toHaveURL(u => u.origin === url.origin && u.pathname === url.pathname &&
       u.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT', { timeout: 60000 });
     const saved = await session.proveSaved();
     ownership.pin(saved);
     verifyPair(await reads.read('cart'), saved, fixtures);
-    if (edit) await editSavedShipping(page, reads, saved, fixtures, changed, ownership);
+    if (edit) await editSavedShipping(page, reads, saved, fixtures, changed, ownership, alianzas);
     if (afterSave) await afterSave(edit ? changed.street : street);
   } catch (error) {
     failure = error;
     throw error;
   } finally {
-    try { await session.cleanup(); }
+    try {
+      if (alianzas) await alianzas.verifyOwner();
+      await session.cleanup();
+    }
     catch (error) {
       if (failure) throw new AggregateError([failure, error], 'CL_CHECKOUT_ADDRESS_AND_CLEANUP_FAILED');
       throw error;

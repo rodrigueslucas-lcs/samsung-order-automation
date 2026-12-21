@@ -81,18 +81,25 @@ test('CL Edit pins both IDs and refuses replacement, partial edits and drift of 
   }
 });
 
-test('CL checkout edits the saved shipping row only, verifies the new fields and cleans both owned IDs', async () => {
+for (const epp of [false, true]) test('CL ' + (epp ? 'Alianzas' : 'Base Store') +
+  ' edits the saved shipping row only, verifies the new fields and cleans both owned IDs', async () => {
+  const programme = require('../../utils/clDstEppCheckoutEdit.cjs');
+  const root = epp ? programme.root : 'https://stg2.shop.samsung.com/cl/';
+  const endpoint = epp ? programme.api : api;
   const browser = await require('@playwright/test').chromium.launch({headless:true});
-  const previous = process.env.ALLOW_PROFILE_WRITE;
+  const previous = process.env;
   try {
-    process.env.ALLOW_PROFILE_WRITE = '1';
+    process.env = { ...previous, ALLOW_PROFILE_WRITE:'1', TEST_MARKET:'CL', TEST_SUITE:'DST',
+      TEST_STORE:epp ? 'EPP' : 'BASE_STORE', DST_PRIORITY:'P2', DST_ENVIRONMENT:'S2', ENVIRONMENT:'S2',
+      DST_DIRECT_ORDER_ID:'', ALLOW_PAYMENT_SUBMIT:'0', ALLOW_ORDER_SUBMIT:'0',
+      ALLOW_REWARDS_REDEEM:'0', ALLOW_CRONJOB_RUN:'0' };
     const page = await browser.newPage();
     const old = { ...rows[0], id:'old', line2:'Other' };
     let current = [old];
     const removed = [];
     const reads = {
-      scope:{api},
-      addressRequest:()=>({method:()=>'GET',url:()=>api+'addresses',allHeaders:async()=>({})}),
+      scope:{api:endpoint},
+      addressRequest:()=>({method:()=>'GET',url:()=>endpoint+'addresses',allHeaders:async()=>({})}),
       read:async key => key === 'addresses' ? current : { ...cart, deliveryAddress:current[1], billingAddress:current[2] },
     };
     page.context().request.delete = async url => {
@@ -104,7 +111,7 @@ test('CL checkout edits the saved shipping row only, verifies the new fields and
     const body = `
       <section data-activestepname="CHECKOUT_STEP_DELIVERY">
         <div class="address-details"><div class="delivery-item-actions">
-          <a class="actions__edit" href="#" onclick="event.preventDefault();history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY');fetch('${api}carts/current/deliverymodes/options')">Editar</a>
+          <a class="actions__edit" href="#" onclick="event.preventDefault();history.pushState({},'', '?step=CHECKOUT_STEP_DELIVERY');fetch('${endpoint}carts/current/deliverymodes/options')">Editar</a>
         </div></div>
         <app-customer-address-v2>
           <input type="checkbox" name="saveInAddressBook" checked>
@@ -126,18 +133,28 @@ test('CL checkout edits the saved shipping row only, verifies the new fields and
         <app-billing-address-v2><input type="checkbox" name="companyDetails"><input type="checkbox" checked name="sameAsShipping"></app-billing-address-v2>
         <button onclick="history.pushState({},'', '?step=CHECKOUT_STEP_PAYMENT')">Continuar al pago</button>
       </section>`;
-    await page.route('**/*', route => route.fulfill(route.request().url().startsWith(api)
+    await page.route('**/*', route => route.fulfill(route.request().url().startsWith(endpoint)
       ? {body:'{}',headers:{'Access-Control-Allow-Origin':'*'}} : {body,contentType:'text/html; charset=utf-8'}));
     await page.exposeFunction('persist', (line2, line1) => {
       current = [old, { ...current[1], line2, line1 }, current[2]];
     });
-    await page.goto('https://stg2.shop.samsung.com/cl/checkout/one?step=CHECKOUT_STEP_DELIVERY');
+    await page.goto(root + 'checkout/one?step=CHECKOUT_STEP_DELIVERY');
     const enter = async (page, step, address) => {
       current = [old, ...rows.map(row => ({...row, line2:address.street, apartment:'101'}))];
       await page.evaluate(value => { street.value = destination.textContent = value; }, address.street);
     };
-    let verified = false;
+    let verified = false, ownerChecks = 0;
     const proof = await saveCheckoutPair(page, reads, {...fixtures[0], region:'Metropolitana'}, enter, {
+      alianzas: epp ? {
+        config:{ market:'CL', program:'alianzas', environment:'S2', authSlot:'primary', sku:'TEST',
+          rootUrl:new URL(root), cartUrl:new URL(root+'cart'), pdpUrl:new URL(root+'p/TEST') },
+        info:{ title:'SAM-24854 @dst' },
+        async verifyOwner() { ownerChecks++; },
+        async continueToPayment(step, save) {
+          assert.equal(await save.isChecked(), true);
+          await step.getByRole('button',{name:/Continuar al pago/i}).click();
+        },
+      } : undefined,
       edit:true, afterSave:async marker => {
         assert.equal(marker, current[1].line2);
         assert.notEqual(marker, current[2].line2);
@@ -146,13 +163,13 @@ test('CL checkout edits the saved shipping row only, verifies the new fields and
       },
     });
     assert.equal(verified, true);
+    assert.equal(ownerChecks, epp ? 4 : 0);
     assert.equal(proof.shippingEditPersistedOnSameId, true);
     assert.equal(await page.evaluate(() => window.unrelated), undefined);
     assert.deepEqual(removed, ['S','B']);
     assert.deepEqual(current, [old]);
   } finally {
-    if (previous === undefined) delete process.env.ALLOW_PROFILE_WRITE;
-    else process.env.ALLOW_PROFILE_WRITE = previous;
+    process.env = previous;
     await browser.close();
   }
 });

@@ -15,10 +15,13 @@ async function watchClDeliveryReminder(page) {
 }
 
 // Both cases reopen Delivery from Payment. Only SAM-24819 selects a new address.
-async function openClDeliveryAddress(page, { editTimeout = 5000 } = {}) {
+async function openClDeliveryAddress(page, { editTimeout = 5000, alianzas = false } = {}) {
   const url = new URL(page.url());
-  if (!['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(url.origin) ||
-      url.pathname !== '/cl/checkout/one' || url.searchParams.get('step') !== 'CHECKOUT_STEP_PAYMENT') {
+  const store = alianzas
+    ? url.origin + url.pathname === 'https://stg2.shop.samsung.com/cl/multistore/alianzas/alianzas/checkout/one'
+    : ['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(url.origin) &&
+      url.pathname === '/cl/checkout/one';
+  if (!store || url.searchParams.get('step') !== 'CHECKOUT_STEP_PAYMENT') {
     throw Error('CL_QST_NATIVE_PAYMENT_CHECKPOINT_REQUIRED');
   }
   // Native CL has separate address and delivery-mode Edit links.
@@ -31,7 +34,8 @@ async function openClDeliveryAddress(page, { editTimeout = 5000 } = {}) {
       const target = new URL(response.url());
       return response.request().method() === 'GET' &&
         target.origin === 'https://s2-smb-api-cdn.ecom-stg.samsung.com' &&
-        target.pathname === '/tokocommercewebservices/v2/cl/users/current/carts/current/deliverymodes/options';
+        target.pathname === '/tokocommercewebservices/v2/' + (alianzas ? 'alianzas' : 'cl') +
+          '/users/current/carts/current/deliverymodes/options';
     });
     const [response] = await Promise.all([options, edit.click()]);
     if (!response.ok() || await response.finished()) throw Error('CL_DELIVERY_OPTIONS_RELOAD_FAILED');

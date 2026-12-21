@@ -42,7 +42,7 @@ function eppProfileContract(market, id, program, scopeError) {
   }
 
   // Grant at most one request per UI operation. Never edit or delete by position.
-  function writePermit(endpoint, baseline = []) {
+  function writePermit(endpoint, baseline = [], acceptedDeletes) {
     const protectedIds = new Set(contracts.addresses(baseline).map(row => row.id));
     let phase = 'create', editedId;
     let plan = null;
@@ -57,12 +57,19 @@ function eppProfileContract(market, id, program, scopeError) {
         if (operation === 'edit') editedId = id;
         plan = { operation, target: id ? endpoint + '/' + id : endpoint };
       },
-      allow(method, href) {
+      allow(method, href, request) {
         const url = new URL(href);
         if (!plan || url.origin + url.pathname !== plan.target) return false;
         const methods = { create: ['POST'], edit: ['PUT', 'PATCH'], delete: ['DELETE'] };
         if (!methods[plan.operation].includes(method)) return false;
         deleted = plan.operation === 'delete';
+        if (deleted && acceptedDeletes) {
+          if (!request || request.method() !== method || request.url() !== href) {
+            deleted = false;
+            return false;
+          }
+          acceptedDeletes.add(request);
+        }
         phase = plan.operation === 'create' ? 'edit' : 'delete';
         plan = null;
         return true;
