@@ -2,6 +2,39 @@ const { randomBytes } = require('node:crypto');
 const { test, expect } = require('@playwright/test');
 const contracts = require('../../utils/dstAddressContracts.cjs');
 const { ownedAddressSession } = require('../../utils/dstOwnedAddressWrites.cjs');
+const vip = require('../../utils/peDstEppCart.cjs');
+const vipRoot = 'https://stg2.shop.samsung.com/pe/multistore/pe_membership_vip/pe_membership_vip/';
+
+function assertMembershipScope(config, info, env = process.env) {
+  contracts.requireProfileWrite(env);
+  if (!info.title.startsWith('SAM-25128 ') || info.retry || info.repeatEachIndex ||
+      config.market !== 'PE' || config.program !== 'pe_membership_vip' || config.authSlot !== 'primary' ||
+      config.environment !== 'S2' || (config.apiSite && config.apiSite !== config.program) ||
+      config.rootUrl?.href !== vipRoot || config.cartUrl?.href !== vipRoot + 'cart' ||
+      env.TEST_MARKET !== 'PE' || env.TEST_SUITE !== 'DST' || env.TEST_STORE !== 'EPP' ||
+      env.DST_PRIORITY !== 'P2' || env.ENVIRONMENT !== 'S2' || env.DST_ENVIRONMENT !== 'S2' ||
+      env.DST_DIRECT_ORDER_ID || env.ALLOW_PAYMENT_SUBMIT !== '0' || env.ALLOW_ORDER_SUBMIT !== '0' ||
+      env.ALLOW_REWARDS_REDEEM !== '0' || env.ALLOW_CRONJOB_RUN === '1') {
+    throw Error('PE_EPP_CHECKOUT_EDIT_SCOPE_REQUIRED');
+  }
+  if (!config.sku || config.pdpUrl?.href !== vipRoot + 'p/' + config.sku) {
+    throw Error('BLOCKED: PE_EPP_CART_PRODUCT_REQUIRED');
+  }
+}
+
+function assertDelivery(url, scope, membership, env = process.env) {
+  if (membership) {
+    assertMembershipScope(membership.config, membership.info, env);
+    if (typeof membership.verifyOwner !== 'function' || scope.root.href !== vipRoot ||
+        scope.site !== 'pe_membership_vip' || scope.api !== vip.api + 'users/current/' ||
+        url.origin + url.pathname !== vipRoot + 'checkout/one') {
+      throw Error('PE_EPP_CHECKOUT_EDIT_DELIVERY_REQUIRED');
+    }
+  } else if (url.origin !== scope.root.origin || url.pathname !== '/pe/checkout/one' || scope.site !== 'pe') {
+    throw Error('PE_CHECKOUT_DELIVERY_SCOPE_REQUIRED');
+  }
+  if (url.searchParams.get('step') !== 'CHECKOUT_STEP_DELIVERY') throw Error('PE_CHECKOUT_DELIVERY_SCOPE_REQUIRED');
+}
 
 function matches(row, fixture) {
   return row?.line1 === fixture.street && row.line2 === fixture.number &&
@@ -81,13 +114,11 @@ function editGuard(book, id) {
   };
 }
 
-async function saveAndEdit(page, reads, checkout, address, { editPeDestination, ensurePeRequiredTerms }) {
+async function saveAndEdit(page, reads, checkout, address, { editPeDestination, ensurePeRequiredTerms, membership }) {
   contracts.requireProfileWrite();
   const url = new URL(page.url());
-  if (url.origin !== reads.scope.root.origin || url.pathname !== '/pe/checkout/one' ||
-      url.searchParams.get('step') !== 'CHECKOUT_STEP_DELIVERY' || reads.scope.site !== 'pe') {
-    throw Error('PE_CHECKOUT_DELIVERY_SCOPE_REQUIRED');
-  }
+  assertDelivery(url, reads.scope, membership);
+  await membership?.verifyOwner();
   const marker = Array.from(randomBytes(10), byte => String.fromCharCode(65 + byte % 26)).join('');
   const original = { ...address, street: 'QA AUTOMATION ' + marker, number: '297' };
   const changed = { ...original, street: original.street + ' B', number: '298' };
@@ -98,6 +129,10 @@ async function saveAndEdit(page, reads, checkout, address, { editPeDestination, 
   const toPayment = async () => {
     await checkout.selectShippingMethod();
     await ensurePeRequiredTerms(page);
+    if (membership) {
+      assertDelivery(new URL(page.url()), reads.scope, membership);
+      await membership.verifyOwner();
+    }
     await checkout.continueToPayment();
     await expect(page).toHaveURL(current => current.origin === url.origin && current.pathname === url.pathname &&
       current.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT', { timeout: 60000 });
@@ -128,6 +163,10 @@ async function saveAndEdit(page, reads, checkout, address, { editPeDestination, 
     });
     const { card, selected } = await test.step('5. Edit the saved shipping card from checkout', async () => {
       await editPeDestination(page);
+      if (membership) {
+        assertDelivery(new URL(page.url()), reads.scope, membership);
+        await membership.verifyOwner();
+      }
       const target = await selectCard(page, shipping, saved);
       await target.card.locator('.saved-address__actions a.actions__edit:visible').filter({ hasText: /Editar/i }).click();
       return target;
@@ -145,6 +184,10 @@ async function saveAndEdit(page, reads, checkout, address, { editPeDestination, 
         const save = shipping.getByRole('button', { name: /^Guardar(?: cambios| direcci[oó]n)?$/i });
         await expect(save).toBeEnabled();
         if (!owner.persisted(await reads.read('addresses'))) throw Error('PE_CHECKOUT_ORIGINAL_ADDRESS_CHANGED');
+        if (membership) {
+          assertDelivery(new URL(page.url()), reads.scope, membership);
+          await membership.verifyOwner();
+        }
         owner.allowEdit();
         await save.click();
       });
@@ -164,7 +207,10 @@ async function saveAndEdit(page, reads, checkout, address, { editPeDestination, 
     throw error;
   } finally {
     try {
-      await test.step('Remove only the new QA address and verify cleanup', () => session.cleanup());
+      await test.step('Remove only the new QA address and verify cleanup', async () => {
+        await membership?.verifyOwner();
+        await session.cleanup();
+      });
     } catch (cleanup) {
       if (failure) throw new AggregateError([failure, cleanup], 'PE checkout and address cleanup both failed');
       throw cleanup;
@@ -172,4 +218,4 @@ async function saveAndEdit(page, reads, checkout, address, { editPeDestination, 
   }
 }
 
-module.exports = { saveAndEdit, matches, ownership, editGuard };
+module.exports = { saveAndEdit, matches, ownership, editGuard, assertMembershipScope, assertDelivery };
