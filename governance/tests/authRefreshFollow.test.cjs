@@ -3,6 +3,30 @@ const {followActiveRecovery}=require('../../utils/authRefreshFollow.cjs');
 const {refreshAll}=require('../../utils/authRefreshAllRunner.cjs');
 const {refreshAuth}=require('../../utils/authRefreshRunner.cjs');
 
+test('manual CO denial propagates to followers without a CAPTCHA prompt or retry', async t=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'regional-denied-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const env={AUTH_REFRESH_ALL:'1',AUTH_COORDINATION_DIR:path.join(root,'leases'),AUTH_OPERATIONS_DIR:path.join(root,'operations')};
+ const calls=[];
+ await assert.rejects(refreshAuth({market:'co',environment:'S2',env},{
+   acquire:()=>()=>{},securityGate:async()=>null,log(){},
+   runChild:async()=>{calls.push('login');return 78;},
+   captureBrowser:async()=>({closeSecurityBlocked:async persist=>{await persist();calls.push('close');},dispose:async()=>{}}),
+   recordSecurity:async()=>calls.push('persist'),
+ }),{code:'AUTH_SECURITY_BLOCKED'});
+ assert.deepEqual(calls,['login','persist','close']);
+ const [report]=require('../../utils/authOperationsStore.cjs').readCycles({directory:env.AUTH_OPERATIONS_DIR}).cycles;
+ assert.equal(report.finalized[0].status,'SKIPPED');
+ for(const slot of ['primary','second']){
+   const messages=[];
+   const result=await followActiveRecovery('co','S2',slot,env,{find:()=>({manual:true,startedAt:report.startedAt,read:()=>report}),log:m=>messages.push(m)});
+   assert.equal(result.reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');
+   assert.equal(result.code,2);
+   assert.doesNotMatch(messages.join(' '),/complete the existing|CAPTCHA/);
+ }
+});
+
 for (const requestedSlot of ['primary','second']) test('regional FIRST in progress and concurrent '+requestedSlot+' refresh',async t=>{
  const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'regional-follow-'));

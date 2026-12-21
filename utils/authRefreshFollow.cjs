@@ -34,6 +34,12 @@ async function followActiveRecovery(market,environment,slot,env=process.env,{fin
  while(now()-started<limit){
   const cycle=tracked.read();if(!cycle||cycle.startedAt!==tracked.startedAt)return null;
   const identity=cycle.identities.find(i=>i.market===market&&i.slot===slot);
+  const denial=cycle.identities.find(i=>i.market===market&&i.reason==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED'&&
+    (i.slot===slot || (slot==='second'&&i.slot==='primary'&&(!identity||identity.status==='WAITING_PRIMARY'))));
+  if(denial){
+   log(`[${market.toUpperCase()}] ${denial.slot.toUpperCase()} · SAMSUNG_ACCOUNT_SECURITY_BLOCKED · provider denied access. Do not retry login.`);
+   return {market,environment,slot,status:'HUMAN_REQUIRED',reason:denial.reason,code:2,signal:null,elapsedMs:now()-started,followedExisting:true};
+  }
   // A manual FIRST command services one slot only. Its result can never
   // stand in for SECOND. Queue until that command has released the market.
   if(tracked.manual && !identity && cycle.state!=='RUNNING'){

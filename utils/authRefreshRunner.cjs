@@ -100,10 +100,18 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   let ownedBrowser;
   let expiredFingerprint;
   let loginStarted = false, completed = false, humanRequired = false, verifiedClosed = false;
+  let securityBlocked = false;
+  const identity = {market, environment, slot};
+  const denial = () => Object.assign(new Error('SAMSUNG_ACCOUNT_SECURITY_BLOCKED: provider denied access. No login restart.'), {code:'AUTH_SECURITY_BLOCKED'});
   try {
     env = { ...env, ...releaseMarket.env };
     release = acquire(market, environment, slot);
-    if(await securityGate({market,environment,slot})){ownedBrowser=await captureBrowser({market,environment,slot});await ownedBrowser?.closeSecurityBlocked?.(()=>recordSecurity({market,environment,slot}));throw Object.assign(new Error('SAMSUNG_ACCOUNT_SECURITY_BLOCKED: recorded provider denial; no login restart.'),{code:'AUTH_SECURITY_BLOCKED'});}
+    if (await securityGate(identity)) {
+      securityBlocked = true;
+      ownedBrowser = await captureBrowser(identity);
+      await ownedBrowser?.closeSecurityBlocked?.(() => recordSecurity(identity));
+      throw denial();
+    }
     const interactiveMs = Number(env[`${market.toUpperCase()}_AUTH_INTERACTIVE_TIMEOUT_MS`] || 600000);
     if (!Number.isFinite(interactiveMs) || interactiveMs < 1000) throw new Error('Auth interactive timeout must be at least 1000ms.');
     const manual = env[`${market.toUpperCase()}_AUTH_MANUAL`] === '1';
@@ -130,7 +138,16 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
         status = await runChild(script, env, { label, log: report, timeoutMs, interactive: true });
       }
       if (status !== 0) {
-        if(phase==='login'&&status===78){ownedBrowser=await captureBrowser({market,environment,slot});await ownedBrowser?.closeSecurityBlocked?.(()=>recordSecurity({market,environment,slot}));}
+        if (phase === 'login' && status === 78) {
+          // Exit 78 also covers unrelated prerequisites. Only the verified
+          // provider denial page may turn this attempt into a security hold.
+          ownedBrowser = await captureBrowser(identity);
+          await ownedBrowser?.closeSecurityBlocked?.(async () => {
+            securityBlocked = true;
+            await recordSecurity(identity);
+          });
+          if (securityBlocked) throw denial();
+        }
         if (status === 79) {
           humanRequired = true;
           const error = new Error(`${label}: Samsung Account requires human CAPTCHA/MFA. No credentials were retried and no READY was emitted.`);
@@ -183,7 +200,8 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
       finally {
         const published = completed && env.JENKINS_AUTH_PUBLISH==='1' && !!publishScript;
         observe(() => observer?.finish({
-          identities:[{market,slot,status:completed?'RECOVERED':humanRequired?'HUMAN_REQUIRED':'FAILED'}],
+          identities:[{market,slot,status:completed?'RECOVERED':humanRequired||securityBlocked?'HUMAN_REQUIRED':'FAILED',
+            ...(securityBlocked ? {reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED'} : {})}],
           finalized:[{market,status:completed?'READY':'SKIPPED',published,synchronized:published}],
         }));
       }
