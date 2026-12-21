@@ -131,6 +131,18 @@ for (const [code, expected] of [[0,'RECOVERED'],[2,'HUMAN_REQUIRED'],[1,'FAILED'
   const result = await recoverIdentity(id, { securityGate:async()=>null, runScript: async (script, env) => { assert.equal(env.JENKINS_AUTH_PUBLISH, '0'); assert.equal(env.AUTH_KEEPALIVE, undefined); return { code }; }, log: quiet });
   assert.equal(result.status, expected);
 });
+for (const gate of ['CAPTCHA','MFA']) test('operator sees a single safe prompt for '+gate,async()=>{
+  const output=[],events=[];
+  await recoverIdentity(id,{securityGate:async()=>null,log:line=>output.push(line),onEvent:event=>events.push(event),
+    runScript:async(script,env,{stdout})=>{
+      stdout('HUMAN_REQUIRED '+gate+' private-canary');
+      stdout('CAPTCHA/MFA requires human completion');
+      return {code:2};
+    }});
+  assert.equal(output.filter(line=>line.includes('FIRST')&&line.includes(gate)).length,1);
+  assert.equal(events.filter(event=>event.status==='HUMAN_REQUIRED').length,1);
+  assert.ok(!output.join('').includes('private-canary'));
+});
 test('two positive invalid checks trigger only the affected identity refresh', async () => {
   const s = cycleFixture(); s.deps.verify = async identity => ({ ...identity, status: identity.market === 'co' && identity.slot === 'second' ? 'NEEDS_REFRESH' : 'HEALTHY' });
   const result = await runKeepAliveCycle({}, s.deps);

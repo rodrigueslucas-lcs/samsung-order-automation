@@ -146,7 +146,15 @@ async function recoverIdentity({ market, environment, slot, env = process.env },
   runtimeEnv[`${market.toUpperCase()}_AUTH_INTERACTIVE_TIMEOUT_MS`] = String(Math.min(600000, Number(env.AUTH_KEEPALIVE_INTERACTIVE_TIMEOUT_MS || 600000)));
   log(`[keepalive:${market}] ${environment} ${slot} REFRESH (two positively invalid checks)`);
   let informed = false;
-  const onOutput = chunk => { if (!informed && /CAPTCHA\/MFA requires human completion|manual mode|Complete login\/CAPTCHA|Complete Samsung Account login\/CAPTCHA/.test(chunk)) { informed = true; log(`[keepalive:${market}] ${slot}: complete human verification in the dedicated Chrome window.`); try { onEvent({ market, slot, status:'HUMAN_REQUIRED' }); } catch {} } };
+  const onOutput = chunk => {
+    if (informed) return;
+    const gate = /HUMAN_REQUIRED (CAPTCHA|MFA)\b/.exec(chunk)?.[1];
+    if (!gate && !/CAPTCHA\/MFA requires human completion|manual mode|Complete login\/CAPTCHA|Complete Samsung Account login\/CAPTCHA/.test(chunk)) return;
+    informed = true;
+    const action = gate || 'verificação humana';
+    log(`[keepalive:${market}] ${slot==='primary'?'FIRST':'SECOND'} · HUMAN_REQUIRED · login pausado para ${action} na janela dedicada. Não abra outro refresh.`);
+    try { onEvent({ market, slot, status:'HUMAN_REQUIRED' }); } catch {}
+  };
   const result = await runScript(`scripts/auth-refresh-${market}.cjs`, runtimeEnv, { timeoutMs: 900000, stdout: onOutput, stderr: onOutput });
   const status = result.diagnostic==='SAMSUNG_ACCOUNT_SECURITY_BLOCKED'?'HUMAN_REQUIRED':result.code === 0 && !result.timedOut && !result.signal ? 'RECOVERED' : result.code === 2 ? 'HUMAN_REQUIRED' : result.code === 3 ? 'BUSY' : 'FAILED';
   const reason=VERIFICATION_ISSUES.includes(result.diagnostic)?result.diagnostic:result.diagnostic==='TimeoutError'?'VERIFICATION_TIMEOUT':null;

@@ -70,6 +70,7 @@ test('CAPTCHA waits for human completion without another email or Next click', a
 test('unresolved human verification is typed and never resubmits credentials', async () => {
   const s = scenario({ initial: 'captcha', remainCaptcha: true });
   await assert.rejects(s.run(), error => error.exitCode === 79);
+  assert.equal(s.logs.filter(line=>line.includes('HUMAN_REQUIRED CAPTCHA')).length,1);
   assert.deepEqual(s.calls, []);
 });
 

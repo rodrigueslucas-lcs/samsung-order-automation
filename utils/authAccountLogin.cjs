@@ -94,8 +94,11 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     if (mfa) return 'mfa';
     return (await captchaGate()).pending ? 'captcha' : '';
   };
-  async function awaitHuman() {
-    if (!humanReported) report('CAPTCHA/MFA requires human completion in this window. The login and credentials will not be restarted.');
+  async function awaitHuman(gate = 'captcha') {
+    if (!humanReported) {
+      const action = gate === 'mfa' ? 'MFA' : 'CAPTCHA';
+      report(`HUMAN_REQUIRED ${action} · CAPTCHA/MFA requires human completion in this window. Login pausado até a verificação manual. Não abra outro refresh.`);
+    }
     humanReported=true;
     human=true;
     await pause(250);
@@ -127,7 +130,7 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       throw error;
     }
     const challenge = await humanGate();
-    if (challenge === 'mfa') { await awaitHuman(); continue; }
+    if (challenge === 'mfa') { await awaitHuman(challenge); continue; }
     let formAction='';
     try {
     // A reCAPTCHA can be visible alongside the normal credentials form.
