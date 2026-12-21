@@ -38,4 +38,9 @@ function shiftedInlineDelivery(market, samples) {
       s.anchorVisible === false && s.bottom > s.top) &&
     samples.some(s => Math.abs(s.top + s.scroll - samples[0].top) > 4);
 }
-module.exports = { knownInlineDelivery, inlineProbeOffset, shiftedInlineDelivery };
+function describeVisibility(samples, probe) {
+  const ratios = samples.map(sample => sample.ratio).join('/');
+  const measurement = 'viewport ratios ' + ratios + ' at 0%, 50% and 100% scroll';
+  return probe ? measurement + '. Additional probe at ' + probe.scroll + 'px had ratio ' + probe.ratio : measurement;
+}
+module.exports = { describeVisibility, knownInlineDelivery, inlineProbeOffset, shiftedInlineDelivery };

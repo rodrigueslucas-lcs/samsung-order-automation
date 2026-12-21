@@ -213,3 +213,34 @@ test('only a local keep-alive may defer a SAM before launch', () => {
   assert.throws(()=>acquireForSam(run,{...opts,waitMs:6000,acquire:()=>{throw busy;}}),/busy/);
   assert.equal(ms,16000);
 });
+
+test('anonymous mobile and guest carts may overlap only maintenance, with a single local guest owner', t => {
+  const { acquireForSam } = require('../../scripts/run-sam.cjs');
+  const { acquireMarketLease } = require('../../utils/authMarketLease.cjs');
+  const fs = require('node:fs');
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guest-sam-'));
+  t.after(() => fs.rmSync(root, { recursive:true, force:true }));
+  const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), MX_QST_STICKY_IDENTITY:'guest', CO_QST_STICKY_IDENTITY:'guest' };
+  const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
+  for (const id of ['SAM-25016','SAM-24925','SAM-25078','SAM-24976','SAM-24888']) {
+    const run = plan(['sam',id,'--env=S2','--headless'], env);
+    const market = run.market.toLowerCase();
+    const maintenance = acquireMarketLease(market,'S2',{env,purpose:'keepalive'});
+    const denied = change => assert.throws(() => acquireForSam({ ...run,...change },opts), {code:'AUTH_BUSY'});
+    for (const key of ['CI','JENKINS_URL','BUILD_TAG','AUTH_MARKET_LEASE','ALLOW_PROFILE_WRITE',
+      'ALLOW_ORDER_SUBMIT','ALLOW_PAYMENT_SUBMIT','ALLOW_REWARDS_REDEEM','LOCAL_SAM_ORDER_RUN']) {
+      denied({env:{...run.env,[key]:'1'}});
+    }
+    denied({cases:[...run.cases,...run.cases]});
+    if (run.suite === 'QST') denied({env:{...run.env,[market.toUpperCase() + '_QST_STICKY_IDENTITY']:'registered'}});
+    else denied({cases:[{...run.cases[0],guestCart:false}]});
+    const release = acquireForSam(run,opts);
+    denied({});
+    maintenance();
+    denied({});
+    release();
+    const other = acquireMarketLease(market,'S2',{env});
+    denied({});
+    other();
+  }
+});

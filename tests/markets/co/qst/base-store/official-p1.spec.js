@@ -2,6 +2,7 @@ import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import { verifyCoTradeUp } from '../../../../../flows/co/tradeUp';
 import coQstSavedSelection from '../../../../../utils/coQstSavedSelection.cjs';
 import {checkMobileCheckout} from '../../../../../flows/smb/qstMobileCheckout';
+import { coStickyIdentity, checkCoGuestSticky } from '../../../../../flows/co/guestSticky';
 import {selectDstSavedAddress as selectCoSavedAddress,dstShippingFixture as coNewShippingFixture} from '../../../../../flows/smb/dstAddressJourney';
 import {observeCart,summary as validateNativeSummary} from '../../../../../flows/smb/dstQuickWinAssertions';
 import {runCoGuestRewards} from '../../../../../flows/co/guestRewards';
@@ -919,6 +920,9 @@ test("SAM-24920 @qst @co @base-store - Backoffice",async({page},i)=>runCanonical
 test("SAM-24925 @qst @co @base-store @registered - Mobile Sticky checkout",async({browser},info)=>{
   evidence(info,'SAM-24925');
   const cfg=getCoQstConfig();
+  if (coStickyIdentity(cfg.environment) === 'guest') {
+    return checkCoGuestSticky(browser, info, { cart, coGuestCheckout, fillCoGuestContact });
+  }
   await checkMobileCheckout(browser,info,'CO',getCoAuthState(),page=>cart(page,{...cfg,setupUrl:null}));
 });
 test("SAM-24914 @partial @qst @co @base-store @payment - Payment using ADDI pay",async({browser},i)=>{

@@ -96,7 +96,8 @@ export async function proveSticky(page, button, label, info, deliveryMarket) {
     diagnostic = [samples[0], measured, samples[2]];
   }
   if (deliveryMarket && deliveryBlocker.knownInlineDelivery(deliveryMarket, info.title, page.url(), diagnostic)) {
-    const reason = `BLOCKED: ${deliveryMarket} S2 known storefront defect. Delivery CTA is inline with no sticky ancestor and viewport ratios 0/1/0. See Checkout payment navigation.`;
+    const visibility = deliveryBlocker.describeVisibility(samples, offset === null ? null : diagnostic[1]);
+    const reason = `BLOCKED: ${deliveryMarket} S2 known storefront defect. Delivery CTA is inline with no sticky ancestor and ${visibility}. See Checkout payment navigation.`;
     info.annotations.push({ type: 'known-blocker', description: reason });
     test.skip(true, reason);
   }

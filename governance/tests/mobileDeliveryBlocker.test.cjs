@@ -62,3 +62,12 @@ test('MX #44 partial midpoint requires a separate unobstructed inline observatio
   assert.equal(matches([samples[0],extra,samples[2]]),true);
   assert.equal(matches([samples[0],{...extra,ratio:0},samples[2]]),false);
 });
+
+test('MX probe does not replace the real midpoint in the blocker description', () => {
+  const { describeVisibility } = require('../../flows/smb/mobileDeliveryBlocker.cjs');
+  const samples = [0, 0, 0].map(ratio => ({ ratio }));
+  const measured = describeVisibility(samples, { scroll:2099, ratio:1 });
+  assert.match(measured, /0\/0\/0 at 0%, 50% and 100%/);
+  assert.match(measured, /2099px had ratio 1/);
+  assert.equal(describeVisibility([{ratio:0},{ratio:1},{ratio:0}]), 'viewport ratios 0/1/0 at 0%, 50% and 100% scroll');
+});

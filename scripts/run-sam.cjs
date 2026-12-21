@@ -10,19 +10,29 @@ function acquireForSam(run, {
   sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms),
   log = console.log, waitMs = 180000,
 } = {}) {
-  const guestAddi = run.id === 'SAM-24914' && run.environment === 'S2' && run.market === 'CO' &&
-    run.store === 'BASE_STORE' && run.suite === 'QST' && run.cases?.length === 1 &&
-    run.cases[0].id === run.id && run.env.LOCAL_SAM_ORDER_RUN && !run.env.CI &&
+  const localGuest = run.environment === 'S2' && run.store === 'BASE_STORE' && !run.list &&
+    run.cases?.length === 1 && run.cases[0].id === run.id && !run.env.CI &&
     !run.env.JENKINS_URL && !run.env.BUILD_TAG && !run.env.AUTH_MARKET_LEASE;
-  const guestPickup = run.id === 'SAM-24998' && run.environment === 'S2' && run.market === 'MX' &&
-    run.store === 'BASE_STORE' && run.suite === 'DST' && run.cases?.length === 1 &&
-    run.cases[0].id === run.id && run.cases[0].kind === 'store-pickup' && !run.list &&
+  const guestAddi = localGuest && run.id === 'SAM-24914' && run.market === 'CO' &&
+    run.suite === 'QST' && run.env.LOCAL_SAM_ORDER_RUN;
+  const guestPickup = localGuest && run.id === 'SAM-24998' && run.market === 'MX' &&
+    run.suite === 'DST' && run.cases[0].kind === 'store-pickup' &&
     run.env.DST_DIRECT_ORDER_ID === run.id && run.env.ALLOW_ORDER_SUBMIT === '1' &&
-    run.env.ALLOW_PAYMENT_SUBMIT === '1' && !run.env.CI && !run.env.JENKINS_URL &&
-    !run.env.BUILD_TAG && !run.env.AUTH_MARKET_LEASE;
-  if (guestAddi || guestPickup) {
+    run.env.ALLOW_PAYMENT_SUBMIT === '1';
+  // These flows create a clean browser context, prove anonymous identity and
+  // reject login, profile and financial requests in withDstGuestScenario.
+  const guestCheck = localGuest && run.env.ALLOW_ORDER_SUBMIT === '0' &&
+    run.env.ALLOW_PAYMENT_SUBMIT === '0' && run.env.ALLOW_PROFILE_WRITE === '0' &&
+    run.env.ALLOW_REWARDS_REDEEM === '0' && !run.env.LOCAL_SAM_ORDER_RUN && (
+      (run.suite === 'QST' && run.market === 'MX' && run.id === 'SAM-25016' &&
+        run.env.MX_QST_STICKY_IDENTITY === 'guest') ||
+      (run.suite === 'QST' && run.market === 'CO' && run.id === 'SAM-24925' &&
+        run.env.CO_QST_STICKY_IDENTITY === 'guest') ||
+      (run.suite === 'DST' && run.cases[0].kind === 'cart-promotion' && run.cases[0].guestCart === true)
+    );
+  if (guestAddi || guestPickup || guestCheck) {
     const marketKey = run.market.toLowerCase();
-    const suffix = guestAddi ? '-GuestAddi' : '-GuestPickup';
+    const suffix = guestCheck ? '-GuestCheck' : guestAddi ? '-GuestAddi' : '-GuestPickup';
     // Always serialize direct guest attempts for the same case, even across a keep-alive
     // handoff. Keep the same parent directory for shared order holds.
     const dir = path.resolve(leaseDirectory(run.env), '..', path.basename(leaseDirectory(run.env)) + suffix);
@@ -35,7 +45,7 @@ function acquireForSam(run, {
         guest();
         throw error;
       }
-      log('[sam] ' + (guestAddi ? 'CO S2 Addi' : 'MX S2 pickup') + ' is using an isolated guest cart while keep-alive verifies registered sessions.');
+      log('[sam] ' + run.market + ' S2 ' + run.id + ' is using an isolated guest cart while keep-alive verifies registered sessions.');
     }
     const release = () => { try { market?.(); } finally { guest(); } };
     release.env = guest.env;

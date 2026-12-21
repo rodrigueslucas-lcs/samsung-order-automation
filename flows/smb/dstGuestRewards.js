@@ -64,7 +64,7 @@ export async function withDstGuestScenario(browser, info, market, id, run) {
     CL: ['SAM-24789', 'SAM-24795', 'SAM-24792', 'SAM-24799', 'SAM-24802', 'SAM-24796', 'SAM-24798'], CO: ['SAM-24887', 'SAM-24888', 'SAM-24895', 'SAM-24881', 'SAM-24884', 'SAM-24889', 'SAM-24890'],
   }[market] || [];
   const mobileId = { MX: 'SAM-25015', PE: 'SAM-25107', CL: 'SAM-24834', CO: 'SAM-24924' }[market];
-  const stickyId = { CL: 'SAM-24835', PE: 'SAM-25108', MX: 'SAM-25016' }[market];
+  const stickyId = { CL: 'SAM-24835', PE: 'SAM-25108', MX: 'SAM-25016', CO: 'SAM-24925' }[market];
   if (!selected || !id || ![selected.id, saveId, mobileId, stickyId, ...cartIds].includes(id) || typeof run !== 'function') throw new Error('DST_GUEST_REWARDS_SCOPE_NOT_REVIEWED');
   // On S2 the Flip6 guest cart offers two normal delivery modes. The first
   // one returned HTTP 500 on both native updates. Use the confirmed second

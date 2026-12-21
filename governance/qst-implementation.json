@@ -1538,8 +1538,8 @@
       },
       "currentRuntime": {
         "status": "BLOCKED",
-        "commit": "486dc4adfd9f9e03ed72abd6bc8b402fb4a25c55",
-        "evidence": "test-results/sam/mx/s2/46199e00-94a4-47a0-93f7-16e63c4c15a1/results.json",
+        "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
+        "evidence": "test-results/sam/mx/s2/a8c8d1d9-c5ab-4a78-a6ed-c716b7c30882/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -1547,10 +1547,10 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T02:08:47.410Z",
-        "resultSha256": "be7c51bc841cdb5bddbb9c887de28cd7f777e5940dc6df2ef2034e6e0fa227c0",
-        "reason": "Cart sticky. Delivery has no fixed or sticky ancestor. Extra viewport probe proved the native inline CTA with ratios 0/1/0. No RT assigned.",
-        "command": "npm run sam -- SAM-25016 --headless"
+        "at": "2026-12-21T15:51:20.776Z",
+        "resultSha256": "01d1b826976066445b4baa856d92eee85a6e05bdab84eff4a5b2d6f661011abb",
+        "reason": "Guest Cart fixed 1/1/1. Delivery inline 0/0/0 at standard positions, fully visible at extra scroll 2099px. Known blocker, no PASS.",
+        "command": "MX_QST_STICKY_IDENTITY=guest MX_QST_SKU=SM-F956BDBMLTM npm run sam -- SAM-25016 --env=S2 --headless"
       },
       "implementationEvidence": {
         "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
@@ -1573,6 +1573,22 @@
           "rawEvidenceAvailable": true,
           "at": "2026-12-16T12:40:18.732Z",
           "reason": "Cart proven at three scroll positions. Delivery Continuar visible after native delivery initialisation but no sticky or fixed ancestor on mobile."
+        },
+        {
+          "status": "BLOCKED",
+          "commit": "486dc4adfd9f9e03ed72abd6bc8b402fb4a25c55",
+          "evidence": "test-results/sam/mx/s2/46199e00-94a4-47a0-93f7-16e63c4c15a1/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "skipped",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T02:08:47.410Z",
+          "resultSha256": "be7c51bc841cdb5bddbb9c887de28cd7f777e5940dc6df2ef2034e6e0fa227c0",
+          "reason": "Cart sticky. Delivery has no fixed or sticky ancestor. Extra viewport probe proved the native inline CTA with ratios 0/1/0. No RT assigned.",
+          "command": "npm run sam -- SAM-25016 --headless"
         }
       ]
     },
@@ -5061,18 +5077,20 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "evidence": "test-results/qst-followup/CO24925-1797424074933/result.json",
-        "commit": "03624cb79d4a9bed1ab822dcc619f07a7c88e49b",
+        "status": "BLOCKED",
+        "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
+        "evidence": "test-results/sam/co/s2/25c40f09-014a-4571-94cc-e7da85066dd4/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "skipped",
+        "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "at": "2026-12-16T12:28:01.293Z",
-        "reason": "Cart proven at three scroll positions. Delivery payment CTA visible but no sticky or fixed ancestor on mobile.",
-        "workingSourceIncluded": true,
-        "sourceNote": "CO ran before adding MX-specific contact handling and an explicit wait for the visible CTA. CO had already reached the visible CTA. Unchanged failing placement assertion."
+        "manualIntervention": false,
+        "at": "2026-12-21T15:56:32.702Z",
+        "resultSha256": "e3dec74b3ab292cf3ad565a072b8759837a955820bffa3a9bbc8d07c66e1036e",
+        "reason": "Guest Cart fixed 1/1/1. Delivery inline 0/1/0 at standard positions. Existing CO S2 known blocker, no PASS.",
+        "command": "CO_QST_STICKY_IDENTITY=guest npm run sam -- SAM-24925 --env=S2 --headless"
       },
       "implementationEvidence": {
         "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
@@ -5083,6 +5101,20 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "evidence": "test-results/qst-followup/CO24925-1797424074933/result.json",
+          "commit": "03624cb79d4a9bed1ab822dcc619f07a7c88e49b",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T12:28:01.293Z",
+          "reason": "Cart proven at three scroll positions. Delivery payment CTA visible but no sticky or fixed ancestor on mobile.",
+          "workingSourceIncluded": true,
+          "sourceNote": "CO ran before adding MX-specific contact handling and an explicit wait for the visible CTA. CO had already reached the visible CTA. Unchanged failing placement assertion."
         }
       ]
     },
@@ -5934,8 +5966,8 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "evidence": "test-results/sam/cl/s2/36e5669b-50b9-4e6e-8af2-baa714553ddd/results.json",
-        "commit": "adcbec46dc8b11a6d36f4b84af2f32297a8c1910",
+        "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
+        "evidence": "test-results/sam/cl/s2/e5010085-6771-4b3d-b6ac-ca3013d7722a/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -5943,10 +5975,10 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-17T23:16:17.815Z",
-        "command": "npm run sam -- SAM-24806 --env=S2 --headless",
-        "resultSha256": "47c95efac9bfc5f33660c402d9e19ef497188379e293bf5a6af62f81b5edfd99",
-        "reason": "PDP copyright missing again in CL S2. Only the product details page failed across seven stages. Prior evidence ffeb6338-f80a-4ded-be7d-ba612dbaef21 retained."
+        "at": "2026-12-21T15:57:48.306Z",
+        "resultSha256": "7cf3066581f9efb1e6d14c6c9d4b1a621924d12b438245aa2a9b55b122400caf",
+        "reason": "Desktop guest through payment. Only PDP copyright failed. No order submitted.",
+        "command": "CL_QST_SKU=SM-S938BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
       },
       "implementationHistory": [
         {
@@ -5965,7 +5997,25 @@
           "Per-stage metrics and masked screenshots"
         ],
         "paymentSubmit": false
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "evidence": "test-results/sam/cl/s2/36e5669b-50b9-4e6e-8af2-baa714553ddd/results.json",
+          "commit": "adcbec46dc8b11a6d36f4b84af2f32297a8c1910",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-17T23:16:17.815Z",
+          "command": "npm run sam -- SAM-24806 --env=S2 --headless",
+          "resultSha256": "47c95efac9bfc5f33660c402d9e19ef497188379e293bf5a6af62f81b5edfd99",
+          "reason": "PDP copyright missing again in CL S2. Only the product details page failed across seven stages. Prior evidence ffeb6338-f80a-4ded-be7d-ba612dbaef21 retained."
+        }
+      ]
     },
     {
       "id": "SAM-24807",
