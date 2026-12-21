@@ -3,7 +3,7 @@ import { runDstStaticCase } from '../../../../../flows/smb/dstStaticExpansion';
 
 test("SAM-25036 @dst @mx @epp @p2 - Select saved address", async ({ browser }, info) => {
   test.setTimeout(480000);
-  await runDstStaticCase(browser, info, {"id": "SAM-25036", "market": "MX", "store": "EPP", "kind": "mx-address"});
+  await runDstStaticCase(browser, info, {"id": "SAM-25036", "market": "MX", "store": "EPP", "kind": "address-roundtrip"});
 });
 
 test("SAM-25038 @dst @mx @epp @p2 - Able to checkout with a New address", async ({ browser }, info) => {

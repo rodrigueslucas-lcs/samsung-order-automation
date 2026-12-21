@@ -22,6 +22,17 @@ test('every expansion SAM has unique canonical ownership and targeted nonfinanci
   }
 });
 
+test('address specs dispatch the exact registered market, store and action for each SAM', () => {
+  for (const { id, market, store, kind, spec } of catalog.cases) {
+    if (!spec.endsWith('/addresses.spec.js')) continue;
+    const source = fs.readFileSync(spec, 'utf8');
+    const calls = [...source.matchAll(/runDstStaticCase\(\s*browser,\s*info,\s*(\{[^{}]+\})\s*\)/g)]
+      .map(([, data]) => JSON.parse(data))
+      .filter(call => call.id === id);
+    assert.deepEqual(calls, [{ id, market, store, kind }], id);
+  }
+});
+
 test('targeted runner rejects wrong market/store/priority and never falls back to QST', () => {
   const row=catalog.cases[0];
   for (const args of [[row.market,'--store','BASE_STORE','--priority',row.priority,'--ids',row.id,'--list'],[row.market,'--store',row.store,'--priority',row.priority==='P1'?'P2':'P1','--ids',row.id,'--list'],['PE','--store',row.store,'--priority',row.priority,'--ids',row.id,'--list']]) {

@@ -18,5 +18,5 @@ test("SAM-24943 @dst @co @epp @p2 - Add/Edit saved/new address on checkout page"
 
 test("SAM-24945 @dst @co @epp @p2 - Save option for reg user", async ({ browser }, info) => {
   test.setTimeout(480000);
-  await runDstStaticCase(browser, info, {"id": "SAM-24945", "market": "CO", "store": "EPP", "kind": "co-address"});
+  await runDstStaticCase(browser, info, {"id": "SAM-24945", "market": "CO", "store": "EPP", "kind": "save-addresses"});
 });

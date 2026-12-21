@@ -5,7 +5,7 @@ import { checkMxGuestBilling } from '../../../../../flows/smb/dstMxGuestBilling'
 
 test("SAM-24992 @dst @mx @base-store @p1 - Select saved address", async ({ browser }, info) => {
   test.setTimeout(480000);
-  await runDstStaticCase(browser, info, {"id": "SAM-24992", "market": "MX", "store": "BASE_STORE", "kind": "mx-address"});
+  await runDstStaticCase(browser, info, {"id": "SAM-24992", "market": "MX", "store": "BASE_STORE", "kind": "address-roundtrip"});
 });
 
 test("SAM-24994 @dst @mx @base-store @p1 - Able to checkout with a New address", async ({ browser }, info) => {
