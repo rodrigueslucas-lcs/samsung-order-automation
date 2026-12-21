@@ -37,6 +37,19 @@ test('isolated pymesmx checks still need exclusive EPP when Base Store is under 
   assert.equal(owned,false);
 });
 
+test('only a direct MX S2 pymesmx trade-up defaults to the verified TV', () => {
+  const args = ['sam','SAM-25027','--env=S2','--headed'];
+  const run = plan(args, {});
+  assert.equal(run.env.MX_EPP_QST_SKU, 'QN85QN85BAFXZX');
+  assert.equal(run.env.MX_EPP_QST_PDP_URL, 'https://stg2.shop.samsung.com/mx/multistore/pymesmx/pymesmx/p/QN85QN85BAFXZX');
+  assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '0');
+  assert.equal(run.env.ALLOW_ORDER_SUBMIT, '0');
+  assert.equal(plan(args, {MX_EPP_QST_SKU:'EXPLICIT'}).env.MX_EPP_QST_SKU, 'EXPLICIT');
+  assert.equal(plan(args, {MX_EPP_QST_PDP_URL:'explicit'}).env.MX_EPP_QST_SKU, undefined);
+  assert.equal(plan(['sam','SAM-25028','--env=S2'], {}).env.MX_EPP_QST_SKU, undefined);
+  assert.equal(plan(['sam','SAM-25027','--env=S2','--list'], {}).env.MX_EPP_QST_SKU, undefined);
+});
+
 test('local S2 DST reserves the programme before launch and drops the market while waiting', () => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const run = plan(['sam','SAM-25036','--env=S2','--suite=DST'], {MX_EPP_PROGRAM:'pymesmx'});

@@ -95,6 +95,17 @@ function plan(argv, source = process.env) {
   let command, output, runtime;
   if (suite === 'DST') {
     env.DST_ENVIRONMENT = environment;
+    // The general pymesmx fixture is a phone. Eco Renueva requires a TV.
+    // Keep explicit product choices intact, including incomplete overrides.
+    if (id === 'SAM-25027' && market === 'MX' && store === 'EPP' && environment === 'S2' &&
+        !list && !env.MX_EPP_QST_SKU && !env.MX_EPP_QST_PDP_URL) {
+      const config = require('../config/markets/epp').getEppConfig('MX', env);
+      if (config.program === 'pymesmx' && config.authSlot === 'primary' &&
+          config.rootUrl.href === 'https://stg2.shop.samsung.com/mx/multistore/pymesmx/pymesmx/') {
+        env.MX_EPP_QST_SKU = 'QN85QN85BAFXZX';
+        env.MX_EPP_QST_PDP_URL = new URL('p/' + env.MX_EPP_QST_SKU, config.rootUrl).href;
+      }
+    }
     // Suite expansion also produces --ids. Only a literal individual SAM can
     // provide the direct selection required by guarded order scenarios.
     const explicitS2 = (selection.env === 'S2' || source.DST_ENVIRONMENT === 'S2')
