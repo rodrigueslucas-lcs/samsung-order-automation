@@ -26,7 +26,7 @@ const fixture = number => ({
   number,
 });
 
-async function writeDialog(page, item, existing, fillAddress, arm) {
+export async function writeDialog(page, item, existing, fillAddress, arm) {
   const dialog = page.locator('app-address-form-dialog:visible');
   await expect(dialog).toBeVisible({ timeout:30000 });
   const field = key => dialog.locator('input[formcontrolname="' + key + '"]');

@@ -4021,6 +4021,25 @@
       "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
     },
     {
+      "id": "SAM-24927",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/profile.spec.js",
+      "kind": "profile-addresses",
+      "block": "profile-addresses",
+      "title": "Add/edit/delete addresses",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Verified CO S2 co_epp_agre primary QA account, explicit ALLOW_PROFILE_WRITE and reversible shipping address."
+      ],
+      "stepsSha256": "4fe24c1c2a397686b11d7a651e42e7634de7849ed196ed1ae94c7ed675786d46",
+      "expectedSha256": "cb50156822c42a0aba06f0fa48ce5e4a5d922f5912a3baae29575dd43a667981",
+      "writesProfile": true
+    },
+    {
       "id": "SAM-25110",
       "market": "PE",
       "store": "EPP",

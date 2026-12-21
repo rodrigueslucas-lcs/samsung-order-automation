@@ -4,7 +4,7 @@ import auth from '../../utils/coAuthState';
 import reminder from './notificationReminder.cjs';
 import { runBaseProfile, chooseProfileOption } from '../smb/dstBaseProfile';
 
-async function fillCoAddress(page, dialog) {
+export async function fillCoAddress(page, dialog) {
   const values = { phone:'3001234567', vatNumber:'AB1234567', apartment:'607',
     recipientName:'Cliente Prueba', recipientNumber:'3001234567' };
   await chooseProfileOption(page, dialog, 'identificationType', /^Pasaporte$/i);
