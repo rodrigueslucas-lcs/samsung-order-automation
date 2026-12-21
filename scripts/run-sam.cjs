@@ -14,20 +14,28 @@ function acquireForSam(run, {
     run.store === 'BASE_STORE' && run.suite === 'QST' && run.cases?.length === 1 &&
     run.cases[0].id === run.id && run.env.LOCAL_SAM_ORDER_RUN && !run.env.CI &&
     !run.env.JENKINS_URL && !run.env.BUILD_TAG && !run.env.AUTH_MARKET_LEASE;
-  if (guestAddi) {
-    // Always serialize direct Addi attempts, even across a keep-alive
+  const guestPickup = run.id === 'SAM-24998' && run.environment === 'S2' && run.market === 'MX' &&
+    run.store === 'BASE_STORE' && run.suite === 'DST' && run.cases?.length === 1 &&
+    run.cases[0].id === run.id && run.cases[0].kind === 'store-pickup' && !run.list &&
+    run.env.DST_DIRECT_ORDER_ID === run.id && run.env.ALLOW_ORDER_SUBMIT === '1' &&
+    run.env.ALLOW_PAYMENT_SUBMIT === '1' && !run.env.CI && !run.env.JENKINS_URL &&
+    !run.env.BUILD_TAG && !run.env.AUTH_MARKET_LEASE;
+  if (guestAddi || guestPickup) {
+    const marketKey = run.market.toLowerCase();
+    const suffix = guestAddi ? '-GuestAddi' : '-GuestPickup';
+    // Always serialize direct guest attempts for the same case, even across a keep-alive
     // handoff. Keep the same parent directory for shared order holds.
-    const dir = path.resolve(leaseDirectory(run.env), '..', path.basename(leaseDirectory(run.env)) + '-GuestAddi');
-    const guest = acquire('co', 'S2', { directory: dir });
+    const dir = path.resolve(leaseDirectory(run.env), '..', path.basename(leaseDirectory(run.env)) + suffix);
+    const guest = acquire(marketKey, 'S2', { directory: dir });
     let market;
     try {
-      market = acquire('co', 'S2');
+      market = acquire(marketKey, 'S2');
     } catch (error) {
       if (error.code !== 'AUTH_BUSY' || !error.keepAlive) {
         guest();
         throw error;
       }
-      log('[sam] CO S2 Addi is using an isolated guest cart while keep-alive verifies registered sessions.');
+      log('[sam] ' + (guestAddi ? 'CO S2 Addi' : 'MX S2 pickup') + ' is using an isolated guest cart while keep-alive verifies registered sessions.');
     }
     const release = () => { try { market?.(); } finally { guest(); } };
     release.env = guest.env;

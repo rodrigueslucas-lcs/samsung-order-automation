@@ -57,6 +57,35 @@ test('CO S2 Addi guest order can coexist with keep-alive, never another Addi or 
   normal();
 });
 
+test('MX S2 guest pickup shares only with keep-alive and preserves the submission hold directory', t => {
+  const { acquireForSam } = require('../../scripts/run-sam.cjs');
+  const { acquireMarketLease } = require('../../utils/authMarketLease.cjs');
+  const { submissionHold } = require('../../utils/qstSubmissionHold.cjs');
+  const fs = require('node:fs');
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'pickup-sam-'));
+  t.after(() => fs.rmSync(root, { recursive:true, force:true }));
+  const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1' };
+  const run = plan(['sam','SAM-24998','--env=S2','--headed'], env);
+  const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
+  const maintenance = acquireMarketLease('mx','S2',{ env, purpose:'keepalive' });
+  for (const extra of [{ CI:'1' }, { JENKINS_URL:'local' }, { AUTH_MARKET_LEASE:'unrelated' },
+    { ALLOW_ORDER_SUBMIT:'0' }, { DST_DIRECT_ORDER_ID:'SAM-24997' }]) {
+    assert.throws(() => acquireForSam({ ...run, env:{ ...run.env, ...extra } },opts), {code:'AUTH_BUSY'});
+  }
+  const active = acquireForSam(run, opts);
+  assert.notEqual(active.env.AUTH_COORDINATION_DIR, env.AUTH_COORDINATION_DIR);
+  const hold = submissionHold('MX','S2',run.id,active.env);
+  hold.begin();
+  assert.throws(() => submissionHold('MX','S2',run.id,env).assertClear(), /BLOCKED/);
+  assert.throws(() => acquireForSam(run,opts), { code:'AUTH_BUSY' });
+  maintenance();
+  assert.throws(() => acquireForSam(run,opts), { code:'AUTH_BUSY' });
+  active();
+  const other = acquireMarketLease('mx','S2',{ env });
+  assert.throws(() => acquireForSam(run,opts), { code:'AUTH_BUSY' });
+  other();
+});
+
 test('DST individual order selection stays disabled for discovery, suites and incomplete gates', () => {
   const granted = {ALLOW_ORDER_SUBMIT:'1', ALLOW_PAYMENT_SUBMIT:'1', DST_ENVIRONMENT:'S2'};
   const selected = ['sam','SAM-24916'];
