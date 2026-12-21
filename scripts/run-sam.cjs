@@ -64,7 +64,27 @@ function acquireForSam(run, {
   let waiting = false;
   for (;;) {
     try {
-      const market = acquire(run.market.toLowerCase(), run.environment);
+      let market;
+      try { market = acquire(run.market.toLowerCase(), run.environment); }
+      catch (error) {
+        // These direct pymesmx checks use only the programme cart. A Base
+        // Store keep-alive cannot own it. Still require the full EPP lease.
+        const allowed = { 'SAM-25036':'address-roundtrip', 'SAM-25043':'address-roundtrip',
+          'SAM-25023':'quantity', 'SAM-25042':'invalid-address', 'SAM-25029':'cart-care', 'SAM-25026':'cart-addons' };
+        if (error.code !== 'AUTH_BUSY' || !error.keepAlive || run.list ||
+            run.suite !== 'DST' || run.store !== 'EPP' || run.market !== 'MX' || run.environment !== 'S2' ||
+            run.env.CI || run.env.JENKINS_URL || run.env.LOCAL_SAM_ORDER_RUN || run.env.EPP_LEASE_TOKEN ||
+            !Object.hasOwn(allowed, run.id) || run.cases.length !== 1 || run.cases[0].id !== run.id ||
+            allowed[run.id] !== run.cases[0].kind ||
+            ['ALLOW_PAYMENT_SUBMIT','ALLOW_ORDER_SUBMIT','ALLOW_PROFILE_WRITE','ALLOW_REWARDS_REDEEM','ALLOW_CRONJOB_RUN']
+              .some(key => run.env[key] !== '0')) throw error;
+        const config = require('../config/markets/epp').getEppConfig('MX', run.env);
+        if (config.program !== 'pymesmx' || config.environment !== 'S2' || config.authSlot !== 'primary') throw error;
+        const programme = acquireEpp(config, run.env);
+        const release = () => programme.release();
+        release.env = programme.env;
+        return release;
+      }
       if (run.suite !== 'DST' || run.store !== 'EPP' || run.environment !== 'S2' ||
           run.list || run.env.CI || run.env.JENKINS_URL) return market;
       // Reserve the programme before Playwright starts. Release the market

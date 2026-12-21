@@ -6,6 +6,29 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('isolated pymesmx checks still need exclusive EPP when Base Store is under maintenance', () => {
+  const { acquireForSam } = require('../../scripts/run-sam.cjs');
+  const busy = Object.assign(Error('maintenance'), {code:'AUTH_BUSY',keepAlive:true});
+  const run = plan(['sam','SAM-25036','--env=S2','--suite=DST'], {MX_EPP_PROGRAM:'pymesmx'});
+  let owned = false;
+  const opts = {waitMs:0, acquire:()=>{throw busy;}, acquireEpp:()=>{
+    if (owned) throw busy;
+    owned = true;
+    return {env:{AUTH_MARKET_LEASE:'epp',EPP_LEASE_TOKEN:'epp'},release:()=>{owned=false;}};
+  }};
+  const release = acquireForSam(run,opts);
+  assert.equal(release.env.AUTH_MARKET_LEASE,'epp');
+  assert.throws(()=>acquireForSam(run,opts),{code:'AUTH_BUSY'});
+  release();
+  assert.equal(owned,false);
+  for (const env of [{CI:'1'},{ALLOW_PROFILE_WRITE:'1'},{ALLOW_ORDER_SUBMIT:'1'},
+    {ALLOW_PAYMENT_SUBMIT:'1'},{ALLOW_REWARDS_REDEEM:'1'},{ALLOW_CRONJOB_RUN:'1'},{MX_EPP_AUTH_SLOT:'second'}])
+    assert.throws(()=>acquireForSam({...run,env:{...run.env,...env}},opts),{code:'AUTH_BUSY'});
+  assert.throws(()=>acquireForSam({...run,id:'SAM-25040'},opts),{code:'AUTH_BUSY'});
+  assert.throws(()=>acquireForSam(run,{...opts,acquire:()=>{throw Object.assign(Error('test'),{code:'AUTH_BUSY'});}}),{code:'AUTH_BUSY'});
+  assert.equal(owned,false);
+});
+
 test('local S2 DST reserves the programme before launch and drops the market while waiting', () => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const run = plan(['sam','SAM-25036','--env=S2','--suite=DST'], {MX_EPP_PROGRAM:'pymesmx'});
