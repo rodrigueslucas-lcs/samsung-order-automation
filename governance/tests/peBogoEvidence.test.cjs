@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { validatePeBogoCart } = require('../../flows/pe/bogoEvidence.cjs');
+const { validateBogoCart, validatePeBogoCart } = require('../../flows/pe/bogoEvidence.cjs');
 
 function cart() {
   return { totalPrice: { value: 3500, currencyIso: 'PEN' }, entries: [
@@ -49,4 +49,22 @@ test('PE rejects wrong source, charged gifts, quantity drift and total/currency 
     const value = cart(); change(value);
     assert.throws(() => validatePeBogoCart(value, 'S25'), /not proven/);
   }
+});
+
+test('BOGO diagnostics distinguish absent and charged gifts without publishing cart data', () => {
+  const value = cart();
+  value.totalPrice.currencyIso = 'COP';
+  value.entries.length = 1;
+  value.entries[0].product.code = 'PRIVATE_SOURCE';
+  function expectCounts(counts) {
+    assert.throws(() => validateBogoCart(value, 'PRIVATE_SOURCE', null, 'COP'), error => {
+      assert.match(error.message, /BOGO was not proven: .*unchanged COP total\./);
+      assert.ok(error.message.endsWith('Observed lines: ' + counts + '.'));
+      assert.doesNotMatch(error.message, /PRIVATE|3500/);
+      return true;
+    });
+  }
+  expectCounts('entries=1, paid=1, paidSource=1, gifts=0, freeGifts=0');
+  value.entries.push({ ...cart().entries[1], product: { code: 'PRIVATE_GIFT' }, totalPrice: { value: 1 } });
+  expectCounts('entries=2, paid=2, paidSource=1, gifts=1, freeGifts=0');
 });

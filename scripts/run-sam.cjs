@@ -73,10 +73,12 @@ function acquireForSam(run, {
         // These direct pymesmx checks use only the programme cart. A Base
         // Store keep-alive cannot own it. Still require the full EPP lease.
         const allowed = { 'SAM-25036':'address-roundtrip', 'SAM-25043':'address-roundtrip',
-          'SAM-25023':'quantity', 'SAM-25042':'invalid-address', 'SAM-25029':'cart-care', 'SAM-25026':'cart-addons' };
+          'SAM-25023':'quantity', 'SAM-25042':'invalid-address', 'SAM-25029':'cart-care', 'SAM-25026':'cart-addons',
+          'SAM-25025':'cart-promotion', 'SAM-25027':'trade-up', 'SAM-25028':'trade-in' };
         if (error.code !== 'AUTH_BUSY' || !error.keepAlive || run.list ||
             run.suite !== 'DST' || run.store !== 'EPP' || run.market !== 'MX' || run.environment !== 'S2' ||
-            run.env.CI || run.env.JENKINS_URL || run.env.LOCAL_SAM_ORDER_RUN || run.env.EPP_LEASE_TOKEN ||
+            run.env.CI || run.env.JENKINS_URL || run.env.BUILD_TAG || run.env.AUTH_MARKET_LEASE ||
+            run.env.LOCAL_SAM_ORDER_RUN || run.env.EPP_LEASE_TOKEN ||
             !Object.hasOwn(allowed, run.id) || run.cases.length !== 1 || run.cases[0].id !== run.id ||
             allowed[run.id] !== run.cases[0].kind ||
             ['ALLOW_PAYMENT_SUBMIT','ALLOW_ORDER_SUBMIT','ALLOW_PROFILE_WRITE','ALLOW_REWARDS_REDEEM','ALLOW_CRONJOB_RUN']

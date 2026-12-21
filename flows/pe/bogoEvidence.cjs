@@ -12,7 +12,11 @@ function validateBogoCart(cart, sourceSku, expectedGiftSkus = null, currency = '
         entry.basePrice?.value !== 0 || entry.totalPrice?.value !== 0) ||
       cart.totalPrice?.currencyIso !== currency || !Number.isFinite(cart.totalPrice?.value) ||
       cart.totalPrice.value !== source.totalPrice.value) {
-    throw new Error(`${currency === 'PEN' ? 'PE ' : ''}BOGO was not proven: require one paid source SKU, matching promotional gift quantities, zero-priced gifts and an unchanged ${currency} total.`);
+    // Report only counts from the exact cart readback, never identifiers or the cart DTO.
+    const paidSource = paid.filter(entry => entry.product?.code === sourceSku).length;
+    const freeGifts = gifts.filter(entry => entry.basePrice?.value === 0 && entry.totalPrice?.value === 0).length;
+    throw new Error(`${currency === 'PEN' ? 'PE ' : ''}BOGO was not proven: require one paid source SKU, matching promotional gift quantities, zero-priced gifts and an unchanged ${currency} total. ` +
+      `Observed lines: entries=${entries.length}, paid=${paid.length}, paidSource=${paidSource}, gifts=${gifts.length}, freeGifts=${freeGifts}.`);
   }
   return {
     sourceSku, sourceQuantity: source.quantity, sourceTotal: source.totalPrice.value,

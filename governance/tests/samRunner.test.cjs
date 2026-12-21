@@ -21,7 +21,15 @@ test('isolated pymesmx checks still need exclusive EPP when Base Store is under 
   assert.throws(()=>acquireForSam(run,opts),{code:'AUTH_BUSY'});
   release();
   assert.equal(owned,false);
-  for (const env of [{CI:'1'},{ALLOW_PROFILE_WRITE:'1'},{ALLOW_ORDER_SUBMIT:'1'},
+  for (const id of ['SAM-25025','SAM-25027','SAM-25028']) {
+    const cart = plan(['sam',id,'--env=S2','--suite=DST'], {MX_EPP_PROGRAM:'pymesmx'});
+    const unlock = acquireForSam(cart, opts);
+    assert.equal(owned, true);
+    assert.throws(() => acquireForSam(run, opts), {code:'AUTH_BUSY'});
+    unlock();
+    assert.throws(() => acquireForSam({...cart,cases:[{...cart.cases[0],kind:'receipt'}]}, opts), {code:'AUTH_BUSY'});
+  }
+  for (const env of [{CI:'1'},{BUILD_TAG:'ci'},{AUTH_MARKET_LEASE:'inherited'},{ALLOW_PROFILE_WRITE:'1'},{ALLOW_ORDER_SUBMIT:'1'},
     {ALLOW_PAYMENT_SUBMIT:'1'},{ALLOW_REWARDS_REDEEM:'1'},{ALLOW_CRONJOB_RUN:'1'},{MX_EPP_AUTH_SLOT:'second'}])
     assert.throws(()=>acquireForSam({...run,env:{...run.env,...env}},opts),{code:'AUTH_BUSY'});
   assert.throws(()=>acquireForSam({...run,id:'SAM-25040'},opts),{code:'AUTH_BUSY'});
