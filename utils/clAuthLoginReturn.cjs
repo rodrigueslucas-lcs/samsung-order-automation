@@ -8,6 +8,7 @@ async function waitForClAuthenticatedReturn(context, {
 }) {
   const deadline = now() + timeout;
   const signedOutChecks = new Map();
+  const pendingProfiles = new Set();
   while (now() < deadline) {
     // A popup login leaves the original signed-out storefront open. Its URL
     // alone must never satisfy the return condition or trigger a reload.
@@ -18,8 +19,20 @@ async function waitForClAuthenticatedReturn(context, {
         if (candidate.isClosed()) continue;
         let url;
         try { url = new URL(candidate.url()); } catch { continue; }
-        if (url.hostname !== hostname || !/^\/cl(?:\/|$)/i.test(url.pathname)) continue;
-        const state = await readAccountState(candidate);
+        if (url.origin !== `https://${hostname}` || !/^\/cl(?:\/|$)/i.test(url.pathname)) continue;
+        if (/^\/cl\/(?:login|oauth|callback)(?:\/|$)/i.test(url.pathname)) continue;
+        let state;
+        try {
+          state = await readAccountState(candidate);
+        } catch (error) {
+          // The SSO return can commit before the CL profile header renders.
+          // Recheck the same page once without navigating or replaying login.
+          if (error.code !== 'AUTH_PROFILE_NOT_VISIBLE' || pendingProfiles.has(candidate) ||
+              now() + 30000 >= deadline) throw error;
+          pendingProfiles.add(candidate);
+          continue;
+        }
+        if (candidate.isClosed() || candidate.url() !== url.href) continue;
         if (state.state === "authenticated") return candidate;
         if (state.state === "signed-out") {
           const checks = (signedOutChecks.get(candidate) || 0) + 1;

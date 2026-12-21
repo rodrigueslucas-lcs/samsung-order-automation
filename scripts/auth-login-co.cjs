@@ -275,17 +275,17 @@ async function loginCoPreQa2SharedChrome() {
 
 async function loginCoSamsungAccount() {
   const browser = await connectDedicatedChrome();
-  const context = browser.contexts()[0];
-  if (!context) throw new Error("Dedicated CO Chrome did not expose a browser context.");
-  await closeDedicatedDevTools(context);
-  await discardRejectedAccountPages(context);
-  const existingAccountPage = context.pages().find((candidate) => {
-    try { return new URL(candidate.url()).hostname === ACCOUNT_HOSTNAME; } catch { return false; }
-  });
-  let page = existingAccountPage || await findRenderedCoPage(context) || context.pages().slice(-1)[0] || await context.newPage();
-  page.setDefaultTimeout(120000);
-
   try {
+    const context = browser.contexts()[0];
+    if (!context) throw new Error("Dedicated CO Chrome did not expose a browser context.");
+    await closeDedicatedDevTools(context);
+    await discardRejectedAccountPages(context);
+    const existingAccountPage = context.pages().find((candidate) => {
+      try { return new URL(candidate.url()).hostname === ACCOUNT_HOSTNAME; } catch { return false; }
+    });
+    let page = existingAccountPage || await findRenderedCoPage(context) || context.pages().slice(-1)[0] || await context.newPage();
+    page.setDefaultTimeout(120000);
+
     // A restored CO window can reopen at mobile width despite --start-maximized.
     // The desktop My Profile button is then present but has a 0x0 bounding box.
     await maximizeDedicatedChrome(page);

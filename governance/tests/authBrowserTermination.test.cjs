@@ -1,6 +1,25 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),{EventEmitter}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {closeOwnedAuthBrowser,disconnectAuthBrowser,launchAuthVerifier}=require('../../utils/authBrowserTermination.cjs');
 const {registerVerifier,reapOrphanedVerifiers}=require('../../utils/authVerifierRegistry.cjs');
+for (const market of ['pe','co']) test(market+' disconnects the dedicated login client even if bootstrap newPage fails', async () => {
+  const source = fs.readFileSync(path.resolve('scripts/auth-login-'+market+'.cjs'),'utf8');
+  const name = 'login'+market[0].toUpperCase()+market.slice(1)+'SamsungAccount';
+  const start = source.indexOf('async function '+name+'()');
+  const end = source.indexOf('\n}', start);
+  assert.ok(start >= 0 && end > start);
+  const failed = new Error('Target page, context or browser has been closed');
+  const context = {pages:()=>[], newPage:async()=>{throw failed;}};
+  let disconnected = 0;
+  const browser = {contexts:()=>[context],close:async()=>{disconnected++;}};
+  const run = require('node:vm').runInNewContext(source.slice(start,end+2)+'\n'+name, {
+    connectDedicatedChrome: async()=>browser, closeDedicatedDevTools:async()=>{},
+    discardRejectedAccountPages:async()=>{}, findRenderedPePage:async()=>null,
+    findRenderedCoPage:async()=>null, homeUrl:'https://stg2.shop.samsung.com/pe/',
+    require: require('node:module').createRequire(path.resolve('scripts/auth-login-'+market+'.cjs')),
+  });
+  await assert.rejects(run(), error=>error===failed);
+  assert.equal(disconnected,1);
+});
 test('a verifier released between directory listing and read is already gone',async t=>{
   const f=registry();
   try {

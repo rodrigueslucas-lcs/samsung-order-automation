@@ -141,17 +141,17 @@ async function exportAuthenticatedState(context, page) {
 
 async function loginPeSamsungAccount() {
   const browser = await connectDedicatedChrome();
-  const context = browser.contexts()[0];
-  if (!context) throw new Error("Dedicated PE Chrome did not expose a browser context.");
-  await discardRejectedAccountPages(context);
-  const existingAccountPage = context.pages().find((candidate) => {
-    try { return new URL(candidate.url()).hostname === ACCOUNT_HOSTNAME; } catch { return false; }
-  });
-  let page = existingAccountPage || await findRenderedPePage(context) ||
-    require('../utils/authStorefrontReady.cjs').findAuthBootstrapPage(context, { market: 'pe', homeUrl }) || await context.newPage();
-  page.setDefaultTimeout(120000);
-
   try {
+    const context = browser.contexts()[0];
+    if (!context) throw new Error("Dedicated PE Chrome did not expose a browser context.");
+    await discardRejectedAccountPages(context);
+    const existingAccountPage = context.pages().find((candidate) => {
+      try { return new URL(candidate.url()).hostname === ACCOUNT_HOSTNAME; } catch { return false; }
+    });
+    let page = existingAccountPage || await findRenderedPePage(context) ||
+      require('../utils/authStorefrontReady.cjs').findAuthBootstrapPage(context, { market: 'pe', homeUrl }) || await context.newPage();
+    page.setDefaultTimeout(120000);
+
     let menuState = "signed-out";
     let login;
     if (existingAccountPage) {

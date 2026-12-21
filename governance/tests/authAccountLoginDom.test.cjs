@@ -56,6 +56,41 @@ test('an MFA prompt mounted by email input blocks the password before submission
   assert.equal(await page.evaluate(()=>window.attempted), undefined);
 });
 
+
+for (const label of ['Iniciar sesión', 'Continuar']) test('CL retained email transition to password with ' + label, async t => {
+  const page = await fixturePage(t, `
+    <section id="email"><input type="email" value="fixture@example.test"><button disabled>Siguiente</button></section>
+    <section id="password" hidden>
+      <input type="password">
+      <button onclick="window.clicks++; location.href='https://stg2.shop.samsung.com/cl/'+
+        (window.clicks===1&&document.querySelector('[type=password]').value==='fixture-only'?'ready':'invalid')">${label}</button>
+    </section>
+    <script>window.clicks=0</script>`);
+  // The provider finishes the previous step while Next is disabled.
+  const login = completeAccountLogin(page, {...form, market:'cl', resumeOnly:true,
+    resumeEmailPhase:'CHALLENGE', timeout:20000, log(line) {
+      if (line.includes('continuing the email step')) {
+        void page.evaluate(() => {
+          document.querySelector('#email').remove();
+          document.querySelector('#password').hidden=false;
+        });
+      }
+    }
+  });
+  await login;
+  assert.equal(page.url(),'https://stg2.shop.samsung.com/cl/ready');
+});
+
+test('CL read-only password while loading becomes editable before one submit', async t => {
+  const page = await fixturePage(t, `
+    <input type="password" readonly>
+    <button onclick="location.href='https://stg2.shop.samsung.com/cl/'+
+      (document.querySelector('input').value==='fixture-only'?'ready':'invalid')">Iniciar sesión</button>
+    <script>setTimeout(()=>document.querySelector('input').readOnly=false,3500)</script>`);
+  await completeAccountLogin(page, {...form, market:'cl'});
+  assert.equal(page.url(),'https://stg2.shop.samsung.com/cl/ready');
+});
+
 test('retained FIRST waits through the empty email-to-password transition without resubmitting',async()=>{
  const context=await browser.newContext(),page=await context.newPage();
  const html=`<input id="account" value="fixture@example.test"><button onclick="window.submits=(window.submits||0)+1;document.querySelector('#account').hidden=true;this.hidden=true;setTimeout(()=>document.querySelector('#password-step').hidden=false,700)">Siguiente</button><div id="password-step" hidden><input type="password"><button onclick="if(window.submits===1&&document.querySelector('[type=password]').value==='fixture-only')location.href='https://stg2.shop.samsung.com/pe/'">Iniciar sesión</button></div>`;

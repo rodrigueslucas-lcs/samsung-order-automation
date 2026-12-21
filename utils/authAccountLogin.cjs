@@ -33,9 +33,19 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
   const assertOrigin = () => {
     if (new URL(page.url()).origin !== accountOrigin) throw reviewRequired();
   };
+  // A live locator retries after DOM replacement. Restrict every retry to
+  // the email-only step so it cannot click a new password form's Continuar.
+  function emailNext() {
+    return page.locator('body').filter({has:email, hasNot:password})
+      .getByRole('button', {name:/^(?:Siguiente|Next|Continuar|Sign in)$/i})
+      .filter({visible:true}).first();
+  }
   async function populate(field, value) {
     assertOrigin();
-    try { await field.fill(value, {timeout:2000}); }
+    // A visible password input can still be read-only during initialization.
+    // Wait for actionability within the flow budget, without replaying a fill.
+    const remaining = Math.max(1, deadline - now());
+    try { await field.fill(value, {timeout:Math.min(field===password ? 10000 : 2000, remaining)}); }
     catch (error) {
       // Playwright's fill call log can contain the credential itself.
       const safe = new Error('Samsung Account field could not be populated.');
@@ -203,7 +213,9 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       assertOrigin();
       emailChallengeContinued=true;
       report('continuing the email step once after completed CAPTCHA');
-      await page.getByRole('button',{name:/^(?:Siguiente|Next|Continuar|Sign in)$/i}).filter({visible:true}).first().click({timeout:10000});
+      formAction='email-next';
+      await emailNext().click({timeout:10000});
+      formAction='';
       await pause(250);continue;
     }
     if (resumeOnly && !passwordSubmitted && !await password.isVisible() && !await email.isVisible()) {
@@ -235,13 +247,15 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       assertOrigin();
       report('completing the visible email step once');
       emailSubmitted = true;
-      await page.getByRole('button', { name: /^(?:Siguiente|Next|Continuar|Sign in)$/i }).filter({ visible: true }).first().click({ timeout: 10000 });
+      formAction='email-next';
+      await emailNext().click({timeout:10000});
+      formAction='';
     }
     } catch (error) {
       if (returned()) return;
       if (error.exitCode===79) throw error;
-      // Samsung can replace the email form between visibility and inputValue/
-      // fill. Move forward only when the password step positively appeared;
+      // Samsung can replace the email form during read, fill or Next.
+      // Move forward only when the password step positively appeared;
       // this never repeats Next, a password submission or an unknown timeout.
       if(error.name==='TimeoutError'&&formAction.startsWith('email-')&&!passwordSubmitted&&await password.isVisible()) {
         report('email form replaced by password step; continuing without another email submit');

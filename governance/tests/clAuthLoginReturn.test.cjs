@@ -26,6 +26,34 @@ function page(url) {
   return { url: () => url, isClosed: () => false };
 }
 
+test('CL waits through a slow profile mount after SSO without reading a callback or navigating', async () => {
+  const home = page('https://stg2.shop.samsung.com/cl/');
+  const callback = page('https://stg2.shop.samsung.com/cl/login/authorize');
+  let time = 0, reads = 0;
+  const result = await waitForClAuthenticatedReturn({ pages: () => [home, callback] }, {
+    hostname: 'stg2.shop.samsung.com', now: () => time, pause: async ms => { time += ms; },
+    readAccountState: async candidate => {
+      assert.equal(candidate, home);
+      if (++reads === 1) throw Object.assign(new Error('late header'), {code:'AUTH_PROFILE_NOT_VISIBLE'});
+      return {state:'authenticated'};
+    },
+  });
+  assert.equal(result, home);
+  assert.equal(reads, 2);
+});
+
+for (const [code, expected] of [['AUTH_PROFILE_NOT_VISIBLE', 2], ['AUTH_SECURITY_BLOCKED', 1], ['OTHER', 1]]) {
+  test('CL bounds return checks for ' + code, async () => {
+    const home = page('https://stg2.shop.samsung.com/cl/');
+    let reads = 0, time = 0;
+    await assert.rejects(waitForClAuthenticatedReturn({pages: () => [home]}, {
+      hostname:'stg2.shop.samsung.com', now: () => time, pause: async ms => { time += ms; },
+      readAccountState: async () => { reads++; throw Object.assign(new Error('fixture'), {code}); },
+    }), {code});
+    assert.equal(reads, expected);
+  });
+}
+
 test("CL configuration HTTP 400 without a valid SSO alternative is non-retryable", () => {
   assert.throws(() => assertClSsoConfiguration({ status: 400, errorType: "JaloSystemError" }), error => {
     assert.equal(error.exitCode, 78);

@@ -40,7 +40,12 @@ async function openAuthProfile(page, { market, prepareWindow = prepareAuthBrowse
   const notice = page.getByText(/^¡Listo!$|^Got it$/i).filter({ visible: true }).first();
   if (await notice.isVisible()) await notice.click({ timeout: 3000 });
   const profile = authProfileControl(page);
-  await profile.waitFor({ state: 'visible', timeout: 30000 });
+  try {
+    await profile.waitFor({ state: 'visible', timeout: 30000 });
+  } catch (error) {
+    if (error.name === 'TimeoutError') error.code = 'AUTH_PROFILE_NOT_VISIBLE';
+    throw error;
+  }
   const { login, logout } = authActions(page);
   const result = async state => {
     // AEM also renders a non-interactive "Iniciar sesión/Registrarse" title.
