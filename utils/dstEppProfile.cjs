@@ -74,4 +74,21 @@ function eppProfileContract(market, id, program, scopeError) {
   return { root, entry, assertScope, matches, verifyState, writePermit };
 }
 
-module.exports = { eppProfileContract };
+// Also validate the submitted shipping form before allowing a dialog write.
+// The outer permit binds the endpoint, operation sequence and new address ID.
+function dialogProfileContract(...args) {
+  const { matches, verifyState } = require('./dstBaseProfile.cjs');
+  const contract = eppProfileContract(...args);
+  function matchesWrite(method, endpoint, href, body, fixture) {
+    if (!fixture || !body || body.shippingAddress !== true || !matches(body, fixture)) return false;
+    const url = new URL(href);
+    const target = url.origin + url.pathname;
+    if (method === 'POST') return target === endpoint && !body.id && !body.addressId;
+    const id = body.id ?? body.addressId;
+    return method === 'PATCH' && typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id) &&
+      target === endpoint + '/' + id && [body.id, body.addressId].every(value => !value || value === id);
+  }
+  return { ...contract, matches, verifyState, matchesWrite };
+}
+
+module.exports = { eppProfileContract, dialogProfileContract };

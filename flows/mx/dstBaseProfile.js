@@ -3,7 +3,7 @@ import mx from '../../utils/mxConfig';
 import auth from '../../utils/mxAuthState';
 import { runBaseProfile, chooseProfileOption } from '../smb/dstBaseProfile';
 
-async function fillMxAddress(page, dialog) {
+export async function fillMxAddress(page, dialog) {
   await dialog.locator('input[formcontrolname="phone"]').fill('5512345678');
   await dialog.locator('input[formcontrolname="postalCode"]').fill('01000');
   await expect(dialog.locator('input[formcontrolname="district"]')).toHaveValue(/\S/, { timeout:30000 });
