@@ -279,7 +279,7 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
   const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
   for (const id of ['SAM-25016','SAM-24925','SAM-25078','SAM-24976','SAM-24888',
     'SAM-24799','SAM-25070','SAM-24979','SAM-24890','SAM-24834','SAM-24924',
-    'SAM-25015','SAM-25107','SAM-24835','SAM-25108']) {
+    'SAM-25015','SAM-25107','SAM-24835','SAM-25108','SAM-24973','SAM-24978']) {
     const run = plan(['sam',id,'--env=S2','--headless'], env);
     const market = run.market.toLowerCase();
     const maintenance = acquireMarketLease(market,'S2',{env,purpose:'keepalive'});
@@ -292,6 +292,11 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
     if (run.suite === 'QST') denied({env:{...run.env,[market.toUpperCase() + '_QST_STICKY_IDENTITY']:'registered'}});
     else if (id === 'SAM-25108') {
       for (const identity of ['registered', undefined]) denied({env:{...run.env,DST_PE_STICKY_IDENTITY:identity}});
+    } else if (['SAM-24973','SAM-24978'].includes(id)) {
+      denied({cases:[{...run.cases[0],kind:id === 'SAM-24973' ? 'promotion' : 'quick-win'}]});
+      denied({store:'EPP'});
+      denied({suite:'QST'});
+      denied({id:'SAM-24989',cases:[{...run.cases[0],id:'SAM-24989'}]});
     } else if (['sticky','mobile-ui'].includes(run.cases[0].kind)) {
       denied({cases:[{...run.cases[0],kind:'registered'}]});
       denied({store:'EPP'});
