@@ -220,21 +220,28 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
   const fs = require('node:fs');
   const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guest-sam-'));
   t.after(() => fs.rmSync(root, { recursive:true, force:true }));
-  const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), MX_QST_STICKY_IDENTITY:'guest', CO_QST_STICKY_IDENTITY:'guest' };
+  const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), MX_QST_STICKY_IDENTITY:'guest',
+    CO_QST_STICKY_IDENTITY:'guest', DST_PE_STICKY_IDENTITY:'guest' };
   const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
   for (const id of ['SAM-25016','SAM-24925','SAM-25078','SAM-24976','SAM-24888',
-    'SAM-24799','SAM-25070','SAM-24979','SAM-24890']) {
+    'SAM-24799','SAM-25070','SAM-24979','SAM-24890','SAM-24834','SAM-24924',
+    'SAM-25015','SAM-25107','SAM-24835','SAM-25108']) {
     const run = plan(['sam',id,'--env=S2','--headless'], env);
     const market = run.market.toLowerCase();
     const maintenance = acquireMarketLease(market,'S2',{env,purpose:'keepalive'});
     const denied = change => assert.throws(() => acquireForSam({ ...run,...change },opts), {code:'AUTH_BUSY'});
     for (const key of ['CI','JENKINS_URL','BUILD_TAG','AUTH_MARKET_LEASE','ALLOW_PROFILE_WRITE',
-      'ALLOW_ORDER_SUBMIT','ALLOW_PAYMENT_SUBMIT','ALLOW_REWARDS_REDEEM','LOCAL_SAM_ORDER_RUN']) {
+      'ALLOW_ORDER_SUBMIT','ALLOW_PAYMENT_SUBMIT','ALLOW_REWARDS_REDEEM','ALLOW_CRONJOB_RUN','LOCAL_SAM_ORDER_RUN']) {
       denied({env:{...run.env,[key]:'1'}});
     }
     denied({cases:[...run.cases,...run.cases]});
     if (run.suite === 'QST') denied({env:{...run.env,[market.toUpperCase() + '_QST_STICKY_IDENTITY']:'registered'}});
-    else denied({cases:[{...run.cases[0],guestCart:false}]});
+    else if (id === 'SAM-25108') {
+      for (const identity of ['registered', undefined]) denied({env:{...run.env,DST_PE_STICKY_IDENTITY:identity}});
+    } else if (['sticky','mobile-ui'].includes(run.cases[0].kind)) {
+      denied({cases:[{...run.cases[0],kind:'registered'}]});
+      denied({store:'EPP'});
+    } else denied({cases:[{...run.cases[0],guestCart:false}]});
     const release = acquireForSam(run,opts);
     denied({});
     maintenance();

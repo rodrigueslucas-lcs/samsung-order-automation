@@ -21,13 +21,20 @@ function acquireForSam(run, {
     run.env.ALLOW_PAYMENT_SUBMIT === '1';
   // These flows create a clean browser context, prove anonymous identity and
   // reject login, profile and financial requests in withDstGuestScenario.
-  const guestCheck = localGuest && run.env.ALLOW_ORDER_SUBMIT === '0' &&
+  const guestCheck = localGuest && run.env.ALLOW_CRONJOB_RUN === '0' &&
+    run.env.ALLOW_ORDER_SUBMIT === '0' &&
     run.env.ALLOW_PAYMENT_SUBMIT === '0' && run.env.ALLOW_PROFILE_WRITE === '0' &&
     run.env.ALLOW_REWARDS_REDEEM === '0' && !run.env.LOCAL_SAM_ORDER_RUN && (
       (run.suite === 'QST' && run.market === 'MX' && run.id === 'SAM-25016' &&
         run.env.MX_QST_STICKY_IDENTITY === 'guest') ||
       (run.suite === 'QST' && run.market === 'CO' && run.id === 'SAM-24925' &&
         run.env.CO_QST_STICKY_IDENTITY === 'guest') ||
+      (run.suite === 'DST' && run.cases[0].kind === 'mobile-ui' &&
+        { CL: 'SAM-24834', CO: 'SAM-24924', MX: 'SAM-25015', PE: 'SAM-25107' }[run.market] === run.id) ||
+      (run.suite === 'DST' && run.market === 'CL' && run.id === 'SAM-24835' &&
+        run.cases[0].kind === 'sticky') ||
+      (run.suite === 'DST' && run.market === 'PE' && run.id === 'SAM-25108' &&
+        run.cases[0].kind === 'quick-win' && run.env.DST_PE_STICKY_IDENTITY === 'guest') ||
       (run.suite === 'DST' && ['cart-promotion', 'cart-addons'].includes(run.cases[0].kind) &&
         run.cases[0].guestCart === true)
     );
