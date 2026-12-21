@@ -21,7 +21,7 @@ async function attachDeliveryViewport(page, info, label, fraction) {
   await info.attach(label + ' at ' + (fraction * 100) + '%', { body, contentType: 'image/png' });
 }
 
-async function sampleViewport(page, button, label, info, deliveryMarket) {
+export async function sampleViewport(page, button, label, info, deliveryMarket) {
   await expect(button).toHaveCount(1);
   await expect(button).toBeVisible();
   const samples = [];
@@ -101,13 +101,18 @@ export async function proveSticky(page, button, label, info, deliveryMarket) {
     info.annotations.push({ type: 'known-blocker', description: reason });
     test.skip(true, reason);
   }
+  assertStickySamples(samples, label);
+  await expect(button).toBeInViewport({ ratio: 0.99 });
+}
+
+export function assertStickySamples(samples, label) {
+  expect(samples).toHaveLength(3);
   for (const sample of samples) {
     const where = label + ' at scroll ' + sample.scroll;
     expect(sample.ratio, where + ' must stay in the mobile viewport').toBeGreaterThanOrEqual(0.99);
     expect(sample.position, where + ' must have a fixed or sticky container').toMatch(/^(sticky|fixed)$/);
     expect(sample.anchorVisible, where + ' container must remain in view').toBe(true);
   }
-  await expect(button).toBeInViewport({ ratio: 0.99 });
 }
 
 export async function checkMobileCheckout(browser, info, market, auth, addCart) {

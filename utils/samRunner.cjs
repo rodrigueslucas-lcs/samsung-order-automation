@@ -91,6 +91,8 @@ function plan(argv, source = process.env) {
     MX_QST_HEADLESS: headed ? '0' : '1', BROWSER_MODE: headed ? 'headed' : 'headless',
     ENABLE_ALLURE: '0', PW_TRACE: '0', PW_VIDEO: '0'
   });
+  if (id === 'SAM-25055' && env.PE_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+  if (id === 'SAM-25016' && environment === 'S2') env.MX_QST_STICKY_IDENTITY ??= 'guest';
   if (selection['pause-before-payment'] && !list) env.SAM_PAUSE_BEFORE_PAYMENT = id;
   let command, output, runtime;
   if (suite === 'DST') {

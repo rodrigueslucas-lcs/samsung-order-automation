@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { reachMxGuestDelivery } from '../../tests/markets/mx/dst/base-store/mxFlows';
+import { continueMxDeliveryToPaymentWithRecovery, reachMxGuestDelivery } from '../../tests/markets/mx/dst/base-store/mxFlows';
 import { withDstGuestScenario } from '../smb/dstGuestRewards';
-import { proveSticky } from '../smb/qstMobileCheckout';
+import { selectMxStandardDeliveryAndContinue } from './guestStandardPayment';
+import { assertStickySamples, proveSticky, sampleViewport } from '../smb/qstMobileCheckout';
 
 export async function checkMxGuestSticky(browser, config, info) {
   await withDstGuestScenario(browser, info, 'MX', 'SAM-25016', async (page, base) => {
@@ -25,10 +26,72 @@ export async function checkMxGuestSticky(browser, config, info) {
     const delivery = page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
     const next = delivery.getByRole('button', { name: /^Continuar$/i }).filter({ visible: true });
     await expect(next).toBeVisible({ timeout: 30000 });
-    await test.step('Check sticky Checkout action on guest mobile', () =>
-      proveSticky(page, next, 'Checkout payment navigation', info, 'MX'));
-    stages.push('checkout');
-    expect(stages).toEqual(['cart', 'checkout']);
-    await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
+    if (process.env.MX_STICKY_INSPECT === '1' && config.environment === 'S2' &&
+        process.env.BROWSER_MODE === 'headed' && !process.env.CI && !process.env.JENKINS_URL &&
+        !process.env.BUILD_TAG && process.env.MX_QST_TARGET_IDS === 'SAM-25016') {
+      await test.step('Inspect the Delivery action before continuing to payment', async () => {
+        info.setTimeout(info.timeout + 30 * 60_000);
+        await next.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await expect(next).toBeInViewport({ ratio: 1 });
+        await page.bringToFront();
+        console.log('[MX] Delivery ready. Scroll to inspect. Press Escape in the page to resume.');
+        await page.evaluate(() => new Promise(resolve => {
+          function resume(event) {
+            if (event.key !== 'Escape' || !event.isTrusted) return;
+            window.removeEventListener('keydown', resume, true);
+            resolve();
+          }
+          window.addEventListener('keydown', resume, true);
+        }));
+        await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
+      });
+    }
+    if (config.environment !== 'S2') {
+      await test.step('Check sticky Checkout action on guest mobile', () =>
+        proveSticky(page, next, 'Checkout payment navigation', info, 'MX'));
+      stages.push('checkout');
+      expect(stages).toEqual(['cart', 'checkout']);
+      await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
+    } else {
+      await checkRecyclingAndPayment(page, checkout, config, info, delivery, next);
+      stages.push('payment');
+      expect(stages).toEqual(['cart', 'payment']);
+    }
+  });
+}
+
+async function checkRecyclingAndPayment(page, checkout, config, info, delivery, next) {
+  let samples;
+  await test.step('Select Recycling GRATIS and continue from Delivery to available payment methods', async () => {
+    const recycling = delivery.getByRole('checkbox', { name: /^Recycling GRATIS\b/i }).filter({ visible: true });
+    await expect(recycling).toHaveCount(1, { timeout: 30000 });
+    await recycling.check();
+    await expect(recycling).toBeChecked();
+    await continueMxDeliveryToPaymentWithRecovery(page, checkout, {
+      postalCode: '01000', mobileLayout: true,
+      selectMobileDelivery: (mobilePage, mobileCheckout) =>
+        selectMxStandardDeliveryAndContinue(mobilePage, mobileCheckout, {
+          delivery: 'STANDARD_OR_NEXT_DAY',
+          acceptProductConditions: true,
+          verifyDelivery: async () => {
+            await expect(recycling).toBeChecked();
+            await expect(next).toBeEnabled();
+            // Measure before scrolling to click. Evaluate after the transition so
+            // an inline button cannot hide a genuine payment navigation failure.
+            samples = await sampleViewport(page, next, 'Checkout payment navigation', info, 'MX');
+            await next.scrollIntoViewIfNeeded();
+            await expect(next).toBeInViewport({ ratio: 0.99 });
+            await expect(recycling).toBeChecked();
+            await info.attach('Delivery Continue before click', {
+              body: await next.screenshot({ animations: 'disabled' }), contentType: 'image/png',
+            });
+          },
+        }),
+    });
+    await expect(page).toHaveURL(url => url.origin === config.baseUrl.origin &&
+      url.pathname === '/mx/checkout/one' && url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
+  });
+  await test.step('Verify whether Delivery stayed fixed while scrolling', async () => {
+    assertStickySamples(samples, 'Checkout payment navigation');
   });
 }

@@ -6,6 +6,16 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('MX mobile checkout uses an isolated guest only for the direct S2 run by default', () => {
+  const run = (id, env = {}) => plan(['sam', id, '--env=S2', '--headed'], env).env;
+  const mobile = run('SAM-25016');
+  assert.equal(mobile.MX_QST_STICKY_IDENTITY, 'guest');
+  assert.equal(mobile.ALLOW_PAYMENT_SUBMIT, '0');
+  assert.equal(mobile.ALLOW_ORDER_SUBMIT, '0');
+  assert.equal(run('SAM-25016', { MX_QST_STICKY_IDENTITY: 'registered' }).MX_QST_STICKY_IDENTITY, 'registered');
+  assert.equal(run('SAM-25015').MX_QST_STICKY_IDENTITY, undefined);
+});
+
 test('isolated pymesmx checks still need exclusive EPP when Base Store is under maintenance', () => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const busy = Object.assign(Error('maintenance'), {code:'AUTH_BUSY',keepAlive:true});

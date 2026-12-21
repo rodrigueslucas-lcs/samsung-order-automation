@@ -18,6 +18,45 @@ const { getPeQstConfig } = peConfigModule;
 const { recordBusinessEvidence } = evidenceContext;
 const { getPeQstEvidenceMetadata } = peEvidenceMetadata;
 
+import homeLogin from '../../../../../flows/pe/qstHomeLogin.cjs';
+import primary from '../../../../../utils/pePrimaryCredentials.cjs';
+import { verifyHomeLogin } from '../../../../../flows/smb/qstHomeLogin';
+
+if (process.env.PE_QST_HOME_LOGIN && process.env.PE_QST_TARGET_IDS === 'SAM-25055') {
+  test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+}
+
+test("SAM-25055 @qst @pe @base-store @safe @registered - Login Home page", async ({ browser }, testInfo) => {
+  test.setTimeout(420000);
+  recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata("SAM-25055"));
+
+  const config = getPeQstConfig();
+  if (homeLogin.interactiveHomeLogin(config, testInfo)) {
+    const proof = await verifyHomeLogin(browser, config, 'PE', primary.resolveRuntimeCredentials());
+    recordBusinessEvidence(testInfo, { ...getPeQstEvidenceMetadata('SAM-25055'), loginMode: 'interactive', ...proof });
+  } else {
+    if (!hasPeAuthState()) throw Error('BLOCKED: PE Home requires an authenticated session.');
+    const auth = getPeAuthState();
+    const context = await browser.newContext({ storageState: PE_AUTH_STATE_PATH });
+    try {
+      await auth.applyAuthSessionStorage(context);
+      const page = await context.newPage();
+      await test.step("Validate authenticated PE storefront session", async () => {
+        await auth.validateAuthenticatedSession(page);
+      });
+
+      const finalUrl = new URL(page.url());
+      expect(finalUrl.hostname).toBe(config.baseUrl.hostname);
+      expect(finalUrl.pathname.toLowerCase()).toBe("/pe/");
+
+      testInfo.annotations.push({
+        type: "qst-reuse-note",
+        description: "Restored authenticated PE session is validated on Home. This reuses the proven ST2 auth-state pattern; refresh/export remains a legitimate human-auth bootstrap, not an SSO bypass.",
+      });
+    } finally { await context.close(); }
+  }
+});
+
 test.describe("PE QST - authenticated safe reuse", () => {
   test.describe.configure({ timeout: 180000 });
   test.use({ storageState: hasPeAuthState() ? PE_AUTH_STATE_PATH : undefined });
@@ -30,26 +69,6 @@ test.describe("PE QST - authenticated safe reuse", () => {
     );
     const auth = getPeAuthState();
     await auth.applyAuthSessionStorage(context);
-  });
-
-  test("SAM-25055 @qst @pe @base-store @safe @registered @reuse - Login Home page", async ({ page }, testInfo) => {
-    test.setTimeout(180000);
-    recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata("SAM-25055"));
-
-    const auth = getPeAuthState();
-    await test.step("Validate authenticated PE storefront session", async () => {
-      await auth.validateAuthenticatedSession(page);
-    });
-
-    const config = getPeQstConfig();
-    const finalUrl = new URL(page.url());
-    expect(finalUrl.hostname).toBe(config.baseUrl.hostname);
-    expect(finalUrl.pathname.toLowerCase()).toBe("/pe/");
-
-    testInfo.annotations.push({
-      type: "qst-reuse-note",
-      description: "Restored authenticated PE session is validated on Home. This reuses the proven ST2 auth-state pattern; refresh/export remains a legitimate human-auth bootstrap, not an SSO bypass.",
-    });
   });
 
   test("SAM-25057 @qst @pe @base-store @destructive @registered - Place an order and look up current and previous orders", async ({page}, testInfo) => {

@@ -1537,24 +1537,25 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
-        "evidence": "test-results/sam/mx/s2/a8c8d1d9-c5ab-4a78-a6ed-c716b7c30882/results.json",
+        "status": "FAIL",
+        "commit": "6a2de805efa9c534e0808df203bf83dfc88cc6db",
+        "evidence": "test-results/sam/mx/s2/2e1ffc1f-d6ef-4bcb-9b38-5522744ef4c8/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "skipped",
+        "rawPlaywrightStatus": "failed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-21T15:51:20.776Z",
-        "resultSha256": "01d1b826976066445b4baa856d92eee85a6e05bdab84eff4a5b2d6f661011abb",
-        "reason": "Guest Cart fixed 1/1/1. Delivery inline 0/0/0 at standard positions, fully visible at extra scroll 2099px. Known blocker, no PASS.",
-        "command": "MX_QST_STICKY_IDENTITY=guest MX_QST_SKU=SM-F956BDBMLTM npm run sam -- SAM-25016 --env=S2 --headless"
+        "at": "2026-12-21T23:46:53.690Z",
+        "resultSha256": "fb1071c47bbb6e9f2f04a0abbfdf56880cc6ee72e3d3ba2dc8b20eb81f023463",
+        "reason": "Guest Cart fixed 1/1/1. Selected Recycling, scrolled to Continuar, clicked and verified payment methods. Delivery Continuar was inline with visibility ratios 0/0/0. No payment submitted.",
+        "command": "npm run sam -- SAM-25016 --env=S2 --headed"
       },
       "implementationEvidence": {
         "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
-        "validation": "Real mobile touch context. Verify the Cart CTA and the Checkout payment navigation inside a sticky/fixed container and in viewport at top, middle and bottom."
+        "validation": "Real mobile touch context. Verify the Cart CTA and the Checkout payment navigation inside a sticky/fixed container and in viewport at top, middle and bottom.",
+        "guestS2": "flows/mx/guestSticky.js measures Cart and Delivery before scrolling to Continue. It checks payment readiness before evaluating the recorded Delivery positions."
       },
       "runtimeHistory": [
         {
@@ -1589,6 +1590,22 @@
           "resultSha256": "be7c51bc841cdb5bddbb9c887de28cd7f777e5940dc6df2ef2034e6e0fa227c0",
           "reason": "Cart sticky. Delivery has no fixed or sticky ancestor. Extra viewport probe proved the native inline CTA with ratios 0/1/0. No RT assigned.",
           "command": "npm run sam -- SAM-25016 --headless"
+        },
+        {
+          "status": "BLOCKED",
+          "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
+          "evidence": "test-results/sam/mx/s2/a8c8d1d9-c5ab-4a78-a6ed-c716b7c30882/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "skipped",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-21T15:51:20.776Z",
+          "resultSha256": "01d1b826976066445b4baa856d92eee85a6e05bdab84eff4a5b2d6f661011abb",
+          "reason": "Guest Cart fixed 1/1/1. Delivery inline 0/0/0 at standard positions, fully visible at extra scroll 2099px. Known blocker, no PASS.",
+          "command": "MX_QST_STICKY_IDENTITY=guest MX_QST_SKU=SM-F956BDBMLTM npm run sam -- SAM-25016 --env=S2 --headless"
         }
       ]
     },
@@ -1950,7 +1967,7 @@
       "spec": "tests/markets/pe/qst/base-store/authenticated-safe.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+        "Interactive S2 Home sign-in requires human verification and a successful live identity recheck. The campaign checks a restored session."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -1966,9 +1983,28 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "commit": "af6d66eb5b288f4090af53ee49a45acdc5d20d21",
+        "evidence": "test-results/sam/pe/s2/8a134cd2-5bb0-41ff-81d5-d6a84960549f/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": true,
+        "at": "2026-12-21T23:23:25.191Z",
+        "resultSha256": "deda6f0e3437f512c264ef1c179da7c2bb64faca6a4ae224bdee5ddadd179355",
+        "reason": "Assisted sign-in reached Home and logout was visible. Final registered identity check failed after opening the profile. Latest-response wait pending live revalidation.",
+        "command": "$env:PE_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-25055 --env=S2 --headed"
+      },
+      "implementationEvidence": {
+        "flow": "flows/smb/qstHomeLogin.js",
+        "command": "$env:PE_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-25055 --env=S2 --headed",
+        "assertions": [
+          "Anonymous PE Home to Samsung Account, assisted login, expected registered user and visible logout on Home"
+        ],
+        "paymentSubmit": false
       }
     },
     {
