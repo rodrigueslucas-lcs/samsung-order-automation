@@ -29,10 +29,28 @@ function nativeModes(payload) {
   return { count: modes.length, pickup: modes.filter(m => m.clickAndCollect).length };
 }
 
+async function singleModeTabs(delivery) {
+  // CO S2 with one home option renders a composite label and a separate
+  // selected, hidden Entrega tab. Neither element alone proves the mode.
+  const tabs = delivery.locator('[role="tab"]');
+  const visible = tabs.filter({ visible: true });
+  const selected = delivery.locator('[role="tab"][aria-selected="true"]')
+    .filter({ visible: false, hasText: /^\s*Entrega\s*$/i });
+  return {
+    total: await tabs.count(),
+    selectedHome: await selected.count(),
+    visibleHome: await visible.count() === 1 && await visible.getAttribute('aria-selected') === null &&
+      /\bEntrega\b/i.test(await visible.innerText()),
+  };
+}
+
 function homeOnly(state) {
-  return state.homeTab === 1 && state.homeModes > 0 && state.pickupTabs === 0 &&
+  const tabs = state.singleModeTabs;
+  const composite = state.homeTab === 0 && state.homeModes === 1 && state.native?.count === 1 &&
+    tabs?.total === 2 && tabs.selectedHome === 1 && tabs.visibleHome === true;
+  return (state.homeTab === 1 || composite) && state.homeModes > 0 && state.pickupTabs === 0 &&
     state.pickupControls === 0 && state.alertsOrProgress === 0 &&
     state.native?.count > 0 && state.native.pickup === 0;
 }
 
-module.exports = { cartPath, assertPersisted, nativeModes, homeOnly, pickupName, storeName, verifySummary };
+module.exports = { cartPath, assertPersisted, nativeModes, singleModeTabs, homeOnly, pickupName, storeName, verifySummary };

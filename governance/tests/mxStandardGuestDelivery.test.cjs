@@ -22,6 +22,29 @@ async function fixture({groups=1,checked=false,duplicate=false,status=200,origin
  }finally{await context.close()}
 }
 test('already-selected Standard does not wait for a nonexistent update',async()=>fixture({checked:true},async(p,c,s)=>{await select(p,c);assert.equal(s.posts,0);assert.equal(s.invoices,1);assert.match(p.url(),/CHECKOUT_STEP_PAYMENT/)}));
+test('SAM-25015 waits for both S25+ defaults while preserving the mobile layout observer and operator SKU',async()=>{
+  const mobile=fs.readFileSync('flows/smb/dstMobileUi.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export /g,'');
+  const observe=()=>{};
+  const env={};
+  const run=vm.runInNewContext(mobile+'\nreachMobileMxPayment;',{
+    URL,process:{env},reachClGuestPayment(){},
+    reachMxGuestPayment(page,product,email,options){
+      assert.equal(options.observeLayout,observe);
+      return {product,delivery:options.selectMobileDelivery(page,{})};
+    },
+    selectMxStandardDeliveryAndContinue:(_page,_checkout,options)=>options,
+  });
+  const config={environment:'S2',sku:'SM-F741BAKJLTM',baseUrl:'https://stg2.shop.samsung.com/mx/'};
+  const chosen=run({},config,observe);
+  assert.equal(chosen.product.sku,'SM-S936BDBMLTM');
+  assert.equal(chosen.delivery.waitForGroupDefaults,true);
+  assert.equal(chosen.delivery.acceptProductConditions,true);
+  env.MX_QST_SKU=config.sku;
+  const override=run({},config,observe);
+  assert.equal(override.product,config);
+  assert.equal(override.delivery.waitForGroupDefaults,false);
+  assert.equal(override.delivery.acceptProductConditions,false);
+});
 test('MX home delivery waits for both pending defaults before choosing Standard only once',async()=>fixture({groups:2},async(p,c,s)=>{
   await p.evaluate(()=>{
     const labels=document.querySelectorAll('label');

@@ -21,6 +21,9 @@ async function requirePickup(delivery, tab, info, latestModes) {
       alertsOrProgress: await delivery.locator('[aria-busy="true"],[role="progressbar"],mat-spinner,[role="alert"],mat-error')
         .filter({ visible: true }).count(),
     };
+    if (state.homeTab === 0 && state.homeModes === 1 && state.native?.count === 1) {
+      state.singleModeTabs = await pickup.singleModeTabs(delivery);
+    }
     await info.attach('CO delivery availability', { body: JSON.stringify(state), contentType: 'application/json' });
     if (state.homeTab === 1) await info.attach('CO available delivery tab', { body: await home.screenshot(), contentType: 'image/png' });
     if (state.homeModes) await info.attach('CO first available delivery offer', { body: await offers.first().screenshot(), contentType: 'image/png' });

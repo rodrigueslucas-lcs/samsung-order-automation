@@ -18,6 +18,8 @@ function reachMobileMxPayment(page, config, observeLayout) {
     observeLayout,
     selectMobileDelivery: (currentPage, checkout) => selectMxStandardDeliveryAndContinue(currentPage, checkout, {
       acceptProductConditions: product.sku === 'SM-S936BDBMLTM',
+      // The S25+ and its gift load separate delivery defaults after the labels appear.
+      waitForGroupDefaults: product.environment === 'S2' && product.sku === 'SM-S936BDBMLTM',
     }),
   });
 }
