@@ -1,11 +1,18 @@
 // Pure classification: visible shell/footer content never proves EPP access.
-function classifyEppAccess({ url, rootUrl, body = "", corporateEmailVisible = false, codeVisible = false, codeRejected = false, commerceVisible = false, authenticatedHomepageVisible = false }) {
+function classifyEppAccess({ url, rootUrl, body = "", corporateEmailVisible = false, codeVisible = false, partnerVisible = false, codeRejected = false, commerceVisible = false, authenticatedHomepageVisible = false }) {
   const current = new URL(url);
   const root = new URL(rootUrl);
   if (current.origin !== root.origin || !current.pathname.startsWith(root.pathname)) {
     return { status: "BLOCKED", reason: "OUTSIDE_EPP_STORE" };
   }
   if (codeVisible && codeRejected) return { status: 'BLOCKED', reason: 'VERIFICATION_CODE_REJECTED' };
+  // PE VIP membership holders enter directly. The signed-in partner form
+  // is an entitlement gate, not a prompt for another verification code.
+  if (root.href === 'https://stg2.shop.samsung.com/pe/multistore/pe_membership_vip/pe_membership_vip/' &&
+      current.pathname.replace(/\/$/, '') === root.pathname + 'registration' &&
+      partnerVisible && codeVisible && /Cerrar sesi[oó]n|Sign out/i.test(body) && /Partner Code/i.test(body)) {
+    return { status: 'BLOCKED', reason: 'PE_VIP_MEMBERSHIP_REQUIRED' };
+  }
   // Programme verification forms can show the registered email alongside
   // their access-code field. That email alone does not request activation.
   if (codeVisible && /auth\/multistore|\/registration\/?$/i.test(current.pathname)) {
@@ -37,6 +44,7 @@ async function observeEppAccess(page, config) {
       return { body: document.body?.innerText || "",
         corporateEmailVisible: [...document.querySelectorAll('input[type="email"]')].some(visible),
         codeVisible: codeInputs.length>0,
+        partnerVisible: [...document.querySelectorAll('mat-select,select,[role="combobox"]')].some(visible),
         codeRejected: [...document.querySelectorAll('mat-error,.mat-mdc-form-field-error,[role="alert"]')].some(e => visible(e) &&
           (/c[oó]digo.*(?:inv[aá]lido|incorrecto|no\s+(?:es\s+)?v[aá]lido)|invalid.*verification code|verification code.*invalid/i.test(e.textContent)||
            (hasCodeValue&&/c[oó]digo.*v[aá]lido/i.test(e.textContent)))),

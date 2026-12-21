@@ -2,6 +2,14 @@
 
 Only dependencies that cannot be resolved from the repository are listed here.
 
+## PE S2 Membership VIP access, 2026-12-21
+
+QA confirmed that active Membership grants direct entry to the VIP storefront.
+The signed-in registration screen with a mandatory Partner Code and an Access Code
+indicates missing VIP access. There is no partner to select on this screen.
+Confirm active Membership for the QA identity before revalidating direct entry,
+server identity and programme access. Earlier product orders do not prove a subscription purchase.
+
 ## Latest targeted progress, 2026-10-29 (console evidence retained)
 
 PE S2 membership VIP SAM-25138 and SAM-25140 passed with the same single causal

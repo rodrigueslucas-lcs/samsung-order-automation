@@ -7,13 +7,13 @@ let browser;
 test.before(async () => { browser = await chromium.launch({ headless: true }); });
 test.after(async () => { await browser?.close(); });
 
-async function observe(html, suffix = "registration") {
+async function observe(html, suffix = "registration", rootUrlOverride = rootUrl) {
   const context = await browser.newContext();
   try {
     const page = await context.newPage();
     await page.route("**/*", route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
-    await page.goto(new URL(suffix, rootUrl).href);
-    return await observeEppAccess(page, { rootUrl });
+    await page.goto(new URL(suffix, rootUrlOverride).href);
+    return await observeEppAccess(page, { rootUrl: rootUrlOverride });
   } finally { await context.close(); }
 }
 
@@ -70,3 +70,14 @@ test('observed programme greeting is UI evidence only and never replaces the ind
 test('observed CO verified-account dialog supports Seguir comprando without resubmitting a code',async()=>{const context=await browser.newContext();try{const page=await context.newPage();await page.setContent('<div role="dialog"><p>¡Éxito! Tu cuenta ha sido verificada.</p><button>Seguir comprando</button></div>');assert.ok(await findEppVerifiedContinue(page));}finally{await context.close();}});
 
 test('observed CL code acceptance advances Comenzar a Comprar only after proven success',async()=>{const context=await browser.newContext();try{const page=await context.newPage();await page.setContent('<button>Comenzar a Comprar</button>');assert.equal(await findEppVerifiedContinue(page),null);await page.setContent('<div role="dialog"><h2>Cuenta verificada</h2><p>¡Logrado! Su cuenta ha sido verificada.</p><button>Comenzar a Comprar</button></div>');const button=await findEppVerifiedContinue(page);assert.ok(button);await button.click();assert.equal(await page.locator('input').count(),0);}finally{await context.close();}});
+
+test('only the signed-in PE S2 VIP partner registration requires active Membership', async () => {
+  const vip = new URL('https://stg2.shop.samsung.com/pe/multistore/pe_membership_vip/pe_membership_vip/');
+  const form = '<mat-select role="combobox">Partner Code</mat-select><input placeholder="Access Code"><button disabled>Continuar</button>';
+  const html = '<button>Cerrar sesión</button>' + form;
+  assert.deepEqual(await observe(html, 'registration', vip), { status: 'BLOCKED', reason: 'PE_VIP_MEMBERSHIP_REQUIRED' });
+  assert.equal((await observe(html)).status, 'CODE_REQUIRED');
+  assert.equal((await observe(form, 'registration', vip)).status, 'CODE_REQUIRED');
+  assert.equal((await observe(html, 'auth/multistore', vip)).status, 'CODE_REQUIRED');
+  assert.equal((await observe('<div class="product-card">Product</div>', '', vip)).status, 'READY');
+});

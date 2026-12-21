@@ -158,29 +158,6 @@ function manualProgrammeRevalidation(config, args = [], env = process.env) {
     config.programPolicy?.knownStatus === 'BLOCKED_CALLBACK_TO_PRODUCTION';
 }
 
-function manualVipGate(config, page, state, env = process.env) {
-  if (config.market !== 'PE' || config.environment !== 'S2' || config.authSlot !== 'primary' ||
-      config.program !== 'pe_membership_vip' || config.verificationCode ||
-      env.EPP_AUTH_MAINTENANCE === '1' || env.EPP_AUTH_RESUME_ONLY === '1' || env.CI || env.JENKINS_URL ||
-      state.status !== 'CODE_REQUIRED' || state.reason !== 'VERIFICATION_CODE_GATE' ||
-      config.rootUrl.href !== 'https://stg2.shop.samsung.com/pe/multistore/pe_membership_vip/pe_membership_vip/' ||
-      !isEppPage(page, config)) return false;
-  const path = new URL(page.url()).pathname.slice(config.rootUrl.pathname.length);
-  return /^(?:auth\/multistore|registration)\/?$/.test(path);
-}
-
-async function prepareVipEmail(field, expected) {
-  if (!(await field.isVisible())) return;
-  const current = (await field.inputValue()).trim().toLowerCase();
-  const matches = value => value === expected.trim().toLowerCase();
-  if (current && matches(current)) return;
-  if (!current && await field.isEditable()) {
-    await field.fill(expected, { timeout: 10000 });
-    if (matches((await field.inputValue()).trim().toLowerCase())) return;
-  }
-  throw Object.assign(new Error('VIP identity cannot be verified.'), { exitCode: 78, eppReason: 'EPP_IDENTITY_REQUIRED' });
-}
-
 async function refresh(market, environment) {
   const config = getEppConfig(market, { ...process.env, ENVIRONMENT: environment, [`${String(market).toUpperCase()}_QST_ENVIRONMENT`]:environment });
   if(config.programPolicy?.allowAutomaticRetry===false&&(process.env.EPP_AUTH_MAINTENANCE==='1'||config.programPolicy.knownStatus!=='AUTHENTICATED_STOREFRONT_ENTITLEMENT_UNKNOWN')&&!manualProgrammeRevalidation(config,process.argv.slice(4)))throw Object.assign(new Error('Programme is excluded from automatic login; independent investigation required.'),{exitCode:78,eppReason:config.programPolicy.knownStatus});
@@ -371,12 +348,16 @@ async function refresh(market, environment) {
     if(callbackStatus)report('callback BROKEN_400 · canonical programme recovery once; login is not repeated');
     const email = page.locator('input[type="email"]:visible').first();
     const code = page.getByRole("textbox", { name: /verification|access code|c[oó]digo|clave de acceso/i }).or(page.getByPlaceholder(/verification|access code|c[oó]digo|clave de acceso/i)).filter({ visible: true }).first();
-    let deadline = Date.now() + 60000;
-    let state, codeSubmitted = false, confirmationAttempted = false, prompted = false;
+    const deadline = Date.now() + 60000;
+    let state, codeSubmitted = false, confirmationAttempted = false;
     do {
       if (codeSubmitted && await recoverActivatedEppLanding(page, config)) report('approved code completed activation; verifying canonical programme');
       await installEppOverlayDismissal(page,config);
       const gate = await observe(page, config);
+      if (gate.reason === 'PE_VIP_MEMBERSHIP_REQUIRED') {
+        report('PE VIP requires active Membership for direct access. No Partner Code or Access Code submitted.');
+        throw Object.assign(new Error('Active Membership required.'), { exitCode: 78, eppReason: gate.reason });
+      }
       if (gate.reason === 'VERIFICATION_CODE_REJECTED') throw Object.assign(new Error('Configured EPP code rejected; no repeat submit.'), { exitCode: 78, eppReason: gate.reason });
       const confirmation = confirmationAttempted ? null : await findEppVerifiedContinue(page);
       if (confirmation) {
@@ -405,62 +386,14 @@ async function refresh(market, environment) {
         }
         throw Object.assign(new Error("Corporate EPP activation requires the approved email link; email prepared, no repeated link request."), { exitCode: 79, eppReason: "CORPORATE_ACTIVATION_REQUIRED" });
       }
-      const vip = !codeSubmitted && manualVipGate(config, page, state);
-      const programmeCode = vip ? process.env.PE_S2_VIP_ACCESS_CODE : config.verificationCode;
-      if (vip && !programmeCode && !prompted && await code.isVisible()) {
-        prompted = true;
-        report('HUMAN_REQUIRED · enter the approved VIP access code directly in the programme window');
-        deadline = Date.now() + interactiveTimeout;
-      }
-      if (!codeSubmitted && programmeCode && await code.isVisible()) {
+      if (!codeSubmitted && config.verificationCode && await code.isVisible()) {
         codeSubmitted = true;
         // The approved code gate also requires the configured member email.
         // This is distinct from requesting an email-only corporate activation.
-        if (vip) {
-          report('VIP registration gate visible; checking member identity');
-          await prepareVipEmail(email, credentials.email);
-        } else if (await email.isVisible()) await email.fill(credentials.email);
-        if (vip && (!manualVipGate(config, page, state) || await code.inputValue())) {
-          throw Object.assign(new Error('Programme gate changed; no automatic submit.'), { exitCode: 78, eppReason: 'VERIFICATION_CODE_GATE' });
-        }
-        if (vip) report('VIP member field checked; preparing verification');
-        await code.fill(programmeCode);
+        if (await email.isVisible()) await email.fill(credentials.email);
+        await code.fill(config.verificationCode);
         const submit = page.getByRole("button", { name: /^Continuar$|^Continue$|^Validar$/i }).filter({ visible: true }).first();
-        if (vip) {
-          await code.blur();
-          const inspectForm = () => code.evaluate(input => {
-            const form = input.closest('form') || document;
-            return {
-              valid: input.validity?.valid === true, invalid: input.getAttribute('aria-invalid') === 'true',
-              requiredMissing: form.querySelectorAll('input:required:invalid').length,
-              minLength: input.minLength, maxLength: input.maxLength,
-              unchecked: form.querySelectorAll('input[type="checkbox"]:not(:checked)').length,
-              empty: Array.from(form.querySelectorAll('input')).filter(el =>
-                el.offsetWidth && ['text','email','tel','password'].includes(el.type) && !el.value).map(el => el.type),
-              buttons: Array.from(form.querySelectorAll('button')).filter(b => b.offsetWidth).map(b => ({
-                disabled:b.disabled, type:b.type, action:/^(Continuar|Continue|Validar)$/i.test(b.innerText.trim())
-              })),
-            };
-          });
-          report('VIP verification entered; checking submit readiness ' + JSON.stringify(await inspectForm()));
-          try { await submit.click({trial:true,timeout:5000}); }
-          catch (error) {
-            if (error.name === 'TimeoutError' && await submit.isVisible() && await submit.isDisabled() &&
-                manualVipGate(config,page,await observe(page,config))) {
-              report('HUMAN_REQUIRED · VIP action disabled, review programme requirements in the open window ' + JSON.stringify(await inspectForm()));
-              deadline = Date.now() + interactiveTimeout;
-              continue;
-            }
-            report('VIP form not submitted ' + JSON.stringify(await inspectForm()));
-            throw error;
-          }
-          if (!manualVipGate(config,page,await observe(page,config))) {
-            throw Object.assign(new Error('VIP registration changed before submit.'), { exitCode: 78, eppReason: 'VERIFICATION_CODE_GATE' });
-          }
-          report('VIP verification ready; submitting once');
-          await submit.click({timeout:10000});
-          report('VIP submit clicked; awaiting programme response');
-        } else if (await submit.isVisible()) await submit.click();
+        if (await submit.isVisible()) await submit.click();
         else await code.press("Enter");
       }
       await page.waitForTimeout(500);
@@ -538,4 +471,4 @@ if (require.main === module) refresh(process.argv[2], process.argv[3] || "S2").c
   console.error(`[auth:epp] ${status} · ${error.eppStage || "PRECONDITIONS"} · ${error.eppReason || code} · inspect the preceding cleanup outcome; no raw provider error or credential printed.`);
   process.exitCode = error.exitCode || 1;
 });
-module.exports = { prepareVipEmail, manualVipGate, freshEppAccountPage, navigateFreshEppProgrammeEntry, isProvenEppRenderBlock, assertEppPasswordOutcome, closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };
+module.exports = { freshEppAccountPage, navigateFreshEppProgrammeEntry, isProvenEppRenderBlock, assertEppPasswordOutcome, closeUnattachedEndedEppBrowser, closeRecordedEppProviderDenial, prepareConfiguredEppIdentity, canContinueApprovedProgrammeGate, refresh, observe, isEppPage, needsEppBootstrap, prepareEppCookie, recoverActivatedEppLanding, assertEppAuthContinuation, reuseNativeEppSession, manualProgrammeRevalidation, completeEppAccountLogin };

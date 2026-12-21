@@ -42,7 +42,7 @@ async function closeBlockedEppAuthBrowser(browser, { market, environment, rootUr
   if (root.origin !== origin || !new RegExp(`^/${market}/multistore/[a-z0-9_]+/[a-z0-9_]+/$`).test(root.pathname) || root.search || root.hash) {
     throw Error('Blocked EPP cleanup requires an exact staging programme root.');
   }
-  const terminal = new Set(['CORPORATE_ACTIVATION_REQUIRED', 'VERIFICATION_CODE_REJECTED', 'COMMERCE_CONTENT_NOT_RENDERED', 'EPP_COMMERCE_NOT_RENDERED', 'VERIFICATION_CODE_GATE', 'ACCESS_GATE_VISIBLE']);
+  const terminal = new Set(['PE_VIP_MEMBERSHIP_REQUIRED', 'CORPORATE_ACTIVATION_REQUIRED', 'VERIFICATION_CODE_REJECTED', 'COMMERCE_CONTENT_NOT_RENDERED', 'EPP_COMMERCE_NOT_RENDERED', 'VERIFICATION_CODE_GATE', 'ACCESS_GATE_VISIBLE']);
   if (humanRequired || !terminal.has(reason) || recordedReason !== reason || !browser?.isConnected()) return false;
   const endedProgrammeOnly = () => {
     const pages = browser.contexts().flatMap(context => context.pages()).filter(page => !page.isClosed());

@@ -98,7 +98,7 @@ async function verifyEppSnapshot(config, snapshot, { expectedEmail, timeout = 60
       await proof.settle();
       // A definitive programme gate is not a rejected Samsung credential.
       // Repeating login cannot activate a corporate programme or fix its code.
-      if(['CORPORATE_ACTIVATION_REQUIRED','VERIFICATION_CODE_REJECTED'].includes(ui.reason)) {
+      if(['CORPORATE_ACTIVATION_REQUIRED','VERIFICATION_CODE_REJECTED','PE_VIP_MEMBERSHIP_REQUIRED'].includes(ui.reason)) {
         const identity=proof.snapshot();
         if(ui.reason==='CORPORATE_ACTIVATION_REQUIRED'&&identity.accessAccepted&&
           ['SERVER_AUTH_REJECTED','SERVER_IDENTITY_NOT_PROVEN'].includes(identity.reason)){
