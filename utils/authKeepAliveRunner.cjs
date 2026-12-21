@@ -208,7 +208,21 @@ function limitConcurrency(maximum) {
     finally { const next = pending.shift(); if (next) next(); else active--; }
   };
 }
-async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MARKET_SLOTS), publish = true, retrySecurityBlocked = false, verifyOnly = false, env = process.env, onEvent = () => {} } = {}, { verify = verifyIdentity, recover = recoverIdentity, resume = resumeIdentity, captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser, browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed, finalize = packageAndPublishMarket, acquireMarket = acquireMarketLease, readState = readCheckpoint, saveState = saveCheckpoint, hash = fileHash, log = console.log, now = Date.now, reapVerifiers=async()=>({tracked:0,active:0,closed:0,absent:0,unproven:0}) } = {}) {
+// A healthy storefront is not evidence of a valid session. Only a confirmed
+// SAP maintenance page can suppress this cycle's browser checks before leasing.
+async function storefrontMaintenance(market, environment, get = fetch) {
+  if (environment !== 'S2' || !Object.hasOwn(MARKET_SLOTS, market)) return false;
+  const endpoint = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/' + market + '/currentConfig';
+  const response = await get(endpoint, { redirect: 'manual', signal: AbortSignal.timeout(5000),
+    headers: { Origin: 'https://stg2.shop.samsung.com', Referer: 'https://stg2.shop.samsung.com/' } });
+  if (response.status !== 503) {
+    await response.body?.cancel();
+    return false;
+  }
+  return /<title>\s*SAP Commerce Cloud\s*-\s*Maintenance\s*<\/title>/i.test(await response.text());
+}
+
+async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MARKET_SLOTS), publish = true, retrySecurityBlocked = false, verifyOnly = false, env = process.env, onEvent = () => {} } = {}, { verify = verifyIdentity, maintenance = verify === verifyIdentity ? storefrontMaintenance : null, recover = recoverIdentity, resume = resumeIdentity, captureBrowser = require('./authBrowserLifecycle.cjs').captureAuthBrowser, browserClosed = require('./authBrowserLifecycle.cjs').authBrowserClosed, finalize = packageAndPublishMarket, acquireMarket = acquireMarketLease, readState = readCheckpoint, saveState = saveCheckpoint, hash = fileHash, log = console.log, now = Date.now, reapVerifiers=async()=>({tracked:0,active:0,closed:0,absent:0,unproven:0}) } = {}) {
   const target = normalizeEnvironment(environment);
   let processCleanup;try{processCleanup=await reapVerifiers();}catch{processCleanup={unproven:1};}
   if (!Array.isArray(markets) || !markets.length || markets.some(m => !MARKET_SLOTS[m])) throw new Error('Unsupported keep-alive market scope.');
@@ -219,7 +233,22 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
   const records = selected.map(market => ({market, checked:MARKET_SLOTS[market].map(slot=>({market,environment:target,slot}))}));
   const fail = (record,status='FAILED') => {record.checked=record.checked.map(({market,environment,slot})=>({market,environment,slot,status}));record.failed=true;};
   try {
+    if (maintenance && target === 'S2') {
+      await Promise.all(records.map(async record => {
+        let unavailable;
+        try { unavailable = await maintenance(record.market, target); }
+        catch { return; } // Inconclusive network probes fall back to the real verifier.
+        if (unavailable !== true) return;
+        record.failed = true;
+        record.finished = true;
+        record.checked = record.checked.map(identity => ({ ...identity, status:'TRANSIENT_ERROR',
+          reason:'STOREFRONT_MAINTENANCE', attempts:0, code:21 }));
+        for (const identity of record.checked) notify(identity);
+        log('[auth:keepalive] ' + record.market.toUpperCase() + ' currentConfig HTTP 503 SAP maintenance. Sessions unchanged.');
+      }));
+    }
     for (const record of records) {
+      if (record.failed) continue;
       try {
         record.release=acquireMarket(record.market,target,{env,purpose:'keepalive'});
         record.env={...env,...record.release.env};
@@ -454,4 +483,4 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
   return {environment:target,identities,finalized,blocking,busy,processCleanup,ok:!processCleanup.unproven&&blocking.length===0&&busy.length===0&&finalized.every(r=>r.status==='READY')};
 }
 
-module.exports = { MARKET_SLOTS, PACKAGE_SCRIPTS, PUBLISH_SCRIPTS, sessionBundlePath, fileHash, identityEnv, runNodeScript, verifyIdentity, recoverIdentity, resumeIdentity, packageAndPublishMarket, runKeepAliveCycle, readCheckpoint, saveCheckpoint, limitConcurrency };
+module.exports = { storefrontMaintenance, MARKET_SLOTS, PACKAGE_SCRIPTS, PUBLISH_SCRIPTS, sessionBundlePath, fileHash, identityEnv, runNodeScript, verifyIdentity, recoverIdentity, resumeIdentity, packageAndPublishMarket, runKeepAliveCycle, readCheckpoint, saveCheckpoint, limitConcurrency };

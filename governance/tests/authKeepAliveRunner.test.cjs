@@ -331,3 +331,34 @@ test('a pending PE verification does not hold healthy CL or CO or publish a part
   } finally {resume();}
   assert.equal((await running).ok,true);
 });
+
+test('only the exact SAP maintenance response suppresses S2 checks', async () => {
+  const { storefrontMaintenance } = require('../../utils/authKeepAliveRunner.cjs');
+  const body = '<title>SAP Commerce Cloud - Maintenance</title>';
+  for (const [status,text,expected] of [[503,body,true],[503,'unavailable',false],[200,body,false],[403,body,false]]) {
+    const actual = await storefrontMaintenance('mx','S2',async (url,options) => {
+      assert.equal(new URL(url).pathname, '/tokocommercewebservices/v2/mx/currentConfig');
+      assert.equal(options.redirect,'manual');
+      return new Response(text,{status});
+    });
+    assert.equal(actual,expected);
+  }
+  assert.equal(await storefrontMaintenance('mx','S1',()=>assert.fail()),false);
+});
+
+test('S2 maintenance avoids both MX leases, login and publish, but other markets still verify', async () => {
+  const s=cycleFixture();
+  s.deps.maintenance=async market=>{ if(market==='co') throw Error('offline'); return market==='mx'; };
+  const result=await runKeepAliveCycle({},s.deps);
+  assert.equal(result.ok,false);
+  assert.equal(result.blocking.length,2);
+  for(const identity of result.blocking) {
+    assert.equal(identity.market,'mx');
+    assert.equal(identity.status,'TRANSIENT_ERROR');
+    assert.equal(identity.reason,'STOREFRONT_MAINTENANCE');
+    assert.equal(identity.attempts,0);
+  }
+  assert.equal(s.calls.some(x=>x.includes(':mx')),false);
+  assert.equal(s.saved.has('mx'),false);
+  for(const market of ['pe','cl','co']) assert.ok(s.calls.includes('finalize:'+market));
+});

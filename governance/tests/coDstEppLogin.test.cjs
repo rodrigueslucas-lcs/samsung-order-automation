@@ -178,3 +178,23 @@ test('login failure evidence distinguishes the landing page, identity and entitl
   assert.equal(proof.diagnostic().registered,false);
   proof.stop();
 });
+
+test('programme API failures are counted without recording URLs or accepting an unproven Home', async () => {
+  const { page, proof, navigate } = fixture();
+  const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/config?private=redacted';
+  const emit = url => {
+    page.emit('console', { type: () => 'error', text: () => url + ' blocked by CORS policy' });
+    page.emit('requestfailed', { method: () => 'GET', url: () => url, resourceType: () => 'fetch' });
+  };
+  emit('https://unrelated.example/private');
+  emit(api);
+  navigate(account);
+  emit(api);
+  const state = proof.diagnostic();
+  assert.equal(state.apiCorsErrors, 1);
+  assert.equal(state.apiReadFailures, 1);
+  assert.equal(JSON.stringify(state).includes('private'), false);
+  assert.equal(await proof.accepted(), false);
+  proof.stop();
+  for (const event of ['console', 'requestfailed']) assert.equal(page.listenerCount(event), 0);
+});

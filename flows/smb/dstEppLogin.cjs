@@ -61,6 +61,21 @@ function forMarket(market) {
     let rejected = false;
     const requests = new Map();
     const events = new EventEmitter();
+    // Record only aggregate browser signals on the programme page. A CORS
+    // message can contain the full request URL, including private parameters.
+    let apiCorsErrors = 0;
+    let apiReadFailures = 0;
+    const consoleMessage = message => {
+      if (message.type() !== 'error' || !isProgramme(page.url())) return;
+      const text = message.text();
+      if (text.includes(api + '/') && /blocked by CORS policy/i.test(text)) apiCorsErrors++;
+    };
+    const failedRead = request => {
+      if (request.method() === 'GET' && isProgramme(page.url()) &&
+          new URL(request.url()).origin === api && ['fetch', 'xhr'].includes(request.resourceType())) {
+        apiReadFailures++;
+      }
+    };
     const navigated = frame => {
       if (frame !== page.mainFrame()) return;
       const url = new URL(frame.url());
@@ -87,6 +102,8 @@ function forMarket(market) {
       events.emit('response', response);
     };
     page.on('framenavigated', navigated);
+    page.on('console', consoleMessage);
+    page.on('requestfailed', failedRead);
     page.on('request', requested);
     page.on('response', responded);
     return {
@@ -106,6 +123,7 @@ function forMarket(market) {
           url.origin === root.origin && url.pathname.startsWith(root.pathname) ? 'PROGRAMME_OTHER' : 'OTHER';
         const state = proof?.snapshot();
         return { destination, formSeen, rejected, pending: requests.size,
+          ...(apiCorsErrors || apiReadFailures ? { apiCorsErrors, apiReadFailures } : {}),
           registered: state?.userAccepted === true, entitlement: state?.accessAccepted === true,
           reason: state?.reason || 'NO_RETURNED_HOME_PROOF' };
       },
@@ -117,6 +135,8 @@ function forMarket(market) {
       },
       stop() {
         page.off('framenavigated', navigated);
+        page.off('console', consoleMessage);
+        page.off('requestfailed', failedRead);
         page.off('request', requested);
         page.off('response', responded);
         proof?.stop();
