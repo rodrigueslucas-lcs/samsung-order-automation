@@ -5,6 +5,23 @@ const entry = { id:'SAM-25043', market:'MX', store:'EPP', action:'switch' };
 const config = { market:'MX', environment:'S2', program:'pymesmx' };
 const standard = { postalCode:'01000', street:'Avenida Revolucion', exteriorNumber:'1000' };
 
+test('only the native address Edit is used when delivery also has an Edit', async () => {
+  const { chromium } = require('@playwright/test');
+  const cfg = require('../../config/markets/epp').getEppConfig('MX', { ENVIRONMENT:'S2', MX_EPP_PROGRAM:'pymesmx' });
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.route('**/*', route => route.fulfill({ contentType:'text/html', body:
+      '<section data-activestepname="CHECKOUT_STEP_DELIVERY">' +
+      '<div>Delivery<a class="actions__edit" href="?step=WRONG">Editar</a></div>' +
+      '<div><span class="address-details__delivery-address">Address</span>' +
+      '<a class="actions__edit" href="?step=CHECKOUT_STEP_DELIVERY">Editar</a></div></section>' }));
+    await page.goto(cfg.rootUrl.href + 'checkout/one?step=CHECKOUT_STEP_PAYMENT');
+    await mxEppSwitch(cfg, entry, {}).editDstDelivery(page);
+    assert.equal(new URL(page.url()).searchParams.get('step'), 'CHECKOUT_STEP_DELIVERY');
+  } finally { await browser.close(); }
+});
+
 test('pymesmx uses the existing unsaved QA variant only for the identical MX checkout fixture', async () => {
   const saved = { line1:'1000', line2:'Avenida Revolucion' };
   let fixture = standard;
