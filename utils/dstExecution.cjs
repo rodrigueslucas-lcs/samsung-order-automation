@@ -99,6 +99,8 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     PLAYWRIGHT_JSON_OUTPUT_FILE: path.join(artifact, 'results.json'),
     PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(artifact, 'html'), SMB_EVIDENCE_DIR: path.join(artifact, 'evidence'),
   });
+  // Account screens must not be copied into Playwright failure snapshots.
+  if (childEnv.DST_DIRECT_LOGIN_ID) childEnv.PLAYWRIGHT_NO_COPY_PROMPT = '1';
   return { market, store, priority, environment, cases, artifact, list: Boolean(options.list), childEnv, submit,
     command: [require.resolve('@playwright/test/cli'), 'test', ...new Set(cases.map(c => c.spec)),
       '--project=chromium', '--workers=1', '--retries=0', '--grep', `(?:${ids.join('|')})\\b`,

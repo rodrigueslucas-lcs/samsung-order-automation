@@ -12,7 +12,7 @@ async function closeRejectedAccountWindow(page,{includeSecurityBlocked=false,pro
 // Submit each credential step once. A CAPTCHA/MFA or warm SSO return is a
 // handoff, never a reason to submit email/password again or claim authentication.
 async function completeAccountLogin(page, { market, hostname, credentials, timeout = 600000,
-  now = Date.now, pause = ms => new Promise(resolve => setTimeout(resolve, ms)), log = console.log, resumeOnly = false, resumeEmailPhase = 'NONE', passwordAlreadySubmitted = false }) {
+  now = Date.now, pause = ms => new Promise(resolve => setTimeout(resolve, ms)), log = console.log, resumeOnly = false, resumeEmailPhase = 'NONE', passwordAlreadySubmitted = false, privateTestInput = false }) {
   if (!['mx', 'pe', 'co', 'cl'].includes(market) || !['stg.shop.samsung.com', 'stg2.shop.samsung.com'].includes(hostname)) throw new Error('Account login requires a known staging market.');
   const report = message => log(`[auth:login:${market}] ${message}`);
   const email = page.locator('input#account, input[type="email"], input[name="email"], #iptLgnPlnID').filter({ visible: true }).first();
@@ -45,7 +45,26 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     // A visible password input can still be read-only during initialization.
     // Wait for actionability within the flow budget, without replaying a fill.
     const remaining = Math.max(1, deadline - now());
-    try { await field.fill(value, {timeout:Math.min(field===password ? 10000 : 2000, remaining)}); }
+    try {
+      const timeout = Math.min(field === password ? 10000 : 2000, remaining);
+      if (privateTestInput) {
+        // Playwright includes fill values in test step titles. With recording
+        // disabled, use one origin-checked input event without a fill step.
+        await field.focus({ timeout });
+        await field.evaluate((input, { text, secret }) => {
+          if (location.origin !== 'https://account.samsung.com' || window !== window.top ||
+              !location.pathname.startsWith('/iam/') || !(input instanceof HTMLInputElement) ||
+              input.disabled || input.readOnly || !input.isConnected ||
+              (secret ? input.type !== 'password' : !['text', 'email'].includes(input.type)) ||
+              (input.value && input.value !== text)) throw Error('Unexpected account field');
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, text);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }, { text: value, secret: field === password }, { timeout });
+      } else {
+        await field.fill(value, { timeout });
+      }
+    }
     catch (error) {
       // Playwright's fill call log can contain the credential itself.
       const safe = new Error('Samsung Account field could not be populated.');
@@ -168,6 +187,7 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     }
     human = false; humanReported=false;
     if (url.pathname === '/iam/sign-in/status/terms') {
+      if (privateTestInput) throw reviewRequired();
       // Only the observed mandatory terms/privacy gate; no marketing consent.
       if (!termsSubmitted) {
         for (const id of ['TC', 'PN']) {

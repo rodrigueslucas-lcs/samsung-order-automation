@@ -1,3 +1,4 @@
+import account from '../../utils/authAccountLogin.cjs';
 import { test, expect } from '@playwright/test';
 import config from '../../config/markets/epp';
 import { bootstrapEppAccess } from '../eppStorefront';
@@ -14,7 +15,8 @@ export async function runEppLogin(browser, info, market) {
   const login = policy.forMarket(market);
   const cfg = config.getEppConfig(market);
   login.assertLoginRun(cfg, info);
-  const expectedEmail = session.getPrimaryEppCredentials(cfg).email;
+  const credentials = session.getPrimaryEppCredentials(cfg);
+  const expectedEmail = credentials.email;
   const context = await browser.newContext({
     ...desktop.desktopOptions({ width: 1920, height: 1080 }),
     storageState: { cookies: [], origins: [] }, serviceWorkers: 'block',
@@ -69,11 +71,26 @@ export async function runEppLogin(browser, info, market) {
         return new URL(page.url()).origin === 'https://account.samsung.com' && await field.isVisible();
       }, { timeout: 60000 }).toBe(true);
       proof.sawAccountForm();
-      console.log('[EPP] Complete sign-in and any CAPTCHA/MFA in the opened window.');
+      assertAllowed();
+      try {
+        await account.completeAccountLogin(page, {
+          market: market.toLowerCase(), hostname: cfg.rootUrl.hostname, credentials,
+          timeout: 240000, privateTestInput: true,
+          log(message) {
+            if (message.includes('HUMAN_REQUIRED')) console.log('[EPP] HUMAN_REQUIRED: complete CAPTCHA/MFA in this window.');
+            if (message.endsWith('configured email populated')) console.log('[EPP] Email populated.');
+            if (message.endsWith('configured password populated')) console.log('[EPP] Password populated.');
+          },
+        });
+      } catch (error) {
+        if (error.code === 'AUTH_SECURITY_BLOCKED') throw Error('BLOCKED: EPP_ACCOUNT_SECURITY_DENIED_NO_RETRY');
+        if (error.exitCode === 79) throw Error('BLOCKED: EPP_ACCOUNT_MANUAL_REVIEW_REQUIRED');
+        throw Error('EPP_ACCOUNT_SIGN_IN_FAILED_NO_RETRY');
+      }
       await expect.poll(async () => {
         assertAllowed();
         return proof.accepted();
-      }, { timeout: 240000, message: 'Registered user and programme access on the returned Home' }).toBe(true);
+      }, { timeout: 60000, message: 'Registered user and programme access on the returned Home' }).toBe(true);
     });
 
     await test.step('Check the authenticated programme homepage without navigating again', async () => {
@@ -89,6 +106,13 @@ export async function runEppLogin(browser, info, market) {
     evidence.recordBusinessEvidence(info, { zephyrId: login.id, market, store: 'EPP', suite: 'DST',
       environment: 'S2', programme: cfg.program, operatorAssisted: true, registeredHome: true,
       programmeAccess: true, logoutVisible: true });
+  } catch (error) {
+    if (proof) {
+      const summary = JSON.stringify(proof.diagnostic());
+      console.log('[EPP] Login proof ' + summary);
+      await info.attach('EPP login proof', { body: summary, contentType: 'application/json' });
+    }
+    throw error;
   } finally {
     proof?.stop();
     try { await guard?.dispose(); } finally { await context.close(); }

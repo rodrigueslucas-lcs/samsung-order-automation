@@ -100,6 +100,15 @@ function forMarket(market) {
         }
         formSeen = true;
       },
+      diagnostic() {
+        const url = new URL(page.url());
+        const destination = isHome(url) ? 'HOME' : url.origin === 'https://account.samsung.com' ? 'ACCOUNT' :
+          url.origin === root.origin && url.pathname.startsWith(root.pathname) ? 'PROGRAMME_OTHER' : 'OTHER';
+        const state = proof?.snapshot();
+        return { destination, formSeen, rejected, pending: requests.size,
+          registered: state?.userAccepted === true, entitlement: state?.accessAccepted === true,
+          reason: state?.reason || 'NO_RETURNED_HOME_PROOF' };
+      },
       async accepted() {
         const observed = proof;
         if (!observed || rejected) return false;

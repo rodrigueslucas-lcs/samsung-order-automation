@@ -187,3 +187,17 @@ for (const market of ['mx','pe','co','cl']) for (const host of ['stg.shop.samsun
   try {await page.goto('https://account.samsung.com/iam/sign-in/password');await completeAccountLogin(page,{market,hostname:host,credentials:{email:'fixture@example.test',password:'fixture-only'},timeout:10000,log(){}});assert.equal(passwordSubmits,1);assert.equal(new URL(page.url()).hostname,host);}finally{await context.close();}
  });
 }
+
+test('private EPP form populates the configured account and password once without fill steps', async t => {
+  const page = await fixturePage(t, `
+    <section><input type="email"><button onclick="if(document.querySelector('input').value==='fixture@example.test'){this.parentElement.hidden=true;document.querySelector('aside').hidden=false}">Next</button></section>
+    <aside hidden><input type="password"><button onclick="if(document.querySelector('[type=password]').value==='fixture-only')location.href='https://stg2.shop.samsung.com/co/ready'">Sign in</button></aside>`);
+  const log = [];
+  const proto = Object.getPrototypeOf(page.locator('input'));
+  t.mock.method(proto, 'fill', () => { throw Error('No credential in Playwright fill'); });
+  await completeAccountLogin(page, { ...form, privateTestInput: true, timeout: 30000, log: line => log.push(line) });
+  assert.equal(new URL(page.url()).pathname, '/co/ready');
+  assert.equal(log.filter(line => line.endsWith('configured email populated')).length, 1);
+  assert.equal(log.filter(line => line.endsWith('configured password populated')).length, 1);
+  for (const value of Object.values(form.credentials)) assert.ok(!log.join('').includes(value));
+});

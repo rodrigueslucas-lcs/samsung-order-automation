@@ -154,6 +154,7 @@ test('MX pymesmx is isolated from CO and needs a direct local login', () => {
     AUTH_MARKET_LEASE_ENVIRONMENT:'S2', EPP_LEASE_TOKEN:'programme' };
   const info = { title: 'SAM-25017 Epp Login' };
   assert.equal(env.DST_DIRECT_LOGIN_ID, login.id);
+  assert.equal(env.PLAYWRIGHT_NO_COPY_PROMPT, '1');
   login.assertLoginRun(mx, info, env);
   assert.throws(() => login.assertLoginRun(cfg, info, env));
   assert.throws(() => login.assertLoginRun(mx, info, { ...env, DST_DIRECT_LOGIN_ID:'SAM-24926' }));
@@ -161,4 +162,19 @@ test('MX pymesmx is isolated from CO and needs a direct local login', () => {
   assert.ok(!login.isHome(home));
   assert.equal(login.blockMutation('POST', current.replace('/users/current', '/login/return')), true);
   assert.equal(login.blockMutation('POST', current.replace('co_epp_agre','pymesmx').replace('/users/current', '/login/return')), false);
+});
+
+test('login failure evidence distinguishes the landing page, identity and entitlement without copying values', async () => {
+  const { proof, start, signIn, navigate } = fixture();
+  signIn();
+  start(current)({ uid: identity });
+  start(access)({ canAccess: false });
+  assert.equal(await proof.accepted(), false);
+  assert.deepEqual(proof.diagnostic(), { destination: 'HOME', formSeen:true, rejected:false, pending:0,
+    registered:true, entitlement:false, reason:'EPP_ENTITLEMENT_NOT_PROVEN' });
+  navigate(home+'registration?value=private');
+  assert.equal(proof.diagnostic().destination,'PROGRAMME_OTHER');
+  assert.equal(JSON.stringify(proof.diagnostic()).includes('private'),false);
+  assert.equal(proof.diagnostic().registered,false);
+  proof.stop();
 });
