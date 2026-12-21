@@ -239,6 +239,25 @@ export default class MxCheckoutPage extends BasePage {
     await this.page.getByText(/Total/i).first().waitFor({ state: "visible" });
   }
 
+  async preventEppAddressSave() {
+    const save = this.page.locator('input[name="saveInAddressBook"]');
+    if (!await save.count() || !await save.isChecked()) return;
+    if (await save.isDisabled()) {
+      // The inactive new-address form in pymesmx retains a checked, disabled
+      // input while a saved shipping address is selected. Never toggle it.
+      const delivery = this.page.locator('[data-activestepname="CHECKOUT_STEP_DELIVERY"]');
+      const selected = delivery.locator('input[name="addressOptionShipping"]:checked');
+      const addresses = delivery.locator('app-customer-address-v2 app-address-list-v2');
+      if (this.storefront.market === 'MX' && this.storefront.environment === 'S2' &&
+          this.storefront.program === 'pymesmx' && !await save.isVisible() &&
+          await selected.count() === 1 && await selected.getAttribute('value') === 'SAVED_ADDRESS' &&
+          await addresses.isVisible() && await addresses.getByRole('radio', { checked: true }).count() === 1) return;
+      throw new Error('EPP checkout cannot confirm a non-persistent delivery address.');
+    }
+    await save.uncheck({ force: true });
+    if (await save.isChecked()) throw new Error('EPP checkout must not persist the delivery address.');
+  }
+
   async selectDeliveryAndContinue(verifyStandard) {
     if (new URL(this.page.url()).hostname === "stg2.shop.samsung.com") {
       const scheduledDelivery = this.page.getByText(/^Entrega Programada(?:\s*Tooltip)?$/i).filter({ visible: true }).first();
@@ -386,11 +405,7 @@ export default class MxCheckoutPage extends BasePage {
     const acknowledgementCount=await acknowledgement.count();
     if(acknowledgementCount>1)throw new Error('MX Delivery expected at most one product-condition acknowledgement.');
     if(acknowledgementCount&&!(await acknowledgement.isChecked()))await acknowledgement.check({force:true});
-    if(this.storefront){
-      const save=this.page.locator('input[name="saveInAddressBook"]');
-      if(await save.count()&&await save.isChecked())await save.uncheck({force:true});
-      if(await save.count()&&await save.isChecked())throw new Error('EPP checkout must not persist the delivery address.');
-    }
+    if (this.storefront) await this.preventEppAddressSave();
     if (verifyStandard) await verifyStandard(selectedDeliveryMode, acknowledgement);
     const resolveContinueButton = async () => {
       const buttons = this.page

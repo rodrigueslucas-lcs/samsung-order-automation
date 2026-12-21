@@ -173,7 +173,8 @@ export async function runDstAddressJourney(page, config, entry, reads, addCart, 
   const cart = await addCart();
   await ops.openDstDelivery(page, cart, config, entry);
   const saved = await ops.selectDstSavedAddress(page, reads);
-  await ops.continueDstPayment(page, config, entry);
+  const savedOptions = entry.market === 'MX' && entry.store === 'EPP' ? { expectedDestination: saved } : undefined;
+  await ops.continueDstPayment(page, config, entry, savedOptions);
   await ops.proveDstDestination(page, reads, saved);
   if (entry.action === 'saved') return;
   if (entry.action !== 'switch') throw Error('DST_ADDRESS_JOURNEY_ACTION_INVALID');
