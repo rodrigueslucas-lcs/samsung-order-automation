@@ -103,14 +103,14 @@ function persistVerifiedEppSession(config, snapshot, { io = fs, write = writeJso
   if(snapshot.proof.storefrontAccepted===true)write(path.join(files.directory,'program-observation.json'),{store:'EPP',market:config.market,environment:config.environment,program:config.program,root:config.rootUrl.href,slot:config.authSlot||'primary',observedAt:now(),proof:{userAccepted:true,accessAccepted:true},identity:'AUTHENTICATED',entitlement:'VALID',storefront:'OK',health:'HEALTHY',reason:null,callbackStatus:snapshot.proof.callbackStatus==='BROKEN_400'?'BROKEN_400':null,action:'VERIFIED',retries:0});
 }
 
-function acquireEppLease(config, environment = process.env, { io = fs, acquire = leaseModule.acquireMarketLease, register = leaseModule.registerLeaseProcess } = {}) {
+function acquireEppLease(config, environment = process.env, { io = fs, acquire = leaseModule.acquireMarketLease, register = leaseModule.registerLeaseProcess, purpose } = {}) {
   const files = getEppSessionPaths(config);
   const authority = require('./eppCiAuthority.cjs').authorityRoot(environment);
   const authorityLock = authority ? path.join(require('./eppCiAuthority.cjs').financialDirectory(config, files.directory, environment), 'refresh.lock') : files.lock;
   // Preserve any still-running pre-migration EPP worker. Never compete with it.
   if ([...new Set([files.lock,authorityLock])].some(file=>io.existsSync(file))) throw Object.assign(new Error("EPP profile has an existing refresh owner."), { code: "AUTH_BUSY", exitCode: 73 });
   const directory = path.join(authority || path.join(root, "playwright", ".auth", "epp"), ".leases");
-  const release = acquire(config.market.toLowerCase(), config.environment, { directory, env: { AUTH_MARKET_LEASE: environment.EPP_LEASE_TOKEN } });
+  const release = acquire(config.market.toLowerCase(), config.environment, { directory, purpose, env: { AUTH_MARKET_LEASE: environment.EPP_LEASE_TOKEN } });
   let unregister;
   try { unregister = register(release.env); } catch(error) { release(); throw error; }
   return { env: { ...release.env, EPP_LEASE_TOKEN: release.env.AUTH_MARKET_LEASE }, release: () => { try { unregister(); } finally { release(); } } };

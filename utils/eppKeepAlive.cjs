@@ -89,7 +89,7 @@ async function maintainIdentity(config,{allowRefresh=false,publish=false,retrySe
     // verification of a valid session already owned by the exact S2 programme.
     // The verifier retains the staging/Production navigation guard.
     const policyReason=config.programPolicy?.allowAutomaticRetry===false&&['BLOCKED_CALLBACK_TO_PRODUCTION','BLOCKED_EXTERNAL','STORE_FRONT_RENDER_BLOCKED','ENTITLEMENT_OR_STOREFRONT_RENDER_BLOCKED','VERIFICATION_CODE_REJECTED','PROGRAM_CONTEXT_NOT_PROVEN'].includes(config.programPolicy.knownStatus)?config.programPolicy.knownStatus:null;
-    lease=d.acquire(config,env);checkpoint=d.read(config);
+    lease=d.acquire(config,env,{purpose:'keepalive'});checkpoint=d.read(config);
     if(checkpoint.cleanupPending)d.save(config,checkpoint);
     const runtimeEnv={...env,...lease.env};
     const existing=d.load(config);

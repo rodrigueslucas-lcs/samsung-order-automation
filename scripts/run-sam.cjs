@@ -6,6 +6,7 @@ const { acquireMarketLease, leaseDirectory } = require('../utils/authMarketLease
 const { executeRun } = require('./run-epp-qst.cjs');
 
 function acquireForSam(run, {
+  acquireEpp = require('../utils/eppSession.cjs').acquireEppLease,
   acquire = acquireMarketLease, now = () => performance.now(),
   sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms),
   log = console.log, waitMs = 180000,
@@ -62,7 +63,22 @@ function acquireForSam(run, {
   const deadline = now() + waitMs;
   let waiting = false;
   for (;;) {
-    try { return acquire(run.market.toLowerCase(), run.environment); }
+    try {
+      const market = acquire(run.market.toLowerCase(), run.environment);
+      if (run.suite !== 'DST' || run.store !== 'EPP' || run.environment !== 'S2' ||
+          run.list || run.env.CI || run.env.JENKINS_URL) return market;
+      // Reserve the programme before Playwright starts. Release the market
+      // before waiting so maintenance can complete without a circular wait.
+      let programme;
+      try {
+        const config = require('../config/markets/epp').getEppConfig(run.market, run.env);
+        if (config.environment !== run.environment) throw Error('EPP environment mismatch');
+        programme = acquireEpp(config, run.env);
+      } catch (error) { market(); throw error; }
+      const release = () => { try { programme.release(); } finally { market(); } };
+      release.env = { ...market.env, EPP_LEASE_TOKEN: programme.env.EPP_LEASE_TOKEN };
+      return release;
+    }
     catch (error) {
       if (error.code !== 'AUTH_BUSY' || !error.keepAlive || run.env.CI || run.env.JENKINS_URL) throw error;
       const remaining = deadline - now();

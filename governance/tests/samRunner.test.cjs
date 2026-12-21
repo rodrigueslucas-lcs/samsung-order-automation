@@ -6,6 +6,37 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('local S2 DST reserves the programme before launch and drops the market while waiting', () => {
+  const { acquireForSam } = require('../../scripts/run-sam.cjs');
+  const run = plan(['sam','SAM-25036','--env=S2','--suite=DST'], {MX_EPP_PROGRAM:'pymesmx'});
+  const events = [];
+  let attempts = 0;
+  const opts = {
+    acquire() {
+      events.push('market');
+      const release = () => events.push('release market');
+      release.env = { AUTH_MARKET_LEASE:'market' };
+      return release;
+    },
+    acquireEpp(config) {
+      assert.equal(config.program, 'pymesmx');
+      events.push('programme');
+      if (++attempts === 1) throw Object.assign(Error('busy'), {code:'AUTH_BUSY', keepAlive:true});
+      return {env:{AUTH_MARKET_LEASE:'other', EPP_LEASE_TOKEN:'programme'},release:()=>events.push('release programme')};
+    },
+    sleep:()=>events.push('wait'), log:()=>{},
+  };
+  const release = acquireForSam(run, opts);
+  assert.deepEqual(release.env, {AUTH_MARKET_LEASE:'market', EPP_LEASE_TOKEN:'programme'});
+  release();
+  assert.deepEqual(events, ['market','programme','release market','wait','market','programme','release programme','release market']);
+  events.length = 0;
+  assert.throws(() => acquireForSam(run, {...opts, acquireEpp() {
+    throw Object.assign(Error('busy'), {code:'AUTH_BUSY'});
+  }}), {code:'AUTH_BUSY'});
+  assert.deepEqual(events,['market','release market']);
+});
+
 test('individual results retain the requested browser mode, never environment or credentials', t => {
   const { writeLocalResult } = require('../../scripts/run-sam.cjs');
   const fs = require('node:fs');
