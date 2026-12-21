@@ -5,6 +5,57 @@ const { completeAccountLogin } = require('../../utils/authAccountLogin.cjs');
 let browser;
 before(async () => { browser = await chromium.launch({ headless: true }); });
 after(async () => { await browser?.close(); });
+
+async function fixturePage(t, html) {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  t.after(() => context.close());
+  await context.route('**/*', route => route.fulfill({
+    contentType: 'text/html; charset=utf-8',
+    body: new URL(route.request().url()).hostname === 'account.samsung.com' ? html : '<main>Store</main>',
+  }));
+  const page = await context.newPage();
+  await page.goto('https://account.samsung.com/iam/sign-in/fixture');
+  return page;
+}
+
+const form = {
+  market:'co', hostname:'stg2.shop.samsung.com', timeout:10000, log(){},
+  credentials:{email:'fixture@example.test', password:'fixture-only'},
+};
+
+for (const step of ['email','password']) test(step + ' empty after rerender is restored before one submit', async t => {
+  const page = await fixturePage(t, `
+    <input type="${step}" oninput="if(!window.hydrated){window.hydrated=true; this.replaceWith(this.cloneNode(false));document.querySelector('input').value=''}">
+    <button onclick="window.attempts=(window.attempts||0)+1;location.href='https://stg2.shop.samsung.com/co/'+(document.querySelector('input').value?'ready':'empty')">${step==='email'?'Next':'Sign in'}</button>`);
+  await completeAccountLogin(page, form);
+  assert.equal(page.url(), 'https://stg2.shop.samsung.com/co/ready');
+});
+
+test('a changed email between fill and submit stops without entering a password', async t => {
+  const page = await fixturePage(t, `
+    <input type="email" oninput="this.value='other@example.test'">
+    <input type="password"><button onclick="window.attempted=true">Sign in</button>`);
+  await assert.rejects(completeAccountLogin(page, {...form, timeout:3000}), e=>e.exitCode===79);
+  assert.equal(await page.locator('[type=password]').inputValue(), '');
+  assert.equal(await page.evaluate(()=>window.attempted), undefined);
+});
+
+test('a different prefilled account requires manual review and is not overwritten', async t => {
+  const page = await fixturePage(t, '<input type="email" value="other@example.test"><input type="password"><button>Sign in</button>');
+  await assert.rejects(completeAccountLogin(page, form), error=>error.exitCode===79);
+  assert.equal(await page.locator('[type=email]').inputValue(), 'other@example.test');
+  assert.equal(await page.locator('[type=password]').inputValue(), '');
+});
+
+test('an MFA prompt mounted by email input blocks the password before submission', async t => {
+  const page = await fixturePage(t, `<input type="email" oninput="document.querySelector('label').hidden=false">
+    <label hidden>Verification code</label><input type="password"><button onclick="window.attempted=true">Sign in</button>`);
+  let clock=0;
+  await assert.rejects(completeAccountLogin(page, {...form,timeout:1500,now:()=>clock,pause:async ms=>{clock+=ms;}}),error=>error.exitCode===79);
+  assert.equal(await page.locator('[type=password]').inputValue(), '');
+  assert.equal(await page.evaluate(()=>window.attempted), undefined);
+});
+
 test('retained FIRST waits through the empty email-to-password transition without resubmitting',async()=>{
  const context=await browser.newContext(),page=await context.newPage();
  const html=`<input id="account" value="fixture@example.test"><button onclick="window.submits=(window.submits||0)+1;document.querySelector('#account').hidden=true;this.hidden=true;setTimeout(()=>document.querySelector('#password-step').hidden=false,700)">Siguiente</button><div id="password-step" hidden><input type="password"><button onclick="if(window.submits===1&&document.querySelector('[type=password]').value==='fixture-only')location.href='https://stg2.shop.samsung.com/pe/'">Iniciar sesión</button></div>`;
@@ -29,6 +80,8 @@ test('provider resets email when its initial CAPTCHA opens; FIRST restores it an
  try{
   await page.goto('https://account.samsung.com/accounts/fixture');
   const outcome=completeAccountLogin(page,{market:'pe',hostname:'stg2.shop.samsung.com',credentials:{email:'fixture@example.test',password:'fixture-only'},timeout:10000,log(){}}).then(()=>null,error=>error);
+  await page.waitForFunction(()=>document.querySelector('#account').value==='fixture@example.test');
+  await page.evaluate(()=>window.postMessage(1,'*'));
   await page.locator('#challenge').waitFor({state:'visible'});
   await page.waitForFunction(()=>document.querySelector('#account').value==='fixture@example.test',{},{timeout:3000});
   assert.equal(await page.locator('[type=password]').inputValue(),'');
@@ -43,11 +96,14 @@ for(const interrupted of [false,true])test(`retained email step continues after 
   await page.route('**/*',r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:r.request().url().includes('account.samsung.com')?html:'<main>Fixture authenticated return</main>'}));
   try {
     await page.goto('https://account.samsung.com/accounts/fixture');
-    let audit;
+    let audit, signalHandoff;
+    const requested = new Promise(resolve => { signalHandoff=resolve; });
     const credentials={email:'fixture@example.test',password:'fixture-only'};
-    const login=completeAccountLogin(page,{market:'mx',hostname:'stg2.shop.samsung.com',credentials,timeout:interrupted?2500:7000,log(line){if(line.startsWith('AUTH_HANDOFF_AUDIT '))audit=JSON.parse(line.slice(19));}});
+    const login=completeAccountLogin(page,{market:'mx',hostname:'stg2.shop.samsung.com',credentials,timeout:interrupted?5000:15000,log(line){if(line.includes('requires human completion'))signalHandoff(); if(line.startsWith('AUTH_HANDOFF_AUDIT '))audit=JSON.parse(line.slice(19));}});
     const outcome=login.then(()=>null,error=>error);
-    await Promise.race([page.locator('#challenge').waitFor({state:'visible'}),outcome.then(error=>{if(error)throw error;})]);
+    await page.locator('#widget').waitFor({state:'visible'});
+    await page.evaluate(()=>window.postMessage(1,'*'));
+    await Promise.race([Promise.all([requested,page.locator('#challenge').waitFor({state:'visible'})]),outcome.then(error=>{throw error||new Error('Unexpected login without human handoff');})]);
     assert.equal(await page.locator('#account').inputValue(),'fixture@example.test');
     assert.equal(await page.locator('[type=password]').inputValue(),'');
     if(interrupted){assert.equal((await outcome).exitCode,79);assert.equal(audit.emailPhase,'CHALLENGE');assert.equal(audit.passwordAttempted,false);}
@@ -73,6 +129,8 @@ for (const market of ['mx','pe','co','cl']) for (const host of ['stg.shop.samsun
       await page.goto('https://account.samsung.com/accounts/fixture');
       const login = completeAccountLogin(page,{market,hostname:host,credentials:{email:'fixture@example.test',password:'fixture-only'},timeout:15000,log(){}});
       // This is a local fixture simulating the human, never a provider CAPTCHA.
+      await page.locator('#widget').waitFor({state:'visible'});
+      await page.evaluate(()=>window.postMessage('fixture-challenge','*'));
       await page.locator('#challenge').waitFor({state:'visible'});
       assert.equal(await page.locator('input[type=password]').inputValue(),'');
       await page.frameLocator('#widget').getByRole('checkbox').evaluate(n=>n.setAttribute('aria-checked','true'));

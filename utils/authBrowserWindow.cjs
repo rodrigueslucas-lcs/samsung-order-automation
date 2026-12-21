@@ -2,11 +2,12 @@
 // Those descriptors are not independently closeable UI windows.
 const isDevToolsFrontend = target => target.url.startsWith('devtools://') && ['page','other'].includes(target.type);
 
-async function closeAuthDevTools(cdp, targets, {pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}) {
+async function closeAuthDevTools(cdp, targets, {pause=ms=>new Promise(resolve=>setTimeout(resolve,ms)), quietReads=1}={}) {
   const readTargets = async () => (await cdp.send('Target.getTargets', { filter: [{ exclude: false }] })).targetInfos;
   let current = targets || await readTargets();
   const requested = new Set();
   let closed = 0;
+  let emptyReads = 0;
   for (let check = 0; check < 20; check++) {
     // Restored frontends may appear after the first snapshot. Request each
     // close once, then verify destruction without closing the inspected tab.
@@ -21,7 +22,8 @@ async function closeAuthDevTools(cdp, targets, {pause=ms=>new Promise(resolve=>s
       }
     }
     current = await readTargets();
-    if (!current.some(isDevToolsFrontend)) return closed;
+    emptyReads = current.some(isDevToolsFrontend) ? 0 : emptyReads + 1;
+    if (emptyReads >= quietReads) return closed;
     if (check < 19) await pause(100);
   }
   throw Object.assign(new Error('Dedicated auth DevTools frontend did not close.'), {code:'AUTH_DEVTOOLS_CLOSE_FAILED'});
@@ -59,7 +61,9 @@ async function prepareAuthBrowserWindow(page, { closeDevTools = true } = {}) {
       if (current.bounds.windowState !== 'maximized') throw new Error('The auth Chrome window did not remain maximized.');
     }
     await page.bringToFront();
-    if (closeDevTools) await closeAuthDevTools(cdp);
+    // Chrome can restore a docked frontend asynchronously after focus.
+    // Require a quiet interval on the dedicated browser before handing it off.
+    if (closeDevTools) await closeAuthDevTools(cdp, undefined, {quietReads: 6});
   } finally {
     await cdp.detach();
   }

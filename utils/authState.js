@@ -4,6 +4,7 @@ const { writeJsonAtomically } = require("./atomicJson");
 const { bypassStagingHttpCache } = require("./authNavigation.cjs");
 const { assertAuthDocumentHealth } = require('./authStorefrontHealth.cjs');
 const { observeAnonymousCart, recoverAnonymousCart } = require('./authAnonymousCartRecovery.cjs');
+const verifierSeeds = new WeakMap();
 
 function createAuthState({
   authStatePath,
@@ -28,6 +29,13 @@ function createAuthState({
   const AUTH_STATE_PATH = path.resolve(authStatePath);
   const AUTH_SESSION_STORAGE_PATH = path.resolve(sessionStoragePath);
   const AUTH_REFRESH_INSTRUCTION = refreshInstruction;
+  const s2Verifier = keepAlive && hostname === "stg2.shop.samsung.com";
+
+  function verificationError(message, cause) {
+    const error = new Error(message, { cause });
+    if (s2Verifier && cause?.name === "TimeoutError") error.name = "TimeoutError";
+    return error;
+  }
 
   function requireAuthState() {
     if (
@@ -102,15 +110,17 @@ function createAuthState({
   async function applyAuthSessionStorage(context) {
     const { sessionStorage } = readPersistedAuthState();
 
-    await context.addInitScript(
-      ({ targetHostname, state }) => {
+    const seed = await context.addInitScript(
+      ({ targetHostname, state, verifier }) => {
         if (window.location.hostname !== targetHostname) return;
+        if (verifier && (window.top !== window || window.location.origin !== 'https://' + targetHostname)) return;
         for (const [key, value] of Object.entries(state)) {
           window.sessionStorage.setItem(key, value);
         }
       },
-      { targetHostname: hostname, state: sessionStorage }
+      { targetHostname: hostname, state: sessionStorage, verifier: s2Verifier }
     );
+    if (s2Verifier) verifierSeeds.set(context, seed);
   }
 
   async function refreshAuthenticatedState(context, page) {
@@ -157,8 +167,9 @@ function createAuthState({
       ...(navigationTimeoutMs != null && options.timeout == null ? { timeout: navigationTimeoutMs } : {}),
     };
     for (let attempt = 1; attempt <= 3; attempt += 1) {
+      let response;
       try {
-        return await page.goto(url, effectiveOptions);
+        response = await page.goto(url, effectiveOptions);
       } catch (error) {
         const retryableNavigation = /TimeoutError|timeout .* exceeded|ERR_CONNECTION_TIMED_OUT|ERR_NETWORK_CHANGED|ERR_ABORTED|ERR_NETWORK_IO_SUSPENDED|frame was detached/i.test(
           String(error?.name || "") + " " + String(error?.message || error)
@@ -166,7 +177,19 @@ function createAuthState({
         if (!retryableNavigation || attempt === 3) throw error;
         console.warn(`[auth-state:${label}] transient navigation failure; retrying ${attempt + 1}/3`);
         await page.waitForTimeout(2000 * attempt);
+        continue;
       }
+      // The S2 verifier owns one fresh tab. Its storage survives navigation;
+      // replaying the seed would undo changes or removals made by the store.
+      if (s2Verifier && new URL(page.url()).origin === 'https://' + hostname) {
+        const context = page.context();
+        const seed = verifierSeeds.get(context);
+        if (seed) {
+          await seed.dispose();
+          verifierSeeds.delete(context);
+        }
+      }
+      return response;
     }
     return null;
   }
@@ -189,18 +212,16 @@ function createAuthState({
       ? profileByRole.or(page.locator(profileButtonSelector)).filter({ visible: true }).first()
       : profileByRole;
 
-    const profileVisible = await profileButton
-      .waitFor({ state: "visible", timeout: 60000 })
-      .then(() => true)
-      .catch(() => false);
-    if (!profileVisible) {
+    try {
+      await profileButton.waitFor({ state: "visible", timeout: 60000 });
+    } catch (error) {
       if (await recoverAnonymousCart(page)) {
         console.warn(`[auth-state:${label}] inaccessible anonymous cart binding removed once; rechecking the native profile.`);
         await gotoWithNetworkRetry(page, validationUrl, { waitUntil: 'domcontentloaded' });
         return validateProfileMenu(page, menuAttempt);
       }
-      throw new Error(
-        `The saved ${label} storefront access/auth state is not usable; the storefront did not render its profile control. ${AUTH_REFRESH_INSTRUCTION}`
+      throw verificationError(
+        `The saved ${label} storefront access/auth state is not usable; the storefront did not render its profile control. ${AUTH_REFRESH_INSTRUCTION}`, error
       );
     }
     // A previous validation can leave the pointer on the icon after Escape or
@@ -208,7 +229,7 @@ function createAuthState({
     if (profileMenuTrigger === "hover" && profileMenuOpenAttempts > 1) await page.mouse.move(0, 0);
     await page.keyboard.press("Escape");
 
-    const verifyActiveMenu = keepAlive && hostname === "stg2.shop.samsung.com" &&
+    const verifyActiveMenu = s2Verifier &&
       authenticatedMenuSelector?.startsWith('[role="menu"].profile-menu');
     const activeMenu = selector => page.locator(verifyActiveMenu
       ? selector + ':not(.mat-menu-panel-exit-animation):not(.mat-menu-panel-animating)'
@@ -242,12 +263,12 @@ function createAuthState({
     if (menuReady) {
       try {
         await menuReady.waitFor({ state: "visible", timeout: authenticatedMenuSelector ? 5000 : 30000 });
-      } catch {
+      } catch (error) {
         if (menuAttempt + 1 < Math.min(3, profileMenuOpenAttempts)) {
           return validateProfileMenu(page, menuAttempt + 1);
         }
-        throw new Error(
-          `The saved ${label} profile menu did not open. ${AUTH_REFRESH_INSTRUCTION}`
+        throw verificationError(
+          `The saved ${label} profile menu did not open. ${AUTH_REFRESH_INSTRUCTION}`, error
         );
       }
     }
@@ -305,7 +326,7 @@ function createAuthState({
             console.warn(`[auth-state:${label}] blank, incomplete bootstrap response; retrying its read-only navigation once.`);
             continue;
           }
-          throw new Error(`The saved ${label} bootstrap did not render its access confirmation${blank && truncated ? ' after one incomplete-response retry' : ''}. Authentication was not checked.`, { cause: error });
+          throw verificationError(`The saved ${label} bootstrap did not render its access confirmation${blank && truncated ? ' after one incomplete-response retry' : ''}. Authentication was not checked.`, error);
         }
       }
     }

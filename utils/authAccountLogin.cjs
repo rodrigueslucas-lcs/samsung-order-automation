@@ -19,11 +19,49 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
   const password = page.locator('input[type="password"], #iptLgnPlnPD').filter({ visible: true }).first();
   if(!['NONE','READY','CHALLENGE'].includes(resumeEmailPhase))throw new Error('Invalid retained email phase.');
   let emailSubmitted = resumeOnly&&resumeEmailPhase==='CHALLENGE', passwordSubmitted = passwordAlreadySubmitted, human = false, humanReported = false;
-  let emailFilled = resumeOnly&&resumeEmailPhase!=='NONE', passwordFilled = false, captchaActivated = false;
+  let emailFilled = resumeOnly&&resumeEmailPhase!=='NONE', passwordFilled = false, passwordRestored = false;
   let emailChallengePending = emailSubmitted, emailChallengeContinued = false;
   let emailRestored = false, termsSubmitted = false;
   let resolvedCredentials;
   const configured = () => resolvedCredentials ||= (typeof credentials === 'function' ? credentials() : credentials) || {};
+  const accountOrigin = 'https://account.samsung.com';
+  function reviewRequired() {
+    const error = new Error('Samsung Account field changed. Manual identity review required before continuing.');
+    error.exitCode = 79;
+    return error;
+  }
+  const assertOrigin = () => {
+    if (new URL(page.url()).origin !== accountOrigin) throw reviewRequired();
+  };
+  async function populate(field, value) {
+    assertOrigin();
+    try { await field.fill(value, {timeout:2000}); }
+    catch (error) {
+      // Playwright's fill call log can contain the credential itself.
+      const safe = new Error('Samsung Account field could not be populated.');
+      if (error.name === 'TimeoutError') safe.name = 'TimeoutError';
+      throw safe;
+    }
+  }
+  // Samsung can replace an input while hydrating the form. A successful
+  // fill() does not prove the current field still carries that value.
+  async function verifyField(field, kind) {
+    assertOrigin();
+    const expected = configured()[kind];
+    if (!expected) throw reviewRequired();
+    const read = () => field.inputValue({timeout:1500});
+    const matches = value => kind === 'email'
+      ? value.trim().toLowerCase() === expected.trim().toLowerCase()
+      : value === expected;
+    const value = await read();
+    if (matches(value)) return;
+    if (value || (kind === 'email' ? emailRestored : passwordRestored)) throw reviewRequired();
+    if (kind === 'email') emailRestored = true;
+    else passwordRestored = true;
+    await populate(field, expected);
+    if (!matches(await read())) throw reviewRequired();
+    report('configured ' + kind + ' restored after form reset');
+  }
   const returned = () => {
     if (page.isClosed()) return true;
     try { const url = new URL(page.url()); return url.protocol === 'https:' && url.hostname === hostname && new RegExp(`^/${market}(?:/|$)`).test(url.pathname) && !/(?:^|\/)(?:login|callback|oauth)(?:\/|$)/i.test(url.pathname); }
@@ -39,19 +77,29 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     const visual=await page.locator('iframe[title*="challenge" i], iframe[title*="desaf" i], iframe[src*="bframe"]').filter({visible:true}).count();
     const count=await page.locator(checkboxFrames).filter({visible:true}).count();
     let pending=visual+count;
-    let checkbox;
     if(pending&&!visual) {
       let completed=count>0&&count<=8;
       for(let index=0;index<Math.min(count,8);index++)try{
         const frames=page.frameLocator(checkboxFrames+':visible');
         const frame=index===0?frames.first():frames.nth(index);
         const checked=await frame.getByRole('checkbox',{includeHidden:true}).getAttribute('aria-checked',{timeout:1000});
-        if(checked!=='true'){completed=false;checkbox||=frame.getByRole('checkbox');}
+        if(checked!=='true')completed=false;
       }catch{completed=false;}
       if(completed)pending=0;
     }
-    return{visual,pending,checkbox};
+    return {pending};
   };
+  const humanGate = async () => {
+    const mfa = await page.getByText(/Two-step verification|Verification code|c[oó]digo de verificaci[oó]n|Verificaci[oó]n en dos pasos/i).first().isVisible();
+    if (mfa) return 'mfa';
+    return (await captchaGate()).pending ? 'captcha' : '';
+  };
+  async function awaitHuman() {
+    if (!humanReported) report('CAPTCHA/MFA requires human completion in this window. The login and credentials will not be restarted.');
+    humanReported=true;
+    human=true;
+    await pause(250);
+  }
   try {
   while (now() < deadline) {
     if (returned()) return;
@@ -60,7 +108,7 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     if (page.url() === 'about:blank') { await pause(250); continue; }
     const url = new URL(page.url());
     if (url.protocol !== 'https:') throw new Error('Samsung Account login requires HTTPS; no credentials were submitted.');
-    if (url.hostname !== 'account.samsung.com') {
+    if (url.origin !== accountOrigin) {
       // OAuth can briefly be on a staging callback, but credentials may only
       // ever be filled on the official Samsung Account host.
       if (url.hostname !== hostname && !url.hostname.endsWith('.ecom-stg.samsung.com')) throw new Error('Samsung Account reached an unexpected host; no credentials were submitted there.');
@@ -78,13 +126,8 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       error.exitCode = authorizationClosed && !passwordSubmitted ? 76 : 78;
       throw error;
     }
-    let {visual:visualChallenge,pending:challenge,checkbox:captchaCheckbox}=await captchaGate();
-    const mfa = await page.getByText(/Two-step verification|Verification code|c[oó]digo de verificaci[oó]n|Verificaci[oó]n en dos pasos/i).first().isVisible();
-    if (mfa) {
-      if (!humanReported) report('CAPTCHA/MFA requires human completion in this window. The login and credentials will not be restarted.');
-      humanReported=true;
-      human = true; await pause(250); continue;
-    }
+    const challenge = await humanGate();
+    if (challenge === 'mfa') { await awaitHuman(); continue; }
     let formAction='';
     try {
     // A reCAPTCHA can be visible alongside the normal credentials form.
@@ -93,26 +136,22 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     if (!resumeOnly && !passwordSubmitted && await email.isVisible() &&
         ((!emailSubmitted&&!emailFilled)||((emailChallengePending||human)&&!emailRestored&&(formAction='email-read',await email.inputValue({timeout:1500}))===''))) {
       if (!configured().email) throw new Error('Configured Samsung Account email is unavailable.');
-      if(emailFilled)emailRestored=true;
+      if (emailFilled) emailRestored=true;
+      else {
+        formAction='email-read';
+        const previous = (await email.inputValue({timeout:1500})).trim();
+        if (previous && previous.toLowerCase() !== configured().email.trim().toLowerCase()) throw reviewRequired();
+      }
       formAction='email-fill';
-      await email.fill(configured().email,{timeout:2000}); emailFilled = true;formAction='';
+      await populate(email,configured().email); emailFilled = true;formAction='';
       report('configured email populated');
-    }
-    if (challenge && !captchaActivated && !visualChallenge && !resumeOnly) {
-      try {
-        const checkbox = captchaCheckbox;
-        if (checkbox && await checkbox.isVisible()) {
-          captchaActivated = true; // one click after the widget has rendered
-          await checkbox.click({ timeout: 5000 });
-          report('CAPTCHA checkbox activated once; any challenge requires human completion.');
-          ({visual:visualChallenge,pending:challenge}=await captchaGate());
-        }
-      } catch { /* The provider may already have replaced the frame; wait for its human gate. */ }
+      // Entering the ID can mount a new CAPTCHA or password step.
+      // Re-observe the provider before entering a password or clicking Next.
+      if (!challenge) { await pause(100); continue; }
     }
     if (challenge) {
       if(emailSubmitted&&!passwordSubmitted)emailChallengePending=true;
-      if (visualChallenge&&!humanReported) {report('CAPTCHA/MFA requires human completion in this window. The login and credentials will not be restarted.');humanReported=true;}
-      human = true; await pause(250); continue;
+      await awaitHuman(); continue;
     }
     human = false; humanReported=false;
     if (url.pathname === '/iam/sign-in/status/terms') {
@@ -141,7 +180,7 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       // overwrite another valid email or resubmit an ID the provider rejected.
       if (!emailRestored && expected && value.toLowerCase()!==expected.toLowerCase() &&
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        formAction='email-fill';await email.fill(expected,{timeout:2000});formAction='';
+        formAction='email-fill';await populate(email,expected);formAction='';
         emailFilled=true;emailRestored=true;
         report('configured email restored after a rejected non-email replacement');
       } else {
@@ -149,17 +188,16 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
         rejected.exitCode=79;throw rejected;
       }
     }
-    if(resumeOnly&&resumeEmailPhase!=='NONE'&&await email.isVisible()&&!await password.isVisible()) {
-      formAction='email-read';const value=(await email.inputValue({timeout:1500})).trim();formAction='';
-      if(!value&&!emailRestored){formAction='email-fill';await email.fill(configured().email,{timeout:2000});formAction='';emailRestored=true;report('configured email restored after provider reset');}
-      else if(value.toLowerCase()!==String(configured().email||'').trim().toLowerCase()) {
-        const mismatch=new Error('Retained email does not match its configured identity; manual intervention required.');mismatch.exitCode=79;throw mismatch;
-      }
+    if (!passwordSubmitted && emailFilled && await email.isVisible()) {
+      formAction='email-read';
+      await verifyField(email, 'email');
+      formAction='';
     }
     if(emailChallengePending&&!emailChallengeContinued&&!passwordSubmitted&&await email.isVisible()&&!await password.isVisible()) {
       // Some provider forms keep the email step after Next triggers CAPTCHA.
       // A positively observed challenge->completed transition permits exactly
       // one continuation; a timeout/network failure never permits this click.
+      assertOrigin();
       emailChallengeContinued=true;
       report('continuing the email step once after completed CAPTCHA');
       await page.getByRole('button',{name:/^(?:Siguiente|Next|Continuar|Sign in)$/i}).filter({visible:true}).first().click({timeout:10000});
@@ -176,22 +214,29 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
     }
     if (!passwordSubmitted && !passwordFilled && await password.isVisible()) {
       if (!configured().password) throw new Error('Configured Samsung Account password is unavailable.');
-      await password.fill(configured().password,{timeout:2000}); passwordFilled = true;
+      await populate(password,configured().password); passwordFilled = true;
       report('configured password populated');
+      // Allow a DOM replacement or newly displayed human gate to settle.
+      await pause(100); continue;
     }
     // Visibility can change between awaits while Samsung hydrates the form.
     // A newly visible field must return through its fill branch before submit.
     if (!passwordSubmitted && passwordFilled && await password.isVisible()) {
+      await verifyField(password, 'password');
+      if (emailFilled && await email.isVisible()) await verifyField(email, 'email');
+      assertOrigin();
       report('completing the visible password step once');
       passwordSubmitted = true; // An ambiguous click is never submitted again on resume.
       await page.getByRole('button', { name: /^(?:Iniciar sesi[oó]n|Sign in|Continuar)$/i }).filter({ visible: true }).last().click({ timeout: 10000 });
-    } else if ((!resumeOnly||resumeEmailPhase==='READY') && !emailSubmitted && !passwordSubmitted && emailFilled && await email.isVisible()) {
+    } else if ((!resumeOnly||resumeEmailPhase==='READY') && !emailSubmitted && !passwordSubmitted && emailFilled && await email.isVisible() && !await password.isVisible()) {
+      assertOrigin();
       report('completing the visible email step once');
       emailSubmitted = true;
       await page.getByRole('button', { name: /^(?:Siguiente|Next|Continuar|Sign in)$/i }).filter({ visible: true }).first().click({ timeout: 10000 });
     }
     } catch (error) {
       if (returned()) return;
+      if (error.exitCode===79) throw error;
       // Samsung can replace the email form between visibility and inputValue/
       // fill. Move forward only when the password step positively appeared;
       // this never repeats Next, a password submission or an unknown timeout.
@@ -203,9 +248,7 @@ async function completeAccountLogin(page, { market, hostname, credentials, timeo
       // Next. Preserve the human gate rather than retrying an ambiguous submit.
       if ((await captchaGate().catch(()=>({pending:0}))).pending) {
         if(emailSubmitted&&!passwordSubmitted)emailChallengePending=true;
-        human=true;
-        if(!humanReported){report('CAPTCHA/MFA requires human completion in this window. The login and credentials will not be restarted.');humanReported=true;}
-        await pause(250);continue;
+        await awaitHuman();continue;
       }
       throw error;
     }

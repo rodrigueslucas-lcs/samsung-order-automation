@@ -121,6 +121,22 @@ test('DevTools restored after the initial target snapshot closes once without to
   assert.deepEqual(ids, ['panel']);
 });
 
+test('a restored panel can appear several empty snapshots after focus', async () => {
+  const {page,calls}=fixture();
+  const session=await page.context().browser().newBrowserCDPSession();
+  const send=session.send.bind(session);
+  let focusedReads=0;
+  session.send=async (method,params)=>{
+    const result=await send(method,params);
+    if (method==='Target.getTargets' && calls.some(([name])=>name==='front') && ++focusedReads===4) {
+      result.targetInfos.push({type:'page',url:'devtools://devtools/bundled/devtools_app.html',targetId:'late'});
+    }
+    return result;
+  };
+  await prepareAuthBrowserWindow(page);
+  assert.deepEqual(calls.filter(([method])=>method==='Target.closeTarget').map(([,params])=>params.targetId),['devtools','late']);
+});
+
 test('auth checks again after focus and honors the explicit DevTools opt-out', async () => {
   for (const closeDevTools of [true, false]) {
     const { page, calls } = fixture();
