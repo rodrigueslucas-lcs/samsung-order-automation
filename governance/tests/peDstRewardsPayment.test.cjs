@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const contract = require('../../utils/peDstRewardsPayment.cjs');
 const { getPeQstConfig } = require('../../config/markets/pe');
 const { executionPlan } = require('../../utils/dstExecution.cjs');
-const { rewardsPaymentScope, prepareRewardsPayment } = require('../../flows/smb/rewardsPayment.cjs');
+const { rewardsPaymentScope, prepareRewardsPayment, activeRewardsForm, redemptionReceipt } = require('../../flows/smb/rewardsPayment.cjs');
 const { chromium } = require('@playwright/test');
 const config = getPeQstConfig({ PE_QST_ENVIRONMENT: 'S2' });
 const id = 'SAM-25098';
@@ -107,6 +107,45 @@ test('PE native form prepares ten points without ever clicking redemption', asyn
     assert.equal(await page.evaluate(() => window.clicked), undefined);
     await page.locator('section').evaluate(el => el.innerHTML = '<span>Puntos canjeados</span>');
     await assert.rejects(prepareRewardsPayment(page, 'PE'), /PRIOR_SPLIT/);
+    await page.locator('section').evaluate(el => {
+      el.innerHTML = '<h3>Canje exitoso. Tiene S/ 5,518.50 pendiente de pago.<br>Su nuevo saldo es: 100 puntos.</h3>';
+    });
+    assert.equal(await redemptionReceipt(page, 'PE').count(), 1);
+    assert.equal(await redemptionReceipt(page, 'CL').count(), 0);
+    await assert.rejects(prepareRewardsPayment(page, 'PE'), /PRIOR_SPLIT/);
+    await page.locator('h3').evaluate(el => { el.textContent = 'Canje exitoso. Tiene S/ NaN pendiente de pago.'; });
+    assert.equal(await redemptionReceipt(page, 'PE').count(), 0);
+  } finally { await browser.close(); }
+});
+
+test('PE selects the funded Rewards form, and fails closed if both balances settle', async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    const form = (name, balance, cap) => `<app-payment-mode-rewards class="${name}">
+      <div class="rewards-amount"><p class="bold-text">${balance} puntos</p></div>
+      <div class="rewards-amount"><p class="bold-text">${cap} puntos</p></div>
+      <input id="rewards-input-field" aria-invalid="false" oninput="this.nextElementSibling.disabled=false">
+      <button disabled onclick="window.clicked=true">Confirmar puntos</button>
+    </app-payment-mode-rewards>`;
+    const stale = form('stale', '', 'NaN');
+    const funded = form('funded', '1,000.00', '500.00');
+    await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<html></html>' }));
+    await page.goto('https://stg2.shop.samsung.com/pe/checkout/one?step=CHECKOUT_STEP_PAYMENT');
+    for (const body of [stale + funded, funded + stale]) {
+      await page.setContent(`<section data-activestepname="CHECKOUT_STEP_PAYMENT">${body}</section>`);
+      const result = await prepareRewardsPayment(page, 'PE');
+      assert.equal(result.action, 'Confirmar puntos');
+      assert.equal(await page.locator('.funded input').inputValue(), '10');
+      assert.equal(await page.locator('.stale input').inputValue(), '');
+      const active = activeRewardsForm(page, 'PE');
+      assert.equal(await active.getByRole('button', { name: result.action, exact: true }).isEnabled(), true);
+      await page.locator('.stale .bold-text').first().evaluate(el => el.textContent = '400 puntos');
+      assert.equal(await active.count(), 1);
+      await page.locator('.stale .bold-text').last().evaluate(el => el.textContent = '200 puntos');
+      assert.equal(await active.count(), 2);
+      assert.equal(await page.evaluate(() => window.clicked), undefined);
+    }
   } finally { await browser.close(); }
 });
 
@@ -148,6 +187,7 @@ function journey(fault) {
     readback: { observeCheckout: () => ({ read, stop() { events.push('stop'); } }) },
     async reachPeRegisteredPayment(_, __, options) { await options.requireEmptyCart(); events.push('add'); },
     rewards: {
+      redemptionReceipt,
       prepareRewardsPayment: () => ({ action: 'Canjear Puntos Rewards' }),
       activeRewardsForm: () => ({ locator: () => ({ count: () => 0 }),
         getByRole: () => ({ click() { events.push('redeem'); } }) }),

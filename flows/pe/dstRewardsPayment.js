@@ -49,7 +49,7 @@ export async function runPeRewardsPayment(page, info) {
       // redemption. Any ambiguous result requires reconciliation before replay.
       hold.begin();
       await submit.click();
-      await expect(page.getByText(/Puntos canjeados/i).filter({ visible: true })).toHaveCount(1, { timeout: 60000 });
+      await expect(rewards.redemptionReceipt(page, 'PE')).toHaveCount(1, { timeout: 60000 });
       await expect.poll(async () => {
         const state = await split();
         if (state?.redeemPoints == null || state.splitRemainingAmountInt == null) return false;
