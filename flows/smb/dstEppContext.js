@@ -23,8 +23,16 @@ export function dstEppConfiguration(market, env = process.env, readData = runtim
   }
   // Same approved product source as the QST runner; never import Base Store
   // sessions, infer a SKU or override an explicitly selected product.
-  return eppConfig.getEppConfig(market, { ...env, [`${config.market}_EPP_PROGRAM`]: config.program,
+  const resolved = eppConfig.getEppConfig(market, { ...env, [`${config.market}_EPP_PROGRAM`]: config.program,
     [`${config.market}_EPP_QST_PDP_URL`]: product.pdpUrl, [`${config.market}_EPP_QST_SKU`]: product.sku });
+  // The legacy entry PDP may belong to a different SKU. Verify the programme
+  // at its home first. addConfiguredEppProduct opens the approved PDP itself.
+  if (resolved.market === 'MX' && resolved.environment === 'S2' && resolved.program === 'pymesmx' &&
+      !env.MX_EPP_STOREFRONT_URL && resolved.entryUrl.href !== resolved.pdpUrl.href &&
+      resolved.entryUrl.pathname.startsWith(resolved.rootUrl.pathname + 'p/')) {
+    return { ...resolved, entryUrl: resolved.rootUrl };
+  }
+  return resolved;
 }
 
 export async function withDstEpp(browser, info, market, id, run, { preservePromotionalCart = false } = {}) {

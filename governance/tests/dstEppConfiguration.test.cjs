@@ -7,6 +7,18 @@ const source=fs.readFileSync('flows/smb/dstEppContext.js','utf8');
 const resolve=vm.runInNewContext(source.slice(source.indexOf('export function dstEppConfiguration'),source.indexOf('export async function withDstEpp')).replace('export function','function')+'\ndstEppConfiguration;',{eppConfig,process:{env:{}},runtime:{getEppRuntimeData:()=>assert.fail('No real ignored fixtures in unit tests')}});
 const env={ENVIRONMENT:'S2',CL_EPP_PROGRAM:'alianzas'};
 const root=eppConfig.getEppConfig('CL',env).rootUrl.href;
+test('pymesmx S2 starts at home when the approved fixture differs from the default entry PDP', () => {
+  const env = { ENVIRONMENT:'S2', MX_EPP_PROGRAM:'pymesmx' };
+  const cfg = eppConfig.getEppConfig('MX', env);
+  const product = { sku:'SYNTHETIC', pdpUrl:cfg.rootUrl.href + 'p/SYNTHETIC' };
+  const resolved = resolve('MX', env, () => ({product}));
+  assert.equal(resolved.entryUrl.href, cfg.rootUrl.href);
+  assert.equal(resolved.pdpUrl.href, product.pdpUrl);
+  assert.equal(resolved.sku, product.sku);
+  const explicit = { ...env, MX_EPP_STOREFRONT_URL:cfg.entryUrl.href };
+  assert.equal(resolve('MX', explicit, () => ({product})).entryUrl.href, cfg.entryUrl.href);
+  assert.equal(resolve('MX', env, () => null).entryUrl.href, cfg.entryUrl.href);
+});
 test('DST EPP uses the existing approved programme product without changing programme or environment',()=>{
  const original={...env};
  const config=resolve('CL',env,c=>{assert.equal(c.program,'alianzas');assert.equal(c.environment,'S2');return{product:{sku:'SYNTHETIC',pdpUrl:root+'p/SYNTHETIC'}};});
