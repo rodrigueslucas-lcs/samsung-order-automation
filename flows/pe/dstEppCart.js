@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { dstEppConfiguration, withDstEpp } from '../smb/dstEppContext';
 import { verifyPreparedCartAddon } from '../smb/dstCartAddons';
 import { verifyPeEppTradeUp } from './tradeUp';
+import { verifyPeEppTradeIn } from './dstEppTradeIn';
 import care from './cartCare.cjs';
 import reads from '../../utils/dstAddressContracts.cjs';
 import vip from '../../utils/peDstEppCart.cjs';
@@ -25,16 +26,21 @@ export async function runPeEppCart(browser, info, id) {
       return readCart();
     };
     try {
-      const source = await test.step('Verify an empty VIP cart and add the approved PE product once', async () => {
+      const { source, cart } = await test.step('Verify an empty VIP cart and add the approved PE product once', async () => {
         code = vip.checkEmpty(await openCart());
         const cart = await addCart();
         await cart.validateProductInCart();
         const before = await openCart();
         vip.checkSource(before, config.sku, code);
-        return before;
+        return { source: before, cart };
       });
       if (id === 'SAM-25118') {
         await verifyPreparedCartAddon(page, config, info, entry, openCart, source);
+        return;
+      }
+      if (id === 'SAM-25119') {
+        const proof = await verifyPeEppTradeIn(page, config, info, cart, source, openCart);
+        evidence.recordBusinessEvidence(info, { ...entry, suite: 'DST', zephyrId: id, serviceCartProof: proof });
         return;
       }
       const proof = id === 'SAM-25120'

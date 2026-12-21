@@ -30,7 +30,7 @@ test('PE VIP cart requires the selected programme, S2, matching approved PDP and
   }
   const phone = { ...config, sku: 'PHONE', pdpUrl: new URL('p/PHONE', rootUrl) };
   assert.throws(() => vip.assertScope(phone, { title: 'SAM-25121 @dst' }, 'SAM-25121', env), /TV_REQUIRED/);
-  assert.throws(() => vip.assertScope(phone, { title: 'SAM-25119 @dst' }, 'SAM-25119', env), /NON_FINANCIAL/);
+  assert.throws(() => vip.assertScope(phone, { title: 'SAM-25119 @dst' }, 'SAM-25119', env), /PHONE_REQUIRED/);
 });
 
 test('PE VIP preserves existing cart data and requires one clean, paid source in the identical cart', () => {

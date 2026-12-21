@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { together, addonSku, verifyAddonLines } = require('../../utils/cartAddons.cjs');
+const { EventEmitter } = require('node:events');
+const { together, addonSku, verifyAddonLines, watchGuestAddon, verifyGuestAddonCart } = require('../../utils/cartAddons.cjs');
 
 test('Cart add-on needs the purchased-together heading and distinct Chilean SKU', () => {
   for (const title of ['Frequently bought together', 'Comprados juntos con frecuencia', 'Products purchased together',
@@ -49,6 +50,46 @@ const titles = {
   MX: 'Frequently bought together',
   PE: 'Comprados juntos con frecuencia',
 };
+
+for (const market of Object.keys(titles)) test(market + ' guest ties the add-on to one new native POST and the same cart', () => {
+  const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/' + market.toLowerCase() + '/users/current/';
+  const page = new EventEmitter();
+  const before = { code: 'original' };
+  const payload = { quantity: 1, product: { code: 'BUDS' } };
+  const request = (id = 'current', body = payload) => ({
+    method: () => 'POST', url: () => api + 'carts/' + id + '/entries?fields=FULL', postDataJSON: () => body,
+  });
+  const delayed = request();
+  assert.throws(() => watchGuestAddon(page, api, {}, 'BUDS'), /GUEST_CART_REQUIRED/);
+  for (const id of ['current', 'original']) {
+    const proof = watchGuestAddon(page, api, before, 'BUDS');
+    const current = request(id);
+    page.emit('request', { ...current, method: () => 'GET' });
+    page.emit('request', { ...current, url: () => current.url().replace('s2-', 's1-') });
+    page.emit('request', { ...current, url: () => current.url().replace('/users/current/', '/users/another/') });
+    page.emit('request', current);
+    assert.equal(proof.matches({ request: () => delayed }), false);
+    assert.equal(proof.matches({ request: () => current }), true);
+    proof.verify();
+    page.emit('request', request(id));
+    assert.throws(() => proof.verify(), /POST_SCOPE_INVALID/);
+    proof.stop();
+    assert.equal(page.listenerCount('request'), 0);
+  }
+  for (const bad of [request('another'), request('current', { ...payload, quantity: 2 }),
+    request('current', { ...payload, product: { code: 'OTHER' } }), request('current', null),
+    { ...request(), postDataJSON() { throw Error('untrusted details'); } }]) {
+    const proof = watchGuestAddon(page, api, before, 'BUDS');
+    page.emit('request', bad);
+    assert.throws(() => proof.verify(), /^Error: CART_ADDON_GUEST_POST_(SCOPE_INVALID|ITEM_MISMATCH)$/);
+    proof.stop();
+  }
+  verifyGuestAddonCart(before, { code: 'original' });
+  for (const after of [null, {}, { code: 'replacement' }]) {
+    assert.throws(() => verifyGuestAddonCart(before, after), /GUEST_CART_CHANGED/);
+  }
+});
+
 for (const [market, title] of Object.entries(titles)) test(market + ' cart keeps the selected paid add-on across carousel reordering', async t => {
   const { chromium } = require('@playwright/test');
   const { guestAddonCard } = require('../../utils/cartAddons.cjs');

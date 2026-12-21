@@ -83,22 +83,28 @@ export async function verifyPreparedCartAddon(page, config, info, entry, readCar
       selected = contract.programmeAddonSku(href, config);
       button = card.locator(selector);
     }
-    const [added] = await Promise.all([
-      page.waitForResponse(response => {
-        const url = new URL(response.url());
-        const path = url.origin + url.pathname;
-        if (response.request().method() !== 'POST' || !path.startsWith(api)) return false;
-        const match = /^carts\/([^/]+)\/entries\/?$/.exec(path.slice(api.length));
-        return Boolean(match && (!epp || match[1] === 'current' || match[1] === before.code));
-      }, { timeout: 30000 }),
-      button.click(),
-    ]);
-    if (!added.ok() || await added.finished()) throw Error('CART_ADDON_WRITE_FAILED');
+    const guest = epp ? null : contract.watchGuestAddon(page, api, before, selected);
+    try {
+      const [added] = await Promise.all([
+        page.waitForResponse(response => {
+          if (guest) return guest.matches(response);
+          const url = new URL(response.url());
+          const path = url.origin + url.pathname;
+          if (response.request().method() !== 'POST' || !path.startsWith(api)) return false;
+          const match = /^carts\/([^/]+)\/entries\/?$/.exec(path.slice(api.length));
+          return Boolean(match && (match[1] === 'current' || match[1] === before.code));
+        }, { timeout: 30000 }),
+        button.click(),
+      ]);
+      if (!added.ok() || await added.finished()) throw Error('CART_ADDON_WRITE_FAILED');
+      guest?.verify();
+    } finally { guest?.stop(); }
     return selected;
   });
   await test.step('Verify both cart lines after reload and match each native quantity', async () => {
     const after = await readCart();
     if (epp && after.code !== before.code) throw Error('CART_ADDON_PROGRAMME_CART_CHANGED');
+    if (!epp) contract.verifyGuestAddonCart(before, after);
     await expect(page).toHaveURL(config.cartUrl.href);
     contract.verifyAddonLines(after, config.sku, sku, market);
     for (const code of [config.sku, sku]) {

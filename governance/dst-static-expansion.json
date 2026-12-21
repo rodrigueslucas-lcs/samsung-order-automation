@@ -1373,18 +1373,17 @@
       "store": "EPP",
       "priority": "P2",
       "sourcePriority": "High",
-      "spec": "tests/markets/pe/dst/epp/services.spec.js",
+      "spec": "tests/markets/pe/dst/epp/trade-in.spec.js",
       "kind": "services",
       "action": "tradein",
       "title": "Verfiy Trade-in on cart page",
       "block": "services",
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
-      "implementationStatus": "PARTIAL",
+      "implementationStatus": "IMPLEMENTED",
       "dependencies": [
-        "Configured source SKU must offer the exact native service; PE reuses existing French Door SC+ or Galaxy S25/256GB Trade-in fixture. CL EPP requires approved CL_EPP_DST_CARE_PLAN_SKU and eligible programme SKU."
+        "PE S2 pe_membership_vip requires active membership, an empty cart, an eligible Samsung phone and a native Plan Canje Galaxy offer."
       ],
-      "remainingGap": "Native Trade-in model/capacity/valuation journey, applied message and summary implemented; missing dedicated delete icon and persisted service linkage.",
       "stepsSha256": "4bd0f0cf659f719ec344b867c7348a663c4e7e22552623a90178ce9e6343426d",
       "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
     },

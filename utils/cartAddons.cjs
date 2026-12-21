@@ -49,6 +49,43 @@ function programmeAddonSku(href, config) {
   return addonSku('/' + market.toLowerCase() + '/' + path.replace(/\/$/, ''), sku, market);
 }
 
+// Track requests, not just responses. A delayed response from the original
+// PDP add must not count as the carousel action on the current cart.
+function watchGuestAddon(page, api, before, selected) {
+  const code = before?.code;
+  if (typeof code !== 'string' || !code.trim()) throw Error('CART_ADDON_GUEST_CART_REQUIRED');
+  let first, repeated = false;
+  const observe = request => {
+    if (request.method() !== 'POST') return;
+    const url = new URL(request.url());
+    const path = url.origin + url.pathname;
+    if (!path.startsWith(api)) return;
+    const match = /^carts\/([^/]+)\/entries\/?$/.exec(path.slice(api.length));
+    if (!match) return;
+    if (first) repeated = true;
+    else first = { request, cart: match[1] };
+  };
+  page.on('request', observe);
+  return {
+    matches: response => Boolean(first && response.request() === first.request),
+    verify() {
+      if (!first || repeated || (first.cart !== 'current' && first.cart !== code)) {
+        throw Error('CART_ADDON_GUEST_POST_SCOPE_INVALID');
+      }
+      let payload;
+      try { payload = first.request.postDataJSON(); } catch { /* invalid body */ }
+      if (!selected || payload?.product?.code !== selected || payload.quantity !== 1) {
+        throw Error('CART_ADDON_GUEST_POST_ITEM_MISMATCH');
+      }
+    },
+    stop: () => page.off('request', observe),
+  };
+}
+
+function verifyGuestAddonCart(before, after) {
+  if (!before?.code || after?.code !== before.code) throw Error('CART_ADDON_GUEST_CART_CHANGED');
+}
+
 function verifyAddonLines(cart, source, addon, market) {
   const expected = addon ? [source, addon] : [source];
   if (new Set(expected).size !== expected.length || !Array.isArray(cart.entries) ||
@@ -69,4 +106,5 @@ function cartValue(price, market) {
     Number.isFinite(price.value) && price.value > 0 && (market !== 'CL' || Number.isSafeInteger(price.value));
 }
 
-module.exports = { currencies, together, addonSku, guestAddonSection, guestAddonCard, programmeAddonSku, verifyAddonLines };
+module.exports = { currencies, together, addonSku, guestAddonSection, guestAddonCard, programmeAddonSku,
+  watchGuestAddon, verifyGuestAddonCart, verifyAddonLines };
