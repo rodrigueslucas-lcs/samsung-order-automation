@@ -45,6 +45,8 @@ import { addChangedVariant } from '../../../../../flows/smb/dstCatalog';
 import { addProductFromPreQaBc } from "../../../../../flows/smb/preQaBcCart";
 import coLogoutCart from "../../../../../flows/co/logoutCart.cjs";
 import coNotificationReminder from "../../../../../flows/co/notificationReminder.cjs";
+import homeLogin from '../../../../../flows/co/qstHomeLogin.cjs';
+import { verifyCoHomeLogin } from '../../../../../flows/co/qstHomeLogin.js';
 import coShippingReadiness from "../../../../../flows/co/shippingReadiness.cjs";
 import coDeliveryTransition from "../../../../../flows/co/deliveryTransition.cjs";
 
@@ -59,6 +61,11 @@ const test = base.extend({
     });
   }, { auto: true }],
 });
+
+// These worker options apply only to the isolated interactive login command.
+if (process.env.CO_QST_HOME_LOGIN && process.env.CO_QST_TARGET_IDS === 'SAM-24873') {
+  test.use({ trace: 'off', screenshot: 'off', video: 'off' });
+}
 
 const {getCoQstConfig}=coConfigModule;
 const {recordBusinessEvidence}=evidenceContext;
@@ -315,14 +322,22 @@ async function coSelectSavedAddress(page,delivery,kind){
 }
 test.describe("CO QST - Base Store official P1",()=>{test.describe.configure({timeout:420000});
 test("CO historical desktop UI regression @qst @co @base-store @safe - Desktop view",async({page},i)=>{recordBusinessEvidence(i,{market:"CO",suite:"QST",official:false,historicalReference:"SAM-24806",feature:"Desktop UI regression"});const c=getCoQstConfig();await home(page,c);const h=new HomePage(page,{setupUrl:null,homeUrl:c.baseUrl.href,footerHeadingPattern:/Tienda|Shop|Samsung/i});const a=await h.validateHomepageAttributes();expect(a.headerVisible).toBe(true);expect(a.footerVisible).toBe(true);expect(await page.locator("img").count()).toBeGreaterThan(0);});
-test("SAM-24873 @qst @co @base-store @registered - Login Home page",async({browser},i)=>{
-  evidence(i,"SAM-24873");
-  const {context,page}=await authenticatedPage(browser,getCoQstConfig(),{desktopProfile:true});
+test("SAM-24873 @qst @co @base-store @registered - Login Home page", async ({ browser }, i) => {
+  const cfg = getCoQstConfig();
+  const metadata = getCoQstEvidenceMetadata('SAM-24873');
+  const interactive = homeLogin.interactiveHomeLogin(cfg, i);
+  recordBusinessEvidence(i, { ...metadata, loginMode: interactive ? 'interactive' : 'restored-session' });
+  if (interactive) {
+    const proof = await verifyCoHomeLogin(browser, cfg);
+    recordBusinessEvidence(i, { ...metadata, loginMode: 'interactive', ...proof });
+    return;
+  }
+  const { context, page } = await authenticatedPage(browser, cfg, { desktopProfile: true });
   try {
-    await test.step("Open the desktop profile menu and prove authenticated logout",async()=>{
+    await test.step("Open the desktop profile menu and prove authenticated logout", async () => {
       await getCoAuthState().validateCurrentPageAuthenticated(page);
     });
-  } finally {await context.close();}
+  } finally { await context.close(); }
 });
 test("SAM-24874 @qst @co @base-store @registered - Validate My account menu",async({browser},i)=>{
   evidence(i,"SAM-24874");

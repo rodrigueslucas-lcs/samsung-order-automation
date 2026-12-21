@@ -2623,10 +2623,8 @@
       "sourcePriority": "Critical",
       "title": "Add/Edit saved/new address on checkout page",
       "spec": "tests/markets/pe/qst/base-store/profile-destructive.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Save/new-address prefix exists; required saved-address Edit/update and resulting checkout persistence remain incomplete."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "37b8225cbee67956a0cc35ff56a2b02d9a15b7a0f850d4b8a5f81b25b4bf5bc6",
@@ -2644,6 +2642,24 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationHistory": [
+        {
+          "status": "PARTIAL",
+          "clauseGaps": [
+            "Save/new-address prefix exists; required saved-address Edit/update and resulting checkout persistence remain incomplete."
+          ],
+          "reason": "Before saved-address Edit and persisted checkout verification"
+        }
+      ],
+      "implementationEvidence": {
+        "flow": "flows/pe/checkoutSavedEdit.cjs",
+        "assertions": [
+          "Registered checkout per step 1 despite conflicting Guest precondition",
+          "Verify a new address and its saved ID, edit both lines, re-read that ID and confirm delivery on Payment",
+          "Verify cleanup of the newly created address only"
+        ],
+        "paymentSubmit": false
       }
     },
     {
@@ -3566,7 +3582,7 @@
       "spec": "tests/markets/co/qst/base-store/official-p1.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+        "Interactive S2 Home sign-in is available locally and needs a human login. The default campaign still checks a restored session only."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -3585,6 +3601,14 @@
         "status": "NOT_RUN",
         "evidence": null,
         "commit": null
+      },
+      "implementationEvidence": {
+        "flow": "flows/co/qstHomeLogin.js",
+        "command": "$env:CO_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-24873 --env=S2 --headed",
+        "assertions": [
+          "Anonymous Home to Samsung Account, assisted login, registered Home with logout"
+        ],
+        "paymentSubmit": false
       }
     },
     {
@@ -5966,8 +5990,8 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
-        "evidence": "test-results/sam/cl/s2/e5010085-6771-4b3d-b6ac-ca3013d7722a/results.json",
+        "commit": "78e8c5181d143076f71a2675d9b64dec21fa571d",
+        "evidence": "test-results/sam/cl/s2/7a3cb90a-b44e-4bc3-a1b9-8dd402332de4/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -5975,10 +5999,10 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-21T15:57:48.306Z",
-        "resultSha256": "7cf3066581f9efb1e6d14c6c9d4b1a621924d12b438245aa2a9b55b122400caf",
+        "at": "2026-12-21T21:06:49.332Z",
+        "resultSha256": "fcf7bf87612fec3cc6c41058a4eaf76a03c64a03ac1dbe81486f4bfddddba073",
         "reason": "Desktop guest through payment. Only PDP copyright failed. No order submitted.",
-        "command": "CL_QST_SKU=SM-S938BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
+        "command": "CL_QST_SKU=SM-S928BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
       },
       "implementationHistory": [
         {
@@ -6014,6 +6038,22 @@
           "command": "npm run sam -- SAM-24806 --env=S2 --headless",
           "resultSha256": "47c95efac9bfc5f33660c402d9e19ef497188379e293bf5a6af62f81b5edfd99",
           "reason": "PDP copyright missing again in CL S2. Only the product details page failed across seven stages. Prior evidence ffeb6338-f80a-4ded-be7d-ba612dbaef21 retained."
+        },
+        {
+          "status": "FAIL",
+          "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
+          "evidence": "test-results/sam/cl/s2/e5010085-6771-4b3d-b6ac-ca3013d7722a/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-21T15:57:48.306Z",
+          "resultSha256": "7cf3066581f9efb1e6d14c6c9d4b1a621924d12b438245aa2a9b55b122400caf",
+          "reason": "Desktop guest through payment. Only PDP copyright failed. No order submitted.",
+          "command": "CL_QST_SKU=SM-S938BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
         }
       ]
     },

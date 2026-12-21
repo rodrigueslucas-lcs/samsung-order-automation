@@ -1,11 +1,15 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import CheckoutPage from "../../../../../pages/CheckoutPage";
 import ProfilePage from "../../../../../pages/ProfilePage";
 import peAuthStateModule from "../../../../../utils/peAuthState";
 import peConfigModule from "../../../../../config/markets/pe";
 import evidenceContext from "../../../../../reporting/evidence/evidenceContext";
 import peEvidenceMetadata from "../../../../../utils/qstPeEvidenceMetadata";
 import { testData } from "../../../../../utils/testData";
-import { reachPeRegisteredDelivery } from "./peQstFlows";
+import { addConfiguredProductToPeCart } from "./peQstFlows";
+import { editPeDestination, ensurePeRequiredTerms } from "../../../../../flows/pe/dstAddressSwitch";
+import peSavedEdit from "../../../../../flows/pe/checkoutSavedEdit.cjs";
+import addressContracts from "../../../../../utils/dstAddressContracts.cjs";
 
 const {
   PE_AUTH_STATE_PATH,
@@ -85,7 +89,7 @@ test.describe("PE QST - guarded profile writes", () => {
     }
   });
 
-  test("SAM-25084 @destructive @qst @pe @base-store @registered @reuse - Add Edit saved new address baseline", async ({ page }, testInfo) => {
+  test("SAM-25084 @destructive @qst @pe @base-store @registered @reuse - Add/Edit saved/new address on checkout page", async ({ page }, testInfo) => {
     test.setTimeout(420000);
     recordBusinessEvidence(testInfo, getPeQstEvidenceMetadata("SAM-25084"));
 
@@ -96,34 +100,33 @@ test.describe("PE QST - guarded profile writes", () => {
     });
 
     const config = getPeQstConfig();
-    const profile = new ProfilePage(page, {
-      origin: config.baseUrl.origin,
-      market: "pe",
-      addressApiUrl: config.addressApiUrl.href,
+    const reads = addressContracts.watchAddressReads(page, config, {
+      market: "PE", store: "BASE_STORE", suite: "QST", id: "SAM-25084",
     });
-    const qaAddress = profile.qaAddress(`CHECKOUT ${Date.now()}`, testData.address);
-
     try {
-      const { checkout } = await test.step("Reach registered delivery step", () =>
-        reachPeRegisteredDelivery(page, config)
-      );
-      await test.step("Save new authenticated delivery address", async () => {
-        await checkout.saveNewAuthenticatedAddress(qaAddress);
-        await checkout.selectShippingMethod();
-        await checkout.acceptTerms();
-        await checkout.continueToPayment();
+      await test.step("1. Open checkout as a registered PE customer", async () => {
+        await page.goto(config.cartUrl.href, { waitUntil: "domcontentloaded" });
+        const { entries } = await reads.read("cart");
+        if (!Array.isArray(entries) || entries.length) throw Error("BLOCKED: PE_EMPTY_ACCOUNT_CART_REQUIRED");
+        const cart = await addConfiguredProductToPeCart(page, config);
+        await cart.proceedToAuthenticatedCheckout();
+        await expect(page).toHaveURL(/CHECKOUT_STEP_(CONTACT_INFO|DELIVERY)/, { timeout: 60000 });
       });
-      await test.step("Verify saved address through authenticated API", async () => {
-        await profile.waitForQaAddressViaApi(qaAddress.street);
+      const checkout = new CheckoutPage(page);
+      await test.step("2. Provide contact details and reach Delivery", async () => {
+        if (new URL(page.url()).searchParams.get("step") === "CHECKOUT_STEP_DELIVERY") {
+          await page.locator('[data-activestepname="CHECKOUT_STEP_CONTACT_INFO"] a.actions__edit:visible')
+            .filter({ hasText: /Editar/i }).click();
+        }
+        await expect(page).toHaveURL(/CHECKOUT_STEP_CONTACT_INFO/);
+        await checkout.fillCustomerData(testData.customer);
+        await expect(page).toHaveURL(/CHECKOUT_STEP_DELIVERY/);
       });
-
-      testInfo.annotations.push({
-        type: "qst-reuse-note",
-        description:
-          "The new-address Save path from registered checkout is persisted and API-read back using a QA-only marker, then cleaned up. The official Edit-existing-address path remains pending live selector proof before Full coverage.",
+      await peSavedEdit.saveAndEdit(page, reads, checkout, testData.address, {
+        editPeDestination, ensurePeRequiredTerms,
       });
     } finally {
-      await profile.deleteQaAddressesViaApi(qaAddress.street).catch(() => {});
+      reads.stop();
     }
   });
 });
