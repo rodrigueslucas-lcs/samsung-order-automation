@@ -73,6 +73,36 @@ test('closed pre-password human-gate authorization renews once, never loops or p
  assert.ok(manual.error);assert.equal(manual.calls.length,1);
 });
 
+test('a fresh manual login clears an older human handoff only with proof of both profile exits', async () => {
+  for (const mode of ['closed', 'active', 'unknown', 'replaced', 'denied', 'failed']) {
+    const old = 'a'.repeat(64), other = 'b'.repeat(64);
+    let state = { pendingClose: { primary: other, second: old }, human: { second: true },
+      handoff: { second: { passwordAttempted: true } }, securityBlocks: { primary: { reason: 'denied' } } };
+    let probes = 0, saves = 0;
+    await refreshAuth({market:'co', environment:'S2', slot:'second', env:{ CO_AUTH_MANUAL:'1' }}, {
+      acquireMarket: () => () => {}, acquire: () => () => {}, log() {}, securityGate: async () => null,
+      checkpoints: {
+        readCheckpoint: () => structuredClone(state),
+        saveCheckpoint: (market, environment, next) => { saves++; state = next; },
+      },
+      browserClosed: async ({ slot }) => {
+        assert.equal(slot, 'second');
+        if (++probes === 1) return mode !== 'active';
+        if (mode === 'replaced') state.pendingClose.second = 'd'.repeat(64);
+        if (mode === 'denied') state.securityBlocks.second = { reason: 'denied' };
+        return mode !== 'unknown';
+      },
+      captureBrowser: async () => ({ fingerprint:'c'.repeat(64), dispose() {},
+        closeVerified: async () => mode !== 'failed' }),
+      runChild: async () => 0,
+    });
+    assert.equal(saves, mode === 'closed' ? 1 : 0);
+    assert.equal(state.human.second, mode === 'closed' ? undefined : true);
+    assert.equal(state.pendingClose.primary, other);
+    assert.equal(state.securityBlocks.primary.reason, 'denied');
+  }
+});
+
 test('expired authorization reconciles the unchanged old marker only after verification and proven profile exit', async () => {
   for (const mode of ['closed', 'unknown', 'changed', 'lost', 'failed', 'unverified']) {
     const original = 'a'.repeat(64), replacement = 'b'.repeat(64), second = 'c'.repeat(64);

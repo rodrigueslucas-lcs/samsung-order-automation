@@ -98,7 +98,7 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
   });
   let release;
   let ownedBrowser;
-  let expiredFingerprint;
+  let priorFingerprint;
   let loginStarted = false, completed = false, humanRequired = false, verifiedClosed = false;
   let securityBlocked = false;
   const identity = {market, environment, slot};
@@ -111,6 +111,12 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
       ownedBrowser = await captureBrowser(identity);
       await ownedBrowser?.closeSecurityBlocked?.(() => recordSecurity(identity));
       throw denial();
+    }
+    // A manual login may start in a new window after the original human
+    // handoff ended. Snapshot only this slot while both locks are held.
+    const before = checkpoints.readCheckpoint(market, environment);
+    if (before.human?.[slot] && before.pendingClose?.[slot] && await browserClosed(identity) === true) {
+      priorFingerprint = before.pendingClose[slot];
     }
     const interactiveMs = Number(env[`${market.toUpperCase()}_AUTH_INTERACTIVE_TIMEOUT_MS`] || 600000);
     if (!Number.isFinite(interactiveMs) || interactiveMs < 1000) throw new Error('Auth interactive timeout must be at least 1000ms.');
@@ -132,7 +138,7 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
       // security denial and unclassified provider failure never restart.
       if (phase === 'login' && [75,76].includes(status) && !manual) {
         if (status === 76) {
-          expiredFingerprint = checkpoints.readCheckpoint(market, environment).pendingClose?.[slot];
+          priorFingerprint = checkpoints.readCheckpoint(market, environment).pendingClose?.[slot];
         }
         report(status === 76 ? 'Human-gate authorization ended and its window closed; requesting fresh authorization once.' : 'Browser/page was lost; reconnecting once to the same dedicated profile.');
         status = await runChild(script, env, { label, log: report, timeoutMs, interactive: true });
@@ -166,8 +172,8 @@ async function refreshAuth({ market, environment, slot = 'primary', env, publish
           const matched = reconcileVerifiedClose(identity, ownedBrowser.fingerprint, checkpoints);
           // Exit 76 may mean only the rejected tab closed. A replacement
           // browser's close alone cannot prove that the old profile exited.
-          if (!matched && expiredFingerprint && await browserClosed(identity) === true) {
-            reconcileVerifiedClose(identity, expiredFingerprint, checkpoints);
+          if (!matched && priorFingerprint && await browserClosed(identity) === true) {
+            reconcileVerifiedClose(identity, priorFingerprint, checkpoints);
           }
         }
         report('Verified dedicated Chrome closed; packaging/publication are independent.');
