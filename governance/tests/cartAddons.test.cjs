@@ -38,3 +38,30 @@ test('Each guest cart validates its own SKU path and currency', () => {
     assert.throws(() => verifyAddonLines(cart, 'PHONE', 'BUDS', 'CL'));
   }
 });
+
+
+for (const market of ['CO', 'CL']) test(market + ' cart keeps the selected paid add-on across carousel reordering', async t => {
+  const { chromium } = require('@playwright/test');
+  const { guestAddonCard } = require('../../utils/cartAddons.cjs');
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const path = '/' + market.toLowerCase() + '/p/';
+  const card = (sku, status = '') => `<app-product-v2>
+    <a data-an-la="display name click" href="${path}${sku}">${sku}</a>
+    <button data-an-la="add to cart" ${status} onclick="window.clicks.push('${sku}')">Add</button>
+  </app-product-v2>`;
+  await page.setContent(`<script>window.clicks=[]</script>
+    <app-product-recommendation-v2><h2>También te puede interesar</h2>${card('GENERIC')}</app-product-recommendation-v2>
+    <app-product-recommendation-v2 id="pair"><h2>Products purchased together</h2>
+      ${card('PHONE')}${card('GONE','disabled')}${card('HIDDEN','hidden')}${card('BUDS')}${card('WATCH')}
+    </app-product-recommendation-v2>`);
+  const choice = await guestAddonCard(page, 'PHONE', market);
+  assert.equal(choice.sku, 'BUDS');
+  await page.locator('#pair').evaluate(pair => pair.prepend(pair.lastElementChild));
+  await choice.button.click({ timeout: 10000 });
+  assert.deepEqual(await page.evaluate(() => window.clicks), ['BUDS']);
+  await page.locator('#pair').evaluate(pair => pair.remove());
+  await assert.rejects(guestAddonCard(page, 'PHONE', market), /TOGETHER_SECTION_REQUIRED/);
+  assert.deepEqual(await page.evaluate(() => window.clicks), ['BUDS']);
+});

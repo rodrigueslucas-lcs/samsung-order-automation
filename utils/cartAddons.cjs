@@ -7,6 +7,31 @@ function addonSku(href, source, market) {
   return sku;
 }
 
+// The first carousel card can be the source SKU. Capture the chosen link
+// and bind the action to it, not to a position that changes on slide rotation.
+async function guestAddonCard(page, source, market) {
+  const section = page.locator('app-product-recommendation-v2').filter({
+    has: page.getByRole('heading', { name: together }),
+  });
+  if (await section.count() !== 1) throw Error('CART_TOGETHER_SECTION_REQUIRED');
+  const action = 'button[data-an-la="add to cart"]:enabled:visible';
+  const link = 'a[data-an-la="display name click"]';
+  const cards = section.locator('app-product-v2:visible').filter({ has: page.locator(action) });
+  const candidates = await cards.evaluateAll((items, selector) => items.map(item => {
+    const links = item.querySelectorAll(selector);
+    return links.length === 1 ? links[0].getAttribute('href') : null;
+  }), link);
+  for (const href of candidates) {
+    if (!href || href === '/' + market.toLowerCase() + '/p/' + source) continue;
+    const sku = addonSku(href, source, market);
+    // addonSku limits the href to the exact market path and a strict SKU.
+    const target = cards.filter({ has: page.locator(link + '[href="' + href + '"]') });
+    const button = target.locator(action);
+    if (await button.count() === 1) return { sku, button };
+  }
+  throw Error('CART_DISTINCT_ADDON_SKU_REQUIRED');
+}
+
 function programmeAddonSku(href, config) {
   const { rootUrl, sku, market } = config;
   const url = new URL(href, rootUrl);
@@ -39,4 +64,4 @@ function cartValue(price, market) {
     Number.isFinite(price.value) && price.value > 0 && (market !== 'CL' || Number.isSafeInteger(price.value));
 }
 
-module.exports = { currencies, together, addonSku, programmeAddonSku, verifyAddonLines };
+module.exports = { currencies, together, addonSku, guestAddonCard, programmeAddonSku, verifyAddonLines };

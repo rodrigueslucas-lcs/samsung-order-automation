@@ -69,12 +69,19 @@ export async function verifyPreparedCartAddon(page, config, info, entry, readCar
       });
     }
     const selector = 'button[data-an-la="add to cart"]:enabled';
-    const card = section.locator('app-product-v2').filter({ visible: true })
-      .filter({ has: page.locator(selector) }).first();
-    await expect(card).toBeVisible();
-    const link = card.locator('a[data-an-la="display name click"]');
-    const href = await link.getAttribute('href');
-    const selected = epp ? contract.programmeAddonSku(href, config) : contract.addonSku(href, config.sku, market);
+    let selected, button;
+    if (!epp && ['CO','CL'].includes(market)) {
+      await expect(section.locator(selector).filter({visible:true}).first()).toBeVisible();
+      ({sku:selected, button} = await contract.guestAddonCard(page, config.sku, market));
+    } else {
+      const card = section.locator('app-product-v2').filter({ visible: true })
+        .filter({ has: page.locator(selector) }).first();
+      await expect(card).toBeVisible();
+      const link = card.locator('a[data-an-la="display name click"]');
+      const href = await link.getAttribute('href');
+      selected = epp ? contract.programmeAddonSku(href, config) : contract.addonSku(href, config.sku, market);
+      button = card.locator(selector);
+    }
     const [added] = await Promise.all([
       page.waitForResponse(response => {
         const url = new URL(response.url());
@@ -83,7 +90,7 @@ export async function verifyPreparedCartAddon(page, config, info, entry, readCar
         const match = /^carts\/([^/]+)\/entries\/?$/.exec(path.slice(api.length));
         return Boolean(match && (!epp || match[1] === 'current' || match[1] === before.code));
       }, { timeout: 30000 }),
-      card.locator(selector).click(),
+      button.click(),
     ]);
     if (!added.ok() || await added.finished()) throw Error('CART_ADDON_WRITE_FAILED');
     return selected;
