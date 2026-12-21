@@ -28,7 +28,8 @@ function acquireForSam(run, {
         run.env.MX_QST_STICKY_IDENTITY === 'guest') ||
       (run.suite === 'QST' && run.market === 'CO' && run.id === 'SAM-24925' &&
         run.env.CO_QST_STICKY_IDENTITY === 'guest') ||
-      (run.suite === 'DST' && run.cases[0].kind === 'cart-promotion' && run.cases[0].guestCart === true)
+      (run.suite === 'DST' && ['cart-promotion', 'cart-addons'].includes(run.cases[0].kind) &&
+        run.cases[0].guestCart === true)
     );
   if (guestAddi || guestPickup || guestCheck) {
     const marketKey = run.market.toLowerCase();

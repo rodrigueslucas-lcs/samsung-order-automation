@@ -222,7 +222,8 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
   t.after(() => fs.rmSync(root, { recursive:true, force:true }));
   const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), MX_QST_STICKY_IDENTITY:'guest', CO_QST_STICKY_IDENTITY:'guest' };
   const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
-  for (const id of ['SAM-25016','SAM-24925','SAM-25078','SAM-24976','SAM-24888']) {
+  for (const id of ['SAM-25016','SAM-24925','SAM-25078','SAM-24976','SAM-24888',
+    'SAM-24799','SAM-25070','SAM-24979','SAM-24890']) {
     const run = plan(['sam',id,'--env=S2','--headless'], env);
     const market = run.market.toLowerCase();
     const maintenance = acquireMarketLease(market,'S2',{env,purpose:'keepalive'});

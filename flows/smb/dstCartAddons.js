@@ -50,9 +50,10 @@ export async function verifyPreparedCartAddon(page, config, info, entry, readCar
   const sku = await test.step('Choose a distinct SKU under Products purchased together and add it once', async () => {
     // CL also renders a generic recommendations carousel at this position.
     // Its buttons and card markup are identical, so require the specific title.
-    const carousels = page.locator('app-product-recommendation-v2');
     const heading = page.getByRole('heading', { name: contract.together });
-    const section = carousels.filter({ has: heading });
+    const section = epp
+      ? page.locator('app-product-recommendation-v2').filter({ has: heading })
+      : contract.guestAddonSection(page);
     await page.locator('footer').last().scrollIntoViewIfNeeded({ timeout: 30000 });
     try {
       await expect(section, 'Cart requires Products purchased together').toHaveCount(1, { timeout: 45000 });
@@ -70,7 +71,7 @@ export async function verifyPreparedCartAddon(page, config, info, entry, readCar
     }
     const selector = 'button[data-an-la="add to cart"]:enabled';
     let selected, button;
-    if (!epp && ['CO','CL'].includes(market)) {
+    if (!epp) {
       await expect(section.locator(selector).filter({visible:true}).first()).toBeVisible();
       ({sku:selected, button} = await contract.guestAddonCard(page, config.sku, market));
     } else {
@@ -79,7 +80,7 @@ export async function verifyPreparedCartAddon(page, config, info, entry, readCar
       await expect(card).toBeVisible();
       const link = card.locator('a[data-an-la="display name click"]');
       const href = await link.getAttribute('href');
-      selected = epp ? contract.programmeAddonSku(href, config) : contract.addonSku(href, config.sku, market);
+      selected = contract.programmeAddonSku(href, config);
       button = card.locator(selector);
     }
     const [added] = await Promise.all([

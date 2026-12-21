@@ -1,4 +1,4 @@
-const together = /^(?:Products purchased together|Frequently bought together|Comprados juntos con frecuencia|Productos (?:que se compran|comprados) juntos(?: con frecuencia)?)$/i;
+const together = /^(?:Products purchased together|Frequently bought together|Comprados juntos con frecuencia|A menudo se compran juntos|Productos (?:que se compran|comprados) juntos(?: con frecuencia)?)$/i;
 
 function addonSku(href, source, market) {
   const parts = /^\/(cl|mx|co|pe)\/p\/([A-Z0-9-]+)$/.exec(href);
@@ -7,16 +7,21 @@ function addonSku(href, source, market) {
   return sku;
 }
 
+function guestAddonSection(page) {
+  return page.locator('app-product-recommendation-v2, app-product-carousel, app-product-carousel-v2').filter({
+    has: page.getByRole('heading', { name: together }),
+  });
+}
+
 // The first carousel card can be the source SKU. Capture the chosen link
 // and bind the action to it, not to a position that changes on slide rotation.
 async function guestAddonCard(page, source, market) {
-  const section = page.locator('app-product-recommendation-v2').filter({
-    has: page.getByRole('heading', { name: together }),
-  });
+  const section = guestAddonSection(page);
   if (await section.count() !== 1) throw Error('CART_TOGETHER_SECTION_REQUIRED');
   const action = 'button[data-an-la="add to cart"]:enabled:visible';
-  const link = 'a[data-an-la="display name click"]';
-  const cards = section.locator('app-product-v2:visible').filter({ has: page.locator(action) });
+  const link = 'a:is([data-an-la="display name click"], .product-tile__name-link)';
+  const cards = section.locator('app-product-v2, app-product-tile, app-product-tile-v2')
+    .filter({ visible: true, has: page.locator(action) });
   const candidates = await cards.evaluateAll((items, selector) => items.map(item => {
     const links = item.querySelectorAll(selector);
     return links.length === 1 ? links[0].getAttribute('href') : null;
@@ -64,4 +69,4 @@ function cartValue(price, market) {
     Number.isFinite(price.value) && price.value > 0 && (market !== 'CL' || Number.isSafeInteger(price.value));
 }
 
-module.exports = { currencies, together, addonSku, guestAddonCard, programmeAddonSku, verifyAddonLines };
+module.exports = { currencies, together, addonSku, guestAddonSection, guestAddonCard, programmeAddonSku, verifyAddonLines };
