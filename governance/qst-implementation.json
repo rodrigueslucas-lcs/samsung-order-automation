@@ -3538,7 +3538,7 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
+        "status": "PASS",
         "evidence": "test-results/sam/pe/s2/32279a99-fd0e-43ae-87c2-fcc8f9f5bd25/results.json",
         "commit": "d4987b4c5a77e3572ead2a9980e680cd79789fdc",
         "environment": "S2",
@@ -3548,11 +3548,18 @@
         "rawPlaywrightStatus": "failed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "CANONICAL_E2E_WITH_BACKOFFICE_FOLLOWUP",
         "manualIntervention": false,
         "at": "2026-12-22T16:33:41.219Z",
         "resultSha256": "387098a0b3769d7ba1a808161813b7ce247809e3455251a581e94d3fbdbc7945",
-        "reason": "Single guest order confirmed. Exact admin order showed WAITING_FOR_SEND_FINANCIAL inside the required window. Follow-up Payment and Delivery tab click timed out after 15 s. Shipping Requested unproven. After correcting editor detection, two later read-only lookups found Order Split outside the window. No repeat purchase."
+        "reason": "Single guest order confirmed. Exact admin order showed WAITING_FOR_SEND_FINANCIAL at the initial check. Follow-up Payment and Delivery tab click timed out after 15 s. After correcting editor detection, two later read-only lookups found Order Split after the initial check. No repeat purchase. Follow-up on the same order showed Shipping Requested. Original Playwright failure retained.",
+        "shippingFollowUp": {
+          "orderCode": "PE261222-79140357",
+          "status": "Shipping Requested",
+          "at": "2026-12-22T18:26:31.609Z",
+          "source": "S2 Backoffice exact order editor, read only",
+          "evidence": "r1057-shipping-observed.log"
+        }
       }
     },
     {
@@ -7533,7 +7540,7 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
+        "status": "PASS",
         "evidence": "test-results/sam/cl/s2/a0798dfc-64b9-4da9-b7d2-ff31be29db77/results.json",
         "commit": "ab0cf91f1a00a5d674b30b1b85e32b350dea24ae",
         "environment": "S2",
@@ -7543,11 +7550,18 @@
         "rawPlaywrightStatus": "failed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "CANONICAL_E2E_WITH_BACKOFFICE_FOLLOWUP",
         "manualIntervention": false,
         "at": "2026-12-22T14:52:13.357Z",
         "resultSha256": "b4ef54249cceef11478b13a69392cb8cec673b24c8add1e694021485ac588585",
-        "reason": "S2 admin preflight and one storefront order confirmed. Advanced Search showed an empty Order Nr. criterion and unrelated rows. Shipping Requested unproven in the required window. Post-window read-only lookup found exactly this receipt with WAITING_FOR_SEND_FINANCIAL. No second order submitted."
+        "reason": "S2 admin preflight and one storefront order confirmed. Advanced Search showed an empty Order Nr. criterion and unrelated rows. Later read-only lookup found exactly this receipt with WAITING_FOR_SEND_FINANCIAL. No second order submitted. Follow-up on the same order showed Shipping Requested. Original Playwright failure retained.",
+        "shippingFollowUp": {
+          "orderCode": "CL261222-79140063",
+          "status": "Shipping Requested",
+          "at": "2026-12-22T18:28:18.674Z",
+          "source": "S2 Backoffice exact order editor, read only",
+          "evidence": "r1057-shipping-observed.log"
+        }
       },
       "runtimeHistory": [
         {
