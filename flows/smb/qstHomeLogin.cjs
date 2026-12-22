@@ -1,6 +1,6 @@
 const { origin, isRegistered } = require('../../utils/dstCoCheckoutLogin.cjs');
 
-const cases = { CO: 'SAM-24873', PE: 'SAM-25055' };
+const cases = { CL: 'SAM-24784', CO: 'SAM-24873', PE: 'SAM-25055' };
 const api = new Set(['https://s2-api-cdn.ecom-stg.samsung.com', 'https://s2-smb-api-cdn.ecom-stg.samsung.com']);
 
 function forMarket(market) {
@@ -60,7 +60,7 @@ function forMarket(market) {
       const url = new URL(frame.url());
       // PE updates history while users/current is still in flight. A history
       // event on the same Home URL is not a new document. A real reload is.
-      if (market === 'PE' && returned && !documentLoading && homeUrl === url.href) {
+      if ((market === 'PE' || market === 'CL') && returned && !documentLoading && homeUrl === url.href) {
         if (changes.length < 50) changes.push('same-document-home');
         return;
       }
@@ -73,7 +73,7 @@ function forMarket(market) {
       record(returned ? 'home-navigation' : isAccount(url) ? 'account-navigation' : 'other-navigation');
     };
     const requested = request => {
-      if (market === 'PE' && request.isNavigationRequest?.() && request.frame() === page.mainFrame()) {
+      if ((market === 'PE' || market === 'CL') && request.isNavigationRequest?.() && request.frame() === page.mainFrame()) {
         documentLoading = true;
         current = null;
         registered = false;

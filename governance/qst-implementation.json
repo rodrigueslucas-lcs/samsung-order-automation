@@ -5567,7 +5567,7 @@
       "spec": "tests/markets/cl/qst/base-store/official-p1.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+        "Interactive CL S2 Home login and nine menu options require live verification. Campaign mode checks only a restored session."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {

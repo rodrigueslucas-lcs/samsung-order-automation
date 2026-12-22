@@ -8,7 +8,10 @@ import desktopViewport from '../../utils/desktopViewport.cjs';
 import pilot from '../../utils/dstPilot.cjs';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 
-export async function verifyHomeLogin(browser, cfg, market, credentials) {
+export async function verifyHomeLogin(browser, cfg, market, credentials, verifyMenu) {
+  if (market === 'CL' && (typeof verifyMenu !== 'function' || !credentials?.email || !credentials?.password)) {
+    throw Error('BLOCKED: CL_HOME_LOGIN_CREDENTIALS_AND_MENU_REQUIRED');
+  }
   const login = policy.forMarket(market);
   const code = market.toLowerCase();
   if (market !== cfg.market || cfg.environment !== 'S2' || !login.isHome(cfg.baseUrl)) throw Error('Invalid Home scope');
@@ -74,6 +77,7 @@ export async function verifyHomeLogin(browser, cfg, market, credentials) {
         const result = await storefront.openAuthProfile(page, { market: code });
         expect(result.state).toBe('authenticated');
         await expect(result.logout).toBeVisible();
+        if (verifyMenu) await verifyMenu(page, result);
         // A new users/current GET must resolve before rechecking identity.
         await expect.poll(proof.authenticatedHome, {
           timeout: 30000, message: 'Registered identity on Home after opening the profile',

@@ -1,3 +1,6 @@
+import homePolicy from '../../../../../flows/smb/qstHomeLogin.cjs';
+import { verifyHomeLogin } from '../../../../../flows/smb/qstHomeLogin';
+import clMenu from '../../../../../flows/cl/homeAccountMenu.cjs';
 import desktopViewport from '../../../../../utils/desktopViewport.cjs';
 import MarketPaymentPage from '../../../../../pages/MarketPaymentPage';
 import clTestCard from '../../../../../utils/clTestCard.cjs';
@@ -57,6 +60,10 @@ const { getClQstConfig } = clConfigModule;
 const { CL_AUTH_STATE_PATH, CL_AUTH_SESSION_STORAGE_PATH, getClAuthState, hasClAuthState } = clAuthStateModule;
 const { getBackOfficeAdminCredentials } = backofficeCredentialsModule;
 const checkoutLoginTest = test.extend({ trace: "off", screenshot: "off", video: "off" });
+
+if (process.env.CL_QST_HOME_LOGIN && process.env.CL_QST_TARGET_IDS === 'SAM-24784') {
+  test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+}
 
 test.describe("CL QST - Base Store Official P1", () => {
   test.setTimeout(420000);
@@ -249,10 +256,14 @@ test.describe("CL QST - Base Store Official P1", () => {
     });
   }
 
-  test("SAM-24784 @qst @cl @base-store @registered - Login Home page", async ({ browser }) => {
-    await test.step("Validate CL login home page", async () => {
-      const cfg = config();
-      test.skip(!hasClAuthState(), `CL authenticated state is required. Run CL_QST_ENVIRONMENT=${cfg.environment} npm run auth:refresh:cl first.`);
+  test("SAM-24784 @qst @cl @base-store @registered - Login Home page", async ({ browser }, info) => {
+    const cfg = config();
+    if (homePolicy.forMarket('CL').interactiveHomeLogin(cfg, info)) {
+      const proof = await verifyHomeLogin(browser, cfg, 'CL', clSamsungCredentials.readClSamsungCredentials(), clMenu.verifyHomeMenu);
+      evidenceContext.recordBusinessEvidence(info, { market: 'CL', suite: 'QST', zephyrId: 'SAM-24784',
+        loginMode: 'interactive', ...proof, menuOptions: clMenu.requiredOptions });
+    } else await test.step('Validate the saved CL session only', async () => {
+      if (!hasClAuthState()) throw Error('BLOCKED: CL Home requires an authenticated session.');
       const auth = getClAuthState();
       const context = await browser.newContext({
         storageState: CL_AUTH_STATE_PATH,
