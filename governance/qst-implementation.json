@@ -5281,20 +5281,20 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "commit": "6134476ca05ab287b508b8da3614917b04ce6bfa",
-        "evidence": "test-results/sam/co/s2/25c40f09-014a-4571-94cc-e7da85066dd4/results.json",
+        "status": "FAIL",
+        "evidence": "test-results/sam/co/s2/3e4ae3a3-ae4a-4eff-8cdb-50bf49a63ec7/results.json",
+        "commit": "169ad6f746d12af93ee2829d24654f955995d6de",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "command": "$env:CO_QST_STICKY_IDENTITY='guest'; npm run sam -- SAM-24925 --env=S2 --headless",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "skipped",
+        "rawPlaywrightStatus": "failed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
+        "verificationType": "CANONICAL_TARGETED_E2E",
         "manualIntervention": false,
-        "at": "2026-12-21T15:56:32.702Z",
-        "resultSha256": "e3dec74b3ab292cf3ad565a072b8759837a955820bffa3a9bbc8d07c66e1036e",
-        "reason": "Guest Cart fixed 1/1/1. Delivery inline 0/1/0 at standard positions. Existing CO S2 known blocker, no PASS.",
-        "command": "CO_QST_STICKY_IDENTITY=guest npm run sam -- SAM-24925 --env=S2 --headless"
+        "at": "2026-12-22T17:00:47.838Z",
+        "resultSha256": "941f86b347d5c27fcfc46a70b8a9a652cc72a0f7905b7a886e021eaf673321f5",
+        "reason": "Guest cart CTA fixed at all three positions. Delivery CTA inline at y=1675/480/-715 in an 844 px viewport, visible only midway. Separate diagnostic reached payment after scrolling. No financial submission."
       },
       "implementationEvidence": {
         "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",

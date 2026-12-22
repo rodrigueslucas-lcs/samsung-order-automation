@@ -57,7 +57,7 @@ export async function sampleViewport(page, button, label, info, deliveryMarket) 
 
 export async function proveSticky(page, button, label, info, deliveryMarket) {
   let samples = await sampleViewport(page, button, label, info, deliveryMarket);
-  if (deliveryBlocker.shiftedInlineDelivery(deliveryMarket, samples)) {
+  if (deliveryBlocker.shiftedInlineDelivery(deliveryMarket, samples, info.title, page.url())) {
     // Keep the original screenshots. Measure the entire range again only
     // after the delivery form has settled, without clicking or navigating.
     let previous;
