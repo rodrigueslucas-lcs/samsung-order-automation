@@ -51,3 +51,29 @@ test('advanced order search commits the value on blur and never submits a cleare
     assert.equal(fills, Math.min(2, resets + 1));
   }
 });
+test('the admin search query alone never proves that the matching editor is open', async () => {
+  const source = fs.readFileSync('pages/BackOfficeOrderPage.js', 'utf8')
+    .replace(/^import .*;\r?\n/m, '').replace('export default class', 'class');
+  const Orders = vm.runInNewContext(source + '\nBackOfficeOrderPage', { BackOfficePage: class {} });
+  const orders = new Orders();
+  const code = 'PE000000-12345678';
+  let editor = false, clicks = 0;
+  orders.page = { locator(selector) {
+    assert.ok(selector.startsWith('input[value="' + code + '"]'));
+    const excludesQuery = selector.includes(':not([placeholder="Type to search"])') &&
+      selector.includes(':not(.yw-advancedsearch input)');
+    return { filter: () => ({ first: () => ({
+      isVisible: async () => !excludesQuery || editor,
+      waitFor: async () => assert.ok(editor),
+    }) }) };
+  } };
+  const row = { scrollIntoViewIfNeeded: async () => {},
+    getByText: () => ({ first: () => ({ isVisible: async () => false }) }),
+    click: async () => { clicks++; editor = true; },
+  };
+  orders.waitForZkReady = async () => {};
+  await orders.openAdminOrderByCode(code, row);
+  assert.equal(clicks, 1);
+  await orders.openAdminOrderByCode(code, row);
+  assert.equal(clicks, 1);
+});

@@ -88,12 +88,18 @@ export default class BackOfficeOrderPage extends BackOfficePage {
     return result;
   }
 
-  async openAdminOrderByCode(orderCode, existingRow = null) {
-    const row = existingRow || await this.searchAdminOrder(orderCode);
-    const orderNumberControl = this.page
-      .locator(`input[value="${orderCode}"]`)
+  adminOrderNumberControl(orderCode) {
+    // ZK also reflects the query in the basic search input. That field can
+    // match while no order editor or Payment and Delivery tab exists.
+    return this.page
+      .locator(`input[value="${orderCode}"]:not([placeholder="Type to search"]):not(.yw-advancedsearch input)`)
       .filter({ visible: true })
       .first();
+  }
+
+  async openAdminOrderByCode(orderCode, existingRow = null) {
+    const row = existingRow || await this.searchAdminOrder(orderCode);
+    const orderNumberControl = this.adminOrderNumberControl(orderCode);
     const orderCodeCell = row.getByText(orderCode, { exact: true }).first();
 
     await row.scrollIntoViewIfNeeded();
@@ -166,10 +172,7 @@ export default class BackOfficeOrderPage extends BackOfficePage {
 
   async readOpenAdminOrderStatus(expectedOrderCode = null) {
     if (expectedOrderCode) {
-      const orderNumberControl = this.page
-        .locator(`input[value="${expectedOrderCode}"]`)
-        .filter({ visible: true })
-        .first();
+      const orderNumberControl = this.adminOrderNumberControl(expectedOrderCode);
       await orderNumberControl.waitFor({ state: "visible", timeout: 30000 });
     }
 

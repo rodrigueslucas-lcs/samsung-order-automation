@@ -3538,9 +3538,21 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
+        "status": "FAIL",
+        "evidence": "test-results/sam/pe/s2/32279a99-fd0e-43ae-87c2-fcc8f9f5bd25/results.json",
+        "commit": "d4987b4c5a77e3572ead2a9980e680cd79789fdc",
+        "environment": "S2",
+        "orderCode": "PE261222-79140357",
+        "command": "$env:PE_QST_SKU='SM-F741BLBKPEO'; $env:PE_AUTH_AUTO_RENEW='0'; npm run sam -- SAM-25104 --env=S2 --headed --new-order",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "manualIntervention": false,
+        "at": "2026-12-22T16:33:41.219Z",
+        "resultSha256": "387098a0b3769d7ba1a808161813b7ce247809e3455251a581e94d3fbdbc7945",
+        "reason": "Single guest order confirmed. Exact admin order showed WAITING_FOR_SEND_FINANCIAL inside the required window. Follow-up Payment and Delivery tab click timed out after 15 s. Shipping Requested unproven. After correcting editor detection, two later read-only lookups found Order Split outside the window. No repeat purchase."
       }
     },
     {
