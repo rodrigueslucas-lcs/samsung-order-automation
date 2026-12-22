@@ -1,9 +1,9 @@
 import { test } from '@playwright/test';
 import { verifyPePdpCare } from '../../../../../flows/pe/dstPdpCare';
 
-test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block', trace: 'off', video: 'off', screenshot: 'off' });
 test.describe.configure({ retries: 0, timeout: 420000 });
 
-test('SAM-25071 @dst @pe @base-store @p2 @guest @preqa2 - Add SC+ from BC/PDP Page', async ({}, info) => {
-  await verifyPePdpCare(info);
+test('SAM-25071 @dst @pe @base-store @p2 @guest - Add SC+ from BC/PDP Page', async ({ page }, info) => {
+  await verifyPePdpCare(page, info);
 });

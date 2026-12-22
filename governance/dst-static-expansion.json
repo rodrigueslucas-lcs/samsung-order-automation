@@ -3833,7 +3833,7 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
-        "Dedicated PE PreQA2 WMC tab mapped to S2, SM-F731BLGAXXV with Care+ and an empty guest cart."
+        "PE S2 guest, eligible product from the staging PDP and Samsung Care+ selected and verified in the staging cart."
       ],
       "stepsSha256": "19ae0eaa5818a8e263e6893b4110a9ba6db3b1b38674e338945694f55b5fe134",
       "expectedSha256": "769e6c2fd2d97fdb8ee08ce8474a116c45cc5ea026612560058e02a0c197de14"
@@ -3851,7 +3851,7 @@
       "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
       "executionStatus": "NOT_VERIFIED",
       "dependencies": [
-        "Dedicated PreQA2 PE WMC tab with S2 guest identity, empty cart and Ecocanje eligible TV."
+        "PreQA2 PE WMC with S2 guest identity, empty cart and Ecocanje eligible TV."
       ],
       "stepsSha256": "88aebec063a0ff30c0f90e9c3b9281cbbe2779385c58c0d134fa2febb7e8dca2",
       "expectedSha256": "6d6f5652998bc9db83a579f14ca8299d210b9dddf9533661327a47e3f27bda85"
