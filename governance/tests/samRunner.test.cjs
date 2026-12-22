@@ -33,6 +33,23 @@ test('PE Rewards enables minimum redemption for one explicit S2 new order only',
   assert.equal(plan([...args, '--new-order', '--list'], {}).env.ALLOW_REWARDS_REDEEM, '0');
 });
 
+test('MX interactive cart logout is explicit and isolated to the direct headed S2 case', () => {
+  const args = ['sam', 'SAM-24986', '--env=S2', '--headed'];
+  const opt = { MX_QST_CART_LOGOUT: 'interactive' };
+  const run = plan(args, opt).env;
+  assert.equal(run.MX_QST_DIRECT_LOGOUT_ID, args[1]);
+  assert.equal(run.PLAYWRIGHT_NO_COPY_PROMPT, '1');
+  assert.equal(run.ALLOW_ORDER_SUBMIT, '0');
+  for (const other of [[...args, '--list'], ['sam', 'SAM-24963', '--env=S2'], ['qst', '--market=MX', '--env=S2']]) {
+    const env = plan(other, run).env;
+    assert.equal(env.MX_QST_DIRECT_LOGOUT_ID, undefined);
+    assert.equal(env.MX_QST_CART_LOGOUT, undefined);
+  }
+  for (const invalid of [args.slice(0, 3), [...args, '--debug'], args.filter(x => !x.startsWith('--env')), args.map(x => x.replace('S2', 'S1'))])
+    assert.throws(() => plan(invalid, opt), /Interactive MX logout/);
+  assert.throws(() => plan(args, { ...opt, CI: '1' }), /Interactive MX logout/);
+});
+
 test('MX mobile checkout uses an isolated guest only for the direct S2 run by default', () => {
   const run = (id, env = {}) => plan(['sam', id, '--env=S2', '--headed'], env).env;
   const mobile = run('SAM-25016');

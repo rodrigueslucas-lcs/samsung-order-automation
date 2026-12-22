@@ -97,7 +97,7 @@ function acquireForSam(run, {
         release.env = programme.env;
         return release;
       }
-      if (run.suite !== 'DST' || run.store !== 'EPP' || run.environment !== 'S2' ||
+      if ((run.suite !== 'DST' && !run.env.QST_DIRECT_EPP_LOGIN_ID) || run.store !== 'EPP' || run.environment !== 'S2' ||
           run.list || run.env.CI || run.env.JENKINS_URL) return market;
       // Reserve the programme before Playwright starts. Release the market
       // before waiting so maintenance can complete without a circular wait.
@@ -126,7 +126,9 @@ function acquireForSam(run, {
 function runPlaywright(run) {
   const { market, environment, store, suite, command, output, list } = run;
   console.log('[sam]', suite, market, store, environment, run.cases.map(c => c.id).join(', '), list ? 'DISCOVERY' : output);
-  if (suite === 'QST' && store === 'EPP') {
+  // Restored EPP campaigns retain their own lease + optional bundle preflight.
+  // The fresh, operator-assisted sign-in instead owns both leases, like DST.
+  if (suite === 'QST' && store === 'EPP' && !run.env.QST_DIRECT_EPP_LOGIN_ID) {
     if (!list) fs.mkdirSync(output, { recursive: true });
     return executeRun(run);
   }

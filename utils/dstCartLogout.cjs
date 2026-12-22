@@ -1,10 +1,11 @@
 const { isFinancialSubmission } = require('./dstPilot.cjs');
 
-function cartLogoutContract(market) {
-  if (market !== 'CL' && market !== 'PE') throw Error('Unsupported cart logout market');
-  const id = market === 'PE' ? 'SAM-25077' : 'SAM-24805';
+function cartLogoutContract(market, suite = 'DST') {
+  const mxQst = market === 'MX' && suite === 'QST';
+  if (!mxQst && (suite !== 'DST' || !['CL', 'PE'].includes(market))) throw Error('Unsupported cart logout market');
+  const id = mxQst ? 'SAM-24986' : market === 'PE' ? 'SAM-25077' : 'SAM-24805';
   const slug = market.toLowerCase();
-  const currency = market === 'PE' ? 'PEN' : 'CLP';
+  const currency = mxQst ? 'MXN' : market === 'PE' ? 'PEN' : 'CLP';
   function validAmount(value) {
     if (!Number.isFinite(value) || value <= 0) return false;
     if (market === 'CL') return Number.isSafeInteger(value);
@@ -17,9 +18,17 @@ function cartLogoutContract(market) {
   const normalize = value => typeof value === 'string' ? value.trim().toLowerCase() : '';
 
   function assertRun(config, info, env = process.env) {
+    const direct = mxQst
+      ? env.TEST_SUITE === 'P1/QST' && env.MX_QST_CART_LOGOUT === 'interactive' &&
+        env.MX_QST_DIRECT_LOGOUT_ID === id && env.MX_QST_TARGET_IDS === id &&
+        env.MX_QST_ENVIRONMENT === 'S2' && env.MX_AUTH_AUTO_RENEW === '0' &&
+        (env.MX_AUTH_SLOT || 'primary') === 'primary' && !env.MX_QST_HOME_LOGIN && !env.DEBUG &&
+        !env.MX_QST_SECOND_AUTH_STATE && !env.MX_QST_SECOND_SESSION_STORAGE &&
+        !env.DST_DIRECT_LOGIN_ID && !env.LOCAL_SAM_ORDER_RUN && env.PW_TRACE === '0' && env.PW_VIDEO === '0'
+      : env.DST_DIRECT_LOGIN_ID === id && env.TEST_SUITE === 'DST' &&
+        env.DST_PRIORITY === 'P2' && env.DST_ENVIRONMENT === 'S2';
     if (!info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex ||
-        env.DST_DIRECT_LOGIN_ID !== id || env.TEST_MARKET !== market || env.TEST_STORE !== 'BASE_STORE' ||
-        env.TEST_SUITE !== 'DST' || env.DST_PRIORITY !== 'P2' || env.DST_ENVIRONMENT !== 'S2' ||
+        !direct || env.TEST_MARKET !== market || env.TEST_STORE !== 'BASE_STORE' ||
         env.ENVIRONMENT !== 'S2' || env.BROWSER_MODE !== 'headed' || env.PLAYWRIGHT_NO_COPY_PROMPT !== '1' ||
         !env.AUTH_MARKET_LEASE || env.AUTH_MARKET_LEASE_MARKET !== slug || env.AUTH_MARKET_LEASE_ENVIRONMENT !== 'S2' ||
         env.AUTH_KEEPALIVE === '1' || env[market + '_AUTH_AUTO_RENEW'] === '1' ||
@@ -30,6 +39,7 @@ function cartLogoutContract(market) {
       throw Error('BLOCKED: ' + market + '_CART_SWITCH_DIRECT_HEADED_S2_REQUIRED');
     }
     if (config.market !== market || config.environment !== 'S2' ||
+        (mxQst && (config.country !== 'MX' || config.bootstrapUrl?.href !== config.setupUrl?.href)) ||
         config.baseUrl?.href !== root || config.cartUrl?.href !== root + 'cart' ||
         config.setupUrl?.href !== 'https://stg2.shop.samsung.com/getcookie.html' ||
         !/^[A-Z0-9-]+$/.test(config.sku || '') || config.pdpUrl?.href !== root + 'p/' + config.sku) {
@@ -49,14 +59,28 @@ function cartLogoutContract(market) {
         (uid.includes('@') && uid !== normalize(expected))) throw Error(market + '_CART_SWITCH_WRONG_ACCOUNT');
   }
 
-  function requireEmpty({ user, cart }, expected, previous) {
-    requireIdentity(user, expected);
+  function requireEmptyValue(cart) {
     if (!/^[A-Za-z0-9_-]+$/.test(cart?.code || '') || !Array.isArray(cart.entries) || cart.entries.length ||
         cart.totalItems || cart.totalUnitCount || cart.externalServiceEntries?.length || cart.appliedVouchers?.length ||
-        cart.hasTradeIn || cart.totalPrice?.currencyIso !== currency || cart.totalPrice.value !== 0 ||
-        (previous && (previous.code === cart.code || normalize(previous.uid) === normalize(user.uid)))) {
+        cart.hasTradeIn || (mxQst && cart.hasTradeUp) || cart.totalPrice?.currencyIso !== currency ||
+        cart.totalPrice.value !== 0) {
       throw Error('BLOCKED: ' + market + '_CART_SWITCH_EMPTY_INDEPENDENT_CART_REQUIRED');
     }
+  }
+
+  function requireEmpty({ user, cart }, expected, previous) {
+    requireIdentity(user, expected);
+    requireEmptyValue(cart);
+    if (previous && (previous.code === cart.code || normalize(previous.uid) === normalize(user.uid))) {
+      throw Error('BLOCKED: ' + market + '_CART_SWITCH_EMPTY_INDEPENDENT_CART_REQUIRED');
+    }
+  }
+
+  function requireSignedOut({ user, cart }, previous) {
+    if (!mxQst || user?.uid !== 'anonymous' || !previous?.code || previous.code === cart?.code) {
+      throw Error('MX_CART_SWITCH_SIGNED_OUT_CART_UNPROVEN');
+    }
+    requireEmptyValue(cart);
   }
 
   function requireAdded(before, after, expected, sku) {
@@ -74,7 +98,8 @@ function cartLogoutContract(market) {
 
   function contactMatches(user, expected, fields) {
     requireIdentity(user, expected);
-    if (normalize(fields.email) !== normalize(expected)) return false;
+    if (normalize(fields.email) !== normalize(expected) ||
+        (mxQst && !['firstName', 'lastName'].every(key => normalize(user[key])))) return false;
     // Some customer DTOs supply only a single display name. Never infer a
     // first or last name by splitting it. Compare each known field directly.
     return ['firstName', 'lastName'].every(key => !normalize(user[key]) ||
@@ -147,7 +172,8 @@ function cartLogoutContract(market) {
     };
   }
 
-  return { market, slug, id, root, api, account, normalize, assertRun, requirePair, requireIdentity, requireEmpty, requireAdded, contactMatches, guard };
+  return { market, slug, id, suite, root, api, account, normalize, assertRun, requirePair, requireIdentity,
+    requireEmpty, requireSignedOut, requireAdded, contactMatches, guard };
 }
 
 module.exports = { cartLogoutContract };

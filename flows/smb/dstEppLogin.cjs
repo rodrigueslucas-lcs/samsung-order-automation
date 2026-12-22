@@ -7,11 +7,21 @@ const programmes = {
   MX: ['SAM-25017', 'pymesmx', ['UNPROVEN', 'OBSERVED_FUNCTIONAL']],
 };
 
-// Only the account-switch journey uses these additional programme proofs.
+const qstProgrammes = {
+  CL: ['SAM-24836', 'alianzas'],
+  PE: ['SAM-25109', 'pe_membership_vip'],
+};
+
+function forQst(market) {
+  if (!Object.hasOwn(qstProgrammes, market)) throw Error('QST_EPP_LOGIN_MARKET_REQUIRED');
+  const [id, programme] = qstProgrammes[market];
+  return programmeProof(market, programme, id, ['OBSERVED_FUNCTIONAL'], 'QST');
+}
+
+// Account switching reuses the proof, never the single-account login policy.
 function cartLogin(market) {
-  const programmesByMarket = { CL: 'alianzas', PE: 'pe_membership_vip' };
-  if (!Object.hasOwn(programmesByMarket, market)) return forMarket(market);
-  const { isHome, isProgramme, watchLogin, blockMutation } = programmeProof(market, programmesByMarket[market]);
+  if (!Object.hasOwn(qstProgrammes, market)) return forMarket(market);
+  const { isHome, isProgramme, watchLogin, blockMutation } = forQst(market);
   return { isHome, isProgramme, watchLogin, blockMutation };
 }
 
@@ -21,24 +31,30 @@ function forMarket(market) {
   return programmeProof(market, programme, id, statuses);
 }
 
-function programmeProof(market, programme, id, statuses) {
+function programmeProof(market, programme, id, statuses, suite = 'DST') {
   const root = new URL('https://stg2.shop.samsung.com/' + market.toLowerCase() + '/multistore/' + programme + '/' + programme + '/');
   const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com';
   const current = '/tokocommercewebservices/v2/' + programme + '/users/current';
 
   function assertLoginRun(cfg, info, env = process.env) {
+    const selected = suite === 'QST'
+      ? env.QST_DIRECT_EPP_LOGIN_ID === id && env[market + '_EPP_QST_LOGIN'] === 'interactive' &&
+        env[market + '_QST_TARGET_IDS'] === id && env[market + '_QST_ENVIRONMENT'] === 'S2' &&
+        env.PLAYWRIGHT_NO_COPY_PROMPT === '1' && env.PW_TRACE === '0' && env.PW_VIDEO === '0' &&
+        !env.DEBUG && !env.EPP_SESSION_BUNDLE_FILE && env.EPP_AUTH_PREFLIGHT !== '1' &&
+        !env.EPP_CI_AUTHORITY_ROOT && !env.EPP_CI_PRIVATE_EVIDENCE && env.ENABLE_ALLURE === '0'
+      : env.DST_PRIORITY === 'P2' && env.DST_ENVIRONMENT === 'S2' && env.DST_DIRECT_LOGIN_ID === id;
     if (cfg.market !== market || cfg.environment !== 'S2' || cfg.program !== programme ||
         cfg.rootUrl.href !== root.href || cfg.authSlot !== 'primary' || (cfg.apiSite && cfg.apiSite !== cfg.program) ||
         cfg.programPolicy?.allowAutomaticRetry !== true || !statuses.includes(cfg.programPolicy.knownStatus) ||
-        env.TEST_MARKET !== market || env.TEST_STORE !== 'EPP' || env.TEST_SUITE !== 'DST' ||
-        env.DST_PRIORITY !== 'P2' || env.DST_ENVIRONMENT !== 'S2' || env.ENVIRONMENT !== 'S2' ||
-        env.DST_DIRECT_LOGIN_ID !== id || !info.title.startsWith(id + ' ') ||
+        env.TEST_MARKET !== market || env.TEST_STORE !== 'EPP' || env.TEST_SUITE !== suite ||
+        !selected || env.ENVIRONMENT !== 'S2' || !info.title.startsWith(id + ' ') ||
         !env.AUTH_MARKET_LEASE || env.AUTH_MARKET_LEASE_MARKET !== market.toLowerCase() || env.AUTH_MARKET_LEASE_ENVIRONMENT !== 'S2' ||
         !env.EPP_LEASE_TOKEN || env.EPP_LEASE_TOKEN === env.AUTH_MARKET_LEASE ||
         env.BROWSER_MODE !== 'headed' || env.CI || env.JENKINS_URL || env.JENKINS_HOME || env.BUILD_TAG ||
         env.PWDEBUG || env.PW_TRACE === '1' || env.PW_VIDEO === '1' || info.retry || info.repeatEachIndex ||
         ['PROFILE_WRITE', 'ORDER_SUBMIT', 'PAYMENT_SUBMIT', 'REWARDS_REDEEM', 'CRONJOB_RUN']
-          .some(key => env['ALLOW_' + key] === '1')) {
+          .some(key => suite === 'QST' ? env['ALLOW_' + key] !== '0' : env['ALLOW_' + key] === '1')) {
       throw Error('BLOCKED: ' + market + '_EPP_LOGIN_REQUIRES_DIRECT_HEADED_S2');
     }
   }
@@ -51,6 +67,15 @@ function programmeProof(market, programme, id, statuses) {
 
   function isHome(value) {
     return new URL(value).href === root.href;
+  }
+
+  function assertAccess(state) {
+    // A programme gate is not a second Samsung Account challenge. Never
+    // supply a partner code, register or initiate corporate activation.
+    if (['PE_VIP_MEMBERSHIP_REQUIRED', 'VERIFICATION_CODE_GATE', 'VERIFICATION_CODE_REJECTED',
+      'CORPORATE_ACTIVATION_REQUIRED', 'ACCESS_GATE_VISIBLE'].includes(state.reason)) {
+      throw Error('BLOCKED: ' + state.reason);
+    }
   }
 
   function blockMutation(method, value) {
@@ -156,7 +181,7 @@ function programmeProof(market, programme, id, statuses) {
     };
   }
 
-  return { id, assertLoginRun, isHome, isProgramme, blockMutation, watchLogin };
+  return { id, assertLoginRun, assertAccess, isHome, isProgramme, blockMutation, watchLogin };
 }
 
-module.exports = { forMarket, cartLogin };
+module.exports = { forMarket, forQst, cartLogin };

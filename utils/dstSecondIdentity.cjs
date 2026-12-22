@@ -14,16 +14,17 @@ function emailOf(user) {
   return email;
 }
 
-async function readSecond(slug) {
+async function readAccount(slug, slot = 'second', includeCart = false) {
   if (!['mx', 'co'].includes(slug)) throw Error('SECOND_MARKET_REQUIRED');
   const release = acquireMarketLease(slug, 'S2', { purpose: 'DST QR account identity check' });
   let context;
   try {
-    const prefix = path.resolve(__dirname, '../playwright/.auth', slug + '-s2-second-');
+    if (includeCart && release.env.AUTH_MARKET_LEASE !== process.env.AUTH_MARKET_LEASE) throw Error('LEASE_REQUIRED');
+    const prefix = path.resolve(__dirname, '../playwright/.auth', slug + '-s2-' + (slot === 'second' ? 'second-' : ''));
     const state = prefix + 'user.json';
     const marker = JSON.parse(fs.readFileSync(prefix + 'verified.json', 'utf8'));
     if (marker.environment !== 'S2' || marker.hostname !== 'stg2.shop.samsung.com' ||
-        (slug === 'mx' && marker.slot !== 'second') ||
+        (slug === 'mx' && marker.slot !== slot) ||
         marker.authStateMtimeMs !== fs.statSync(state).mtimeMs ||
         marker.sessionStorageMtimeMs !== fs.statSync(prefix + 'session-storage.json').mtimeMs) {
       throw Error('STALE_MARKER');
@@ -33,19 +34,40 @@ async function readSecond(slug) {
         referer: 'https://stg2.shop.samsung.com/' + slug + '/' },
     });
     const suffix = slug === 'mx' ? 'es_MX&curr=MXN' : 'es_CO&curr=COP';
-    const url = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/' +
-      slug + '/users/current?fields=FULL&lang=' + suffix;
-    const response = await context.get(url, { maxRetries: 0, maxRedirects: 0, timeout: 20000 });
-    if (response.status() !== 200 || response.url() !== url) throw Error('SERVER_PROOF_REQUIRED');
-    return emailOf(await response.json());
+    async function read(pathname) {
+      const url = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/' +
+        slug + '/users/current' + pathname + '?fields=FULL&lang=' + suffix;
+      const response = await context.get(url, { maxRetries: 0, maxRedirects: 0, timeout: 20000 });
+      if (response.status() !== 200 || response.url() !== url) throw Error('SERVER_PROOF_REQUIRED');
+      return response.json();
+    }
+    const user = await read('');
+    const email = emailOf(user);
+    if (!includeCart) return email;
+    return { user, cart: await read('/carts/current') };
   } catch {
+    if (includeCart) throw Error('BLOCKED: MX_CART_SWITCH_REGISTERED_PREFLIGHT_REQUIRED');
     throw Error('BLOCKED: ' + slug.toUpperCase() + '_S2_SECOND_IDENTITY_UNPROVEN');
   } finally {
     try { await context?.dispose(); } finally { release(); }
   }
 }
 
-async function fromQr(market, env = process.env, read = readSecond) {
+// Check both saved MX identities and carts before the first Add. These states
+// are never installed into the browser where the operator will sign out.
+async function mxLogoutAccounts(config, info, primary, env = process.env, read = readAccount) {
+  const policy = require('./dstCartLogout.cjs').cartLogoutContract('MX', 'QST');
+  policy.assertRun(config, info, env);
+  const outgoing = await read('mx', 'second', true);
+  const incoming = await read('mx', 'primary', true);
+  const email = emailOf(outgoing.user);
+  policy.requirePair(email, primary.email);
+  policy.requireEmpty(outgoing, email);
+  policy.requireEmpty(incoming, primary.email, { uid: outgoing.user.uid, code: outgoing.cart.code });
+  return { outgoing: { email }, incoming: primary };
+}
+
+async function fromQr(market, env = process.env, read = readAccount) {
   const base = { CL: 'SAM-24805', PE: 'SAM-25077' };
   const epp = { MX: 'SAM-25031', CO: 'SAM-24939', CL: 'SAM-24849', PE: 'SAM-25122' };
   const id = (env.TEST_STORE === 'EPP' ? epp : env.TEST_STORE === 'BASE_STORE' ? base : {})[market];
@@ -61,4 +83,4 @@ async function fromQr(market, env = process.env, read = readSecond) {
   if (!mx || mx !== co) throw Error('BLOCKED: SHARED_SECOND_NOT_PROVEN');
   return mx;
 }
-module.exports = { fromQr, emailOf };
+module.exports = { fromQr, emailOf, mxLogoutAccounts };

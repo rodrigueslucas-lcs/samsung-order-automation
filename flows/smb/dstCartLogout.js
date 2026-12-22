@@ -9,6 +9,7 @@ import evidence from '../../reporting/evidence/evidenceContext';
 
 export async function runCartLogout(browser, info, contract, config, identities) {
   const { market, slug, id, api, root, normalize } = contract;
+  const mxQst = market === 'MX' && contract.suite === 'QST';
   const menu = page => storefront.openAuthProfile(page, { market: slug, prepareWindow: async () => {} });
 
   function nativeRead(page, path) {
@@ -95,7 +96,8 @@ export async function runCartLogout(browser, info, contract, config, identities)
   }
 
   async function verifyCheckout(page, config, user, expected) {
-    const cart = new CartPage(page, { sku: config.sku, cartUrl: config.cartUrl.href });
+    const cart = new CartPage(page, { sku: config.sku, cartUrl: config.cartUrl.href,
+      ...(mxQst ? { checkoutButtonPattern: /Finalizar Compra/i } : {}) });
     await cart.proceedToAuthenticatedCheckout();
     const checkout = root + 'checkout/one';
     await expect(page).toHaveURL(url => url.origin + url.pathname === checkout &&
@@ -117,7 +119,7 @@ export async function runCartLogout(browser, info, contract, config, identities)
   }
 
   contract.assertRun(config, info);
-  const { outgoing: configured, incoming } = identities();
+  const { outgoing: configured, incoming } = await identities();
   const outgoing = configured.email ? configured : { email: await second.fromQr(market) };
   contract.requirePair(outgoing.email, incoming.email);
   // Never import a saved session or log out the keep-alive primary. Only
@@ -161,6 +163,14 @@ export async function runCartLogout(browser, info, contract, config, identities)
       await page.waitForURL(root, { timeout: 60000 });
       guard.finishLogout();
       check();
+      if (mxQst) {
+        const guest = await readCart(page, config);
+        contract.requireSignedOut(guest, previous);
+        const main = page.getByRole('main');
+        await expect(main.getByText(/carrito.*vac[ií]o|no hay productos/i).first()).toBeVisible({ timeout: 30000 });
+        await expect(main.getByText(config.sku, { exact: true })).toHaveCount(0);
+        check();
+      }
     });
     await test.step('Verify anonymous state, sign in with FIRST and check its independent cart and contact', async () => {
       await signIn(page, incoming, 'FIRST', guard, check);
@@ -168,7 +178,9 @@ export async function runCartLogout(browser, info, contract, config, identities)
       await verifyCheckout(page, config, user, incoming.email);
       check();
     });
-    evidence.recordBusinessEvidence(info, { zephyrId: id, market, store: 'BASE_STORE', suite: 'DST',
+    evidence.recordBusinessEvidence(info, { zephyrId: id, market, store: 'BASE_STORE', suite: contract.suite,
+      ...(mxQst ? { loginMode: 'interactive', signedOutCartEmpty: true, distinctAuthenticatedIdentities: true,
+        secondAccountInheritedFirstCart: false, secondAccountCheckoutSku: config.sku } : {}),
       environment: 'S2', distinctAccounts: true, cartClearedAfterLogout: true, checkoutIdentityMatched: true });
   } finally {
     await context.close();

@@ -2,7 +2,8 @@ import paymentDefect from '../../../../../utils/eppRegisteredPaymentDefect.cjs';
 import { test, expect } from "../../../../../utils/eppTestFixtures";
 import eppConfigModule from "../../../../../config/markets/epp";
 import {runEppPaymentPrerequisiteCase} from '../../../../../flows/eppPaymentPrerequisites';
-import { addConfiguredEppProduct, validateEppLogin, validateEppCheckout, validateEppContact, openEppStore, validateEppCartUi } from "../../../../../flows/eppStorefront";
+import { addConfiguredEppProduct, validateEppCheckout, validateEppContact, openEppStore, validateEppCartUi } from "../../../../../flows/eppStorefront";
+import { qstEppLoginTest } from '../../../../../flows/smb/qstEppLogin';
 
 const { getEppConfig } = eppConfigModule;
 const cfg = () => getEppConfig("CL");
@@ -14,12 +15,14 @@ function requireProductConfig(current) {
 test.describe("CL QST - EPP Official P1", () => {
   test.setTimeout(420000);
 
-  test("SAM-24836 @qst @cl @epp @safe - Epp Login", async ({ page }) => {
-    await test.step("Open the official CL EPP storefront and complete the supplied JET85 verification gate when present", async () => {
-      const current = cfg();
-      await validateEppLogin(page, current);
+  {
+    const test = qstEppLoginTest('CL');
+    test("SAM-24836 @qst @cl @epp @safe - Epp Login", async ({ runLogin }) => {
+      await test.step("Verify authenticated access to the CL EPP homepage", async () => {
+        await runLogin();
+      });
     });
-  });
+  }
 
   test("SAM-24840 @qst @cl @epp @safe - Able to add to Cart from PDP", async ({ page }) => {
     await test.step("Add the configured CL EPP product from PDP", async () => {

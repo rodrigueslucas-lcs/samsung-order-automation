@@ -7,6 +7,10 @@ import evidenceContext from "../../../../../reporting/evidence/evidenceContext.j
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import { test, expect, maximizeMxWindow } from "./mxQstAuth.fixture";
 import { prepareMxQstCart, resetMxCartViaUi, mxQstCart } from "./mxQstFlows";
+import { runCartLogout } from "../../../../../flows/smb/dstCartLogout";
+import logout from "../../../../../utils/dstCartLogout.cjs";
+import secondIdentity from "../../../../../utils/dstSecondIdentity.cjs";
+import primary from "../../../../../utils/mxPrimaryCredentials.cjs";
 
 const { createAuthState } = authStateModule;
 const { recordBusinessEvidence } = evidenceContext;
@@ -56,6 +60,13 @@ async function readAuthenticatedIdentity(page, mxConfig) {
 test("SAM-24986 @qst @mx @base-store @safe @registered - Cart is isolated from a second account", async ({ page, browser, mxConfig, headless }, testInfo) => {
   testInfo.setTimeout(1200000);
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24986"));
+
+  if (process.env.MX_QST_CART_LOGOUT || process.env.MX_QST_DIRECT_LOGOUT_ID) {
+    const cfg = { ...mxConfig, market: mxConfig.country, setupUrl: mxConfig.bootstrapUrl };
+    await runCartLogout(browser, testInfo, logout.cartLogoutContract("MX", "QST"), cfg,
+      () => secondIdentity.mxLogoutAccounts(cfg, testInfo, primary.resolvePrimary()));
+    return;
+  }
 
   const suffix = mxConfig.environment.toLowerCase();
   const primaryState = `playwright/.auth/mx-${suffix}-user.json`;

@@ -131,3 +131,25 @@ Cada execução imprime o diretório exclusivo em `test-results/sam`, `test-resu
 O comando propaga erros do Playwright. Resultado ausente, duplicado ou pulado também retorna código diferente de zero. Um código de saída por si só não comprova os resultados esperados do Zephyr.
 
 Em 16/12/2026, `npm run sam -- SAM-24789 --headless` executou o guest CL S2, verificou variante, preço e carrinho e terminou com 1 PASS em 59,1 s. Evidência local em `test-results/dst/cl/base_store/p2/1797469515966-67152/results.json`. Discovery confirmou as seleções QST Base Store MX 29, CL 31, PE 28 e CO 28, EPP MX 7 e DST Base Store CO 8 naquele snapshot. As variações com Inspector e janela foram verificadas em testes técnicos e discovery. Não houve submissão ou reteste funcional de pagamento nesta validação.
+
+### Troca de conta e login EPP em janela nova
+
+O **SAM-24986 — Cart value when Reg user logs out** usa as duas identidades MX Base Store já verificadas e exige os dois carrinhos vazios. Entre com a SECOND na primeira etapa. O teste adiciona um item, sai, verifica o carrinho anônimo e entra com a FIRST no mesmo navegador. Em seguida, confere o carrinho e os dados da FIRST no checkout. Pode ficar uma unidade de teste em cada conta. Não há envio de pedido.
+
+```powershell
+$env:MX_QST_CART_LOGOUT='interactive'
+try { npm run sam -- SAM-24986 --env=S2 --headed }
+finally { Remove-Item Env:MX_QST_CART_LOGOUT }
+```
+
+Os cenários **SAM-24836 — Epp Login, Chile** e **SAM-25109 — Epp Login, Peru** podem iniciar uma sessão vazia. Use apenas o bloco do país desejado. O modo interativo exige execução local, sem permissões de escrita, e reserva as sessões da loja e do programa. Conclua o CAPTCHA ou MFA quando solicitado. O programa VIP peruano exige uma assinatura ativa.
+
+```powershell
+$env:CL_EPP_QST_LOGIN='interactive'
+try { npm run sam -- SAM-24836 --env=S2 --headed }
+finally { Remove-Item Env:CL_EPP_QST_LOGIN }
+
+$env:PE_EPP_QST_LOGIN='interactive'
+try { npm run sam -- SAM-25109 --env=S2 --headed }
+finally { Remove-Item Env:PE_EPP_QST_LOGIN }
+```

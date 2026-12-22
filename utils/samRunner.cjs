@@ -103,6 +103,18 @@ function plan(argv, source = process.env) {
   if (id === 'SAM-24784' && env.CL_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
   if (id === 'SAM-25055' && env.PE_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
   if (id === 'SAM-24962' && env.MX_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+  delete env.MX_QST_DIRECT_LOGOUT_ID;
+  if (env.MX_QST_CART_LOGOUT === 'interactive') {
+    if (list || id !== 'SAM-24986') {
+      delete env.MX_QST_CART_LOGOUT;
+    } else {
+      if (selection.env !== 'S2' || !selection.headed || debug || env.CI || env.JENKINS_URL || env.BUILD_TAG || env.JENKINS_HOME) {
+        throw Error('Interactive MX logout requires a local SAM-24986 --env=S2 --headed run.');
+      }
+      env.MX_QST_DIRECT_LOGOUT_ID = id;
+      env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+    }
+  }
   if (id === 'SAM-25016' && environment === 'S2') env.MX_QST_STICKY_IDENTITY ??= 'guest';
   if (selection['pause-before-payment'] && !list) env.SAM_PAUSE_BEFORE_PAYMENT = id;
   let command, output, runtime;
@@ -133,7 +145,25 @@ function plan(argv, source = process.env) {
   } else {
     env[market + '_QST_TARGET_IDS'] = ids.join(',');
     if (store === 'EPP') {
-      ({command, output, env:runtime} = buildRun(market, list ? ['--list'] : [], env));
+      delete env.QST_DIRECT_EPP_LOGIN_ID;
+      const option = market + '_EPP_QST_LOGIN';
+      const interactive = !list && id && ['CL', 'PE'].includes(market) &&
+        id === require('../flows/smb/dstEppLogin.cjs').forQst(market).id && env[option] === 'interactive';
+      if (interactive) {
+        if (selection.env !== 'S2' || !headed || debug || source.PWDEBUG || env.DEBUG ||
+            env.CI || env.JENKINS_URL || env.JENKINS_HOME || env.BUILD_TAG || env.EPP_CI_AUTHORITY_ROOT ||
+            env.EPP_CI_PRIVATE_EVIDENCE || env.EPP_SESSION_BUNDLE_FILE || env.EPP_AUTH_PREFLIGHT === '1' ||
+            env.AUTH_MARKET_LEASE || env.EPP_LEASE_TOKEN ||
+            ['PROFILE_WRITE','ORDER_SUBMIT','PAYMENT_SUBMIT','REWARDS_REDEEM','CRONJOB_RUN']
+              .some(key => env['ALLOW_' + key] !== '0')) {
+          throw Error('Interactive QST EPP login requires one local --env=S2 --headed SAM with no write grants or session import.');
+        }
+        env.QST_DIRECT_EPP_LOGIN_ID = id;
+        env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+      } else if (env[option] === 'interactive') delete env[option];
+      // No saved EPP product or checkout fixture is needed for interactive Home.
+      ({command, output, env:runtime} = buildRun(market, list ? ['--list'] : [], env,
+        interactive ? { readData: () => null } : undefined));
       if (list) command.push('--reporter=list');
     } else {
       // Use the same official Playwright projects as CI. Campaign wrappers may

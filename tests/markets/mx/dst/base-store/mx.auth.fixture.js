@@ -85,6 +85,9 @@ async function renewMxAuthSession({ context, page, mxConfig }) {
 const freshHome = process.env.MX_QST_HOME_LOGIN === 'interactive' &&
   process.env.MX_QST_TARGET_IDS === 'SAM-24962' && process.env.TEST_SUITE === 'P1/QST' &&
   !process.env.CI && !process.env.JENKINS_URL;
+// An explicit logout request must never fall back to saved-session renewal
+// or to the campaign's cart reset. The spec checks its direct-run lease.
+const freshLogout = Boolean(process.env.MX_QST_CART_LOGOUT || process.env.MX_QST_DIRECT_LOGOUT_ID);
 
 export const test = base.extend({
   mxConfig: async ({}, use) => {
@@ -99,7 +102,7 @@ export const test = base.extend({
       await use();
     });
   }, { auto: true }],
-  storageState: freshHome ? { cookies: [], origins: [] } : hasAuthState() ? AUTH_STATE_PATH : undefined,
+  storageState: freshHome || freshLogout ? { cookies: [], origins: [] } : hasAuthState() ? AUTH_STATE_PATH : undefined,
   viewport: async ({ headless }, use) => {
     await use(headless ? { width: 1440, height: 900 } : null);
   },
@@ -122,9 +125,13 @@ test.beforeAll(async () => {
   }
 });
 
-if (freshHome) {
+if (freshHome || freshLogout) {
   test.use({ trace: 'off', video: 'off', screenshot: 'off' });
   test.beforeEach(async ({}, info) => {
+    if (freshLogout) {
+      if (freshHome || !info.title.startsWith('SAM-24986 ')) throw Error('MX_CART_SWITCH_SINGLE_CASE_REQUIRED');
+      return;
+    }
     if (!info.title.startsWith('SAM-24962 ')) throw Error('MX_HOME_LOGIN_SINGLE_CASE_REQUIRED');
   });
 } else {

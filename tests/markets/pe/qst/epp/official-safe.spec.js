@@ -2,7 +2,8 @@ import { test, expect } from "../../../../../utils/eppTestFixtures";
 import business from '../../../../../utils/eppBusinessAssertions.cjs';
 import eppConfigModule from "../../../../../config/markets/epp";
 import {runEppPaymentPrerequisiteCase} from '../../../../../flows/eppPaymentPrerequisites';
-import { addConfiguredEppProduct, validateEppLogin, validateEppCheckout, validateEppContact, openEppStore, validateEppCartUi } from "../../../../../flows/eppStorefront";
+import { addConfiguredEppProduct, validateEppCheckout, validateEppContact, openEppStore, validateEppCartUi } from "../../../../../flows/eppStorefront";
+import { qstEppLoginTest } from '../../../../../flows/smb/qstEppLogin';
 
 const { getEppConfig } = eppConfigModule;
 const cfg = () => getEppConfig("PE");
@@ -15,12 +16,14 @@ function requireProductConfig(current) {
 test.describe("PE QST - Official EPP", () => {
   test.describe.configure({ timeout: 420000 });
 
-  test("SAM-25109 @qst @pe @epp @safe - EPP Login", async ({ page }, testInfo) => {
-    await test.step("Open the official PE EPP storefront and complete the supplied verification-code gate when present", async () => {
-      const current = cfg();
-      await validateEppLogin(page, current);
+  {
+    const test = qstEppLoginTest('PE');
+    test("SAM-25109 @qst @pe @epp @safe - EPP Login", async ({ runLogin }) => {
+      await test.step("Verify authenticated access to the PE EPP homepage", async () => {
+        await runLogin();
+      });
     });
-  });
+  }
 
   test("SAM-25113 @qst @pe @epp @safe - Able to add to Cart from PDP", async ({ page }, testInfo) => {
     await test.step("Add the configured PE EPP product from PDP", async () => {

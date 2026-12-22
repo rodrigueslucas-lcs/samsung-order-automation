@@ -11,8 +11,8 @@ import storefront from '../../utils/authStorefrontReady.cjs';
 import access from '../../utils/eppAccessState.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
-export async function runEppLogin(browser, info, market) {
-  const login = policy.forMarket(market);
+export async function runEppLogin(browser, info, market, suite = 'DST') {
+  const login = suite === 'QST' ? policy.forQst(market) : policy.forMarket(market);
   const cfg = config.getEppConfig(market);
   login.assertLoginRun(cfg, info);
   const credentials = session.getPrimaryEppCredentials(cfg);
@@ -38,6 +38,13 @@ export async function runEppLogin(browser, info, market) {
       proof.assertAllowed();
       if (denied || guard.lastBlocked()) throw Error('BLOCKED: ' + market + '_EPP_LOGIN_REQUEST_DENIED');
     }
+    async function assertAccessGate() {
+      if (suite !== 'QST') return;
+      const url = new URL(page.url());
+      if (url.origin !== cfg.rootUrl.origin || !url.pathname.startsWith(cfg.rootUrl.pathname)) return;
+      const state = await access.observeEppAccess(page, cfg);
+      login.assertAccess(state);
+    }
 
     await test.step('Open the EPP programme in a fresh browser and start Samsung Account once', async () => {
       await bootstrapEppAccess(page, cfg);
@@ -47,6 +54,7 @@ export async function runEppLogin(browser, info, market) {
       const onAccount = () => new URL(page.url()).origin === 'https://account.samsung.com';
       await expect.poll(async () => {
         assertAllowed();
+        await assertAccessGate();
         return onAccount() || await button.isVisible() || await profile.isVisible();
       }, { timeout: 45000 }).toBe(true);
       if (onAccount()) return;
@@ -89,6 +97,7 @@ export async function runEppLogin(browser, info, market) {
       }
       await expect.poll(async () => {
         assertAllowed();
+        await assertAccessGate();
         return proof.accepted();
       }, { timeout: 60000, message: 'Registered user and programme access on the returned Home' }).toBe(true);
     });
@@ -103,7 +112,7 @@ export async function runEppLogin(browser, info, market) {
       expect(await proof.accepted()).toBe(true);
       assertAllowed();
     });
-    evidence.recordBusinessEvidence(info, { zephyrId: login.id, market, store: 'EPP', suite: 'DST',
+    evidence.recordBusinessEvidence(info, { zephyrId: login.id, market, store: 'EPP', suite,
       environment: 'S2', programme: cfg.program, operatorAssisted: true, registeredHome: true,
       programmeAccess: true, logoutVisible: true });
   } catch (error) {
