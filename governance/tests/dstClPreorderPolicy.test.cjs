@@ -23,3 +23,27 @@ test('unsupported environment/host or implicit preorder flag cannot start a prod
 test('DST opt-in comes only from the reviewed CL registry row, not an arbitrary scenario object',()=>{
  const rows=require('../dst-static-expansion.json').cases.filter(r=>r.allowClPreorder);assert.deepEqual(rows.map(r=>r.id).sort(),['SAM-24792','SAM-24794','SAM-24809','SAM-24812','SAM-24813','SAM-24814','SAM-24816','SAM-24819','SAM-24820','SAM-24835']);assert.ok(rows.every(r=>r.market==='CL'&&r.store==='BASE_STORE'));
 });
+test('CL S2 requires the selected SKU and a stable sold-out message before ending a PDP wait', async () => {
+  const snippet = source.slice(source.indexOf('async function waitForClPdpHydration'), source.indexOf('export async function addConfiguredProductToClCart'));
+  const wait = vm.runInNewContext(snippet + '\nwaitForClPdpHydration;', { console: { log() {} } });
+  const sku = 'QN43Q65DAGXZS';
+  const notice = 'Obtenga alertas de stock\n' + sku + ' Elige tu color Gray Agotado. Obtenga alerta de existencias para recibir notificación cuando vuelva a estar en stock.';
+  let reloads = 0, reads = 0, attempts = 0;
+  const add = {
+    filter() { return this; }, first() { return this; },
+    async waitFor() { attempts++; throw Error('no buy button'); },
+  };
+  const main = { getByRole: () => add, innerText: async () => { reads++; return notice; } };
+  const page = { url: () => 'https://stg2.shop.samsung.com/cl/p/' + sku, getByRole: () => main, reload: async () => reloads++ };
+  await assert.rejects(wait(page, { sku }), /CL_PDP_OUT_OF_STOCK/);
+  assert.equal(reads, 2);
+  assert.equal(reloads, 0);
+  main.innerText = async () => notice.replace(sku, 'OTHER');
+  await assert.rejects(wait(page, { sku }), /RECOVERY_EXHAUSTED/);
+  assert.equal(reloads, 1);
+  attempts = 0;
+  main.innerText = async () => notice;
+  add.waitFor = async () => { if (++attempts === 1) throw Error('loading'); };
+  await wait(page, { sku });
+  assert.equal(attempts, 2);
+});

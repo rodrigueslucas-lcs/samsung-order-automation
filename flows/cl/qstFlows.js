@@ -110,8 +110,27 @@ async function waitForClPdpHydration(page, { sku, addButtonName = /Agregar al (?
     .filter({ visible: true })
     .first();
 
-  const waitUntilReady = async (timeout) =>
-    addButton.waitFor({ state: "visible", timeout }).then(() => true).catch(() => false);
+  const waitUntilReady = async (timeout) => {
+    // A fully rendered, sold-out S2 product will never hydrate a buy button.
+    // Scope the stock notice to this PDP, excluding recommendations and other SKUs.
+    const product = sku && page.url().split(/[?#]/)[0] === `https://stg2.shop.samsung.com/cl/p/${sku}`;
+    if (!product) return addButton.waitFor({ state: "visible", timeout }).then(() => true).catch(() => false);
+    const deadline = Date.now() + timeout;
+    const stockNotice = async () => {
+      const main = await page.getByRole("main").innerText({ timeout: 3000 }).catch(() => "");
+      const header = main.replace(/\s+/g, " ").slice(0, 700);
+      return header.includes("Obtenga alertas de stock " + sku + " ") &&
+        header.includes("Agotado. Obtenga alerta de existencias para recibir notificación cuando vuelva a estar en stock.");
+    };
+    const waitForAdd = ms => addButton.waitFor({ state: "visible", timeout: ms }).then(() => true).catch(() => false);
+    if (await waitForAdd(Math.min(timeout, 12000))) return true;
+    if (await stockNotice()) {
+      if (await waitForAdd(Math.max(1, Math.min(3000, deadline - Date.now())))) return true;
+      if (await stockNotice()) throw Error(`CL_PDP_OUT_OF_STOCK: ${sku} (Agotado)`);
+    }
+    const remaining = deadline - Date.now();
+    return remaining > 0 && waitForAdd(remaining);
+  };
 
   if (await waitUntilReady(initialTimeout)) return;
 
