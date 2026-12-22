@@ -404,10 +404,8 @@
       "sourcePriority": "Critical",
       "title": "Add SC+ from BC/PDP Page",
       "spec": "tests/markets/mx/qst/base-store/safe-storefront.spec.js",
-      "implementationStatus": "PARTIAL",
-      "clauseGaps": [
-        "Full native service origin/application/linkage/price/delete contract is incomplete; visible service or opened modal is insufficient."
-      ],
+      "implementationStatus": "IMPLEMENTED",
+      "clauseGaps": [],
       "applicability": "APPLICABLE",
       "definitionHashes": {
         "steps": "f54dd98e9dd5d42f5fe4a2222acf9520e07565ec876fd7c7fbaa436a9bf12d00",
@@ -422,10 +420,39 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "PASS",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "passed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": false,
+        "at": "2026-12-22T15:49:48.162Z",
+        "command": "npm run sam -- SAM-24981 --env=S2 --headed",
+        "resultSha256": "6d3b5e710dbc040e1addca279b7ed21d505c65519eb610d29671bfdca08feaff",
+        "evidence": "test-results/sam/mx/s2/36160e43-4f96-40e6-8253-0c7d302af64e/results.json",
+        "commit": "c254be0ed4917301e8d69cdfeaeadd85c8838569",
+        "reason": "PreQA2 MX: native Galaxy S25+ 512 GB and accidental damage plan added together. Reloaded same S2 guest cart with linked Care+, matching MXN 99 quote, MXN 29098 total and enabled service removal. Removed only the new guest item with its service and read back an empty cart."
+      },
+      "runtimeHistory": [
+        {
+          "status": "PASS",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-22T15:36:09.176Z",
+          "command": "npm run sam -- SAM-24981 --env=S2 --headed",
+          "resultSha256": "712012b6d35cc9eccc6609d60c6f54764f524330b739b51b2042f5a492f9a667",
+          "evidence": "test-results/sam/mx/s2/467a6dcc-65c8-4731-9931-824f669d2483/results.json",
+          "commit": "e4608930e66e96a8cc763e1ad49df96c3aa3b861",
+          "reason": "PreQA2 MX: native Galaxy S25+ 512 GB and accidental damage plan added together. Reloaded same S2 guest cart with linked Care+, matching MXN 99 quote, MXN 29098 total and enabled service removal."
+        }
+      ]
     },
     {
       "id": "SAM-24982",
@@ -565,7 +592,7 @@
       "spec": "tests/markets/mx/qst/base-store/cart-isolation-safe.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Independent carts exist; official logout, another-account login and second-account checkout details are not all proved."
+        "The direct MX S2 logout flow requires a live run proving anonymous cart clearance, distinct identities and checkout details. Campaign mode checks separate carts."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -3526,7 +3553,7 @@
       "spec": "tests/markets/pe/qst/epp/official-safe.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+        "Direct S2 programme login requires a live run with an entitled VIP account. Campaign mode checks a restored session."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
@@ -5616,19 +5643,19 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "commit": "4bad9a43b2b2137a821f3286ae2bd4e6fa4d9c09",
-        "evidence": "test-results/sam/cl/s2/48a54f91-b6cf-40a8-92db-452a9e8fbb58/results.json",
+        "status": "BLOCKED",
+        "commit": "ea93bae5b9c8f57b63f274e5ee927093f51d5c68",
+        "evidence": "test-results/sam/cl/s2/12e2183d-31c9-4c4c-ba4a-7c941ed229af/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
         "rawPlaywrightStatus": "failed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
-        "manualIntervention": true,
-        "at": "2026-12-22T13:13:21.318Z",
-        "resultSha256": "33ce2ba112e1926a97c903b491b1608f6e1fc3b9121e3feddcb241c7974d483f",
-        "reason": "Interactive login and authenticated Home confirmed. Profile button did not appear within 30 s, nine menu entries not proven.",
+        "manualIntervention": false,
+        "at": "2026-12-22T14:36:42.592Z",
+        "resultSha256": "d8d349c72a8312521d24b037b7ffbd9331d26939e7c00f2b4016f4a860e30ce5",
+        "reason": "Fresh Home login stopped at Samsung Account manual review. No completed challenge observed in this run. Authenticated menu still needs an end-to-end run.",
         "command": "$env:CL_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-24784 --env=S2 --headed"
       },
       "runtimeHistory": [
@@ -5636,6 +5663,22 @@
           "status": "NOT_RUN",
           "evidence": null,
           "commit": null
+        },
+        {
+          "status": "FAIL",
+          "commit": "4bad9a43b2b2137a821f3286ae2bd4e6fa4d9c09",
+          "evidence": "test-results/sam/cl/s2/48a54f91-b6cf-40a8-92db-452a9e8fbb58/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": true,
+          "at": "2026-12-22T13:13:21.318Z",
+          "resultSha256": "33ce2ba112e1926a97c903b491b1608f6e1fc3b9121e3feddcb241c7974d483f",
+          "reason": "Interactive login and authenticated Home confirmed. Profile button did not appear within 30 s, nine menu entries not proven.",
+          "command": "$env:CL_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-24784 --env=S2 --headed"
         }
       ]
     },
@@ -7478,10 +7521,29 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "BLOCKED",
-        "evidence": "test-results/sam/cl/s2/f6654597-5c85-4c07-af8b-d33bcc0ef3e5/results.json",
-        "commit": "e4c64b7efff13284613fdcab8cba86efed1abb43"
-      }
+        "status": "FAIL",
+        "evidence": "test-results/sam/cl/s2/a0798dfc-64b9-4da9-b7d2-ff31be29db77/results.json",
+        "commit": "ab0cf91f1a00a5d674b30b1b85e32b350dea24ae",
+        "environment": "S2",
+        "orderCode": "CL261222-79140063",
+        "command": "npm run sam -- SAM-24831 --env=S2 --headed --new-order",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "manualIntervention": false,
+        "at": "2026-12-22T14:52:13.357Z",
+        "resultSha256": "b4ef54249cceef11478b13a69392cb8cec673b24c8add1e694021485ac588585",
+        "reason": "S2 admin preflight and one storefront order confirmed. Advanced Search showed an empty Order Nr. criterion and unrelated rows. Shipping Requested unproven in the required window. Post-window read-only lookup found exactly this receipt with WAITING_FOR_SEND_FINANCIAL. No second order submitted."
+      },
+      "runtimeHistory": [
+        {
+          "status": "BLOCKED",
+          "evidence": "test-results/sam/cl/s2/f6654597-5c85-4c07-af8b-d33bcc0ef3e5/results.json",
+          "commit": "e4c64b7efff13284613fdcab8cba86efed1abb43"
+        }
+      ]
     },
     {
       "id": "SAM-24836",
@@ -7493,7 +7555,7 @@
       "spec": "tests/markets/cl/qst/epp/official-p1.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+        "Direct S2 Alianzas login requires a live run proving fresh sign-in and authorised Home. Campaign mode checks a restored session."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {
