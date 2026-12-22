@@ -94,7 +94,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     DST_DIRECT_LOGIN_ID: !options.list && directId &&
       options['--ids'] === directId && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
       env.BROWSER_MODE === 'headed' && cases.length === 1 && (
-        (store === 'BASE_STORE' && market === 'CL' && directId === 'SAM-24805' && cases[0].kind === 'cart-logout') ||
+        (store === 'BASE_STORE' && directId === { CL: 'SAM-24805', PE: 'SAM-25077' }[market] && cases[0].kind === 'cart-logout') ||
         (store === 'EPP' && (
           (directId === { CO: 'SAM-24926', MX: 'SAM-25017' }[market] && cases[0].kind === 'epp-login') ||
           (market === 'CO' && directId === 'SAM-24939' && cases[0].kind === 'epp-cart-logout')

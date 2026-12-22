@@ -3,6 +3,24 @@
   "sourceSha256": "3cb11abad656f9af8fcb0103bef898f297b771ccbad6943469137edbe1030e7d",
   "cases": [
     {
+      "id": "SAM-25077",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/cart-logout.spec.js",
+      "kind": "cart-logout",
+      "block": "cart-logout",
+      "title": "Cart value when Reg user logs out",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct headed PE S2 only. PE_SECOND_SAMSUNG_EMAIL for the outgoing manual QA account and a distinct primary. Both carts must be empty. No order submission."
+      ],
+      "stepsSha256": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+      "expectedSha256": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+    },
+    {
       "id": "SAM-24805",
       "market": "CL",
       "store": "BASE_STORE",
