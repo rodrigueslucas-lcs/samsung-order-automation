@@ -5,7 +5,8 @@ import evidenceContext from "../../../../../reporting/evidence/evidenceContext.j
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import mxTestCard from "../../../../../utils/mxTestCard.js";
 import { test, expect } from "./mxQstAuth.fixture";
-import { prepareMxQstCart } from "./mxQstFlows";
+import direct from "../../../../../utils/mxRegisteredOrder.cjs";
+import { mxQstCart, prepareMxQstCart } from "./mxQstFlows";
 import { continueMxDeliveryToPaymentWithRecovery } from "../../dst/base-store/mxFlows";
 
 const { requirePaymentSubmitOptIn } = destructiveGuards;
@@ -16,8 +17,30 @@ test.describe.configure({ retries: 0 });
 
 test.skip(process.env.ALLOW_PAYMENT_SUBMIT !== "1", "Registered order submit is destructive and requires ALLOW_PAYMENT_SUBMIT=1.");
 
-async function reachRegisteredPaymentViaUi(page, config) {
-  const cart = await prepareMxQstCart(page, config);
+async function registeredCart(page, config) {
+  const cart = mxQstCart(page, config);
+  const endpoint = "https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/mx/users/current/carts/current";
+  const [response] = await Promise.all([
+    page.waitForResponse(r => r.request().method() === "GET" && r.url().split("?")[0] === endpoint),
+    page.goto(config.cartUrl.href, { waitUntil: "domcontentloaded" }),
+  ]);
+  expect(response.status()).toBe(200);
+  const action = direct.cartAction(await response.json(), config.sku);
+  if (action === "ADD") {
+    // Refuse to clear an item restored between the empty check and the PDP.
+    await page.route("**/carts/*/entries/**", route =>
+      route.request().method() === "DELETE" ? route.abort() : route.fallback());
+    return prepareMxQstCart(page, config);
+  }
+  const main = page.getByRole("main");
+  await expect(main.getByText(config.sku, { exact: true }).filter({ visible: true })).toHaveCount(1);
+  await expect(main.getByRole("textbox", { name: "Quantity" })).toHaveValue("1");
+  await expect(main.getByRole("button", { name: /^Remove$/i })).toHaveCount(1);
+  return cart;
+}
+
+async function reachRegisteredPaymentViaUi(page, config, local) {
+  const cart = local ? await registeredCart(page, config) : await prepareMxQstCart(page, config);
   await cart.proceedToAuthenticatedCheckout();
 
   const checkout = new MxCheckoutPage(page);
@@ -54,6 +77,7 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-25002"));
   const config = mxConfig;
   const { sku } = config;
+  const hold = direct.directRun(config, testInfo);
   recordBusinessEvidence(testInfo, {
     market: "MX",
     environment: mxConfig.environment,
@@ -72,11 +96,14 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
   });
 
   await test.step("Reach registered-user Payment with bounded Delivery recovery", async () => {
-    await reachRegisteredPaymentViaUi(page, config);
+    await reachRegisteredPaymentViaUi(page, config, hold);
   });
 
   const payment = new MarketPaymentPage(page, { market: "MX", cardPanel: mxConfig.environment === "S2" ? "credit" : "debit" });
   const card = getMxTestCard();
+  if (hold) payment.screenshot = async () => {};
+  const total = page.getByRole("heading", { name: /^Total con IVA$/i }).filter({ visible: true }).locator("..");
+  const amount = hold ? direct.autoApprovedTotal(await total.innerText()) : null;
 
   await test.step("Select Mercado Pago credit card", async () => {
     await payment.selectCreditCard();
@@ -87,6 +114,15 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
     await payment.validateCreditCardReady(card);
   });
 
+  if (hold) {
+    await expect(page).toHaveURL(url => url.origin === config.baseUrl.origin &&
+      url.pathname === "/mx/checkout/one" && url.searchParams.get("step") === "CHECKOUT_STEP_PAYMENT");
+    expect(direct.autoApprovedTotal(await total.innerText())).toBe(amount);
+    await expect(payment.creditCardOption).toHaveAttribute("aria-expanded", "true");
+    await testInfo.attach("MX automatic approval range", { contentType: "application/json",
+      body: JSON.stringify({ currency: "MXN", amount, ceiling: 700 }) });
+    hold.begin();
+  }
   const result = await test.step("Submit the payment and capture the Samsung order", async () =>
     payment.placeOrderAndCapture()
   );
@@ -99,6 +135,13 @@ test("SAM-25002 @destructive @qst @mx @base-store @registered - Complete card pa
     ? await test.step("Validate the captured order on the confirmation page", () =>
       payment.validateMxOrderConfirmation(result.orderCode))
     : { confirmationValidated: false, finalUrl: result.finalUrl };
+
+  if (hold) {
+    expect(confirmation.confirmationValidated).toBe(true);
+    const publicCode = result.orderCode.split("_")[0];
+    await expect(page.getByRole("main")).toContainText(new RegExp("\\b" + publicCode + "(?:_\\d+)?\\b"));
+    hold.confirmed(result.orderCode);
+  }
 
   recordBusinessEvidence(testInfo, {
     orderCode: result.orderCode,
