@@ -2,7 +2,12 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const config={market:'CO',environment:'S2',sku:'SM-A346MLVELTC',scPlusPlanSku:'P-GT-NCXCS0HV'};
 function fixture({addFails=false,serviceFails=false}={}){
  const calls=[];
- const run=vm.runInNewContext(fs.readFileSync('flows/co/carePdpJourney.cjs','utf8'),{require:name=>name==='@playwright/test'?{test:{step:async(_,fn)=>fn()}}:{serviceScope(){},runCoCareJourney:async()=>{calls.push('service');if(serviceFails)throw Error('SERVICE_FAILED');return{persisted:true,removed:true};}},module:{exports:{}}});
+ const run=vm.runInNewContext(fs.readFileSync('flows/co/carePdpJourney.cjs','utf8'),{require(name){
+  if(name==='../../utils/desktopViewport.cjs')return require('../../utils/desktopViewport.cjs');
+  if(name==='@playwright/test')return {test:{step:async(_,fn)=>fn()}};
+  assert.equal(name,'../smb/cartServices.cjs');
+  return {serviceScope(){},runCoCareJourney:async()=>{calls.push('service');if(serviceFails)throw Error('SERVICE_FAILED');return{persisted:true,removed:true};}};
+ },module:{exports:{}}});
  const browser={newContext:async options=>{assert.equal(options.storageState.cookies.length,0);assert.equal(options.storageState.origins.length,0);calls.push('fresh-guest');return{newPage:async()=>({}),close:async()=>calls.push('close')};}};
  return{calls,run:cfg=>run.runCoCarePdpCartJourney(browser,cfg||config,{addProduct:async()=>{calls.push('pdp');if(addFails)throw Error('PDP_FAILED');}})};
 }

@@ -89,7 +89,10 @@ test('mobile sticky still rejects an ordinary delivery CTA and accepts a real fi
 
 test('mobile quick win uses mobile UA, touch and mobile context rather than only resizing Desktop Chrome', async () => {
   const flow = fs.readFileSync('flows/smb/dstQuickWins.js', 'utf8');
-  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function validateDstRegisteredIdentity')).replace('export function', 'function') + '\ndstContextOptions;', { devices: require('@playwright/test').devices });
+  const options = vm.runInNewContext(flow.slice(flow.indexOf('export function dstContextOptions'), flow.indexOf('export async function validateDstRegisteredIdentity')).replace('export function', 'function') + '\ndstContextOptions;', {
+    devices: require('@playwright/test').devices,
+    desktopViewport: require('../../utils/desktopViewport.cjs'),
+  });
   const context = await browser.newContext(options({ mobile: true }));
   try {
     const page = await context.newPage();
