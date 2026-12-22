@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import mx from '../../utils/mxConfig';
 import cardData from '../../utils/mxTestCard';
+import debit from '../../utils/mxDstDebit.cjs';
 import holds from '../../utils/qstSubmissionHold.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 import MarketPaymentPage from '../../pages/MarketPaymentPage';
@@ -27,6 +28,40 @@ export async function placeMxConfirmationOrder(browser, info) {
   return placeGuestOrder(browser, info, 'SAM-25007');
 }
 
+export async function placeMxDebitOrder(browser, info) {
+  return placeGuestOrder(browser, info, 'SAM-25003');
+}
+
+async function prepareDebit(payment, card, info) {
+  const page = payment.page;
+  const total = page.getByRole('heading', { name: /^Total$/i }).filter({ visible: true }).locator('..');
+  const amount = debit.autoApprovedTotal(await total.innerText());
+  await expect(payment.creditCardOption).toHaveAttribute('aria-expanded', 'true');
+  await expect(payment.creditCardOption.locator('img.mx-UPPMercadoCC')).toHaveCount(1);
+  const quote = page.waitForResponse(async r => {
+    const url = new URL(r.url());
+    if (url.origin !== 'https://api.mercadopago.com' || !url.pathname.endsWith('/payment_methods/installments') ||
+        r.status() !== 200 || r.request().method() !== 'GET') return false;
+    return debit.debitQuote(url.href, await r.json(), card.number);
+  }, { timeout: 60000 }).then(() => true, () => false);
+  // The shared form may also accept credit. Only the provider can prove debit.
+  payment.selectInstallments = async () => {
+    if (!await quote) throw Error('MX_DEBIT_PROVIDER_CLASSIFICATION_UNPROVEN');
+    const combo = payment.installmentsCombobox.filter({ visible: true });
+    if (await combo.count() && await combo.isEnabled()) {
+      const single = combo.locator('option:not([disabled])').filter({ hasText: /^\s*1(?:\s|$)/ });
+      await expect(single).toHaveCount(1);
+      await combo.selectOption(await single.getAttribute('value'));
+    }
+  };
+  await payment.fillCardData(card);
+  await payment.validateCreditCardReady(card);
+  if (!await quote || debit.autoApprovedTotal(await total.innerText()) !== amount) throw Error('MX_DEBIT_QUOTE_CHANGED');
+  await expect(payment.creditCardOption).toHaveAttribute('aria-expanded', 'true');
+  await info.attach('MX debit proof before placement', { contentType:'application/json',
+    body:JSON.stringify({ paymentType:'debit_card', currency:'MXN', amount }) });
+}
+
 export async function placeMxEmailOrder(browser, info) {
   return placeGuestOrder(browser, info, 'SAM-25008');
 }
@@ -37,24 +72,27 @@ export async function placeMxProcessOrder(browser, info, id, verify) {
 }
 
 async function placeGuestOrder(browser, info, id, verify) {
-  const scope = { 'SAM-25012': 'PROCESS', 'SAM-24997': 'HOME', 'SAM-24998': 'PICKUP', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
+  const scope = { 'SAM-25003': 'DEBIT', 'SAM-25012': 'PROCESS', 'SAM-24997': 'HOME', 'SAM-24998': 'PICKUP', 'SAM-25007': 'CONFIRMATION', 'SAM-25008': 'EMAIL', 'SAM-25009': 'REVIEW' }[id];
+  const isDebit = scope === 'DEBIT';
   const env = process.env;
   if (!scope || env.DST_DIRECT_ORDER_ID !== id || env.DST_ENVIRONMENT !== 'S2' ||
       env.TEST_MARKET !== 'MX' || env.TEST_STORE !== 'BASE_STORE' || env.TEST_SUITE !== 'DST' ||
       env.ALLOW_PAYMENT_SUBMIT !== '1' || env.ALLOW_ORDER_SUBMIT !== '1' ||
-      (scope === 'PICKUP' && env.DST_PRIORITY !== 'P2') ||
+      ((scope === 'PICKUP' || isDebit) && env.DST_PRIORITY !== 'P2') ||
       (scope === 'EMAIL' && (env.VALIDATE_ORDER_EMAIL !== '1' || env.DST_PRIORITY !== 'P2')) ||
       !info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex) {
     throw Error('BLOCKED: MX_' + (scope || 'UNKNOWN') + '_DIRECT_S2_REQUIRED');
   }
-  const config = mx.getMxConfig({ ...env, MX_QST_SKU: env.MX_QST_SKU || (scope === 'PICKUP' ? 'SM-F956BDBMLTM' : 'SM-S936BDBMLTM') });
+  const config = mx.getMxConfig({ ...env, MX_QST_SKU: env.MX_QST_SKU || (scope === 'PICKUP' || isDebit ? 'SM-F956BDBMLTM' : 'SM-S936BDBMLTM') });
   const origin = 'https://stg2.shop.samsung.com';
   if (config.environment !== 'S2' || config.baseUrl.href !== origin + '/mx/' ||
       config.bootstrapUrl.href !== origin + '/getcookie.html' || config.cartUrl.href !== origin + '/mx/cart' ||
       config.pdpUrl.href !== origin + '/mx/p/' + config.sku) throw Error('MX_REVIEW_STORE_MISMATCH');
 
-  const hold = holds.submissionHold('MX', 'S2', id);
+  // A new local run must not bypass a prior ambiguous debit submission.
+  const hold = holds.submissionHold('MX', 'S2', id, isDebit ? { ...env, LOCAL_SAM_ORDER_RUN: '' } : env);
   hold.assertClear();
+  if (isDebit) hold.assertNoKnownRejection();
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   try {
     const page = await context.newPage();
@@ -66,12 +104,15 @@ async function placeGuestOrder(browser, info, id, verify) {
     if (scope === 'REVIEW') await reachMxGuestStandardPayment(page, config, 'mx.dst.review.' + Date.now() + '@example.com', {
       delivery: 'STANDARD_OR_NEXT_DAY', acceptProductConditions: true,
     });
-    const payment = new MarketPaymentPage(page, { market: 'MX', cardPanel: 'credit' });
-    if (scope === 'EMAIL') payment.screenshot = async () => {};
-    const card = cardData.getMxTestCard();
+    const payment = new MarketPaymentPage(page, { market: 'MX', cardPanel: isDebit ? 'debit' : 'credit' });
+    if (scope === 'EMAIL' || isDebit) payment.screenshot = async () => {};
+    const card = isDebit ? debit.loadDebitFixture() : cardData.getMxTestCard();
     await payment.selectCreditCard();
-    await payment.fillCardData(card);
-    await payment.validateCreditCardReady(card);
+    if (isDebit) await prepareDebit(payment, card, info);
+    else {
+      await payment.fillCardData(card);
+      await payment.validateCreditCardReady(card);
+    }
     await expect(page).toHaveURL(url => url.origin === origin && url.pathname === '/mx/checkout/one' &&
       url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
     hold.begin();
@@ -83,9 +124,10 @@ async function placeGuestOrder(browser, info, id, verify) {
     const receipt = main.getByText(publicCode, { exact: false }).filter({ visible: true }).first();
     await expect(receipt).toBeVisible();
     const proof = { suite: 'DST', market: 'MX', store: 'BASE_STORE', environment: 'S2',
-      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, confirmationValidated: true, ...delivery };
+      zephyrId: id, orderCode: publicCode, createdInThisExecution: true, confirmationValidated: true, ...delivery,
+      ...(isDebit ? { paymentType:'debit_card' } : {}) };
     evidence.recordBusinessEvidence(info, proof);
-    if (scope === 'CONFIRMATION' || scope === 'EMAIL' || scope === 'PROCESS') {
+    if (scope === 'CONFIRMATION' || scope === 'EMAIL' || scope === 'PROCESS' || isDebit) {
       // The public number is rendered separately from any internal suffix.
       // Reject a prefix of a different order, or a code seen only in the URL.
       await expect(receipt).toContainText(new RegExp('\\b' + publicCode + '(?:_\\d+)?\\b'));

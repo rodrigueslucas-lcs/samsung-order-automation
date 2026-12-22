@@ -4,7 +4,7 @@ const { plan } = require('../../utils/samRunner.cjs');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-for (const id of ['SAM-25009', 'SAM-24997', 'SAM-24998', 'SAM-25007', 'SAM-25008']) test('MX ' + id + ' is a single direct S2 payment with both opt-ins', () => {
+for (const id of ['SAM-25009', 'SAM-24997', 'SAM-24998', 'SAM-25007', 'SAM-25008', 'SAM-25003']) test('MX ' + id + ' is a single direct S2 payment with both opt-ins', () => {
   const env = { ALLOW_ORDER_SUBMIT: '1', ALLOW_PAYMENT_SUBMIT: '1', DST_DIRECT_ORDER_ID: id,
     ...(id === 'SAM-25008' ? { VALIDATE_ORDER_EMAIL: '1' } : {}) };
   const direct = ['sam', id, '--env=S2', '--headless'];

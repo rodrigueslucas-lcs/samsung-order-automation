@@ -63,6 +63,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'MX' && directId === 'SAM-25012' && cases[0].kind === 'order-process') ||
     (market === 'CO' && directId === 'SAM-24921' && cases[0].kind === 'order-process') ||
     (market === 'MX' && directId === 'SAM-25007' && cases[0].kind === 'order-confirmation') ||
+    (market === 'MX' && directId === 'SAM-25003' && cases[0].kind === 'debit-card') ||
     (market === 'MX' && directId === 'SAM-25009' && cases[0].kind === 'review-order') ||
     (market === 'CO' && directId === 'SAM-24913' && cases[0].kind === 'debit-card') ||
     (market === 'CO' && directId === 'SAM-24918' && cases[0].kind === 'review-order') ||
@@ -90,9 +91,12 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     ENVIRONMENT: environment, [`${market}_QST_ENVIRONMENT`]: environment, BACKOFFICE_ENV: environment.toLowerCase(),
     ALLOW_PAYMENT_SUBMIT: submit ? '1' : '0', ALLOW_ORDER_SUBMIT: submit ? '1' : '0',
     DST_DIRECT_ORDER_ID: submit ? directId : '',
-    DST_DIRECT_LOGIN_ID: !options.list && directId && directId === { CO: 'SAM-24926', MX: 'SAM-25017' }[market] &&
+    DST_DIRECT_LOGIN_ID: !options.list && directId &&
       options['--ids'] === directId && store === 'EPP' && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
-      env.BROWSER_MODE === 'headed' && cases.length === 1 && cases[0].kind === 'epp-login' ? directId : '',
+      env.BROWSER_MODE === 'headed' && cases.length === 1 && (
+        (directId === { CO: 'SAM-24926', MX: 'SAM-25017' }[market] && cases[0].kind === 'epp-login') ||
+        (market === 'CO' && directId === 'SAM-24939' && cases[0].kind === 'epp-cart-logout')
+      ) ? directId : '',
     ALLOW_REWARDS_REDEEM: submit && directId === 'SAM-25098' ? '1' : '0',
     ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',
     ENABLE_ALLURE: '0', MX_QST_HEADLESS: env.BROWSER_MODE === 'headed' ? '0' : '1',

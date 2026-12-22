@@ -1248,6 +1248,24 @@
       "expectedSha256": "ba0db884c8855b58a4d3385fa76d62f37ab53d67c4363c961f3dafd8ce7bfe03"
     },
     {
+      "id": "SAM-24939",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/cart-logout.spec.js",
+      "kind": "epp-cart-logout",
+      "block": "epp-cart-logout",
+      "title": "Cart value when Reg user logs out",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct headed CO EPP S2 only. Independent FIRST and SECOND accounts with fresh human sign-in and isolated QA cart. No submission."
+      ],
+      "stepsSha256": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+      "expectedSha256": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+    },
+    {
       "id": "SAM-24926",
       "market": "CO",
       "store": "EPP",
@@ -3038,6 +3056,24 @@
       "dependencies": ["Direct S2 only with both submit flags, guest sandbox card, selected pickup store confirmed in collapsed delivery summary and clear submission hold."]
     },
     {
+      "id": "SAM-25003",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/debit.spec.js",
+      "kind": "debit-card",
+      "block": "debit-card",
+      "title": "Payment using Debit card",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Single S2 guest run with sandbox debit fixture, provider debit proof, auto-approval total and both submit grants."
+      ],
+      "stepsSha256": "3629bdc40d57fd092fe8b87accd028c7680b83897ac19c76acb371903713d1c6",
+      "expectedSha256": "413f5a3a09368c5d7250760d096a73dbc07b805fb1b14278e46e7178e02bcfae"
+    },
+    {
       "id": "SAM-25007",
       "market": "MX",
       "store": "BASE_STORE",
@@ -3765,6 +3801,24 @@
       ],
       "stepsSha256": "19ae0eaa5818a8e263e6893b4110a9ba6db3b1b38674e338945694f55b5fe134",
       "expectedSha256": "769e6c2fd2d97fdb8ee08ce8474a116c45cc5ea026612560058e02a0c197de14"
+    },
+    {
+      "id": "SAM-25073",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/pdp-trade-up.spec.js",
+      "kind": "pdp-trade-up",
+      "block": "pdp-trade-up",
+      "title": "Add Trade-up from BC/PDP page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Dedicated PreQA2 PE WMC tab with S2 guest identity, empty cart and Ecocanje eligible TV."
+      ],
+      "stepsSha256": "88aebec063a0ff30c0f90e9c3b9281cbbe2779385c58c0d134fa2febb7e8dca2",
+      "expectedSha256": "6d6f5652998bc9db83a579f14ca8299d210b9dddf9533661327a47e3f27bda85"
     },
     {
       "id": "SAM-25072",
