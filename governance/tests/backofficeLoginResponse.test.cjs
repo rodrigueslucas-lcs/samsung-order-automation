@@ -12,6 +12,8 @@ const BackOfficePage = vm.runInNewContext(`${source}\nBackOfficePage;`, {
 });
 
 for (const scenario of [
+  { name: 'initial keystrokes lost during focus changes', dropsPrefix: true, headers: {} },
+  { name: 'username prefix lost on blur', changedUser: true, changed: true, headers: {} },
   { name: 'field changed by the page before submission', changed: true, headers: {} },
   { name: 'HTTP 200 rejection Location, even when the login_error URL immediately disappears', headers: { location: '/backoffice/login.zul?login_error=1' }, rejected: true },
   { name: 'HTTP 200 native rejection code', headers: { 'x-bo-login-error-code': '1' }, rejected: true },
@@ -35,8 +37,11 @@ for (const scenario of [
         if (url.pathname.endsWith('/authenticated')) return route.fulfill({ contentType: 'text/html', body: '<div>Administration Cockpit</div>' });
         if (url.searchParams.has('login_error')) return route.fulfill({ status: 302, headers: { location: '/backoffice/custom-login.zul' }, body: '' });
         return route.fulfill({ contentType: 'text/html', body: `
-          <input value="prefilled" placeholder="Enter user name"><input value="prefilled" type="password" placeholder="Enter password"
-            ${scenario.changed ? 'onblur="this.value = this.value.slice(0, 3)"' : ''}>
+          <input value="prefilled" placeholder="Enter user name"
+            ${scenario.dropsPrefix ? 'onkeydown="if (event.key.length === 1 && (this.lost = (this.lost || 0) + 1) <= 4) event.preventDefault()"' : ''}
+            ${scenario.changedUser ? 'onblur="this.value = this.value.slice(4)"' : ''}>
+          <input value="prefilled" type="password" placeholder="Enter password"
+            ${scenario.changed && !scenario.changedUser ? 'onblur="this.value = this.value.slice(0, 3)"' : ''}>
           <button onclick="login()">Sign In</button>
           <script>async function login(){const r=await fetch('/backoffice/j_spring_security_check',{method:'POST',body:'fixture-only'});
             location.href=r.headers.get('location')||'/backoffice/${scenario.rejected ? 'custom-login.zul' : 'authenticated'}';}</script>` });

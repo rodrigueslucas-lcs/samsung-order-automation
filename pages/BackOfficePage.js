@@ -164,14 +164,19 @@ export default class BackOfficePage extends BasePage {
         return;
       }
 
-      // Keep the ZK key and blur events, even when the browser prefilled the form.
-      await usernameInput.fill("");
-      await usernameInput.pressSequentially(username, { delay: 35 });
-      await usernameInput.press("Tab");
-      await passwordInput.fill("");
-      await passwordInput.pressSequentially(password, { delay: 35 });
-      await passwordInput.press("Tab");
-      await this.waitForZkReady({ timeout: 10000 }).catch(() => {});
+      // ZK can take focus during startup and drop the first keystrokes.
+      // Replace each value atomically and commit it through the native blur.
+      await this.waitForZkReady({ timeout: 15000 });
+      for (const [field, value] of [[usernameInput, username], [passwordInput, password]]) {
+        await field.focus();
+        try {
+          await field.fill(value);
+        } catch {
+          throw new Error("BackOffice field could not be filled. Credentials were not submitted.");
+        }
+        await field.press("Tab");
+        await this.waitForZkReady({ timeout: 10000 });
+      }
       // Never put the expected or actual credentials in an assertion/report.
       if (await usernameInput.inputValue() !== username || await passwordInput.inputValue() !== password) {
         throw new Error("BackOffice login fields changed before Sign In. Credentials were not submitted.");
