@@ -138,11 +138,9 @@ export async function verifyPePdpCare(info) {
     });
   } finally {
     armed = false;
-    try {
-      if (attached && !page.isClosed()) {
-        try { await page.goto(care.home, { waitUntil: 'domcontentloaded', timeout: 45000 }); }
-        finally { await page.unroute('**/*', guard); }
-      }
-    } finally { await browser.close(); }
+    if (attached && !page.isClosed()) {
+      try { await page.goto(care.home, { waitUntil: 'domcontentloaded', timeout: 45000 }); }
+      finally { await page.unroute('**/*', guard); }
+    }
   }
 }

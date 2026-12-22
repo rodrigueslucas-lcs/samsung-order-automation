@@ -44,13 +44,12 @@ export async function verifyPePdpTradeUp(info) {
   policy.assertScope(info, config);
   const browser = await chromium.connectOverCDP(process.env.PREQA2_CDP_URL || 'http://127.0.0.1:9223', { timeout: 90000 });
   const context = browser.contexts()[0];
-  const lane = await lanes.findMarketLane(context, 'pe');
-  if (lane?.url() !== policy.home) throw Error('BLOCKED: PE_PREQA2_IDLE_NAMED_TAB_REQUIRED');
-  const page = await context.newPage();
+  const page = await lanes.findMarketLane(context, 'pe');
+  if (page?.url() !== policy.home) throw Error('BLOCKED: PE_PREQA2_IDLE_NAMED_TAB_REQUIRED');
+  let guard, evaluating = false, allowAdd = false;
   try {
-    const navigation = [policy.pdp, config.setupUrl.href, config.baseUrl.href, config.cartUrl.href];
-    let evaluating = false, allowAdd = false;
-    await page.route('**/*', route => {
+    const navigation = [policy.home, policy.pdp, config.setupUrl.href, config.baseUrl.href, config.cartUrl.href];
+    guard = route => {
       const request = route.request(), url = new URL(request.url());
       if ((request.isNavigationRequest() && request.frame() === page.mainFrame() &&
           !navigation.includes(url.origin + url.pathname)) || pilot.isFinancialSubmission(request.method(), request.url()) ||
@@ -61,7 +60,8 @@ export async function verifyPePdpTradeUp(info) {
         else if (!evaluating || !['questions', 'assessment'].includes(operation)) return route.abort('blockedbyclient');
       }
       return route.fallback();
-    });
+    };
+    await page.route('**/*', guard);
     await test.step('Verify the PE DU8200 buying tool offers Ecocanje before using the guest cart', () => openTv(page));
     const code = await test.step('Prove PE S2 guest identity and preserve any existing cart', async () => {
       await verifyDstGuestIdentity(page, config, 'PE');
@@ -94,7 +94,11 @@ export async function verifyPePdpTradeUp(info) {
       });
     });
   } finally {
-    // This worker owns only its temporary page. Keep the named market tabs open.
-    await page.close();
+    evaluating = false;
+    allowAdd = false;
+    if (guard && !page.isClosed()) {
+      try { await page.goto(policy.home, { waitUntil: 'domcontentloaded', timeout: 45000 }); }
+      finally { await page.unroute('**/*', guard); }
+    }
   }
 }
