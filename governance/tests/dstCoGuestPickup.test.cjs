@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { executionPlan } = require('../../utils/dstExecution.cjs');
-const { cartPath, assertPersisted, nativeModes, singleModeTabs, homeOnly, verifySummary } = require('../../utils/dstCoGuestPickup.cjs');
+const { cartPath, assertPersisted, nativeModes, compositeTabs, homeOnly, verifySummary } = require('../../utils/dstCoGuestPickup.cjs');
 
 test('CO pickup order is allowed only for a direct isolated S2 selection with both grants', () => {
   const id = 'SAM-24908';
@@ -34,7 +34,7 @@ test('A missing tab alone cannot qualify as home-only delivery', () => {
   for (const key of Object.keys(ready)) assert.equal(homeOnly({ ...ready, [key]: ready[key] ? 0 : 1 }), false);
 });
 
-test('CO S2 single-mode layout requires both Entrega indicators and a matching native home offer', async t => {
+test('CO S2 composite delivery requires both Entrega indicators and consistent native offers', async t => {
   const { chromium } = require('@playwright/test');
   const browser = await chromium.launch({ headless: true });
   t.after(() => browser.close());
@@ -43,14 +43,23 @@ test('CO S2 single-mode layout requires both Entrega indicators and a matching n
   const home = '<div role="tab">Entrega a tu domicilio</div>';
   const read = async markup => {
     await page.setContent(markup);
-    return singleModeTabs(page);
+    return compositeTabs(page);
   };
   const state = { homeTab: 0, homeModes: 1, pickupTabs: 0, pickupControls: 0,
-    alertsOrProgress: 0, native: { count: 1, pickup: 0 }, singleModeTabs: await read(home + active) };
+    alertsOrProgress: 0, native: { count: 1, pickup: 0 }, compositeTabs: await read(home + active) };
   assert.equal(homeOnly(state), true);
+  const grouped = { ...state, homeModes: 5, native: { count: 9, pickup: 0 } };
+  assert.equal(homeOnly(grouped), true);
+  for (const change of [{ native: { count: 9, pickup: 1 } }, { native: { count: 4, pickup: 0 } },
+    { native: null }, { pickupControls: 1 }, { pickupTabs: 1 }, { alertsOrProgress: 1 }]) {
+    assert.equal(homeOnly({ ...grouped, ...change }), false);
+  }
   for (const markup of [home, active, active + home + home, home + active.replace('true', 'false'),
-    home + active.replace('Entrega', 'Recoge'), active + home.replace('Entrega', 'Aviso')]) {
-    assert.equal(homeOnly({ ...state, singleModeTabs: await read(markup) }), false);
+    home + active.replace('Entrega', 'Recoge'), active + home.replace('Entrega', 'Aviso'),
+    active + home.replace('Entrega', 'Entrega o Recoge')]) {
+    const tabs = await read(markup);
+    assert.equal(homeOnly({ ...state, compositeTabs: tabs }), false);
+    assert.equal(homeOnly({ ...grouped, compositeTabs: tabs }), false);
   }
   for (const change of [{ native: null }, { native: { count: 1, pickup: 1 } },
     { native: { count: 2, pickup: 0 } }, { homeModes: 0 }, { homeModes: 2 }, { pickupTabs: 1 },
