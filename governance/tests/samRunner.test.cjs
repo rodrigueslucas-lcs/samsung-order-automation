@@ -142,7 +142,8 @@ test('CO S2 Addi guest order can coexist with keep-alive, never another Addi or 
   normal();
 });
 
-test('MX S2 guest pickup shares only with keep-alive and preserves the submission hold directory', t => {
+for (const id of ['SAM-24998', 'SAM-25003'])
+test('MX S2 guest order ' + id + ' shares only with keep-alive and preserves the submission hold directory', t => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const { acquireMarketLease } = require('../../utils/authMarketLease.cjs');
   const { submissionHold } = require('../../utils/qstSubmissionHold.cjs');
@@ -150,7 +151,8 @@ test('MX S2 guest pickup shares only with keep-alive and preserves the submissio
   const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'pickup-sam-'));
   t.after(() => fs.rmSync(root, { recursive:true, force:true }));
   const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1' };
-  const run = plan(['sam','SAM-24998','--env=S2','--headed'], env);
+  const run = plan(['sam',id,'--env=S2','--headed'], env);
+  const otherRun = plan(['sam',id === 'SAM-25003' ? 'SAM-24998' : 'SAM-25003','--env=S2','--headed'], env);
   const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
   const maintenance = acquireMarketLease('mx','S2',{ env, purpose:'keepalive' });
   for (const extra of [{ CI:'1' }, { JENKINS_URL:'local' }, { AUTH_MARKET_LEASE:'unrelated' },
@@ -159,6 +161,7 @@ test('MX S2 guest pickup shares only with keep-alive and preserves the submissio
   }
   const active = acquireForSam(run, opts);
   assert.notEqual(active.env.AUTH_COORDINATION_DIR, env.AUTH_COORDINATION_DIR);
+  assert.throws(() => acquireForSam(otherRun,opts), { code:'AUTH_BUSY' });
   const hold = submissionHold('MX','S2',run.id,active.env);
   hold.begin();
   assert.throws(() => submissionHold('MX','S2',run.id,env).assertClear(), /BLOCKED/);
