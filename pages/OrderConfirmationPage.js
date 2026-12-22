@@ -12,7 +12,7 @@ export default class OrderConfirmationPage extends BasePage {
     this.orderNumberCandidate = page.locator('body');
   }
 
-  async validateOrderCreated() {
+  async validateOrderCreated({ orderPattern = /(número de pedido|número de orden|pedido|orden|order)\s*[:#]?\s*([0-9]{6,}|[A-Z0-9-]{8,}(?:_\d+)?)/i } = {}) {
     await this.page.waitForLoadState('domcontentloaded');
 
     await expect(this.page).toHaveURL(
@@ -24,7 +24,6 @@ export default class OrderConfirmationPage extends BasePage {
       timeout: 60000
     });
 
-    const orderPattern = /(número de pedido|número de orden|pedido|orden|order)\s*[:#]?\s*([0-9]{6,}|[A-Z0-9-]{8,}(?:_\d+)?)/i;
     await expect(this.orderNumberCandidate).toContainText(orderPattern, { timeout: 30000 });
     const match = (await this.orderNumberCandidate.innerText()).match(orderPattern);
 

@@ -173,13 +173,7 @@ function journey(fault) {
       if (!events.includes('redeem')) return {};
       return fault === 'wrongSplit' ? { ...split, redeemPoints: 89 } : split;
     }
-    if (path.startsWith('/users/current/orders?')) {
-      return { orders: events.includes('submit') ? [{ code: orderCode, site: 'pe' }] : [] };
-    }
-    if (path.startsWith('/users/current/orders/')) {
-      return { ...cart, code: orderCode, placed: Date.now(), burnedRewardPoints: fault === 'wrongDebit' ? 0 : 10,
-        totalPrice: { value: 5518.50, currencyIso: 'PEN' } };
-    }
+    assert.ok(!path.startsWith('/users/current/orders'), 'No order history dependency for SAM-25098');
     return events.includes('add') || fault === 'occupied' ? cart : { type: 'cartWsDTO', entries: [] };
   };
   const expect = value => ({
@@ -225,14 +219,20 @@ function journey(fault) {
       }
     },
     testData: { card: {} },
-    causal: require('../../utils/causalOrderReadback.cjs'),
-    OrderConfirmationPage: class { validateOrderCreated() { return fault === 'wrongReceipt' ? 'other' : orderCode; } },
+    OrderConfirmationPage: class {
+      validateOrderCreated({ orderPattern }) {
+        if (fault === 'noReceipt') throw Error('No confirmation');
+        const text = fault === 'wrongReceipt' ? 'Pedido PE261218-12345679' : 'Pedido confirmado. Número de pedido: 261218-12345678';
+        return text.match(orderPattern)?.[2];
+      }
+    },
     evidence: { recordBusinessEvidence() { events.push('evidence'); } },
   };
   const source = require('node:fs').readFileSync('flows/pe/dstRewardsPayment.js', 'utf8')
     .replace(/^import .*;\r?\n/gm, '').replace('export async function', 'async function');
   require('node:vm').runInNewContext(source, ctx);
-  const page = { keyboard: { press() {} }, goto() {}, getByText: () => ({ filter() {} }) };
+  const page = { keyboard: { press() {} }, goto() {}, getByText: () => ({ filter() {} }),
+    url: () => new URL(fault === 'foreign' ? '/cl/orderConfirmation' : '/pe/orderConfirmation', config.baseUrl).href };
   return { events, run: () => ctx.runPeRewardsPayment(page, info) };
 }
 
@@ -242,8 +242,8 @@ test('PE Rewards recovery rechecks before card input and submit without adding o
   assert.deepEqual(events, ['identity', 'verify', 'verify', 'journal', 'submit', 'confirm', 'evidence', 'stop']);
 });
 
-test('PE Rewards keeps the hold across ambiguous redemption, payment, receipt and debit failures', async () => {
-  for (const fault of ['hold', 'occupied', 'wrongSplit', 'ambiguous', 'wrongReceipt', 'wrongDebit']) {
+test('PE Rewards accepts a matching storefront receipt without history and retains holds for ambiguous outcomes', async () => {
+  for (const fault of ['hold', 'occupied', 'wrongSplit', 'ambiguous', 'wrongReceipt', 'noReceipt', 'foreign']) {
     const { run, events } = journey(fault);
     await assert.rejects(run());
     assert.equal(events.includes('release'), false);

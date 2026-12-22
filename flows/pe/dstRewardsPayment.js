@@ -4,7 +4,6 @@ import contract from '../../utils/peDstRewardsPayment.cjs';
 import resumeProof from '../../utils/peRewardsResume.cjs';
 import attempts from '../../utils/peCardOrderAttempt.cjs';
 import holds from '../../utils/qstSubmissionHold.cjs';
-import causal from '../../utils/causalOrderReadback.cjs';
 import { testData } from '../../utils/testData';
 import evidence from '../../reporting/evidence/evidenceContext';
 import MarketPaymentPage from '../../pages/MarketPaymentPage';
@@ -90,14 +89,6 @@ export async function runPeRewardsPayment(page, info) {
     await payment.validateCreditCardReady(testData.card);
     const mode = payment.selectedPeCreditMode;
     if (!['pe-mercadoCC', 'pe-UPPMercadoCC'].includes(mode)) throw Error('PE_NATIVE_CREDIT_MODE_UNPROVEN');
-    const reader = causal.createCausalOrderReadback({ market: 'PE', site: 'pe' }, {
-      sku: config.sku, expectedTotal: before.remaining / 100,
-      read: async suffix => {
-        const data = await read(suffix);
-        return suffix.startsWith('/users/current/orders/') ? contract.verifyDebit(data, before) : data;
-      },
-    });
-    const baseline = await reader.beforeSubmit();
     const cardAmount = resume ? resume.verify(await cart(), await split())
       : contract.verifySplit(before, await cart(), await split());
     const journal = resume ? resume.begin(page) : attempts.begin(page, config, { id });
@@ -108,17 +99,23 @@ export async function runPeRewardsPayment(page, info) {
         orderResponsePathPattern: /^\/tokocommercewebservices\/v2\/pe\/users\/[^/]+\/orders(?:\/|$)/i,
       }));
     journal.candidate(result.orderCode);
-    const visible = await new OrderConfirmationPage(page).validateOrderCreated();
-    expect(visible).toContain(result.orderCode.split('_')[0].replace(/^PE/, ''));
-    const order = await reader.afterSubmit(baseline);
-    if (!order || order.orderCode.split('_')[0] !== result.orderCode.split('_')[0]) {
-      throw Error('PE_REWARDS_NEW_ORDER_UNPROVEN_NO_RETRY');
-    }
-    journal.observe(order.orderCode);
-    journal.confirm(order.orderCode);
-    if (!resume) hold.confirmed(order.orderCode);
+    // SAM-25098 ends at the storefront receipt. History is for reconciliation only.
+    const orderCode = result.orderCode;
+    await test.step('Verify the new order number on the PE confirmation page', async () => {
+      const visible = await new OrderConfirmationPage(page).validateOrderCreated({
+        orderPattern: /(número de pedido|número de orden|pedido|orden|order)\s*[:#]?\s*((?:PE)?\d{6}-\d{8}(?:_\d+)?)\b/i,
+      });
+      const receipt = new URL(page.url());
+      if (receipt.origin !== new URL(config.baseUrl).origin || !receipt.pathname.startsWith('/pe/') ||
+          visible.replace(/^PE/i, '').split('_')[0] !== orderCode.slice(2).split('_')[0]) {
+        throw Error('PE_REWARDS_RECEIPT_MISMATCH_NO_RETRY');
+      }
+    });
+    journal.observe(orderCode);
+    journal.confirm(orderCode);
+    if (!resume) hold.confirmed(orderCode);
     evidence.recordBusinessEvidence(info, { market: 'PE', suite: 'DST', store: 'BASE_STORE', zephyrId: id,
-      sku: config.sku, orderCode: order.orderCode, points, cardAmount, currency: 'PEN', confirmationValidated: true });
+      sku: config.sku, orderCode, points, cardAmount, currency: 'PEN', confirmationValidated: true });
   } finally {
     observer.stop();
   }
