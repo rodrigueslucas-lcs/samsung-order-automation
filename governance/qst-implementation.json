@@ -30,7 +30,7 @@
       "spec": "tests/markets/mx/qst/base-store/authenticated-safe.spec.js",
       "implementationStatus": "PARTIAL",
       "clauseGaps": [
-        "Restored authenticated state is checked; causal login from the specified entry with authenticated return is not fully proved."
+        "Direct S2 interactive login from MX Home awaits live verification. Campaign mode checks a restored session. The exported step cites CO despite MX ownership."
       ],
       "applicability": "APPLICABLE",
       "definitionHashes": {

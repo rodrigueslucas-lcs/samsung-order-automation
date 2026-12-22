@@ -2,6 +2,9 @@ import evidenceContext from "../../../../../reporting/evidence/evidenceContext.j
 import qstEvidenceMetadata from "../../../../../utils/qstEvidenceMetadata.js";
 import MxMyAccountPage from "../../../../../pages/MxMyAccountPage";
 import mxAuthState from "../../../../../utils/mxAuthState";
+import homePolicy from "../../../../../flows/smb/qstHomeLogin.cjs";
+import { verifyHomeLogin } from "../../../../../flows/smb/qstHomeLogin";
+import primary from "../../../../../utils/mxPrimaryCredentials.cjs";
 import { test, expect } from "../../dst/base-store/mx.auth.fixture";
 
 const { recordBusinessEvidence } = evidenceContext;
@@ -25,9 +28,20 @@ async function openAuthenticatedMenu(page) {
   return menu;
 }
 
-test("SAM-24962 @qst @mx @base-store @safe @registered - Login Home page", async ({ page, mxConfig }, testInfo) => {
+test("SAM-24962 @qst @mx @base-store @safe @registered - Login Home page", async ({ browser, page, mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24962"));
+  const cfg = { ...mxConfig, market: mxConfig.country, setupUrl: mxConfig.bootstrapUrl };
+  if (homePolicy.forMarket('MX').interactiveHomeLogin(cfg, testInfo)) {
+    test.setTimeout(420000);
+    const credentials = primary.resolvePrimary();
+    const proof = await verifyHomeLogin(browser, cfg, 'MX', credentials);
+    recordBusinessEvidence(testInfo, { ...getMxQstEvidenceMetadata('SAM-24962'), loginMode: 'interactive', ...proof });
+  } else {
+    await verifyRestoredHome(page, mxConfig, testInfo);
+  }
+});
 
+async function verifyRestoredHome(page, mxConfig, testInfo) {
   let currentUrl;
   await test.step("Validate the registered session lands on the MX Home page", async () => {
     currentUrl = new URL(page.url());
@@ -45,7 +59,7 @@ test("SAM-24962 @qst @mx @base-store @safe @registered - Login Home page", async
     landedOnHome: true,
     pathname: currentUrl.pathname,
   });
-});
+}
 
 test("SAM-24963 @qst @mx @base-store @safe @registered - Validate My account menu", async ({ page, mxConfig }, testInfo) => {
   recordBusinessEvidence(testInfo, getMxQstEvidenceMetadata("SAM-24963"));

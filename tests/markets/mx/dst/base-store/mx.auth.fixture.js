@@ -80,6 +80,12 @@ async function renewMxAuthSession({ context, page, mxConfig }) {
   console.log("[mx-auth] authenticated session renewed and reloaded into the current test context.");
 }
 
+// A direct Home login starts as a guest and must never install or refresh
+// a saved session. Its own spec verifies the lease and the returned identity.
+const freshHome = process.env.MX_QST_HOME_LOGIN === 'interactive' &&
+  process.env.MX_QST_TARGET_IDS === 'SAM-24962' && process.env.TEST_SUITE === 'P1/QST' &&
+  !process.env.CI && !process.env.JENKINS_URL;
+
 export const test = base.extend({
   mxConfig: async ({}, use) => {
     await use(getMxConfig());
@@ -93,7 +99,7 @@ export const test = base.extend({
       await use();
     });
   }, { auto: true }],
-  storageState: hasAuthState() ? AUTH_STATE_PATH : undefined,
+  storageState: freshHome ? { cookies: [], origins: [] } : hasAuthState() ? AUTH_STATE_PATH : undefined,
   viewport: async ({ headless }, use) => {
     await use(headless ? { width: 1440, height: 900 } : null);
   },
@@ -116,7 +122,17 @@ test.beforeAll(async () => {
   }
 });
 
-test.beforeEach(async ({ context, page, mxConfig, headless }, testInfo) => {
+if (freshHome) {
+  test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+  test.beforeEach(async ({}, info) => {
+    if (!info.title.startsWith('SAM-24962 ')) throw Error('MX_HOME_LOGIN_SINGLE_CASE_REQUIRED');
+  });
+} else {
+  test.beforeEach(prepareRegisteredSession);
+  test.afterEach(preserveRegisteredSession);
+}
+
+async function prepareRegisteredSession({ context, page, mxConfig, headless }, testInfo) {
   testInfo.setTimeout(780000);
   test.skip(!hasAuthState(), "Dedicated MX authenticated state is required.");
 
@@ -147,9 +163,9 @@ test.beforeEach(async ({ context, page, mxConfig, headless }, testInfo) => {
     .filter({ hasText: /Cerrar Sesi[oó]n/i })
     .filter({ visible: true })
     .waitFor({ state: "hidden", timeout: 30000 });
-});
+}
 
-test.afterEach(async ({ context, page, mxConfig }, testInfo) => {
+async function preserveRegisteredSession({ context, page, mxConfig }, testInfo) {
   if (!hasAuthState() || page.url() === "about:blank") return;
   const currentUrl = page.url();
   if (/^chrome-error:\/\/chromewebdata\//i.test(currentUrl)) return;
@@ -167,6 +183,5 @@ test.afterEach(async ({ context, page, mxConfig }, testInfo) => {
       console.warn("[mx-auth] Session could not be revalidated after the test; preserving the last authenticated state.");
     }
   }
-});
-
+}
 export { expect };

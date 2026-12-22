@@ -106,6 +106,16 @@ As suítes DST e o modo `--list` sempre desabilitam pagamentos. Os pedidos DST i
 
 Outros IDs ou conjuntos com pausa são rejeitados antes de iniciar. Se a proteção de duplicidade impedir o checkout, a pausa não ocorrerá.
 
+## Login pela Home do México
+
+Para executar **SAM-24962 — Login Home page** em uma sessão vazia, use o comando abaixo no PowerShell. A janela pede intervenção se o Samsung Account exigir CAPTCHA ou MFA. O teste exige retorno à Home MX, identidade da FIRST confirmada pela loja e opção de logout disponível. A execução padrão da campanha usa a sessão restaurada. O passo exportado cita CO, embora o inventário oficial atribua o caso a MX.
+
+```powershell
+$env:MX_QST_HOME_LOGIN='interactive'
+try { npm run sam -- SAM-24962 --env=S2 --headed }
+finally { Remove-Item Env:MX_QST_HOME_LOGIN }
+```
+
 ## Troca de conta e de aparelho no DST S2
 
 Use `npm run sam -- SAM-25031 --env=S2 --headed` para **Cart value when Reg user logs out** no México. O mesmo cenário usa SAM-24939 na Colômbia, SAM-24849 no Chile e SAM-25122 no Peru. São necessárias duas contas distintas com acesso ao mesmo programa, carrinhos vazios e produto configurado. O VIP do Peru exige Membership ativo.

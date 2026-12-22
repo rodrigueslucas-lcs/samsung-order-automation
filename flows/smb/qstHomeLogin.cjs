@@ -1,6 +1,6 @@
 const { origin, isRegistered } = require('../../utils/dstCoCheckoutLogin.cjs');
 
-const cases = { CL: 'SAM-24784', CO: 'SAM-24873', PE: 'SAM-25055' };
+const cases = { CL: 'SAM-24784', CO: 'SAM-24873', PE: 'SAM-25055', MX: 'SAM-24962' };
 const api = new Set(['https://s2-api-cdn.ecom-stg.samsung.com', 'https://s2-smb-api-cdn.ecom-stg.samsung.com']);
 
 function forMarket(market) {
@@ -15,6 +15,11 @@ function forMarket(market) {
   // direct local invocation may start a new interactive Samsung Account login.
   function interactiveHomeLogin(cfg, info, env = process.env) {
     if (!env[market + '_QST_HOME_LOGIN']) return false;
+    if (market === 'MX' && (cfg.country !== 'MX' || cfg.bootstrapUrl?.href !== origin + '/getcookie.html' ||
+        env.MX_QST_ENVIRONMENT !== 'S2' || env.ENVIRONMENT !== 'S2' || env.DEBUG ||
+        env.PLAYWRIGHT_NO_COPY_PROMPT !== '1' || (env.MX_AUTH_SLOT || 'primary') !== 'primary')) {
+      throw Error('BLOCKED: MX_HOME_LOGIN_REQUIRES_PRIMARY_S2');
+    }
     if (env[market + '_QST_HOME_LOGIN'] !== 'interactive' ||
         cfg.market !== market || cfg.environment !== 'S2' || cfg.baseUrl.href !== origin + '/' + code + '/' ||
         cfg.setupUrl?.href !== origin + '/getcookie.html' ||
@@ -60,7 +65,7 @@ function forMarket(market) {
       const url = new URL(frame.url());
       // PE updates history while users/current is still in flight. A history
       // event on the same Home URL is not a new document. A real reload is.
-      if ((market === 'PE' || market === 'CL') && returned && !documentLoading && homeUrl === url.href) {
+      if ((market === 'PE' || market === 'CL' || market === 'MX') && returned && !documentLoading && homeUrl === url.href) {
         if (changes.length < 50) changes.push('same-document-home');
         return;
       }
@@ -73,7 +78,7 @@ function forMarket(market) {
       record(returned ? 'home-navigation' : isAccount(url) ? 'account-navigation' : 'other-navigation');
     };
     const requested = request => {
-      if ((market === 'PE' || market === 'CL') && request.isNavigationRequest?.() && request.frame() === page.mainFrame()) {
+      if ((market === 'PE' || market === 'CL' || market === 'MX') && request.isNavigationRequest?.() && request.frame() === page.mainFrame()) {
         documentLoading = true;
         current = null;
         registered = false;

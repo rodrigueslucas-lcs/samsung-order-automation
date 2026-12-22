@@ -102,6 +102,7 @@ function plan(argv, source = process.env) {
   });
   if (id === 'SAM-24784' && env.CL_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
   if (id === 'SAM-25055' && env.PE_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+  if (id === 'SAM-24962' && env.MX_QST_HOME_LOGIN === 'interactive') env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
   if (id === 'SAM-25016' && environment === 'S2') env.MX_QST_STICKY_IDENTITY ??= 'guest';
   if (selection['pause-before-payment'] && !list) env.SAM_PAUSE_BEFORE_PAYMENT = id;
   let command, output, runtime;
