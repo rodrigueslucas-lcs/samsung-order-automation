@@ -74,8 +74,7 @@ export async function verifyHomeLogin(browser, cfg, market, credentials) {
         const result = await storefront.openAuthProfile(page, { market: code });
         expect(result.state).toBe('authenticated');
         await expect(result.logout).toBeVisible();
-        // Opening the profile can issue a second users/current GET. Its start
-        // invalidates the previous proof until the latest response is verified.
+        // A new users/current GET must resolve before rechecking identity.
         await expect.poll(proof.authenticatedHome, {
           timeout: 30000, message: 'Registered identity on Home after opening the profile',
         }).toBe(true);
@@ -84,6 +83,11 @@ export async function verifyHomeLogin(browser, cfg, market, credentials) {
         expect(denied).toBe(false);
       });
       return { startedAsGuest: true, operatorAssisted: true, registeredHome: true, logoutVisible: true };
-    } finally { proof.stop(); }
+    } finally {
+      proof.stop();
+      await test.info().attach('Home identity checks', {
+        body: JSON.stringify(proof.diagnostics()), contentType: 'application/json',
+      });
+    }
   } finally { await context.close(); }
 }

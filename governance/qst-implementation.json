@@ -1984,8 +1984,8 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "commit": "af6d66eb5b288f4090af53ee49a45acdc5d20d21",
-        "evidence": "test-results/sam/pe/s2/8a134cd2-5bb0-41ff-81d5-d6a84960549f/results.json",
+        "commit": "30df239cebfaad6e28bae3e50c324b70a185d2bb",
+        "evidence": "test-results/sam/pe/s2/78c476bd-3503-4c55-a132-1a2cd980c5d2/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -1993,9 +1993,9 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": true,
-        "at": "2026-12-21T23:23:25.191Z",
-        "resultSha256": "deda6f0e3437f512c264ef1c179da7c2bb64faca6a4ae224bdee5ddadd179355",
-        "reason": "Assisted sign-in reached Home and logout was visible. Final registered identity check failed after opening the profile. Latest-response wait pending live revalidation.",
+        "at": "2026-12-21T23:59:01.711Z",
+        "resultSha256": "dad4369b05c0c38b2819ec3aec4a64cdc320dc4730f39a8f2497d61589b4775b",
+        "reason": "Returned to Home. Another Home event reset the pending identity proof. Same-document tracking fixed after this run. Live recheck pending.",
         "command": "$env:PE_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-25055 --env=S2 --headed"
       },
       "implementationEvidence": {
@@ -2005,7 +2005,41 @@
           "Anonymous PE Home to Samsung Account, assisted login, expected registered user and visible logout on Home"
         ],
         "paymentSubmit": false
-      }
+      },
+      "runtimeHistory": [
+        {
+          "status": "FAIL",
+          "commit": "af6d66eb5b288f4090af53ee49a45acdc5d20d21",
+          "evidence": "test-results/sam/pe/s2/8a134cd2-5bb0-41ff-81d5-d6a84960549f/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": true,
+          "at": "2026-12-21T23:23:25.191Z",
+          "resultSha256": "deda6f0e3437f512c264ef1c179da7c2bb64faca6a4ae224bdee5ddadd179355",
+          "reason": "Assisted sign-in reached Home and logout was visible. Final registered identity check failed after opening the profile. Latest-response wait pending live revalidation.",
+          "command": "$env:PE_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-25055 --env=S2 --headed"
+        },
+        {
+          "status": "FAIL",
+          "commit": "6a2de805efa9c534e0808df203bf83dfc88cc6db",
+          "evidence": "test-results/sam/pe/s2/32bf97cd-2547-45db-9172-17ca07be9fbe/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": true,
+          "at": "2026-12-21T23:52:44.011Z",
+          "resultSha256": "99809f2ff5b25c8c9fd22060d2ec719d3db21689fd87b71a95cc1ba27fb7d4e2",
+          "reason": "Registered Home reached. Latest identity check failed after opening the profile even with a 30 second wait.",
+          "command": "$env:PE_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-25055 --env=S2 --headed"
+        }
+      ]
     },
     {
       "id": "SAM-25056",

@@ -47,26 +47,57 @@ function forMarket(market) {
     let returned = false;
     let current = null;
     let registered = false;
+    let documentLoading = false;
+    let homeUrl;
+    let state = 'awaiting-account';
+    const changes = [];
+    function record(next) {
+      state = next;
+      if (changes.length < 50) changes.push(next);
+    }
     const navigated = frame => {
       if (frame !== page.mainFrame()) return;
       const url = new URL(frame.url());
+      // PE updates history while users/current is still in flight. A history
+      // event on the same Home URL is not a new document. A real reload is.
+      if (market === 'PE' && returned && !documentLoading && homeUrl === url.href) {
+        if (changes.length < 50) changes.push('same-document-home');
+        return;
+      }
+      documentLoading = false;
       if (isAccount(url)) accountReached = true;
       returned = accountReached && isHome(url);
+      homeUrl = returned ? url.href : undefined;
       current = null;
       registered = false;
+      record(returned ? 'home-navigation' : isAccount(url) ? 'account-navigation' : 'other-navigation');
     };
     const requested = request => {
-      if (!returned || request.method() !== 'GET' || !accountEndpoint(new URL(request.url())) ||
+      if (market === 'PE' && request.isNavigationRequest?.() && request.frame() === page.mainFrame()) {
+        documentLoading = true;
+        current = null;
+        registered = false;
+        record('document-loading');
+        return;
+      }
+      if (documentLoading || !returned || request.method() !== 'GET' || !accountEndpoint(new URL(request.url())) ||
           request.frame() !== page.mainFrame()) return;
       current = request;
       registered = false;
+      record('identity-pending');
     };
     const responded = async response => {
       const request = response.request();
-      if (request !== current || response.status() !== 200) return;
+      if (request !== current) return;
+      if (response.status() !== 200) {
+        record('identity-http-' + response.status());
+        return;
+      }
       const user = await response.json().catch(() => null);
-      if (request === current) registered = isRegistered(user) && (!expectedEmail ||
+      if (request !== current) return;
+      registered = isRegistered(user) && (!expectedEmail ||
         [user.uid, user.email].some(value => typeof value === 'string' && value.trim().toLowerCase() === expectedEmail.trim().toLowerCase()));
+      record(registered ? 'verified' : !user ? 'invalid-json' : isRegistered(user) ? 'different-user' : 'not-registered');
     };
     page.on('framenavigated', navigated);
     page.on('request', requested);
@@ -74,6 +105,7 @@ function forMarket(market) {
     return {
       accountReached: () => accountReached,
       authenticatedHome: () => returned && registered && isHome(new URL(page.url())),
+      diagnostics: () => ({ state, atHome: isHome(new URL(page.url())), changes: [...changes] }),
       stop() {
         page.off('framenavigated', navigated);
         page.off('request', requested);
