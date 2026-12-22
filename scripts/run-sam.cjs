@@ -133,7 +133,8 @@ function runPlaywright(run) {
   const release = list ? null : acquireForSam(run);
   try {
     if (!list) fs.mkdirSync(output, { recursive: true });
-    if (run.env.LOCAL_SAM_ORDER_RUN) console.log('[sam] S2 new order authorized, not yet submitted', run.id);
+    if (run.env.PE_REWARDS_RESUME_RUN) console.log('[sam] S2 verifying existing Rewards redemption before card payment', run.id);
+    else if (run.env.LOCAL_SAM_ORDER_RUN) console.log('[sam] S2 new order authorized, not yet submitted', run.id);
     const env = { ...run.env, ...release?.env };
     if (release) env.NODE_OPTIONS = [env.NODE_OPTIONS, '--require=' + JSON.stringify(path.resolve('utils/authLeasePreload.cjs').replaceAll('\\', '/'))].filter(Boolean).join(' ');
     return spawnSync(process.execPath, command, { env, stdio: 'inherit', windowsHide: true }).status ?? 1;
@@ -169,7 +170,8 @@ function writeLocalResult(run, exitCode) {
   const metadata = {
     samId: run.id, market: run.market, environment: run.environment, store: run.store, suite: run.suite,
     requestedMode: run.debug ? 'debug' : run.headed ? 'headed' : 'headless',
-    newOrder: Boolean(run.env.LOCAL_SAM_ORDER_RUN), manualPayment: Boolean(run.env.SAM_MANUAL_PAYMENT),
+    newOrder: Boolean(run.env.LOCAL_SAM_ORDER_RUN && !run.env.PE_REWARDS_RESUME_RUN), manualPayment: Boolean(run.env.SAM_MANUAL_PAYMENT),
+    ...(run.env.PE_REWARDS_RESUME_RUN ? { resumedRedemptionFrom: run.env.PE_REWARDS_RESUME_RUN } : {}),
     inspectionPause: Boolean(run.env.SAM_PAUSE_BEFORE_PAYMENT),
     exitCode, report: 'results.json', finishedAt: new Date().toISOString(),
   };

@@ -1556,25 +1556,26 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "FAIL",
-        "commit": "6a2de805efa9c534e0808df203bf83dfc88cc6db",
-        "evidence": "test-results/sam/mx/s2/2e1ffc1f-d6ef-4bcb-9b38-5522744ef4c8/results.json",
+        "status": "PASS",
+        "commit": "acd10a1788155e54a7e72039358463b4c65c0c61",
+        "evidence": "test-results/sam/mx/s2/fa3c936d-9599-40df-8f90-112912e21da7/results.json",
         "environment": "S2",
-        "verificationType": "CANONICAL_TARGETED_E2E",
+        "verificationType": "OPERATOR_S2_MOBILE_NAVIGATION",
         "canonicalSpecExecuted": true,
-        "rawPlaywrightStatus": "failed",
+        "rawPlaywrightStatus": "passed",
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-21T23:46:53.690Z",
-        "resultSha256": "fb1071c47bbb6e9f2f04a0abbfdf56880cc6ee72e3d3ba2dc8b20eb81f023463",
-        "reason": "Guest Cart fixed 1/1/1. Selected Recycling, scrolled to Continuar, clicked and verified payment methods. Delivery Continuar was inline with visibility ratios 0/0/0. No payment submitted.",
-        "command": "npm run sam -- SAM-25016 --env=S2 --headed"
+        "at": "2026-12-22T13:25:44.160Z",
+        "resultSha256": "52f0ded964adcb2f427ed86958fd4d4fb7d4224bd88c6aefbb1db23f8f183fe4",
+        "reason": "Operator-defined MX S2 navigation PASS. Selected free Recycling, scrolled to Continue, verified payment methods. Cart fixed, Delivery inline. Zephyr sticky layout requirement remains unmet. No financial submission.",
+        "command": "npm run sam -- SAM-25016 --env=S2 --headed",
+        "zephyrStickySatisfied": false
       },
       "implementationEvidence": {
         "component": "flows/smb/qstMobileCheckout.js#checkMobileCheckout",
         "validation": "Real mobile touch context. Verify the Cart CTA and the Checkout payment navigation inside a sticky/fixed container and in viewport at top, middle and bottom.",
-        "guestS2": "flows/mx/guestSticky.js measures Cart and Delivery before scrolling to Continue. It checks payment readiness before evaluating the recorded Delivery positions."
+        "guestS2": "MX S2 default uses flows/mx/guestSticky.js. Acceptance by operator: scroll, click and verify usable payment methods. Sticky samples are diagnostics. Explicit registered mode retains the original Zephyr layout assertions."
       },
       "runtimeHistory": [
         {
@@ -1625,6 +1626,38 @@
           "resultSha256": "01d1b826976066445b4baa856d92eee85a6e05bdab84eff4a5b2d6f661011abb",
           "reason": "Guest Cart fixed 1/1/1. Delivery inline 0/0/0 at standard positions, fully visible at extra scroll 2099px. Known blocker, no PASS.",
           "command": "MX_QST_STICKY_IDENTITY=guest MX_QST_SKU=SM-F956BDBMLTM npm run sam -- SAM-25016 --env=S2 --headless"
+        },
+        {
+          "status": "FAIL",
+          "commit": "6a2de805efa9c534e0808df203bf83dfc88cc6db",
+          "evidence": "test-results/sam/mx/s2/2e1ffc1f-d6ef-4bcb-9b38-5522744ef4c8/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-21T23:46:53.690Z",
+          "resultSha256": "fb1071c47bbb6e9f2f04a0abbfdf56880cc6ee72e3d3ba2dc8b20eb81f023463",
+          "reason": "Guest Cart fixed 1/1/1. Selected Recycling, scrolled to Continuar, clicked and verified payment methods. Delivery Continuar was inline with visibility ratios 0/0/0. No payment submitted.",
+          "command": "npm run sam -- SAM-25016 --env=S2 --headed"
+        },
+        {
+          "status": "FAIL",
+          "commit": "acd10a1788155e54a7e72039358463b4c65c0c61",
+          "evidence": "test-results/sam/mx/s2/543756de-6bf0-4d27-82d0-6251069875a2/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-22T13:21:01.617Z",
+          "resultSha256": "336ec6e9529c07b95697c82fee5d1bbf8322defd8d97b7ce288f2def35d91c6f",
+          "reason": "Delivery Continue enabled but optional Recycling was not found before selecting the delivery mode. No payment navigation.",
+          "command": "npm run sam -- SAM-25016 --env=S2 --headed"
         }
       ]
     },
@@ -5583,10 +5616,28 @@
         "source": "Jenkins artifact read-only audit 2026-12-08"
       },
       "currentRuntime": {
-        "status": "NOT_RUN",
-        "evidence": null,
-        "commit": null
-      }
+        "status": "FAIL",
+        "commit": "4bad9a43b2b2137a821f3286ae2bd4e6fa4d9c09",
+        "evidence": "test-results/sam/cl/s2/48a54f91-b6cf-40a8-92db-452a9e8fbb58/results.json",
+        "environment": "S2",
+        "verificationType": "CANONICAL_TARGETED_E2E",
+        "canonicalSpecExecuted": true,
+        "rawPlaywrightStatus": "failed",
+        "workingTreeExecution": true,
+        "rawEvidenceAvailable": true,
+        "manualIntervention": true,
+        "at": "2026-12-22T13:13:21.318Z",
+        "resultSha256": "33ce2ba112e1926a97c903b491b1608f6e1fc3b9121e3feddcb241c7974d483f",
+        "reason": "Interactive login and authenticated Home confirmed. Profile button did not appear within 30 s, nine menu entries not proven.",
+        "command": "$env:CL_QST_HOME_LOGIN='interactive'; npm run sam -- SAM-24784 --env=S2 --headed"
+      },
+      "runtimeHistory": [
+        {
+          "status": "NOT_RUN",
+          "evidence": null,
+          "commit": null
+        }
+      ]
     },
     {
       "id": "SAM-24785",

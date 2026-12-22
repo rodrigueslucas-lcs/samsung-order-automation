@@ -6,6 +6,20 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('PE Rewards recovery is explicit, single-run and cannot inherit a stale recovery request', () => {
+  const run = '1797945988506-77200';
+  const args = ['sam', 'SAM-25098', '--env=S2', '--headed', '--resume-rewards=' + run];
+  const env = plan(args, {}).env;
+  assert.equal(env.PE_REWARDS_RESUME_RUN, run);
+  assert.equal(env.DST_DIRECT_ORDER_ID, 'SAM-25098');
+  assert.equal(env.ALLOW_PAYMENT_SUBMIT, '1');
+  assert.equal(plan([...args.slice(0, -1), '--new-order'], env).env.PE_REWARDS_RESUME_RUN, undefined);
+  for (const other of ['--new-order', '--list', '--debug']) assert.throws(() => plan([...args, other], {}));
+  for (const bad of [{ CI: '1' }, { JENKINS_URL: 'ci' }, { PE_REWARDS_CART_ADDED_AT: '1' }])
+    assert.throws(() => plan(args, bad));
+  for (const other of ['SAM-24915', 'SAM-25095']) assert.throws(() => plan(args.map(s => s === args[1] ? other : s), {}));
+});
+
 test('PE Rewards enables minimum redemption for one explicit S2 new order only', () => {
   const args = ['sam', 'SAM-25098', '--env=S2', '--headed'];
   const run = plan([...args, '--new-order'], {});

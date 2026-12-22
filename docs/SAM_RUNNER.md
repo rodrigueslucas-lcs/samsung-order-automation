@@ -45,13 +45,17 @@ npm run sam -- SAM-25095 --env=S2 --new-order --headed
 npm run sam -- SAM-25096 --env=S2 --new-order --headed
 # PE convidado · SafetyPay
 npm run sam -- SAM-25097 --env=S2 --new-order --headed
+# PE FIRST · Pagamento com Rewards de 10 pontos e cartão, carrinho vazio
+npm run sam -- SAM-25098 --env=S2 --new-order --headed
 # CL · cartão registrado, transferência e parcelas sem juros
 npm run sam -- SAM-24822 --env=S2 --new-order --headed
 npm run sam -- SAM-24823 --env=S2 --new-order --headed
 npm run sam -- SAM-24824 --env=S2 --new-order --headed
 ```
 
-O comando vale para um SAM Base Store por vez. Ele habilita os opt-ins do pedido no processo filho, mantém perfil e cron desligados e habilita resgate apenas em SAM-24915 e SAM-24825. Em CO use carrinho vazio ou uma unidade de RF32CG5910B1CO sem outro resgate ativo. O PayPal usa o comprador sandbox do runtime protegido. As sessões FIRST exigem autenticação válida. Nenhum dos comandos acima exige SECOND.
+O comando vale para um SAM Base Store por vez. Ele habilita os opt-ins do pedido no processo filho, mantém perfil e cron desligados e habilita resgate apenas nos pagamentos com Rewards de CO (SAM-24915), CL (SAM-24825) e PE (SAM-25098). Em CO use carrinho vazio ou uma unidade de RF32CG5910B1CO sem outro resgate ativo. O PayPal usa o comprador sandbox do runtime protegido. As sessões FIRST exigem autenticação válida. Nenhum dos comandos acima exige SECOND.
+
+Para retomar o pagamento com Rewards de PE após erro por campos duplicados de titular, use o mesmo SKU e a pasta da execução original em `test-results/dst/pe/base_store/p2`. Substitua `ID_DA_PASTA` pelo nome numérico completo em `npm run sam -- SAM-25098 --env=S2 --headed --resume-rewards=ID_DA_PASTA`. Essa opção pode enviar o saldo ao cartão de teste uma vez. Ela exige o comprovante anterior, a mesma conta e o mesmo item no carrinho, o saldo e o valor pendente originais e ausência de tentativa de cartão. Não adiciona produtos nem resgata pontos novamente. Se houver divergência, confira a tentativa original antes de fazer outra compra.
 
 Cada nova invocação explícita tem seu próprio identificador no terminal e registros independentes. O runner mantém um worker, zero retries e reserva exclusiva por mercado. Os registros antigos continuam disponíveis para conciliação. Se houver dúvida sobre um pagamento, confira o pedido antes de iniciar outra compra. A opção não muda Jenkins, S1, EPP nem as suítes. Para a execução comum sem `--new-order`, os controles anteriores continuam valendo.
 

@@ -17,6 +17,7 @@ function parse(argv) {
   }
   for (const arg of args) {
     const match = /^--(market|store|env|suite)=([a-zA-Z1-2_-]+)$/.exec(arg)
+      || /^--(resume-rewards)=(\d{13}-\d+)$/.exec(arg)
       || /^--(headed|headless|debug|pause-before-payment|manual-payment|new-order|list)$/.exec(arg);
     if (!match || Object.hasOwn(opt, match[1])) throw Error('Unknown or repeated option.');
     opt[match[1]] = match[2]?.toUpperCase() || true;
@@ -61,6 +62,14 @@ function plan(argv, source = process.env) {
   const { market, environment, store, suite, list, cases, headed, debug, id } = selection;
   const ids = cases.map(entry => entry.id);
   const env = { ...source };
+  delete env.PE_REWARDS_RESUME_RUN;
+  if (selection['resume-rewards']) {
+    if (id !== 'SAM-25098' || selection.env !== 'S2' || !selection.headed || list || debug ||
+        selection['new-order'] || env.CI || env.PE_REWARDS_CART_ADDED_AT) {
+      throw Error('Rewards recovery requires one local SAM-25098 --env=S2 --headed without --new-order or a cart override.');
+    }
+    env.PE_REWARDS_RESUME_RUN = selection['resume-rewards'];
+  }
   delete env.P1_TARGET_IDS;
   delete env.DST_TARGET_IDS;
   delete env.PWDEBUG;
@@ -80,7 +89,7 @@ function plan(argv, source = process.env) {
   for (const key of ['ALLOW_PAYMENT_SUBMIT', 'ALLOW_ORDER_SUBMIT', 'ALLOW_REWARDS_REDEEM', 'ALLOW_PROFILE_WRITE', 'ALLOW_CRONJOB_RUN']) {
     env[key] = !list && source[key] === '1' ? '1' : '0';
   }
-  require('./localSamOrder.cjs').configure(selection, env);
+  require('./localSamOrder.cjs').configure(selection['resume-rewards'] ? { ...selection, 'new-order': true } : selection, env);
   const label = environment === 'S2' ? 'stg2' : 'stg';
   Object.assign(env, {
     ENVIRONMENT: environment, BACKOFFICE_ENV: environment.toLowerCase(),
@@ -115,7 +124,7 @@ function plan(argv, source = process.env) {
       && (!source.DST_ENVIRONMENT || source.DST_ENVIRONMENT === 'S2') && environment === 'S2';
     const run = executionPlan([market, '--store', store, '--priority', 'P2', '--ids', ids.join(','), ...(list ? ['--list'] : [])],
       env, id && explicitS2 ? { directId: id } : undefined);
-    if (selection['new-order'] && !list && !run.submit)
+    if ((selection['new-order'] || selection['resume-rewards']) && !list && !run.submit)
       throw Error('New order requires a supported direct DST case and its specific opt-ins.');
     command = run.command;
     runtime = run.childEnv;

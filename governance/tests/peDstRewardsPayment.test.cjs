@@ -188,7 +188,13 @@ function journey(fault) {
   });
   expect.poll = fn => ({ toBe: async value => assert.equal(await fn(), value) });
   const ctx = {
-    process: { env: {} },
+    URL,
+    process: { env: fault === 'resume' ? { PE_REWARDS_RESUME_RUN: 'prior' } : {} },
+    resumeProof: { recovery: () => ({
+      before: initial(),
+      verify() { events.push('verify'); return 5518.5; },
+      begin() { return ctx.attempts.begin(); },
+    }) },
     contract: { ...contract, assertScope: (cfg, info) => contract.assertScope(cfg, info, executionPlan(args, opts, direct).childEnv) },
     pe: { getPeQstConfig: () => config }, test: { step: (_, fn) => fn() }, expect,
     holds: { submissionHold: () => ({
@@ -229,6 +235,12 @@ function journey(fault) {
   const page = { keyboard: { press() {} }, goto() {}, getByText: () => ({ filter() {} }) };
   return { events, run: () => ctx.runPeRewardsPayment(page, info) };
 }
+
+test('PE Rewards recovery rechecks before card input and submit without adding or redeeming again', async () => {
+  const { run, events } = journey('resume');
+  await run();
+  assert.deepEqual(events, ['identity', 'verify', 'verify', 'journal', 'submit', 'confirm', 'evidence', 'stop']);
+});
 
 test('PE Rewards keeps the hold across ambiguous redemption, payment, receipt and debit failures', async () => {
   for (const fault of ['hold', 'occupied', 'wrongSplit', 'ambiguous', 'wrongReceipt', 'wrongDebit']) {
