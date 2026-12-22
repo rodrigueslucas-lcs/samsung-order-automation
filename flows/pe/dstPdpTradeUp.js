@@ -39,6 +39,39 @@ async function openTv(page) {
   return { panel, add };
 }
 
+async function selectEcocanjeWithEvidence(page, panel, info, requests) {
+  const recordResponse = response => {
+    const action = policy.operation(response.request().method(), response.url());
+    if (action === 'questions' || action === 'assessment') requests[action] = response.status();
+  };
+  page.on('response', recordResponse);
+  try {
+    return await policy.selectEcocanje(page, panel);
+  } catch (error) {
+    // The borrowed tab returns home before Playwright collects its failure snapshot.
+    // Capture only control state and HTTP status, never the form, URLs or serial.
+    const controls = await panel.locator('input[an-la="trade-up:yes"]').evaluateAll(inputs =>
+      inputs.map(input => ({
+        checked: input.checked, disabled: input.disabled, focused: document.activeElement === input,
+        labels: input.labels?.length ?? 0,
+      }))).catch(() => null);
+    const count = selector => page.locator(selector).count().catch(() => null);
+    const state = {
+      onPdp: page.url() === policy.pdp, controls, requests,
+      popupShells: await count('.trade-in-popup'),
+      visiblePopups: await count('.trade-in-popup:visible'),
+      visibleDialogs: await count('[role="dialog"]:visible'),
+      visibleAlerts: await count('.vd-trade-in-alert-popup:visible'),
+    };
+    await info.attach('PE Ecocanje before returning home', {
+      contentType: 'application/json', body: JSON.stringify(state),
+    }).catch(() => {});
+    throw error;
+  } finally {
+    page.off('response', recordResponse);
+  }
+}
+
 export async function verifyPePdpTradeUp(info) {
   const config = pe.getPeQstConfig();
   policy.assertScope(info, config);
@@ -47,6 +80,7 @@ export async function verifyPePdpTradeUp(info) {
   const page = await lanes.findMarketLane(context, 'pe');
   if (page?.url() !== policy.home) throw Error('BLOCKED: PE_PREQA2_IDLE_NAMED_TAB_REQUIRED');
   let guard, evaluating = false, allowAdd = false;
+  const requests = { questions: null, assessment: null, blockedCommerceWrites: 0 };
   try {
     const navigation = [policy.home, policy.pdp, config.setupUrl.href, config.baseUrl.href, config.cartUrl.href];
     guard = route => {
@@ -57,7 +91,10 @@ export async function verifyPePdpTradeUp(info) {
       if (url.pathname.includes('/tokocommercewebservices/') && !['GET', 'HEAD', 'OPTIONS'].includes(request.method())) {
         const operation = policy.operation(request.method(), request.url());
         if (operation === 'add' && allowAdd) allowAdd = false;
-        else if (!evaluating || !['questions', 'assessment'].includes(operation)) return route.abort('blockedbyclient');
+        else if (!evaluating || !['questions', 'assessment'].includes(operation)) {
+          if (evaluating) requests.blockedCommerceWrites++;
+          return route.abort('blockedbyclient');
+        }
       }
       return route.fallback();
     };
@@ -72,7 +109,7 @@ export async function verifyPePdpTradeUp(info) {
     const discount = await test.step('Apply Ecocanje on the TV PDP, then add once', async () => {
       const { panel, add } = await openTv(page);
       evaluating = true;
-      const quoted = await policy.selectEcocanje(page, panel);
+      const quoted = await selectEcocanjeWithEvidence(page, panel, info, requests);
       evaluating = false;
       await expect(add).toHaveAttribute('data-modelcode', policy.sku);
       allowAdd = true;

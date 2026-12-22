@@ -67,6 +67,46 @@ test('PE requires the quoted Trade-up service on the same TV and entry in the re
   }
 });
 
+test('PE captures the original failed selection before cleanup without leaking form or request data', async () => {
+  const source = require('node:fs').readFileSync('flows/pe/dstPdpTradeUp.js', 'utf8')
+    .replace(/^import .*;\r?\n/gm, '').replace('export async function', 'async function');
+  const loadSelection = new Function('policy', source + '\nreturn selectEcocanjeWithEvidence;');
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ offline: true });
+    await page.setContent('<div class="trade-in"><label>Ecocanje' +
+      '<input type="radio" an-la="trade-up:yes" checked value="PRIVATE"></label></div>' +
+      '<section class="trade-in-popup" hidden></section><div role="dialog">PRIVATE</div>');
+    const before = page.listenerCount('response');
+    const original = Error('popup did not open');
+    const select = loadSelection({
+      ...policy,
+      async selectEcocanje() {
+        page.emit('response', {
+          request: () => ({ method: () => 'POST' }), status: () => 503,
+          url: () => api + site + 'pdp/assessment/TRADE_UP?test=PRIVATE',
+        });
+        throw original;
+      },
+    });
+    let captured;
+    const evidence = { async attach(name, data) { captured = JSON.parse(data.body); } };
+    const requests = { questions: null, assessment: null, blockedCommerceWrites: 1 };
+    await assert.rejects(select(page, page.locator('.trade-in'), evidence, requests), e => e === original);
+    assert.deepEqual(captured, {
+      onPdp: false, controls: [{ checked: true, disabled: false, focused: false, labels: 1 }],
+      requests: { questions: 503, assessment: null, blockedCommerceWrites: 1 },
+      popupShells: 1, visiblePopups: 0, visibleDialogs: 1, visibleAlerts: 0,
+    });
+    assert.equal(page.listenerCount('response'), before);
+    const success = loadSelection({ ...policy, selectEcocanje: async () => 50 });
+    captured = null;
+    assert.equal(await success(page, page.locator('.trade-in'), evidence, requests), 50);
+    assert.equal(captured, null);
+    assert.equal(page.listenerCount('response'), before);
+  } finally { await browser.close(); }
+});
+
 test('Synthetic PE PDP requires explicit Ecocanje terms and an unchanged applied discount before Add', async () => {
   const browser = await chromium.launch({ headless: true });
   try {

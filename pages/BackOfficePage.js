@@ -138,6 +138,15 @@ export default class BackOfficePage extends BasePage {
     );
   }
 
+  async waitForLoginOutcome(proceedButton, directPerspective) {
+    // A redirect through custom-login can outlive one of the other locators.
+    return Promise.any([
+      proceedButton.waitFor({ state: "visible", timeout: 60000 }).then(() => "authority"),
+      directPerspective.waitFor({ state: "visible", timeout: 60000 }).then(() => "direct-admin"),
+      this.page.waitForURL(/login\.zul\?login_error=1/, { timeout: 60000 }).then(() => "rejected"),
+    ]);
+  }
+
   async login({ username, password, authority }) {
     return test.step(`BackOffice · Authenticate as ${authority}`, async () => {
       if (!username || !password) {
@@ -166,7 +175,17 @@ export default class BackOfficePage extends BasePage {
 
       // ZK can take focus during startup and drop the first keystrokes.
       // Replace each value atomically and commit it through the native blur.
+      const s2Admin = authority === "admin" && new URL(this.url).hostname.includes("-s2-public.");
+      // On S2 the overlay can be absent before the deferred ZK blur updates
+      // start. Use the settling intervals verified on the admin form, then
+      // check the overlay again. Never restore a field or repeat a submission.
+      const settle = async ms => {
+        if (!s2Admin) return;
+        await this.page.waitForTimeout(ms);
+        await this.waitForZkReady({ timeout: 10000 });
+      };
       await this.waitForZkReady({ timeout: 15000 });
+      await settle(3000);
       for (const [field, value] of [[usernameInput, username], [passwordInput, password]]) {
         await field.focus();
         try {
@@ -175,8 +194,10 @@ export default class BackOfficePage extends BasePage {
           throw new Error("BackOffice field could not be filled. Credentials were not submitted.");
         }
         await field.press("Tab");
+        await settle(1200);
         await this.waitForZkReady({ timeout: 10000 });
       }
+      await settle(4000);
       // Never put the expected or actual credentials in an assertion/report.
       if (await usernameInput.inputValue() !== username || await passwordInput.inputValue() !== password) {
         throw new Error("BackOffice login fields changed before Sign In. Credentials were not submitted.");
@@ -203,19 +224,14 @@ export default class BackOfficePage extends BasePage {
       }
 
       const proceedButton = this.page.getByRole("button", { name: "PROCEED", exact: true });
-      // A timed-out loser must not reject the whole login while another
-      // legitimate outcome is still loading (ZK often redirects via custom-login).
-      const waitForLoginOutcome = () => Promise.any([
-        proceedButton
-          .waitFor({ state: "visible", timeout: 60000 })
-          .then(() => "authority"),
-        directPerspective
-          .waitFor({ state: "visible", timeout: 60000 })
-          .then(() => "direct-admin"),
-        this.page
-          .waitForURL(/login\.zul\?login_error=1/, { timeout: 60000 })
-          .then(() => "rejected"),
-      ]);
+      const origin = new URL(this.url).origin;
+      const failed = { sameOrigin: 0, otherOrigin: 0 };
+      const countFailure = request => {
+        if (new URL(request.url()).origin === origin) failed.sameOrigin++;
+        else failed.otherOrigin++;
+      };
+      const waitForLoginOutcome = () => this.waitForLoginOutcome(proceedButton, directPerspective);
+      this.page.on("requestfailed", countFailure);
       const loginOutcome = await waitForLoginOutcome().catch(async () => {
         // ZK can retain its Processing shell after the login redirect. Reload
         // that document once; never resubmit credentials or accept the spinner.
@@ -224,10 +240,22 @@ export default class BackOfficePage extends BasePage {
           const recovered = await waitForLoginOutcome().catch(() => null);
           if (recovered) return recovered;
         }
-        throw new Error(
-          `BackOffice login did not reach an authenticated perspective or authority selector; current URL: ${this.page.url()}`
-        );
-      });
+        // Do not include URLs, headers, field values or page text. The login
+        // redirect can contain private parameters even on a failed login.
+        const visible = locator => locator.isVisible().catch(() => null);
+        const current = new URL(this.page.url());
+        const state = {
+          status: loginResponse.status(),
+          customLogin: current.origin === origin && current.pathname === "/backoffice/custom-login.zul",
+          usernameVisible: await visible(usernameInput),
+          passwordVisible: await visible(passwordInput),
+          processing: await visible(this.page.locator("#zk_proc")),
+          proceedVisible: await visible(proceedButton),
+          adminVisible: await visible(directPerspective),
+          failedRequestsAfterSignIn: failed,
+        };
+        throw new Error(`BackOffice login did not reach an authenticated perspective or authority selector. ${JSON.stringify(state)}`);
+      }).finally(() => this.page.off("requestfailed", countFailure));
       if (loginOutcome === "rejected") {
         throw new Error(
           `BackOffice rejected the runtime credentials (login_error=1): ${this.url}`
