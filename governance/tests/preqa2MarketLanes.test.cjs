@@ -7,6 +7,37 @@ const {
   normalizeMarketList,
   probeMarketLane,
 } = require('../../utils/preqa2MarketLanes.cjs');
+const { checkExistingSession } = require('../../scripts/preqa2-bootstrap.cjs');
+
+test('one fresh WMC gate invalidates every rendered tab until its next main navigation', async () => {
+  const { EventEmitter } = require('node:events');
+  const pages = ['cl','pe'].map(market => Object.assign(new EventEmitter(), {
+    url: () => 'https://p6-pre-qa2.samsung.com/' + market + '/',
+    mainFrame: () => market,
+  }));
+  const context = { pages: () => pages };
+  let probes = 0;
+  const session = await checkExistingSession(context, 'mx', async (ctx, market) => {
+    assert.equal(ctx, context);
+    assert.equal(market, 'mx');
+    probes++;
+    return { healthy: false, gate: true };
+  });
+  assert.equal(probes, 1);
+  assert.equal(session.fresh, false);
+  assert.ok(pages.every(page => session.stale.has(page)));
+  pages[0].emit('framenavigated', 'iframe');
+  assert.ok(session.stale.has(pages[0]));
+  pages[0].emit('framenavigated', 'cl');
+  assert.ok(!session.stale.has(pages[0]) && session.stale.has(pages[1]));
+});
+
+test('maintenance cannot launch SSO and only a healthy probe allows reuse', async () => {
+  const ctx = { pages: () => [{ url: () => 'https://p6-pre-qa2.samsung.com/mx/' }] };
+  await assert.rejects(checkExistingSession(ctx, 'mx', async () => ({ healthy: false, gate: false })), /No login attempted/);
+  assert.equal((await checkExistingSession(ctx, 'mx', async () => ({ healthy: true }))).fresh, true);
+  assert.equal((await checkExistingSession({ pages: () => [] }, 'mx', assert.fail)).fresh, false);
+});
 
 test('lane discovery leaves same-market search, health and user tabs alone', async () => {
   const page = (name, path = '') => ({

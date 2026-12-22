@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
 const { bootstrapPreqa2Market } = require("../utils/preqa2Bootstrap");
+const { probeMarketLane } = require("../utils/preqa2MarketLanes.cjs");
 const { normalizePreqa2Market } = require("../utils/preqa2Config");
 const { classifyWmcUrl, safePageIdentity } = require("../utils/wmcSessionState");
 const { connectPreqa2Browser, DEFAULT_ENDPOINT } = require('../utils/preqa2Browser.cjs');
@@ -64,6 +65,24 @@ async function findEmployeeLoginControl(page) {
   return null;
 }
 
+async function checkExistingSession(context, market, probe = probeMarketLane) {
+  // All tabs share one WMC session. An old rendered storefront can survive
+  // logout. Probe once in an owned tab and leave named market tabs untouched.
+  const stale = new WeakSet();
+  const candidates = context.pages().filter(page => classifyWmcUrl(page.url()) === 'preqa2');
+  if (!candidates.length) return { fresh: false, stale };
+  const result = await probe(context, market);
+  if (result.healthy) return { fresh: true, stale };
+  if (!result.gate) throw Error('PreQA2 fresh navigation failed without a WMC gate. No login attempted.');
+  for (const page of candidates) {
+    stale.add(page);
+    page.on('framenavigated', frame => {
+      if (frame === page.mainFrame()) stale.delete(page);
+    });
+  }
+  return { fresh: false, stale };
+}
+
 async function waitForAuthenticatedPreqa2(context, timeoutMs, credentials = {}, runtime = {}) {
   const deadline = Date.now() + timeoutMs;
   let wmcNavigationTriggered = false;
@@ -106,12 +125,12 @@ async function waitForAuthenticatedPreqa2(context, timeoutMs, credentials = {}, 
       nextDiagnosticAt = Date.now() + 5000;
     }
     for (const page of context.pages()) {
-      if (page.isClosed()) continue;
+      if (page.isClosed() || runtime.stale?.has(page)) continue;
       try {
       const state = classifyWmcUrl(page.url());
       if (state === "preqa2" || state === "preqa2-gate") {
         const text = await page.locator("body").innerText().catch(() => "");
-        if (state === "preqa2" && !/Please login through WMC/i.test(text)) {
+        if (state === "preqa2" && text.trim() && !/Please login through WMC/i.test(text)) {
           return page;
         }
       }
@@ -235,14 +254,11 @@ async function main() {
 
   try {
     let page = null;
-    for (const candidate of context.pages()) {
-      if (classifyWmcUrl(candidate.url()) !== "preqa2") continue;
-      const text = await candidate.locator("body").innerText().catch(() => "");
-      if (!/Please login through WMC/i.test(text)) {
-        page = candidate;
-        console.log("[preqa2] Reusing the already authenticated Preqa2 tab.");
-        break;
-      }
+    const session = await checkExistingSession(context, markets[0]);
+    runtime.stale = session.stale;
+    if (session.fresh) {
+      page = await context.newPage();
+      console.log("[preqa2] Reusing the verified WMC session in a separate tab.");
     }
     if (!page) {
       const wmc = context.pages().find((candidate) => classifyWmcUrl(candidate.url()).startsWith("wmc"))
@@ -298,4 +314,4 @@ if (require.main === module) main().catch((error) => {
   console.error(`[preqa2] ${message}`);
   process.exitCode = 1;
 });
-module.exports = { main, findPreqa2Control, waitForAuthenticatedPreqa2 };
+module.exports = { main, findPreqa2Control, waitForAuthenticatedPreqa2, checkExistingSession };
