@@ -17,14 +17,22 @@ function launchConfiguration(profileDir, { env = process.env, platform = process
 async function connectPreqa2Browser({ chromium, profileDir, endpoint = DEFAULT_ENDPOINT, launchIfMissing = true }, {
   launch = spawn, configuration = launchConfiguration, pause = ms => new Promise(resolve => setTimeout(resolve, ms)), now = Date.now,
 } = {}) {
-  const connect = async () => {
+  const connect = async (initial = false) => {
     try {
-      const browser = await chromium.connectOverCDP(endpoint, { timeout: 2000 });
+      // Attaching also enumerates every existing target. A busy live profile
+      // can need several seconds after its HTTP endpoint already responded.
+      const browser = await chromium.connectOverCDP(endpoint, { timeout: 20000 });
       if (!browser.contexts()[0]) { await browser.close(); throw new Error('PreQA2 CDP has no browser context.'); }
       return browser;
-    } catch { return null; }
+    } catch (error) {
+      if (initial && launchIfMissing && endpoint === DEFAULT_ENDPOINT &&
+          !/ECONNREFUSED/i.test(String(error?.code) + ' ' + error?.message)) {
+        throw Error('PreQA2 CDP attachment failed without a connection refusal. No duplicate Chrome window was launched.');
+      }
+      return null;
+    }
   };
-  const existing = await connect();
+  const existing = await connect(true);
   if (existing) return existing;
   if (!launchIfMissing || endpoint !== DEFAULT_ENDPOINT) throw new Error('The configured PreQA2 CDP endpoint is unavailable. Start its dedicated Chrome; no alternate profile was launched.');
   fs.mkdirSync(profileDir, { recursive: true });

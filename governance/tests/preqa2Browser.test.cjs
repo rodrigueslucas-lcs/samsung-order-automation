@@ -20,6 +20,16 @@ test('an existing CDP context is reused without launching or closing Chrome', as
   assert.equal(await connectPreqa2Browser({ chromium: { connectOverCDP: async () => browser } }, { launch: () => assert.fail('must not launch') }), browser);
 });
 
+test('slow or ambiguous CDP attachment cannot trigger a second browser window', async () => {
+  for (const message of ['Timeout 20000ms exceeded', 'Unexpected status 403']) {
+    const chromium = { connectOverCDP: async (_, { timeout }) => {
+      assert.ok(timeout >= 10000);
+      throw Error(message);
+    } };
+    await assert.rejects(connectPreqa2Browser({ chromium }, { launch: () => assert.fail('duplicate') }), /No duplicate Chrome/);
+  }
+});
+
 test('missing default endpoint launches once and remains detached after connection', async () => {
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'preqa-browser-test-'));
   let calls = 0, launches = 0, detached = false;
@@ -45,7 +55,7 @@ test('a profile without an accessible port is not killed, deleted, or repeatedly
   let time = 0, launches = 0;
   const child = new EventEmitter(); child.unref = () => {};
   try {
-    await assert.rejects(connectPreqa2Browser({ profileDir, chromium: { connectOverCDP: async () => { throw Error('unavailable'); } } }, {
+    await assert.rejects(connectPreqa2Browser({ profileDir, chromium: { connectOverCDP: async () => { throw Error('ECONNREFUSED'); } } }, {
       configuration: () => ({ executable: 'chrome', args: [] }), launch: () => { launches++; return child; }, now: () => time, pause: async () => { time += 10000; },
     }), /profile may already be occupied/);
     assert.equal(launches, 1); assert.ok(fs.existsSync(profileDir));
