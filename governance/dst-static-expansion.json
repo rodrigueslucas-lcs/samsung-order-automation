@@ -4455,6 +4455,42 @@
       ],
       "stepsSha256": "323587b435771963eb5e9119e6e6ec1be6ef177f24698b83e4a4667f7ccad9d4",
       "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+    },
+    {
+      "id": "SAM-24937",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/trade-in.spec.js",
+      "kind": "trade-in",
+      "block": "trade-in",
+      "title": "Verfiy trade-in on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "CO S2 co_epp_agre FIRST, approved CO_TRADE_IN_IMEI, eligible phone and empty cart."
+      ],
+      "stepsSha256": "323587b435771963eb5e9119e6e6ec1be6ef177f24698b83e4a4667f7ccad9d4",
+      "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
+    },
+    {
+      "id": "SAM-24954",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "debit-card",
+      "block": "debit-card",
+      "title": "Payment using Debit card",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "CO S2 co_epp_agre FIRST, verified debit fixture, direct order and payment permissions, confirmed provider type and receipt."
+      ],
+      "stepsSha256": "e9650f5305167e0788ed9672f247eab894f23f59a49e30f68f5ceac42b6a2a4b",
+      "expectedSha256": "413f5a3a09368c5d7250760d096a73dbc07b805fb1b14278e46e7178e02bcfae"
     }
   ]
 }

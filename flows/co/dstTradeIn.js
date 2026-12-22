@@ -95,7 +95,7 @@ async function conditions(dialog, pdp) {
   await dialog.getByRole('button', { name: 'Continuar', exact: true }).click();
 }
 
-async function cartQuote(page) {
+export async function cartQuote(page) {
   const dialog = page.getByRole('dialog').filter({ visible: true });
   await expect(dialog).toContainText(offer);
   await dialog.getByText(/^smartphone$/i).click();
@@ -144,18 +144,22 @@ async function pdpQuote(page) {
   return { price, sku: codes[0] };
 }
 
-async function prove(page, info, config, gate, id, code, sku, price, entry) {
-  const cart = await readCart(page, config);
-  const proof = contract.proveService(cart, code, sku, entry);
+export async function verifyCoTradePresentation(page, sku, price, { requireDelete }) {
   const main = page.getByRole('main');
   await expect(main.getByText(sku, { exact: true })).toBeVisible({ timeout: 30000 });
   const service = main.getByRole('heading', { name: offer, exact: true }).locator('..');
   if (await deviceQuote(service) !== price) throw Error('CO_TRADE_CART_QUOTE_MISMATCH');
-  if (id === cartId) {
+  if (requireDelete) {
     const remove = main.getByRole('button', { name: /^(?:Remove|Eliminar) Estreno y Entrego$/i });
     await expect(remove).toBeEnabled();
     await expect(remove.locator('mat-icon[svgicon="icon-regular-action-remove"] svg')).toBeVisible();
   }
+}
+
+async function prove(page, info, config, gate, id, code, sku, price, entry) {
+  const cart = await readCart(page, config);
+  const proof = contract.proveService(cart, code, sku, entry);
+  await verifyCoTradePresentation(page, sku, price, { requireDelete: id === cartId });
   gate.verify();
   evidence.recordBusinessEvidence(info, { suite: 'DST', market: 'CO', store: 'BASE_STORE', environment: 'S2',
     zephyrId: id, ...proof, quoteMatched: true, ...(id === cartId ? { deleteIconVisible: true } : {}) });

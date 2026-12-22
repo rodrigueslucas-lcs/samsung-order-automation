@@ -1,4 +1,5 @@
 const { verifyAddonLines } = require('./cartAddons.cjs');
+const { matchesCartUnits } = require('./dstEppCartCount.cjs');
 const { assertEmptyCart } = require('../flows/co/dstEppReceipt.cjs');
 const tv = require('./tvTradeUp.cjs').tradeUpContract('CO');
 
@@ -28,7 +29,7 @@ function assertScope(config, info, id, env = process.env) {
 
 function assertSource(cart, sku, empty) {
   assertEmptyCart(empty);
-  if (!empty.code || cart?.code !== empty.code || cart.totalUnitCount !== 1) {
+  if (!empty.code || cart?.code !== empty.code || !matchesCartUnits(cart, 1)) {
     throw Error('CO_EPP_CART_SOURCE_NOT_PROVEN');
   }
   verifyAddonLines(cart, sku, null, 'CO');

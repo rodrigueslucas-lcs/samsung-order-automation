@@ -1,4 +1,5 @@
 const { verifyAddonLines } = require('./cartAddons.cjs');
+const { matchesCartUnits } = require('./dstEppCartCount.cjs');
 const { isFinancialSubmission } = require('./dstPilot.cjs');
 
 const pdpId = 'SAM-24891';
@@ -30,14 +31,14 @@ function scope(id, info, cfg, env = process.env) {
 }
 
 function requireEmpty(cart) {
-  if (!cart?.code || !Array.isArray(cart.entries) || cart.entries.length || cart.totalUnitCount !== 0 ||
+  if (!cart?.code || !matchesCartUnits(cart, 0) ||
       cart.hasTradeIn || cart.hasTradeUp || cart.externalServiceEntries?.length) {
     throw Error('BLOCKED: CO_TRADE_EMPTY_CART_REQUIRED_EXISTING_ITEMS_PRESERVED');
   }
 }
 
 function requirePhone(cart, code, sku) {
-  if (!code || cart?.code !== code || !phone.test(sku) || cart.totalUnitCount !== 1 ||
+  if (!code || cart?.code !== code || !phone.test(sku) || !matchesCartUnits(cart, 1) ||
       !Number.isInteger(cart.entries?.[0]?.entryNumber) || cart.entries[0].entryNumber < 0) {
     throw Error('CO_TRADE_CART_OR_SOURCE_CHANGED');
   }

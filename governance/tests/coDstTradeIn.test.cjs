@@ -39,6 +39,11 @@ test('Trade-in is restricted to isolated single CO S2 cases with private capture
 
 test('Existing contents, other offers and a changed source are blocked before an assessment', () => {
   trade.requireEmpty(empty);
+  trade.requireEmpty({ code: empty.code, entries: [], totalItems: 0 });
+  const single = { code: empty.code, entries: [line], totalItems: 1, totalPrice: money };
+  assert.equal(trade.requireOffer(single, empty.code, sku), line.entryNumber);
+  assert.throws(() => trade.requireOffer({ ...single, entries: [{ ...line, quantity: 2 }] }, empty.code, sku));
+  assert.throws(() => trade.requireOffer({ ...single, totalUnitCount: 2 }, empty.code, sku));
   for (const cart of [source, null, { ...empty, code: '' }, { ...empty, hasTradeIn: true },
     { ...empty, externalServiceEntries: [linked] }, { ...empty, totalUnitCount: 1 }]) {
     assert.throws(() => trade.requireEmpty(cart));

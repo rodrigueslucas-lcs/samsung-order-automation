@@ -3,6 +3,9 @@ import PaymentPage from '../pages/PaymentPage';
 import MarketPaymentPage from '../pages/MarketPaymentPage';
 import clTestCard from '../utils/clTestCard.cjs';
 import coTestCard from '../utils/coTestCard';
+import CoDebitPayment from './co/debitPayment';
+import coDebit from '../utils/coDebit.cjs';
+import coReceipt from './co/dstEppReceipt.cjs';
 import assertions from '../utils/eppBusinessAssertions.cjs';
 import runtime from '../utils/eppRuntimeData.cjs';
 import guards from '../utils/destructiveGuards';
@@ -61,11 +64,19 @@ async function submitEppMercadoCard(page,cfg,capture,reconciliation=null,confirm
  assertions.assertStoreRoute(page.url(),cfg,/^checkout\//);
  guards.requirePaymentSubmitOptIn();
  const paymentData=['MX','PE'].includes(cfg.market)?runtime.getEppRuntimeData(cfg)?.payment:null;
- const card=cfg.market==='CL'?clTestCard.getClTestCard():cfg.market==='CO'?coTestCard.getCoTestCard({...process.env,CO_QST_ENVIRONMENT:cfg.environment}):paymentData?.card;
+ const debitCase = cfg.market === 'CO' && (process.env.DST_DIRECT_ORDER_ID === 'SAM-24954' ||
+   test.info().title?.startsWith('SAM-24954 '));
+ if (debitCase) {
+   // No credit fallback on missing credentials, a stale journal or a mismatched test.
+   coReceipt.requireCoReceipt(test.info(), cfg, 'SAM-24954');
+ }
+ const card=debitCase?coDebit.loadDebitFixture():cfg.market==='CL'?clTestCard.getClTestCard():cfg.market==='CO'?coTestCard.getCoTestCard({...process.env,CO_QST_ENVIRONMENT:cfg.environment}):paymentData?.card;
  if(!card||!['number','holderName','expiry','cvv','document'].every(k=>typeof card[k]==='string'&&card[k]))return{status:'BLOCKED',reason:'PAYMENT_FLOW_NOT_PROVEN',stage:'DATA',detail:'Approved same-market/provider card fixture is unavailable in ignored EPP runtime data.'};
  if(cfg.market==='MX'&&paymentData?.cardFixture)await test.info().attach('EPP credit fixture identity',{body:JSON.stringify({market:cfg.market,environment:cfg.environment,program:cfg.program,...paymentData.cardFixture}),contentType:'application/json'});
  const mxCredit=cfg.market==='MX'&&cfg.environment==='S2'&&cfg.program==='pymesmx';
- const payment=['CL','CO'].includes(cfg.market)||mxCredit?new MarketPaymentPage(page,{market:cfg.market,...(mxCredit?{cardPanel:'credit'}:{})}):new PaymentPage(page);payment.screenshot=capture;
+ const payment = debitCase ? new CoDebitPayment(page, { market: 'CO' })
+   : ['CL','CO'].includes(cfg.market)||mxCredit?new MarketPaymentPage(page,{market:cfg.market,...(mxCredit?{cardPanel:'credit'}:{})}):new PaymentPage(page);
+ payment.screenshot=capture;
  if(cfg.market==='MX'&&!mxCredit)payment.creditCardOption=cfg.environment==='S2'?page.getByRole('button',{name:/^Tarjeta de D[eé]bito/i}).filter({visible:true}).first():page.getByRole('button',{name:/^Tarjeta de (?:Cr[eé]dito|D[eé]bito)/i}).filter({visible:true});
  await payment.selectCreditCard();
  for(const name of ['cardNumber','expirationDate','securityCode']){
@@ -82,6 +93,12 @@ async function submitEppMercadoCard(page,cfg,capture,reconciliation=null,confirm
   await payment.fillCardData(card);
   await payment.validateCreditCardReady(card);
  }catch{throw new Error('EPP_CARD_ENTRY_NOT_READY: EPP card entry/readiness failed before submit; sensitive provider details suppressed.');}
+ if (debitCase) {
+   if (await payment.quote !== true) throw Error('CO_EPP_PAYMENT_NOT_PROVEN_DEBIT');
+   await test.info().attach('CO EPP provider payment type', {
+     contentType: 'application/json', body: JSON.stringify({ paymentType: 'debit_card', providerQuote: true }),
+   });
+ }
  const site=cfg.apiSite||cfg.rootUrl.pathname.split('/').filter(Boolean)[2];
  const baseline=reconciliation?await reconciliation.beforeSubmit():null;
  const attempt=attemptModule.beginEppOrderAttempt(cfg,'card');
@@ -104,7 +121,7 @@ async function submitEppMercadoCard(page,cfg,capture,reconciliation=null,confirm
   // not settlement. Preserve the 601 evidence; only a new programme/SKU-bound
   // order AND the success UI below can satisfy that frontend contract.
   const frontendOrder=cfg.environment==='S2'&&(cfg.market==='CL'&&cfg.program==='alianzas'||cfg.market==='PE'&&cfg.program==='pe_membership_vip'&&businessCode==='601'||cfg.market==='MX'&&cfg.program==='pymesmx'&&businessCode==='601');
-  if(reconciliation&&(!businessCode||frontendOrder)){
+  if(!debitCase&&reconciliation&&(!businessCode||frontendOrder)){
    const reconciled=await reconciliation.afterSubmit(baseline);
    if(reconciled){
      assertFreshEppOrder(baseline,reconciled.orderCode,reconciled.orderCode);

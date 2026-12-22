@@ -1,4 +1,5 @@
 const { currencies, verifyAddonLines } = require('./cartAddons.cjs');
+const { matchesCartUnits } = require('./dstEppCartCount.cjs');
 const { isRegisteredUser } = require('./eppServerProof.cjs');
 const programmes = {
   CO: ['SAM-24939', 'co_epp_agre'],
@@ -67,7 +68,7 @@ function forMarket(market) {
 
   function requireEmpty(user, expected, cart, previous) {
     requireIdentity(user, expected);
-    if (!Array.isArray(cart?.entries) || cart.entries.length !== 0 || cart.totalUnitCount !== 0 ||
+    if (!matchesCartUnits(cart, 0) ||
         [cart.appliedVouchers, cart.externalServiceEntries].some(items =>
           items != null && (!Array.isArray(items) || items.length))) {
       throw Error('BLOCKED: ' + market + '_EPP_SWITCH_EMPTY_CART_REQUIRED');
@@ -99,7 +100,7 @@ function forMarket(market) {
   }
 
   function assertSource(cart, sku, empty) {
-    if (!empty?.code || cart?.code !== empty.code || cart.totalUnitCount !== 1) {
+    if (!empty?.code || cart?.code !== empty.code || !matchesCartUnits(cart, 1)) {
       throw Error(market + '_EPP_CART_SOURCE_NOT_PROVEN');
     }
     verifyAddonLines(cart, sku, null, market);

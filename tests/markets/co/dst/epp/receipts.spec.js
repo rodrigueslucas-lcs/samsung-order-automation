@@ -8,6 +8,7 @@ import sessions from '../../../../../utils/eppSession.cjs';
 import { runEppPaymentPrerequisiteCase } from '../../../../../flows/eppPaymentPrerequisites';
 import { validateMxEppConfirmation } from '../../../../../flows/eppMxCardPayment';
 import receipt from '../../../../../flows/co/dstEppReceipt.cjs';
+import debit from '../../../../../utils/coDebit.cjs';
 import { watchCoHomeDelivery } from '../../../../../flows/co/dstEppDelivery';
 import { watchCoPickup } from '../../../../../flows/co/dstEppPickup';
 import evidence from '../../../../../reporting/evidence/evidenceContext';
@@ -16,8 +17,10 @@ test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block
 test.describe.configure({ retries: 0, timeout: 480000 });
 
 async function verifyReceipt(page, info, id) {
+  const started = Date.now();
   const cfg = config.getEppConfig('CO');
   receipt.requireCoReceipt(info, cfg, id);
+  if (id === 'SAM-24954') debit.loadDebitFixture(); // fail before Add if the dedicated QA fixture is missing
   let previous;
   await test.step('Preserve any existing programme cart before starting checkout', async () => {
     const proof = server.watchEppServerProof(page.context(), cfg, { expectedEmail: sessions.getPrimaryEppCredentials(cfg).email });
@@ -47,7 +50,9 @@ async function verifyReceipt(page, info, id) {
   } finally {
     coDeliveryProof?.stop();
   }
-  const orderCode = receipt.confirmedCoReceipt(cfg, process.env.EPP_RUN_ID);
+  const orderCode = id === 'SAM-24954'
+    ? receipt.confirmedDebitReceipt(cfg, info, process.env.EPP_RUN_ID, started)
+    : receipt.confirmedCoReceipt(cfg, process.env.EPP_RUN_ID);
   await validateMxEppConfirmation(page, cfg, orderCode);
   const number = page.getByText(orderCode.split('_')[0], { exact: true }).filter({ visible: true }).first();
   await info.attach('CO EPP order number', { body: await number.screenshot(), contentType: 'image/png' });
@@ -64,6 +69,7 @@ async function verifyReceipt(page, info, id) {
   }
   evidence.recordBusinessEvidence(info, { market: 'CO', environment: 'S2', store: 'EPP', suite: 'DST',
     zephyrId: id, orderCode, createdInThisExecution: true, ...(id === 'SAM-24957' ? { reviewOrderVisible: true } : {}),
+    ...(id === 'SAM-24954' ? { paymentType: 'debit_card' } : {}),
     ...(id === 'SAM-24949' ? { storePickup: true, collapsedPickupValidated: true } : {}) });
 }
 
@@ -78,6 +84,10 @@ test('SAM-24948 @dst @co @epp @p2 @registered @destructive - Validate home deliv
 
 test('SAM-24949 @dst @co @epp @p2 @registered @destructive - Validate store pick up delivery option is available on checkout page', async ({ page }, info) => {
   await verifyReceipt(page, info, 'SAM-24949');
+});
+
+test('SAM-24954 @dst @co @epp @p2 @registered @destructive - Payment using Debit card', async ({ page }, info) => {
+  await verifyReceipt(page, info, 'SAM-24954');
 });
 
 test('SAM-24955 @dst @co @epp @p2 @registered @destructive - Order confirmation screen', async ({ page }, info) => {

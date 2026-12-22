@@ -102,9 +102,12 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
         ))
       ) ? directId : '',
     DST_DIRECT_TRADE_ID: !options.list && directId && options['--ids'] === directId && cases.length === 1 &&
-      priority === 'P2' && store === 'BASE_STORE' && env.DST_ENVIRONMENT === 'S2' &&
-      ['pdp-trade-in', 'trade-in'].includes(cases[0].kind) &&
-      ['SAM-24980', 'SAM-24891', 'SAM-24894'].includes(directId) ? directId : '',
+      priority === 'P2' && env.DST_ENVIRONMENT === 'S2' && (
+        (store === 'BASE_STORE' && cases[0].kind === 'pdp-trade-in' &&
+          directId === { MX: 'SAM-24980', CO: 'SAM-24891' }[market]) ||
+        (market === 'CO' && cases[0].kind === 'trade-in' &&
+          directId === { BASE_STORE: 'SAM-24894', EPP: 'SAM-24937' }[store])
+      ) ? directId : '',
     ALLOW_REWARDS_REDEEM: submit && directId === 'SAM-25098' ? '1' : '0',
     ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',
     ENABLE_ALLURE: '0', MX_QST_HEADLESS: env.BROWSER_MODE === 'headed' ? '0' : '1',

@@ -6,6 +6,7 @@ const receipts = {
   'SAM-25047': ['MX', 'order-confirmation'],
   'SAM-25049': ['MX', 'review-order'],
   'SAM-24868': ['CL', 'review-order'],
+  'SAM-24954': ['CO', 'debit-card'],
   'SAM-24955': ['CO', 'order-confirmation'],
   'SAM-24957': ['CO', 'review-order'],
   'SAM-25142': ['PE', 'review-order'],
