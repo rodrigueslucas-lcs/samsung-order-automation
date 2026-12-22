@@ -26,12 +26,21 @@ function acquireForSam(run, {
       run.env.ALLOW_REWARDS_REDEEM === '0')) &&
     run.env.DST_DIRECT_ORDER_ID === run.id && run.env.ALLOW_ORDER_SUBMIT === '1' &&
     run.env.ALLOW_PAYMENT_SUBMIT === '1';
-  // These flows create a clean browser context, prove anonymous identity and
-  // reject login, profile and financial requests in withDstGuestScenario.
+  // CL/CO/PE use a fresh API context for public setup/feed GETs. MX opens
+  // an empty browser context and proves anonymous identity before the GET.
+  // Never share the maintenance lane for an operator-supplied endpoint.
+  const publicFeed = localGuest && run.suite === 'DST' && run.env.DST_PRIORITY === 'P2' &&
+    run.env.DST_ENVIRONMENT === 'S2' && run.env.TEST_MARKET === run.market &&
+    run.cases[0].kind === 'shopping-feed' &&
+    { CL: 'SAM-24783', CO: 'SAM-24872', MX: 'SAM-24961', PE: 'SAM-25054' }[run.market] === run.id &&
+    run.cases[0].spec === 'tests/markets/' + run.market.toLowerCase() + '/dst/base-store/shopping-feed.spec.js' &&
+    !run.env['DST_' + run.market + '_GOOGLE_FEED_URL'] && !run.env.JENKINS_HOME && !run.env.EPP_LEASE_TOKEN;
+  // Public reads use the same exclusive guest lease as anonymous cart checks.
   const guestCheck = localGuest && run.env.ALLOW_CRONJOB_RUN === '0' &&
     run.env.ALLOW_ORDER_SUBMIT === '0' &&
     run.env.ALLOW_PAYMENT_SUBMIT === '0' && run.env.ALLOW_PROFILE_WRITE === '0' &&
     run.env.ALLOW_REWARDS_REDEEM === '0' && !run.env.LOCAL_SAM_ORDER_RUN && (
+      publicFeed ||
       (run.suite === 'QST' && run.market === 'MX' && run.id === 'SAM-25016' &&
         run.env.MX_QST_STICKY_IDENTITY === 'guest') ||
       (run.suite === 'QST' && run.market === 'CO' && run.id === 'SAM-24925' &&
@@ -65,7 +74,8 @@ function acquireForSam(run, {
         guest();
         throw error;
       }
-      log('[sam] ' + run.market + ' S2 ' + run.id + ' is using an isolated guest cart while keep-alive verifies registered sessions.');
+      log('[sam] ' + run.market + ' S2 ' + run.id + (publicFeed ? ' is reading the public feed' : ' is using an isolated guest cart') +
+        ' while keep-alive verifies registered sessions.');
     }
     const release = () => { try { market?.(); } finally { guest(); } };
     release.env = guest.env;

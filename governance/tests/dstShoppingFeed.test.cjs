@@ -90,6 +90,33 @@ test('feed requests do not redirect/login and owned API/browser resources close 
  }
 });
 
+test('Only the official CO S2 feed extends its GET deadline after setup, with no redirect or retry', async () => {
+  const source = fs.readFileSync('flows/smb/dstShoppingFeed.js', 'utf8')
+    .replace(/^import .*;\r?\n/gm, '').replace(/export (?=(?:async )?function)/g, '');
+  for (const [market, id, url, timeout] of [
+    ['CO', 'SAM-24872', 'https://stg2.shop.samsung.com/co/googleShoppingFeed', 90000],
+    ['CO', 'SAM-24872', 'https://stg2.shop.samsung.com/co/googleShoppingFeed.xml', 30000],
+    ['CL', 'SAM-24783', 'https://stg2.shop.samsung.com/cl/googleShoppingFeed', 30000],
+    ['PE', 'SAM-25054', 'https://stg2.shop.samsung.com/pe/googleShoppingFeed', 30000],
+  ]) {
+    const calls = [];
+    const run = vm.runInNewContext(source + '\nrunShoppingFeed', {
+      process: { env: { DST_ENVIRONMENT: 'S2' } }, feed: { shoppingFeedUrl: () => url },
+    });
+    const request = {
+      async get(target, options) {
+        calls.push([target, options.timeout, options.maxRedirects]);
+        if (target === url) throw Error('read timeout');
+        return { status: () => 200, text: async () => 'You can access pages now' };
+      },
+      async dispose() { calls.push('dispose'); },
+    };
+    await assert.rejects(run({ newContext: async () => request }, {}, {}, market, id), /read timeout/);
+    assert.deepEqual(calls, [['https://stg2.shop.samsung.com/getcookie.html', 30000, 0],
+      [url, timeout, 0], 'dispose']);
+  }
+});
+
 test('MX native S2 feed requires an anonymous storefront and reads XML once in that same context', async () => {
   const source = fs.readFileSync('flows/smb/dstShoppingFeed.js', 'utf8')
     .replace(/^import .*;\r?\n/gm, '').replace(/export (?=(?:async )?function)/g, '');

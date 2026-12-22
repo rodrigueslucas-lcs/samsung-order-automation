@@ -33,7 +33,11 @@ export async function runShoppingFeed(requestFactory, browser, info, market, id)
       if (setup.status() !== 200 || !/You can access pages now/i.test(await setup.text()))
         throw new Error('DST_FEED_STAGING_BOOTSTRAP_FAILED');
     }
-    const response = await request.get(url, { maxRedirects: 0, timeout: market === 'MX' ? 90000 : 30000 });
+    // The public CO S2 feed reached the 30s deadline after successful setup.
+    // Bound this same GET independently of setup and XML parsing. Never retry.
+    const coFeed = market === 'CO' && environment === 'S2' &&
+      url === 'https://stg2.shop.samsung.com/co/googleShoppingFeed';
+    const response = await request.get(url, { maxRedirects: 0, timeout: market === 'MX' || coFeed ? 90000 : 30000 });
     if (response.status() >= 500) throw new Error(`DST_FEED_SERVER_HTTP_${response.status()}`);
     expect(response.status(), 'Approved feed must respond directly, without login redirects').toBe(200);
     const xml = await response.text();

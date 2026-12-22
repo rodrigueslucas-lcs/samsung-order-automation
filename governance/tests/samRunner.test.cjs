@@ -368,7 +368,7 @@ test('CL PDP Trade-in is private and uses the exclusive CL lease only for a dire
   assert.equal(plan(['dst','--market=cl','--env=S2'], { DST_DIRECT_TRADE_ID: id }).env.DST_DIRECT_TRADE_ID, '');
 });
 
-test('anonymous mobile and guest carts may overlap only maintenance, with a single local guest owner', t => {
+test('anonymous mobile, cart and public feed reads may overlap only maintenance, with one local guest owner', t => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const { acquireMarketLease } = require('../../utils/authMarketLease.cjs');
   const fs = require('node:fs');
@@ -379,7 +379,8 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
   const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
   for (const id of ['SAM-25016','SAM-24925','SAM-25078','SAM-24976','SAM-24888',
     'SAM-24799','SAM-25070','SAM-24979','SAM-24890','SAM-24834','SAM-24924',
-    'SAM-25015','SAM-25107','SAM-24835','SAM-25108','SAM-24973','SAM-24978']) {
+    'SAM-25015','SAM-25107','SAM-24835','SAM-25108','SAM-24973','SAM-24978',
+    'SAM-24783','SAM-24872','SAM-24961','SAM-25054']) {
     const run = plan(['sam',id,'--env=S2','--headless'], env);
     const market = run.market.toLowerCase();
     const maintenance = acquireMarketLease(market,'S2',{env,purpose:'keepalive'});
@@ -390,7 +391,18 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
     }
     denied({cases:[...run.cases,...run.cases]});
     if (run.suite === 'QST') denied({env:{...run.env,[market.toUpperCase() + '_QST_STICKY_IDENTITY']:'registered'}});
-    else if (id === 'SAM-25108') {
+    else if (run.cases[0].kind === 'shopping-feed') {
+      denied({ cases:[{ ...run.cases[0], kind:'registered' }] });
+      denied({ cases:[{ ...run.cases[0], spec:'other.spec.js' }] });
+      denied({ id:'SAM-24989', cases:[{ ...run.cases[0],id:'SAM-24989' }] });
+      denied({ suite:'QST' });
+      denied({ store:'EPP' });
+      denied({ env:{ ...run.env, DST_PRIORITY:'P1' } });
+      denied({ env:{ ...run.env, DST_ENVIRONMENT:'S1' } });
+      denied({ env:{ ...run.env, JENKINS_HOME:'ci' } });
+      denied({ env:{ ...run.env, EPP_LEASE_TOKEN:'other' } });
+      denied({ env:{ ...run.env, ['DST_' + run.market + '_GOOGLE_FEED_URL']:'override' } });
+    } else if (id === 'SAM-25108') {
       for (const identity of ['registered', undefined]) denied({env:{...run.env,DST_PE_STICKY_IDENTITY:identity}});
     } else if (['SAM-24973','SAM-24978'].includes(id)) {
       if (id === 'SAM-24973') {
