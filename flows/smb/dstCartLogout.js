@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import account from '../../utils/authAccountLogin.cjs';
+import second from '../../utils/dstSecondIdentity.cjs';
 import storefront from '../../utils/authStorefrontReady.cjs';
 import desktop from '../../utils/desktopViewport.cjs';
 import ProductPage from '../../pages/ProductPage';
@@ -116,7 +117,8 @@ export async function runCartLogout(browser, info, contract, config, identities)
   }
 
   contract.assertRun(config, info);
-  const { outgoing, incoming } = identities();
+  const { outgoing: configured, incoming } = identities();
+  const outgoing = configured.email ? configured : { email: await second.fromQr(market) };
   contract.requirePair(outgoing.email, incoming.email);
   // Never import a saved session or log out the keep-alive primary. Only
   // SECOND signs out. FIRST enters the same temporary context afterwards.

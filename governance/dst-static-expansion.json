@@ -4347,6 +4347,114 @@
       ],
       "stepsSha256": "092dca90ae3f8394e1134ba0fe4b4111b982613bd7b647eca0cb18f5ce1d25a9",
       "expectedSha256": "039cc4470261c98172d72f3e52c2d6d447c401f9111612cbaefc9244ca32439b"
+    },
+    {
+      "id": "SAM-25031",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/cart-logout.spec.js",
+      "kind": "epp-cart-logout",
+      "block": "epp-cart-logout",
+      "title": "Cart value when Reg user logs out",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct headed pymesmx S2 with two entitled identities and empty carts."
+      ],
+      "stepsSha256": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+      "expectedSha256": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+    },
+    {
+      "id": "SAM-25122",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/cart-logout.spec.js",
+      "kind": "epp-cart-logout",
+      "block": "epp-cart-logout",
+      "title": "Cart value when Reg user logs out",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct headed PE VIP S2 with two entitled identities and empty carts. Membership required."
+      ],
+      "stepsSha256": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+      "expectedSha256": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+    },
+    {
+      "id": "SAM-24849",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/cart-logout.spec.js",
+      "kind": "epp-cart-logout",
+      "block": "epp-cart-logout",
+      "title": "Cart value when Reg user logs out",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct headed alianzas S2 with two entitled identities and empty carts."
+      ],
+      "stepsSha256": "0ecd741c7d39e1d3243cba1ad5fbbfbe2fad7d9c29fa7d31a19eca64c48be312",
+      "expectedSha256": "a28ba9cc6cc677048f9c672a588aaed330c405b8a0e9e150f559254348a3b07b"
+    },
+    {
+      "id": "SAM-24980",
+      "market": "MX",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/base-store/pdp-trade-in.spec.js",
+      "kind": "pdp-trade-in",
+      "block": "pdp-trade-in",
+      "title": "Add trade-in from BC/PDP page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 with named PreQA2 MX lane, eligible product and empty guest cart. Approved MX_TRADE_IN_IMEI required."
+      ],
+      "stepsSha256": "984cb7d396fbd0da02a5af10f30f11afcae4da5a646fdf3cdf02921dd3d91ac2",
+      "expectedSha256": "ec8d373b34233c302b5e450ff5d0490bd002cc821b37ef4654938c11579978dc"
+    },
+    {
+      "id": "SAM-24891",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/trade-in.spec.js",
+      "kind": "pdp-trade-in",
+      "block": "pdp-trade-in",
+      "title": "Add trade-in from BC/PDP page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 with named PreQA2 CO lane and eligible product. Approved CO_TRADE_IN_IMEI required."
+      ],
+      "stepsSha256": "4f56b2c8413316d0dd919854945406f9dcfbe1f7b67d370e1588e10d88ea637f",
+      "expectedSha256": "ec8d373b34233c302b5e450ff5d0490bd002cc821b37ef4654938c11579978dc"
+    },
+    {
+      "id": "SAM-24894",
+      "market": "CO",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/base-store/trade-in.spec.js",
+      "kind": "trade-in",
+      "block": "trade-in",
+      "title": "Verfiy trade-in on cart page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct CO S2 with verified FIRST, empty cart and approved trade-in device. Approved CO_TRADE_IN_IMEI required."
+      ],
+      "stepsSha256": "323587b435771963eb5e9119e6e6ec1be6ef177f24698b83e4a4667f7ccad9d4",
+      "expectedSha256": "fd11915b6bc49f93515df84d0c0341478a06ff4aba20afd27ef2389cef977d05"
     }
   ]
 }

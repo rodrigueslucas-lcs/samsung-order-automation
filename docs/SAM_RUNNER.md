@@ -106,6 +106,14 @@ As suítes DST e o modo `--list` sempre desabilitam pagamentos. Os pedidos DST i
 
 Outros IDs ou conjuntos com pausa são rejeitados antes de iniciar. Se a proteção de duplicidade impedir o checkout, a pausa não ocorrerá.
 
+## Troca de conta e de aparelho no DST S2
+
+Use `npm run sam -- SAM-25031 --env=S2 --headed` para **Cart value when Reg user logs out** no México. O mesmo cenário usa SAM-24939 na Colômbia, SAM-24849 no Chile e SAM-25122 no Peru. São necessárias duas contas distintas com acesso ao mesmo programa, carrinhos vazios e produto configurado. O VIP do Peru exige Membership ativo.
+
+O teste começa em um navegador temporário com a SECOND. Se o e-mail esperado não estiver configurado, o runner consulta a identidade da SECOND na Base Store de origem. Para CL e PE as consultas MX e CO devem identificar a mesma conta. A sessão da Base Store fica na origem. Conclua o login da SECOND no programa quando solicitado. Após o logout, o teste verifica a FIRST e o contato no checkout. Cada carrinho recebe um produto, sem compra ou limpeza automática.
+
+Para **Add trade-in from BC/PDP page**, use o mesmo formato com SAM-24980 no México ou SAM-24891 na Colômbia. Mantenha a aba PreQA2 do país disponível e o carrinho de visitante vazio. **Verfiy trade-in on cart page** (SAM-24894) usa a FIRST da Colômbia com carrinho vazio. Forneça o IMEI do aparelho de QA autorizado em `MX_TRADE_IN_IMEI` ou `CO_TRADE_IN_IMEI` pelo ambiente local protegido. Não inclua o valor em argumentos ou relatórios. Os três casos aguardam validação funcional da avaliação e do vínculo da troca no carrinho.
+
 ## Evidências e validação
 
 Cada execução imprime o diretório exclusivo em `test-results/sam`, `test-results/epp` ou `test-results/dst`. Consulte `results.json`, `html/index.html` e `evidence`. O runner local mantém traces e vídeos desligados e preserva as políticas de evidência das specs. Os detalhes podem conter dados privados e devem permanecer fora do Git.

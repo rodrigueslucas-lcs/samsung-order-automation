@@ -7,9 +7,21 @@ const programmes = {
   MX: ['SAM-25017', 'pymesmx', ['UNPROVEN', 'OBSERVED_FUNCTIONAL']],
 };
 
+// Only the account-switch journey uses these additional programme proofs.
+function cartLogin(market) {
+  const programmesByMarket = { CL: 'alianzas', PE: 'pe_membership_vip' };
+  if (!Object.hasOwn(programmesByMarket, market)) return forMarket(market);
+  const { isHome, isProgramme, watchLogin, blockMutation } = programmeProof(market, programmesByMarket[market]);
+  return { isHome, isProgramme, watchLogin, blockMutation };
+}
+
 function forMarket(market) {
   if (!Object.hasOwn(programmes, market)) throw Error('DST_EPP_LOGIN_MARKET_REQUIRED');
   const [id, programme, statuses] = programmes[market];
+  return programmeProof(market, programme, id, statuses);
+}
+
+function programmeProof(market, programme, id, statuses) {
   const root = new URL('https://stg2.shop.samsung.com/' + market.toLowerCase() + '/multistore/' + programme + '/' + programme + '/');
   const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com';
   const current = '/tokocommercewebservices/v2/' + programme + '/users/current';
@@ -147,4 +159,4 @@ function forMarket(market) {
   return { id, assertLoginRun, isHome, isProgramme, blockMutation, watchLogin };
 }
 
-module.exports = { forMarket };
+module.exports = { forMarket, cartLogin };

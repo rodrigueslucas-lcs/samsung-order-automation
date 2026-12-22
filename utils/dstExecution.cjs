@@ -97,9 +97,14 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
         (store === 'BASE_STORE' && directId === { CL: 'SAM-24805', PE: 'SAM-25077' }[market] && cases[0].kind === 'cart-logout') ||
         (store === 'EPP' && (
           (directId === { CO: 'SAM-24926', MX: 'SAM-25017' }[market] && cases[0].kind === 'epp-login') ||
-          (market === 'CO' && directId === 'SAM-24939' && cases[0].kind === 'epp-cart-logout')
+          (directId === { MX: 'SAM-25031', CL: 'SAM-24849', PE: 'SAM-25122', CO: 'SAM-24939' }[market] &&
+            cases[0].kind === 'epp-cart-logout')
         ))
       ) ? directId : '',
+    DST_DIRECT_TRADE_ID: !options.list && directId && options['--ids'] === directId && cases.length === 1 &&
+      priority === 'P2' && store === 'BASE_STORE' && env.DST_ENVIRONMENT === 'S2' &&
+      ['pdp-trade-in', 'trade-in'].includes(cases[0].kind) &&
+      ['SAM-24980', 'SAM-24891', 'SAM-24894'].includes(directId) ? directId : '',
     ALLOW_REWARDS_REDEEM: submit && directId === 'SAM-25098' ? '1' : '0',
     ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',
     ENABLE_ALLURE: '0', MX_QST_HEADLESS: env.BROWSER_MODE === 'headed' ? '0' : '1',
@@ -107,7 +112,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     PLAYWRIGHT_HTML_OUTPUT_DIR: path.join(artifact, 'html'), SMB_EVIDENCE_DIR: path.join(artifact, 'evidence'),
   });
   // Account screens must not be copied into Playwright failure snapshots.
-  if (childEnv.DST_DIRECT_LOGIN_ID) childEnv.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+  if (childEnv.DST_DIRECT_LOGIN_ID || childEnv.DST_DIRECT_TRADE_ID) childEnv.PLAYWRIGHT_NO_COPY_PROMPT = '1';
   return { market, store, priority, environment, cases, artifact, list: Boolean(options.list), childEnv, submit,
     command: [require.resolve('@playwright/test/cli'), 'test', ...new Set(cases.map(c => c.spec)),
       '--project=chromium', '--workers=1', '--retries=0', '--grep', `(?:${ids.join('|')})\\b`,
