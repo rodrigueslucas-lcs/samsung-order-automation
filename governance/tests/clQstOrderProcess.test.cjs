@@ -22,12 +22,25 @@ test('SAM-24831 can place a new order only on explicit S2 opt-in and never in di
   assert.throws(() => plan(args, { JENKINS_URL: 'ci' }), /New order/);
 });
 
-function fixture(env, permit = true, loginError) {
+function fixture(env, permit = true, loginError, stall = false) {
   const calls = [];
   const code = 'CL261218-12345678_1';
   const browser = { newContext: async options => {
     assert.equal(options.storageState.cookies.length, 0);
-    return { route:async () => {}, newPage:async () => ({ url:() => policy.s2, reload:async options => assert.equal(options.waitUntil, 'domcontentloaded') }),
+    let pages = 0;
+    return { route:async () => {}, newPage:async () => {
+      const index = pages++;
+      return {
+        url: () => policy.s2,
+        async goto(url, options) {
+          assert.ok(index > 0, 'never navigate the login page during polling');
+          assert.equal(url, policy.s2);
+          assert.equal(options.waitUntil, 'domcontentloaded');
+          calls.push('fresh lookup');
+        },
+        async close() { calls.push('lookup closed'); },
+      };
+    },
       close:async () => calls.push('closed') };
   } };
   class BackOfficeSearchPage {
@@ -37,16 +50,20 @@ function fixture(env, permit = true, loginError) {
     async ensureAdminBasicSearch() { if (!permit) throw Error('no access'); calls.push('search ready'); }
     async searchAdminOrder(value) { assert.equal(value, code); return 'matched row'; }
     async openAdminOrderByCode(value, row) { assert.equal(value, code); assert.equal(row, 'matched row'); }
-    async readOpenAdminOrderStatus(value) { calls.push(value); return 'Shipping Requested'; }
+    async readOpenAdminOrderStatus(value) {
+      calls.push(value);
+      if (stall && calls.filter(call => call === value).length === 1) return new Promise(() => {});
+      return 'Shipping Requested';
+    }
   }
   const check = vm.runInNewContext(source + '\nwithShippingCheck;', {
-    process:{ env }, test:{ step:(_, run) => run() }, URL, policy,
+    process:{ env }, test:{ step:(_, run) => run() }, URL, policy, clearTimeout, setTimeout: stall ? fn => setTimeout(fn, 5) : setTimeout,
     desktop:{ desktopOptions:() => ({}) }, BackOfficeSearchPage,
   });
   const info = { timeout:0,
     attach:(_, attachment) => {
       const payload = JSON.parse(attachment.body);
-      calls.push(payload.status || payload.response);
+      calls.push(payload.status || payload.response || (payload.at && "stalled read"));
     } };
   const run = () => check(browser, info, { username:'qa', password:'fixture', environment:'s2' }, async verify => {
     calls.push('checkout');
@@ -70,7 +87,7 @@ test('No guest order starts on a mismatched BO endpoint or unavailable search', 
 test('A fresh BO lookup reads the exact confirmed code and attaches status once', async () => {
   const { run, calls, code } = fixture({ BACKOFFICE_ENV:'s2' });
   assert.equal(await run(), 'Shipping Requested');
-  assert.deepEqual(calls, ['login', 'search ready', 'checkout', code, 'Shipping Requested', 'closed']);
+  assert.deepEqual(calls, ['login', 'search ready', 'checkout', 'fresh lookup', code, 'lookup closed', 'Shipping Requested', 'closed']);
   assert.throws(() => policy.statusWindow(code, undefined, 1200), /TIMESTAMPS_REQUIRED/);
   assert.throws(() => policy.statusWindow(code, 1201, 1200), /TIMESTAMPS_REQUIRED/);
 });
@@ -83,4 +100,11 @@ test('Only the native S2 login rejection is a prerequisite block before checkout
   const timeout = fixture(env, true, 'login_error locator timeout');
   await assert.rejects(timeout.run(), /locator timeout/);
   assert.deepEqual(timeout.calls, ['login', 'closed']);
+});
+
+test('A stalled ZK read closes its view before a single fresh lookup without a second checkout', async () => {
+  const { run, calls, code } = fixture({ BACKOFFICE_ENV:'s2' }, true, undefined, true);
+  assert.equal(await run(), 'Shipping Requested');
+  assert.deepEqual(calls, ['login', 'search ready', 'checkout', 'fresh lookup', code, 'stalled read',
+    'lookup closed', 'fresh lookup', code, 'lookup closed', 'Shipping Requested', 'closed']);
 });

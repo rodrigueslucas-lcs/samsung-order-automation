@@ -38,16 +38,44 @@ export async function withShippingCheck(browser, info, auth, checkout) {
     return await checkout(async window => {
       return test.step('Check the new order for Shipping Requested after 5 to 10 minutes', async () =>
         policy.verifyShipping(window, async orderCode => {
-          // Reload only the admin UI, never the receipt or payment page.
+          // A restored ZK desktop can retain a modal mask after opening a split
+          // order. Use a fresh read-only view in the same authenticated context.
           if (new URL(admin.url()).origin !== origin) throw Error('ORDER_PROCESS_ADMIN_ORIGIN_CHANGED');
-          await admin.reload({ waitUntil: 'domcontentloaded' });
-          await orders.expectPerspective('admin');
-          await orders.openAdminOrders();
-          // The advanced grid can reset its criterion when the view is restored.
-          // Basic search also returns split orders. Require the exact receipt row.
-          const row = await orders.searchAdminOrder(orderCode);
-          await orders.openAdminOrderByCode(orderCode, row);
-          return orders.readOpenAdminOrderStatus(orderCode);
+          // A ZK response can stall even after its matching editor opens.
+          // Budget reads against the original order window, never the suite timeout.
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const remaining = window.until - Date.now();
+            if (remaining <= 0) throw Error('ORDER_PROCESS_WINDOW_MISSED_NO_RETRY');
+            const view = await context.newPage();
+            let timer;
+            try {
+              const expired = new Error('ORDER_PROCESS_ADMIN_READ_TIMEOUT');
+              const read = async () => {
+                const lookup = new BackOfficeSearchPage(view, { url });
+                await view.goto(url, { waitUntil: 'domcontentloaded' });
+                if (new URL(view.url()).origin !== origin) throw Error('ORDER_PROCESS_ADMIN_ORIGIN_CHANGED');
+                await lookup.expectPerspective('admin');
+                await lookup.openAdminOrders();
+                const row = await lookup.searchAdminOrder(orderCode);
+                await lookup.openAdminOrderByCode(orderCode, row);
+                return lookup.readOpenAdminOrderStatus(orderCode);
+              };
+              try {
+                return await Promise.race([read(), new Promise((_, reject) => {
+                  timer = setTimeout(() => reject(expired), Math.min(90000, remaining));
+                })]);
+              } catch (error) {
+                if (error !== expired || attempt || window.until - Date.now() < 30000) throw error;
+                await info.attach('S2 BackOffice stalled read', {
+                  body: JSON.stringify({ orderCode, at: Date.now() }), contentType: 'application/json',
+                });
+              }
+            } finally {
+              clearTimeout(timer);
+              await view.close();
+            }
+          }
+          throw Error('ORDER_PROCESS_ADMIN_READ_TIMEOUT');
         }, observation => info.attach('S2 BackOffice order status', {
           body: JSON.stringify(observation), contentType: 'application/json',
         })));
