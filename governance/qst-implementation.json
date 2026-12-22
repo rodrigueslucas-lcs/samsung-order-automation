@@ -1142,16 +1142,16 @@
       },
       "cardOrderRuntime": {
         "status": "PASS",
-        "evidence": "http://localhost:8080/job/Samsung-SMB-MX/31/artifact/test-results/jenkins/mx-qst-targeted/runtime-summary.json",
-        "commit": "1988e38c966989ab85983675a77de138c135434a",
+        "evidence": "test-results/sam/mx/s2/94e354d4-6d16-4aba-8e5c-e841d15d44f5/results.json",
+        "commit": "34367686a6396cfeb9522c54ea73567bf3dcaa6c",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
         "rawPlaywrightStatus": "passed",
         "rawEvidenceAvailable": true,
-        "at": "2026-12-16T02:57:04.561Z",
-        "reason": "Registered credit-card checkout confirmed. No ClearSale or CronJob proof inferred.",
-        "orderCode": "MX261215-79080383",
+        "at": "2026-12-22T02:20:21.302Z",
+        "reason": "Headed SAM runner confirmed a registered MXN 650 credit order in the auto-approval range. External review and the financial job were not exercised.",
+        "orderCode": "MX261221-79131339",
         "scope": "CARD_SUBMISSION_AND_CAUSAL_ORDER_CREATION",
         "confirmationUiValidated": true,
         "formalHomologation": false,
@@ -1204,6 +1204,25 @@
             "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
           ],
           "confirmationUiOccurrence": "Original blank receipt retained separately; no assertion weakened."
+        },
+        {
+          "status": "PASS",
+          "evidence": "http://localhost:8080/job/Samsung-SMB-MX/31/artifact/test-results/jenkins/mx-qst-targeted/runtime-summary.json",
+          "commit": "1988e38c966989ab85983675a77de138c135434a",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "passed",
+          "rawEvidenceAvailable": true,
+          "at": "2026-12-16T02:57:04.561Z",
+          "reason": "Registered credit-card checkout confirmed. No ClearSale or CronJob proof inferred.",
+          "orderCode": "MX261215-79080383",
+          "scope": "CARD_SUBMISSION_AND_CAUSAL_ORDER_CREATION",
+          "confirmationUiValidated": true,
+          "formalHomologation": false,
+          "remainingOfficialClauses": [
+            "New causal card order/confirmation exists. Conditional ClearSale approval and CronJob-to-financial-status clauses in current official steps are not automated."
+          ]
         }
       ]
     },

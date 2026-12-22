@@ -92,10 +92,13 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     ALLOW_PAYMENT_SUBMIT: submit ? '1' : '0', ALLOW_ORDER_SUBMIT: submit ? '1' : '0',
     DST_DIRECT_ORDER_ID: submit ? directId : '',
     DST_DIRECT_LOGIN_ID: !options.list && directId &&
-      options['--ids'] === directId && store === 'EPP' && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
+      options['--ids'] === directId && priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&
       env.BROWSER_MODE === 'headed' && cases.length === 1 && (
-        (directId === { CO: 'SAM-24926', MX: 'SAM-25017' }[market] && cases[0].kind === 'epp-login') ||
-        (market === 'CO' && directId === 'SAM-24939' && cases[0].kind === 'epp-cart-logout')
+        (store === 'BASE_STORE' && market === 'CL' && directId === 'SAM-24805' && cases[0].kind === 'cart-logout') ||
+        (store === 'EPP' && (
+          (directId === { CO: 'SAM-24926', MX: 'SAM-25017' }[market] && cases[0].kind === 'epp-login') ||
+          (market === 'CO' && directId === 'SAM-24939' && cases[0].kind === 'epp-cart-logout')
+        ))
       ) ? directId : '',
     ALLOW_REWARDS_REDEEM: submit && directId === 'SAM-25098' ? '1' : '0',
     ALLOW_PROFILE_WRITE: !options.list && env.ALLOW_PROFILE_WRITE === '1' && writeCases.length === cases.length ? '1' : '0',

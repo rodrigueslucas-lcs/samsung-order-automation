@@ -34,9 +34,16 @@ test('address specs dispatch the exact registered market, store and action for e
 });
 
 test('targeted runner rejects wrong market/store/priority and never falls back to QST', () => {
-  const row=catalog.cases[0];
-  for (const args of [[row.market,'--store','BASE_STORE','--priority',row.priority,'--ids',row.id,'--list'],[row.market,'--store',row.store,'--priority',row.priority==='P1'?'P2':'P1','--ids',row.id,'--list'],['PE','--store',row.store,'--priority',row.priority,'--ids',row.id,'--list']]) {
-    assert.throws(()=>executionPlan(args,{DST_ENVIRONMENT:'S2'}),/MISMATCH|NOT_IMPLEMENTED/);
+  const row = catalog.cases[0];
+  for (const change of [
+    { store: row.store === 'BASE_STORE' ? 'EPP' : 'BASE_STORE' },
+    { priority: row.priority === 'P1' ? 'P2' : 'P1' },
+    { market: row.market === 'PE' ? 'CL' : 'PE' },
+  ]) {
+    const { market, store, priority } = { ...row, ...change };
+    const args = [market, '--store', store, '--priority', priority, '--ids', row.id, '--list'];
+    assert.throws(() => executionPlan(args, { DST_ENVIRONMENT: 'S2' }),
+      /MISMATCH|NOT_IMPLEMENTED/, row.id + ' must reject a different ' + Object.keys(change)[0]);
   }
 });
 
