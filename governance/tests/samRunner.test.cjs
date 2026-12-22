@@ -142,8 +142,8 @@ test('CO S2 Addi guest order can coexist with keep-alive, never another Addi or 
   normal();
 });
 
-for (const id of ['SAM-24998', 'SAM-25003'])
-test('MX S2 guest order ' + id + ' shares only with keep-alive and preserves the submission hold directory', t => {
+for (const [market, id] of [['MX','SAM-24998'], ['MX','SAM-25003'], ['MX','SAM-25012'], ['CO','SAM-24921']])
+test(market + ' S2 guest order ' + id + ' shares only with keep-alive and preserves the submission hold directory', t => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const { acquireMarketLease } = require('../../utils/authMarketLease.cjs');
   const { submissionHold } = require('../../utils/qstSubmissionHold.cjs');
@@ -152,9 +152,10 @@ test('MX S2 guest order ' + id + ' shares only with keep-alive and preserves the
   t.after(() => fs.rmSync(root, { recursive:true, force:true }));
   const env = { AUTH_COORDINATION_DIR:path.join(root,'leases'), ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1' };
   const run = plan(['sam',id,'--env=S2','--headed'], env);
-  const otherRun = plan(['sam',id === 'SAM-25003' ? 'SAM-24998' : 'SAM-25003','--env=S2','--headed'], env);
+  const otherRun = market === 'CO' ? plan(['sam',id,'--env=S2','--headed','--new-order'], env)
+    : plan(['sam',id === 'SAM-25003' ? 'SAM-24998' : 'SAM-25003','--env=S2','--headed'], env);
   const opts = { acquire:(m,s,o) => acquireMarketLease(m,s,{env,...o}), log:() => {}, waitMs:0 };
-  const maintenance = acquireMarketLease('mx','S2',{ env, purpose:'keepalive' });
+  const maintenance = acquireMarketLease(market.toLowerCase(),'S2',{ env, purpose:'keepalive' });
   for (const extra of [{ CI:'1' }, { JENKINS_URL:'local' }, { AUTH_MARKET_LEASE:'unrelated' },
     { ALLOW_ORDER_SUBMIT:'0' }, { DST_DIRECT_ORDER_ID:'SAM-24997' }]) {
     assert.throws(() => acquireForSam({ ...run, env:{ ...run.env, ...extra } },opts), {code:'AUTH_BUSY'});
@@ -162,14 +163,14 @@ test('MX S2 guest order ' + id + ' shares only with keep-alive and preserves the
   const active = acquireForSam(run, opts);
   assert.notEqual(active.env.AUTH_COORDINATION_DIR, env.AUTH_COORDINATION_DIR);
   assert.throws(() => acquireForSam(otherRun,opts), { code:'AUTH_BUSY' });
-  const hold = submissionHold('MX','S2',run.id,active.env);
+  const hold = submissionHold(market,'S2',run.id,active.env);
   hold.begin();
-  assert.throws(() => submissionHold('MX','S2',run.id,env).assertClear(), /BLOCKED/);
+  assert.throws(() => submissionHold(market,'S2',run.id,env).assertClear(), /BLOCKED/);
   assert.throws(() => acquireForSam(run,opts), { code:'AUTH_BUSY' });
   maintenance();
   assert.throws(() => acquireForSam(run,opts), { code:'AUTH_BUSY' });
   active();
-  const other = acquireMarketLease('mx','S2',{ env });
+  const other = acquireMarketLease(market.toLowerCase(),'S2',{ env });
   assert.throws(() => acquireForSam(run,opts), { code:'AUTH_BUSY' });
   other();
 });

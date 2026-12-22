@@ -16,9 +16,14 @@ function acquireForSam(run, {
     !run.env.JENKINS_URL && !run.env.BUILD_TAG && !run.env.AUTH_MARKET_LEASE;
   const guestAddi = localGuest && run.id === 'SAM-24914' && run.market === 'CO' &&
     run.suite === 'QST' && run.env.LOCAL_SAM_ORDER_RUN;
-  const mxGuestOrder = localGuest && run.market === 'MX' && run.suite === 'DST' &&
-    ((run.id === 'SAM-24998' && run.cases[0].kind === 'store-pickup') ||
-     (run.id === 'SAM-25003' && run.cases[0].kind === 'debit-card')) &&
+  // These order-process tests use a fresh anonymous cart and an independent
+  // BO context. Keep the same market-wide guest lock across all three flows.
+  const guestOrder = localGuest && run.suite === 'DST' &&
+    ((run.market === 'MX' && run.id === 'SAM-24998' && run.cases[0].kind === 'store-pickup') ||
+     (run.market === 'MX' && run.id === 'SAM-25003' && run.cases[0].kind === 'debit-card') ||
+     (run.id === { MX: 'SAM-25012', CO: 'SAM-24921' }[run.market] && run.cases[0].kind === 'order-process' &&
+      run.env.DST_PRIORITY === 'P2' && run.env.ALLOW_PROFILE_WRITE === '0' && run.env.ALLOW_CRONJOB_RUN === '0' &&
+      run.env.ALLOW_REWARDS_REDEEM === '0')) &&
     run.env.DST_DIRECT_ORDER_ID === run.id && run.env.ALLOW_ORDER_SUBMIT === '1' &&
     run.env.ALLOW_PAYMENT_SUBMIT === '1';
   // These flows create a clean browser context, prove anonymous identity and
@@ -43,7 +48,7 @@ function acquireForSam(run, {
       (run.suite === 'DST' && ['cart-promotion', 'cart-addons'].includes(run.cases[0].kind) &&
         run.cases[0].guestCart === true)
     );
-  if (guestAddi || mxGuestOrder || guestCheck) {
+  if (guestAddi || guestOrder || guestCheck) {
     const marketKey = run.market.toLowerCase();
     // Keep the original MX pickup directory so debit and pickup serialize across runner versions.
     const suffix = guestCheck ? '-GuestCheck' : guestAddi ? '-GuestAddi' : '-GuestPickup';
