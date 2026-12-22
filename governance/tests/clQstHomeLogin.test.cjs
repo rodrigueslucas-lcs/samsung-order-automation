@@ -67,7 +67,16 @@ test('CL requires all nine visible labels inside the hovered account menu', asyn
       '</nav><footer>Cupones</footer>');
     const refs = { profile: page.getByText('Perfil'), logout: page.getByText('Cerrar sesión') };
     await verifyHomeMenu(page, refs);
+    await page.locator('nav a').evaluateAll(links => {
+      for (const link of links) {
+        const span = document.createElement('span');
+        span.textContent = '\n  ' + link.textContent + ' \n';
+        link.replaceChildren(span);
+      }
+    });
+    await verifyHomeMenu(page, refs);
     await page.locator('nav a').nth(6).evaluate(el => el.hidden = true);
+    await page.locator('nav').evaluate(el => el.insertAdjacentHTML('beforeend', '<a>Cupones vencidos</a>'));
     await assert.rejects(verifyHomeMenu(page, refs), /CL account menu missing coupons/);
   } finally { await browser.close(); }
 });
