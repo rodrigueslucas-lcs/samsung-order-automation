@@ -107,43 +107,50 @@ test('PE captures the original failed selection before cleanup without leaking f
   } finally { await browser.close(); }
 });
 
-test('Synthetic PE PDP requires explicit Ecocanje terms and an unchanged applied discount before Add', async () => {
+test('PE TV uses visible menus, skips the optional serial and verifies the applied amount', async () => {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ offline: true });
-    const panel = page.locator('.pd-select-option.trade-in');
     for (const applied of [50, 40]) {
-      await page.setContent('<div class="pd-select-option trade-in">' +
-        '<input type="radio" an-la="trade-up:yes" onchange="document.querySelector(\'.trade-in-popup\').hidden=false">' +
-        '<div class="result-trade-in" hidden>Samsung OLED TVs S/ ' + applied + '.00 ' +
-        '<button class="remove-trade-in-result">Eliminar</button></div></div>' +
-        '<div class="trade-in-popup" hidden>' +
-        '<div><button onclick="this.disabled=true">OLED TVs</button><button onclick="this.disabled=true">Samsung</button></div>' +
-        '<div hidden>Número de serie<input type="text"></div>' +
-        '<div hidden>Descuento por Ecocanje S/ 50.00 Samsung OLED TVs' +
-        '<label><input type="checkbox">Programa Ecocanje</label></div>' +
-        '<button class="trade-in-popup__btn-continue">Continuar</button></div>');
+      await page.setContent(`<div class="trade-in">
+        <input hidden id="yes" type="radio" an-la="trade-up:yes" onchange="document.querySelector('[role=dialog]').hidden=false">
+        <label for="yes">Sí</label></div>
+        <div class="result-trade-in" hidden><p class="option-result__text">s/ ${applied}.00 (Descuento Ecocanje)</p></div>
+        <div role="dialog" hidden><div class="vd-trade-in-popup__step">
+          <section>Recicla tu equipo para el programa de Ecocanje
+          <button class="menu__select-field">Producto</button><button class="menu__option" hidden>OLED TVs</button>
+          <button class="menu__select-field">Samsung</button><button class="menu__list-option-text" hidden>Samsung</button></section>
+          <section hidden>Número de serie (Opcional)<input></section>
+          <section hidden>Descuento por Ecocanje S/ 50.00 Samsung OLED TVs
+            <input type="checkbox" id="chkTuTncAgree"><label for="chkTuTncAgree">He leído y acepto</label>
+            <button id="apply">Agregar descuento</button></section>
+          <button id="next">Continuar</button>
+        </div></div>`);
       await page.evaluate(() => {
-        const dialog = document.querySelector('.trade-in-popup');
-        const sections = dialog.querySelectorAll('div');
-        const next = dialog.querySelector('.trade-in-popup__btn-continue');
+        document.querySelectorAll('.menu__select-field').forEach(menu => {
+          const option = menu.nextElementSibling;
+          menu.onclick = () => { option.hidden = false; };
+          option.onclick = () => { menu.textContent = option.textContent; option.hidden = true; };
+        });
+        const sections = document.querySelectorAll('section');
+        const next = document.querySelector('#next');
         let step = 0;
         next.onclick = () => {
-          if (step === 0 && sections[0].querySelectorAll('button:disabled').length !== 2) return;
-          if (step === 1 && sections[1].querySelector('input').value !== 'QATESTPE0001') return;
-          if (step === 2) {
-            if (sections[2].querySelector('input').checked) {
-              dialog.hidden = true;
-              document.querySelector('.result-trade-in').hidden = false;
-            }
-          } else {
-            sections[step].hidden = true;
-            sections[++step].hidden = false;
+          if (step === 1 && sections[1].querySelector('input').value) return;
+          sections[step].hidden = true;
+          sections[++step].hidden = false;
+          next.hidden = step === 2;
+        };
+        document.querySelector('#apply').onclick = () => {
+          if (document.querySelector('#chkTuTncAgree').checked) {
+            document.querySelector('[role=dialog]').hidden = true;
+            document.querySelector('.result-trade-in').hidden = false;
           }
         };
       });
-      if (applied === 50) assert.equal(await policy.selectEcocanje(page, panel), 50);
-      else await assert.rejects(policy.selectEcocanje(page, panel), /CHANGED_QUOTE/);
+      const selection = policy.selectEcocanje(page, page.locator('.trade-in'));
+      if (applied === 50) assert.equal(await selection, 50);
+      else await assert.rejects(selection, /CHANGED_QUOTE/);
     }
   } finally { await browser.close(); }
 });

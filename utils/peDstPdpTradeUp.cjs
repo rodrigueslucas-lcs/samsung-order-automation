@@ -45,42 +45,42 @@ function quote(text) {
   return amount;
 }
 
-// DU8200 uses the generic trade-in popup shell for its distinct Trade-up
-// action. Use PE's existing Ecocanje test device and synthetic serial.
+// The visible label opens the TV dialog. Keyboard activation on the hidden
+// radio does not trigger the same action on this buying tool.
 async function selectEcocanje(page, panel) {
   const yes = panel.locator('input[an-la="trade-up:yes"]');
   await expect(yes).toBeEnabled();
-  await yes.press('Space');
-  const dialog = page.locator('.trade-in-popup:visible');
-  await expect(dialog).toHaveCount(1, { timeout: 30000 });
-  const next = dialog.locator('.trade-in-popup__btn-continue:visible');
-  const advance = async () => {
-    await expect(next).toHaveCount(1);
-    await expect(next).not.toHaveClass(/\bcta--disabled\b/);
-    await expect(next).toBeEnabled();
-    await next.click();
-  };
-  for (const value of ['OLED TVs', 'Samsung']) {
-    const choice = dialog.getByText(value, { exact: true }).filter({ visible: true });
-    await expect(choice).toHaveCount(1, { timeout: 15000 });
-    await choice.click();
+  const label = panel.locator('label[for="' + await yes.getAttribute('id') + '"]');
+  await expect(label).toContainText(/Sí/i);
+  await label.click();
+  const dialog = page.locator('[role="dialog"]:visible').filter({
+    has: page.locator('.vd-trade-in-popup__step:visible'),
+  });
+  await expect(dialog).toContainText(/programa de Ecocanje/i, { timeout: 30000 });
+  for (const [index, value] of ['OLED TVs', 'Samsung'].entries()) {
+    const menu = dialog.locator('.menu__select-field:visible').nth(index);
+    await menu.click();
+    const option = dialog.getByText(value, { exact: true }).filter({ visible: true })
+      .and(page.locator(':not(.menu__select-field):not(.menu__select-field *)'));
+    await option.first().click();
+    await expect(menu).toHaveText(value);
   }
-  await advance();
-  await expect(dialog).toContainText(/n[uú]mero de serie/i);
-  await dialog.getByRole('textbox').fill('QATESTPE0001');
-  await advance();
+  const next = dialog.getByRole('button', { name: 'Continuar', exact: true });
+  await next.click();
+  await expect(dialog).toContainText(/número de serie.*opcional/i);
+  await next.click();
   await expect(dialog).toContainText(/Descuento por Ecocanje/i);
   await expect(dialog).toContainText(/Samsung OLED TVs/i);
   const amount = quote(await dialog.innerText());
-  const terms = dialog.getByRole('checkbox', { name: /Ecocanje/i });
+  const terms = dialog.locator('input#chkTuTncAgree');
   await expect(terms).not.toBeChecked();
-  await terms.check();
+  await dialog.getByText(/He leído y acepto/i).filter({ visible: true }).click();
   await expect(terms).toBeChecked();
-  await advance();
+  await dialog.getByRole('button', { name: 'Agregar descuento', exact: true }).click();
   await expect(dialog).toHaveCount(0, { timeout: 30000 });
-  const applied = panel.locator('.result-trade-in:visible');
-  await expect(applied).toContainText(/Samsung OLED TVs/i);
-  await expect(panel.locator('.remove-trade-in-result:visible')).toHaveCount(1);
+  const applied = page.locator('.result-trade-in:visible .option-result__text')
+    .filter({ hasText: /Descuento Ecocanje/i });
+  await expect(applied).toBeVisible({ timeout: 30000 });
   if (quote(await applied.innerText()) !== amount) throw Error('PE_PDP_TRADE_UP_CHANGED_QUOTE');
   return amount;
 }

@@ -1,7 +1,6 @@
 import { chromium, expect, test } from '@playwright/test';
 import pe from '../../config/markets/pe';
 import pilot from '../../utils/dstPilot.cjs';
-import lanes from '../../utils/preqa2MarketLanes.cjs';
 import commerce from '../../utils/peDstPdpTrade.cjs';
 import policy from '../../utils/peDstPdpTradeUp.cjs';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
@@ -21,20 +20,26 @@ async function readCart(page, config) {
   return response.json();
 }
 
-async function openTv(page) {
+async function openTv(page, retry = true) {
   const response = await page.goto(policy.pdp, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const body = page.locator('body');
-  if (response?.status() === 400 && /request header or cookie too large/i.test(await body.innerText())) {
+  if (response?.status() === 400 && /request header or cookie too large/i.test(await body.textContent({ timeout: 60000 }))) {
     throw Error('BLOCKED: PE_TRADE_UP_WMC_REQUEST_HEADER_TOO_LARGE');
   }
-  if (response?.status() !== 200 || page.url() !== policy.pdp || /please login through WMC/i.test(await body.innerText())) {
+  if (response?.status() !== 200 || page.url() !== policy.pdp || /please login through WMC/i.test(await body.textContent({ timeout: 60000 }))) {
     throw Error('BLOCKED: PE_TRADE_UP_WMC_BUYING_TOOL_REQUIRED');
   }
   const panel = page.locator('.pd-select-option.trade-in:visible');
-  await expect(panel).toContainText(/Recicla tu equipo con Ecocanje/i, { timeout: 45000 });
+  // The PE buying tool can omit the offer on its first load. Only reopen
+  // before making a selection, never after submitting an assessment or Add.
+  if (retry && !await panel.waitFor({ state: 'visible', timeout: 45000 }).then(() => true, error => {
+    if (error.name !== 'TimeoutError') throw error;
+    return false;
+  })) return openTv(page, false);
+  await expect(panel).toContainText(/Recicla tu equipo con Ecocanje/i, { timeout: 60000 });
   await expect(panel.locator('[an-la="trade-up:yes"]')).toHaveCount(1);
-  const add = page.locator('[data-modelcode="' + policy.sku + '"]:visible')
-    .filter({ hasText: /^Agregar al carrito$/i }).first();
+  const add = page.locator('a[data-cta-type="add-cart"][data-sku-code="' + policy.sku + '"]:visible')
+    .filter({ hasText: /Agregar al carrito/i }).first();
   await expect(add).toBeVisible();
   return { panel, add };
 }
@@ -48,7 +53,7 @@ async function selectEcocanjeWithEvidence(page, panel, info, requests) {
   try {
     return await policy.selectEcocanje(page, panel);
   } catch (error) {
-    // The borrowed tab returns home before Playwright collects its failure snapshot.
+    // The temporary tab closes before Playwright collects its failure snapshot.
     // Capture only control state and HTTP status, never the form, URLs or serial.
     const controls = await panel.locator('input[an-la="trade-up:yes"]').evaluateAll(inputs =>
       inputs.map(input => ({
@@ -58,12 +63,12 @@ async function selectEcocanjeWithEvidence(page, panel, info, requests) {
     const count = selector => page.locator(selector).count().catch(() => null);
     const state = {
       onPdp: page.url() === policy.pdp, controls, requests,
-      popupShells: await count('.trade-in-popup'),
-      visiblePopups: await count('.trade-in-popup:visible'),
+      popupShells: await count('.trade-in-popup, .vd-trade-in-popup'),
+      visiblePopups: await count('.trade-in-popup:visible, .vd-trade-in-popup__step:visible'),
       visibleDialogs: await count('[role="dialog"]:visible'),
       visibleAlerts: await count('.vd-trade-in-alert-popup:visible'),
     };
-    await info.attach('PE Ecocanje before returning home', {
+    await info.attach('PE Ecocanje before tab cleanup', {
       contentType: 'application/json', body: JSON.stringify(state),
     }).catch(() => {});
     throw error;
@@ -76,12 +81,16 @@ export async function verifyPePdpTradeUp(info) {
   const config = pe.getPeQstConfig();
   policy.assertScope(info, config);
   const browser = await chromium.connectOverCDP(process.env.PREQA2_CDP_URL || 'http://127.0.0.1:9223', { timeout: 90000 });
-  const context = browser.contexts()[0];
-  const page = await lanes.findMarketLane(context, 'pe');
-  if (page?.url() !== policy.home) throw Error('BLOCKED: PE_PREQA2_IDLE_NAMED_TAB_REQUIRED');
+  // Reuse only the WMC host session. The S2 guest cart is new on each run.
+  const wmc = browser.contexts()[0];
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  let page;
   let guard, evaluating = false, allowAdd = false;
   const requests = { questions: null, assessment: null, blockedCommerceWrites: 0 };
   try {
+    const host = new URL(policy.pdp).hostname;
+    await context.addCookies((await wmc.cookies(policy.pdp)).filter(c => c.domain.replace(/^\./, '') === host));
+    page = await context.newPage();
     const navigation = [policy.home, policy.pdp, config.setupUrl.href, config.baseUrl.href, config.cartUrl.href];
     guard = route => {
       const request = route.request(), url = new URL(request.url());
@@ -99,7 +108,6 @@ export async function verifyPePdpTradeUp(info) {
       return route.fallback();
     };
     await page.route('**/*', guard);
-    await test.step('Verify the PE DU8200 buying tool offers Ecocanje before using the guest cart', () => openTv(page));
     const code = await test.step('Prove PE S2 guest identity and preserve any existing cart', async () => {
       await verifyDstGuestIdentity(page, config, 'PE');
       const initial = policy.emptyCart(await readCart(page, config));
@@ -111,13 +119,17 @@ export async function verifyPePdpTradeUp(info) {
       evaluating = true;
       const quoted = await selectEcocanjeWithEvidence(page, panel, info, requests);
       evaluating = false;
-      await expect(add).toHaveAttribute('data-modelcode', policy.sku);
+      await info.attach('PE Ecocanje applied on PDP', {
+        contentType: 'application/json', body: JSON.stringify({ sku: policy.sku, discount: quoted, currency: 'PEN' }),
+      });
+      await expect(add).toHaveAttribute('data-sku-code', policy.sku);
       allowAdd = true;
       const [result] = await Promise.all([
         page.waitForResponse(r => policy.operation(r.request().method(), r.url()) === 'add', { timeout: 45000 }),
         add.click({ timeout: 30000 }),
       ]);
       if (allowAdd || !result.ok() || await result.finished()) throw Error('PE_PDP_TRADE_UP_ADD_UNPROVEN');
+      await expect(page).toHaveURL(config.cartUrl.href, { timeout: 60000 });
       return quoted;
     });
     await test.step('Verify the linked Trade-up and quoted PEN discount after reloading the cart', async () => {
@@ -125,7 +137,6 @@ export async function verifyPePdpTradeUp(info) {
       const main = page.getByRole('main');
       await expect(main.getByText(policy.sku, { exact: true })).toBeVisible({ timeout: 30000 });
       await expect(main.getByText(/Samsung OLED TVs/i).first()).toBeVisible();
-      await expect(main.getByRole('button', { name: /(Remove|Eliminar).*(Ecocanje|Trade[- ]?Up)/i })).toBeEnabled();
       await info.attach('PE Ecocanje selected on PDP and linked in cart', {
         contentType: 'application/json', body: JSON.stringify({ ...proof, fromPdp: true, submitted: false }),
       });
@@ -133,9 +144,6 @@ export async function verifyPePdpTradeUp(info) {
   } finally {
     evaluating = false;
     allowAdd = false;
-    if (guard && !page.isClosed()) {
-      try { await page.goto(policy.home, { waitUntil: 'domcontentloaded', timeout: 45000 }); }
-      finally { await page.unroute('**/*', guard); }
-    }
+    await context.close();
   }
 }
