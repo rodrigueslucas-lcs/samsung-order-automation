@@ -4,7 +4,7 @@ import reminder from '../co/notificationReminder.cjs';
 import MxCheckoutPage from '../../pages/MxCheckoutPage';
 import deliveryBlocker from './mobileDeliveryBlocker.cjs';
 
-async function attachDeliveryViewport(page, info, label, fraction) {
+export async function attachDeliveryViewport(page, info, label, fraction) {
   // Capture the viewport in place. A locator screenshot would scroll the
   // inline CTA into view and erase the failure we are trying to show.
   const privateFields = page.locator([
@@ -18,7 +18,7 @@ async function attachDeliveryViewport(page, info, label, fraction) {
   const body = await page.screenshot({
     fullPage: false, scale: 'css', mask: [privateFields], maskColor: '#475569', timeout: 10000,
   });
-  await info.attach(label + ' at ' + (fraction * 100) + '%', { body, contentType: 'image/png' });
+  await info.attach(fraction == null ? label : label + ' at ' + (fraction * 100) + '%', { body, contentType: 'image/png' });
 }
 
 export async function sampleViewport(page, button, label, info, deliveryMarket) {
