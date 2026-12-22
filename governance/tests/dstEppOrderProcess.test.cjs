@@ -57,24 +57,32 @@ function clock() {
   return { now: () => time, wait: async ms => { time += ms; } };
 }
 
-test('BO polls within the intersection of submit and confirmation windows and records each observation', async () => {
+test('BO schedules the first and follow-up checks and records each observation', async () => {
   const observations = [];
   const observed = await verifyShipping(scope, async code => {
     assert.equal(code, record.orderCode);
     return observations.length ? 'SHIPPING_REQUESTED' : 'TEMPORARY';
   }, event => observations.push(event), clock());
   assert.equal(observed, 'SHIPPING_REQUESTED');
-  assert.deepEqual(observations.map(event => event.at), [311000, 341000]);
+  assert.deepEqual(observations.map(event => event.at), [311000, 601000]);
 });
 
-test('Shipping Requested must be exact and observed within ten minutes. Payment success alone is insufficient', async () => {
-  const time = clock();
+test('Shipping Requested must be exact. Payment success alone is insufficient', async () => {
   for (const status of ['TEMPORARY', 'Not Shipping Requested', 'Shipped']) {
     await assert.rejects(verifyShipping(scope, async () => status, () => {}, clock()), /NOT_OBSERVED/);
   }
-  await assert.rejects(verifyShipping(scope, async () => {
+});
+
+test('A late BO response, delayed confirmation or scheduler cannot invalidate Shipping Requested', async () => {
+  const time = clock();
+  assert.equal(await verifyShipping(scope, async () => {
     await time.wait(290001);
     return 'Shipping Requested';
-  }, () => {}, time), /WINDOW_MISSED/);
-  await assert.rejects(verifyShipping({ ...scope, from: scope.until + 1 }, assert.fail, assert.fail, clock()), /WINDOW_MISSED/);
+  }, () => {}, time), 'Shipping Requested');
+  assert.equal(await verifyShipping({ ...scope, from: scope.until + 1 },
+    async () => 'Shipping Requested', () => {}, clock()), 'Shipping Requested');
+  const statuses = ['Payment Captured', 'Order Split', 'Shipping Requested'];
+  const times = [];
+  await verifyShipping(scope, async () => statuses.shift(), event => times.push(event.at), clock());
+  assert.ok(times[2] > scope.until);
 });

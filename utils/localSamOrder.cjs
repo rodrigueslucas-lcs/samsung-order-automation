@@ -24,7 +24,9 @@ function configure(selection, env) {
     LOCAL_SAM_ORDER_RUN: randomUUID(),
     ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1',
     ALLOW_REWARDS_REDEEM: rewards || peRewards ? '1' : '0',
-    ALLOW_PROFILE_WRITE:'0', ALLOW_CRONJOB_RUN:'0',
+    ALLOW_PROFILE_WRITE:'0',
+    ALLOW_CRONJOB_RUN: market === 'MX' && suite === 'DST' && id === 'SAM-25012' &&
+      !env.CI && env.ALLOW_CRONJOB_RUN === '1' ? '1' : '0',
   });
   delete env.CO_REWARDS_RESUME_AT;
   delete env.CL_REWARDS_RESUME_AT;

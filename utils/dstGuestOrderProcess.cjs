@@ -38,4 +38,25 @@ function receiptCheck(market, verify, started = Date.now()) {
   };
 }
 
-module.exports = { requireRun, receiptCheck };
+// Only an explicitly opted-in local MX run may advance the S2 batches.
+// A job can affect multiple orders. Never issue it twice, even after an error.
+function mxJobRunner(market, info, execute, env = process.env) {
+  if (market !== 'MX' || env.ALLOW_CRONJOB_RUN !== '1' || env.CI) return;
+  const id = requireRun(market, info, env);
+  if (!require('./localSamOrder.cjs').runId(market, 'S2', id, env)) return;
+  const jobs = new Map([
+    ['waiting for send financial', 'mx-tokoFinancialInitialUpdateJob'],
+    ['order split', 'mx-tokoTransferConsignmentToWarehouseJob'],
+  ]);
+  return async (context, orderCode, status) => {
+    const job = jobs.get(status);
+    if (!job) return false;
+    if (!/^MX\d{6}-\d{8}(?:_\d+)?$/.test(orderCode)) throw Error('ORDER_PROCESS_INVALID_MX_ORDER');
+    jobs.delete(status);
+    if (status === 'order split') jobs.clear();
+    await execute(context, orderCode, job);
+    return true;
+  };
+}
+
+module.exports = { requireRun, receiptCheck, mxJobRunner };

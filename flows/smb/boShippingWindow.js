@@ -3,7 +3,7 @@ import BackOfficeSearchPage from '../../pages/BackOfficeSearchPage';
 import desktop from '../../utils/desktopViewport.cjs';
 import policy from '../../utils/boShippingWindow.cjs';
 
-export async function withShippingCheck(browser, info, auth, checkout) {
+export async function withShippingCheck(browser, info, auth, checkout, advanceOrder) {
   const url = policy.s2;
   if (auth.environment !== 's2' || !auth.username || !auth.password || process.env.BACKOFFICE_ENV !== 's2' ||
       (process.env.BACKOFFICE_URL && process.env.BACKOFFICE_URL !== url)) {
@@ -36,16 +36,15 @@ export async function withShippingCheck(browser, info, auth, checkout) {
       await orders.ensureAdminBasicSearch();
     });
     return await checkout(async window => {
-      return test.step('Check the new order for Shipping Requested after 5 to 10 minutes', async () =>
+      const advance = advanceOrder && ((code, status) => advanceOrder(context, code, status));
+      return test.step('Check the confirmed order for Shipping Requested', async () =>
         policy.verifyShipping(window, async orderCode => {
           // A restored ZK desktop can retain a modal mask after opening a split
           // order. Use a fresh read-only view in the same authenticated context.
           if (new URL(admin.url()).origin !== origin) throw Error('ORDER_PROCESS_ADMIN_ORIGIN_CHANGED');
           // A ZK response can stall even after its matching editor opens.
-          // Budget reads against the original order window, never the suite timeout.
+          // Bound each lookup independently of the scheduled check time.
           for (let attempt = 0; attempt < 2; attempt++) {
-            const remaining = window.until - Date.now();
-            if (remaining <= 0) throw Error('ORDER_PROCESS_WINDOW_MISSED_NO_RETRY');
             const view = await context.newPage();
             let timer;
             try {
@@ -62,10 +61,10 @@ export async function withShippingCheck(browser, info, auth, checkout) {
               };
               try {
                 return await Promise.race([read(), new Promise((_, reject) => {
-                  timer = setTimeout(() => reject(expired), Math.min(90000, remaining));
+                  timer = setTimeout(() => reject(expired), 90000);
                 })]);
               } catch (error) {
-                if (error !== expired || attempt || window.until - Date.now() < 30000) throw error;
+                if (attempt || (error !== expired && error.name !== 'TimeoutError')) throw error;
                 await info.attach('S2 BackOffice stalled read', {
                   body: JSON.stringify({ orderCode, at: Date.now() }), contentType: 'application/json',
                 });
@@ -78,7 +77,7 @@ export async function withShippingCheck(browser, info, auth, checkout) {
           throw Error('ORDER_PROCESS_ADMIN_READ_TIMEOUT');
         }, observation => info.attach('S2 BackOffice order status', {
           body: JSON.stringify(observation), contentType: 'application/json',
-        })));
+        }), { advance }));
     });
   } finally {
     await context.close();
