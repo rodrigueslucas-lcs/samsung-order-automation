@@ -762,7 +762,12 @@ export default class PaymentPage extends BasePage {
         throw new Error("Payment submit returned submitOrderDataWsDto business code 601 despite HTTP success. " + evidence + ". Do not retry blindly.");
       }
       if (outcome.type !== "UPP_AMOUNT_MISMATCH") {
-        throw new Error("PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_ALERT: " + evidence + ". Reconcile before retry.");
+        const [submit, capture] = diagnostics;
+        const captureFailed = diagnostics.length === 2 &&
+          submit.step === "submitOrder" && submit.http === 200 && submit.businessCode === "100" &&
+          capture.step === "auth-captures" && capture.http === 502;
+        const detail = captureFailed ? "submitOrder HTTP 200 code 100 followed by UPP auth-captures HTTP 502. " : "";
+        throw new Error("PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_ALERT: " + detail + evidence + ". Reconcile before retry.");
       }
       throw new Error("PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_AMOUNT_MISMATCH: auth-captures HTTP 500 ValidationError. " +
         "Requested Amount not matches with base string given. " + evidence + ". Reconcile before retry.");

@@ -121,6 +121,31 @@ test('PE rejection recognition is scoped to the submit endpoint and exact respon
   }
 });
 
+test('PE UPP reports a 502 only after a matching provisional submit and keeps the order unconfirmed', async () => {
+  const capture = {
+    url: () => 'https://up-stg1-api.samsungosp.com/upp-orch-api/v1/transactions/auth-captures',
+    ok: () => false, status: () => 502, request: () => ({ method: () => 'POST' }),
+    json: async () => { throw Error('private gateway response'); },
+  };
+  const submit = { type: 'submitOrderDataWsDto', code: 100 };
+  for (const [firstSubmit, submitBody, expected] of [
+    [submit, undefined, true],
+    [undefined, submit, false],
+    [submit, submit, false],
+    [{ ...submit, code: 501 }, undefined, false],
+  ]) {
+    const alerts = [];
+    const payment = paymentWithResponses({ firstSubmit, capture, submitBody, alerts, transient: true, includeOrder: false });
+    await assert.rejects(payment.placeOrderAndCapture({ ...peCaptureOptions, peUpp: true }), error => {
+      assert.match(error.message, /PAYMENT_OUTCOME_UNCONFIRMED PE_S2_UPP_ALERT: .*checkout alert captured.*Reconcile before retry/);
+      assert.equal(error.message.includes('UPP auth-captures HTTP 502'), expected);
+      assert.doesNotMatch(error.message, /private gateway response/);
+      return true;
+    });
+    assert.deepEqual(alerts, [payment.page]);
+  }
+});
+
 test('PE UPP captures a transient message and records both submit stages without payloads', async () => {
   const alerts = [], attachments = [];
   const submit = { type: 'submitOrderDataWsDto', code: 100, unrelated: 'private' };
