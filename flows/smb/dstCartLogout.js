@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import account from '../../utils/authAccountLogin.cjs';
+import qr from '../../utils/authAccountQr.cjs';
 import second from '../../utils/dstSecondIdentity.cjs';
 import storefront from '../../utils/authStorefrontReady.cjs';
 import desktop from '../../utils/desktopViewport.cjs';
@@ -40,14 +41,16 @@ export async function runCartLogout(browser, info, contract, config, identities)
       const field = page.locator('input#account, input[type="email"], input[name="email"], #iptLgnPlnID')
         .filter({ visible: true }).first();
       await field.waitFor({ state: 'visible', timeout: 60000 });
-      // SECOND is a manual account. Never submit a fallback account password
-      // for the identity whose native session will be signed out.
-      if (slot === 'SECOND' || !identity.password) {
+      if (slot === 'SECOND' && ['PE', 'CL'].includes(market) && !identity.password) {
+        await qr.openSecondAccountQr(page, { slot: 'second' });
+      } else if (!identity.password || (slot === 'SECOND' && !['PE', 'CL'].includes(market))) {
         console.log('[' + market + '] Complete the ' + slot + ' sign-in in the temporary window.');
       } else {
         await account.completeAccountLogin(page, {
           market: slug, hostname: 'stg2.shop.samsung.com', credentials: identity,
-          privateTestInput: true, timeout: 240000, log() {},
+          privateTestInput: true, timeout: 240000, log(message) {
+            if (/CAPTCHA|MFA|manual verification/i.test(message)) console.log('[' + market + '] Verification requested for ' + slot);
+          },
         });
       }
       await page.waitForURL(root, { timeout: 240000 });
@@ -72,9 +75,15 @@ export async function runCartLogout(browser, info, contract, config, identities)
     const before = await readCart(page, config);
     contract.requireEmpty(before, email, previous);
     const main = page.getByRole('main');
-    await expect(main.getByText(/carrito.*vac[ií]o|no hay productos/i).first()).toBeVisible({ timeout: 30000 });
+    // CL and PE can render an empty localized heading. The native cart
+    // already proves zero items and zero value for this specific identity.
+    await expect(main).toBeVisible({ timeout: 30000 });
+    if (mxQst) {
+      await expect(main.getByText(/carrito.*vac[ií]o|no hay productos/i).first()).toBeVisible({ timeout: 30000 });
+    }
     await expect(main.getByText(config.sku, { exact: true })).toHaveCount(0);
     check();
+    if (!mxQst) guard.verifiedEmptyCart();
     const product = new ProductPage(page, {
       sku: config.sku, pdpUrl: config.pdpUrl.href, cartUrl: config.cartUrl.href, setupUrl: null,
     });
@@ -120,7 +129,9 @@ export async function runCartLogout(browser, info, contract, config, identities)
 
   contract.assertRun(config, info);
   const { outgoing: configured, incoming } = await identities();
-  const outgoing = configured.email ? configured : { email: await second.fromQr(market) };
+  const outgoing = ['CL', 'PE'].includes(market)
+    ? await second.sharedSecond(market, configured)
+    : configured.email ? configured : { email: await second.fromQr(market) };
   contract.requirePair(outgoing.email, incoming.email);
   // Never import a saved session or log out the keep-alive primary. Only
   // SECOND signs out. FIRST enters the same temporary context afterwards.
@@ -133,7 +144,15 @@ export async function runCartLogout(browser, info, contract, config, identities)
   const check = () => { if (denied) throw Error(market + '_CART_SWITCH_REQUEST_DENIED'); };
   try {
     await context.route('**/*', route => {
-      if (!denied && guard.allow(route.request())) return route.fallback();
+      const request = route.request();
+      if (!denied && contract.optionalBackground(request)) return route.abort('blockedbyclient');
+      if (!denied && guard.allow(request)) return route.fallback();
+      if (!denied) {
+        const url = new URL(request.url());
+        const safePath = url.pathname.split('/').map(part =>
+          /^(?:tokocommercewebservices|v2|cl|pe|mx|login|return|users|current|carts|entries|logout|checkout|profile|addresses|anonymous|merge|validate|cart|refresh|recalculate|update|consents|wishlists|checkAccess)$/i.test(part) ? part : '_').join('/');
+        console.log('[cart-switch] Denied', request.method(), url.hostname, safePath, request.resourceType());
+      }
       denied = true;
       return route.abort('blockedbyclient');
     });

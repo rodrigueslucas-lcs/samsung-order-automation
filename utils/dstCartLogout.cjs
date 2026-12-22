@@ -106,10 +106,25 @@ function cartLogoutContract(market, suite = 'DST') {
       normalize(user[key]) === normalize(fields[key]));
   }
 
+  // Keep optional storefront traffic blocked, without treating it as an
+  // attempted change to the customer's cart or invalidating the whole page.
+  function optionalBackground(request) {
+    if (mxQst || request.method() !== 'POST' || request.isNavigationRequest() ||
+        !['xhr', 'fetch', 'ping'].includes(request.resourceType())) return false;
+    const url = new URL(request.url());
+    if (url.username || url.password) return false;
+    const target = url.origin + url.pathname;
+    const store = api.slice(0, -'/users/current'.length);
+    return target === 'https://www.samsung.com/chat/api/livechat/cart/update-cart' ||
+      (target.startsWith(store + '/') &&
+        /^\/(?:recommendation\/users\/current\/[^/]+|order\/[^/]+\/analytics)\/?$/.test(target.slice(store.length)));
+  }
+
   // The temporary browser is shared by both sign-ins. Permit a single native
   // logout of the outgoing account, and one product POST per verified empty cart.
   function guard(sku) {
     let signingIn = false, loginCount = 0, signingOut = false, loggedOut = false, pendingCart, adds = 0;
+    let emptyCartVerified = false;
     const deny = () => { throw Error(market + '_CART_SWITCH_INVALID_SEQUENCE'); };
     return {
       startLogin() {
@@ -120,6 +135,10 @@ function cartLogoutContract(market, suite = 'DST') {
         if (!signingIn) deny();
         signingIn = false;
         loginCount++;
+      },
+      verifiedEmptyCart() {
+        if (mxQst || signingIn || signingOut || pendingCart || adds !== loginCount - 1) deny();
+        emptyCartVerified = true;
       },
       armCart(code) {
         if (signingIn || signingOut || pendingCart || adds !== loginCount - 1 ||
@@ -160,11 +179,18 @@ function cartLogoutContract(market, suite = 'DST') {
         if (!url.pathname.startsWith('/tokocommercewebservices/')) {
           return !/\/(?:carts?|users|addToCart|checkout)(\/|$)/i.test(url.pathname);
         }
+        // The S2 PDP initializes the empty cart with {} before the product
+        // POST. No merge, restore, customer reference or entries are allowed.
+        if (!mxQst && emptyCartVerified && method === 'POST' && target === api + '/carts' &&
+            !request.isNavigationRequest() && request.postData() === '{}' &&
+            [...url.searchParams.keys()].every(key => ['fields', 'lang', 'curr'].includes(key)) &&
+            request.frame().url().split('?')[0] === root + 'p/' + sku) return true;
         if (!pendingCart || method !== 'POST' ||
             ![pendingCart, 'current'].some(code => target.replace(/\/$/, '') === api + '/carts/' + code + '/entries')) return false;
         let body;
         try { body = request.postDataJSON(); } catch { return false; }
         if (body?.product?.code !== sku || body.quantity !== 1) return false;
+        emptyCartVerified = false;
         pendingCart = undefined;
         adds++;
         return true;
@@ -173,7 +199,7 @@ function cartLogoutContract(market, suite = 'DST') {
   }
 
   return { market, slug, id, suite, root, api, account, normalize, assertRun, requirePair, requireIdentity,
-    requireEmpty, requireSignedOut, requireAdded, contactMatches, guard };
+    requireEmpty, requireSignedOut, requireAdded, contactMatches, guard, optionalBackground };
 }
 
 module.exports = { cartLogoutContract };

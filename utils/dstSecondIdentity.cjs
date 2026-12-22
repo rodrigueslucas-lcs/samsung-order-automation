@@ -83,4 +83,20 @@ async function fromQr(market, env = process.env, read = readAccount) {
   if (!mx || mx !== co) throw Error('BLOCKED: SHARED_SECOND_NOT_PROVEN');
   return mx;
 }
-module.exports = { fromQr, emailOf, mxLogoutAccounts };
+// PE and CL use the same SECOND as MX/CO. QR sessions prove an email,
+// never a password. Only use a complete, explicit SECOND credential pair.
+async function sharedSecond(market, configured, env = process.env, resolve = fromQr) {
+  if (!['CL', 'PE'].includes(market)) throw Error('SECOND_MARKET_REQUIRED');
+  const email = await resolve(market, env);
+  const pairs = [configured, ...['MX', 'CO'].map(prefix => ({
+    email: env[prefix + '_SECOND_SAMSUNG_EMAIL'],
+    password: env[prefix + '_SECOND_SAMSUNG_PASSWORD'],
+  }))].filter(pair => pair?.email);
+  if (pairs.some(pair => pair.email.trim().toLowerCase() !== email)) {
+    throw Error('BLOCKED: SHARED_SECOND_NOT_PROVEN');
+  }
+  const passwords = new Set(pairs.map(pair => pair.password).filter(Boolean));
+  if (passwords.size > 1) throw Error('BLOCKED: CONFLICTING_SECOND_CREDENTIALS');
+  return { email, password: [...passwords][0] };
+}
+module.exports = { fromQr, emailOf, mxLogoutAccounts, sharedSecond };

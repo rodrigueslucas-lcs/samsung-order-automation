@@ -9,7 +9,7 @@ test.describe.configure({ retries: 0, timeout: 1080000 });
 
 test('SAM-25077 @dst @pe @base-store @p2 @registered - Cart value when Reg user logs out', async ({ browser }, info) => {
   await runCartLogout(browser, info, contracts.cartLogoutContract('PE'), pe.getPeQstConfig(), () => ({
-    outgoing: { email: process.env.PE_SECOND_SAMSUNG_EMAIL },
+    outgoing: { email: process.env.PE_SECOND_SAMSUNG_EMAIL, password: process.env.PE_SECOND_SAMSUNG_PASSWORD },
     incoming: credentials.resolveRuntimeCredentials(),
   }));
 });

@@ -31,3 +31,17 @@ for (const [market, store, id] of [
     } else assert.deepEqual(calls, [market.toLowerCase()]);
   });
 }
+
+test('PE and CL use the verified shared SECOND with QR or one matching credential pair', async () => {
+  const { sharedSecond } = require('../../utils/dstSecondIdentity.cjs');
+  const email = 'second@example.invalid';
+  const resolve = async () => email;
+  const env = { MX_SECOND_SAMSUNG_EMAIL: email, MX_SECOND_SAMSUNG_PASSWORD: 'fixture' };
+  for (const market of ['PE', 'CL']) {
+    const run = (pair, vars = {}) => sharedSecond(market, pair, vars, resolve);
+    assert.deepEqual(await run({}, { SAMSUNG_ACCOUNT_PASSWORD: 'primary' }), { email, password: undefined });
+    assert.deepEqual(await run({}, env), { email, password: 'fixture' });
+    await assert.rejects(run({ email: 'first@example.invalid' }), /SHARED_SECOND/);
+    await assert.rejects(run({ email, password: 'different' }, env), /CONFLICTING_SECOND/);
+  }
+});

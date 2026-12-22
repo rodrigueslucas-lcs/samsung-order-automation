@@ -151,3 +151,48 @@ test('an armed Add cannot be used for a different product, cart, site or financi
   ]) assert.equal(access.allow(req), false);
   assert.equal(access.allow(add), true);
 });
+
+test('only optional CL and PE background requests may be aborted without invalidating the cart switch', () => {
+  const { cartLogoutContract } = require('../../utils/dstCartLogout.cjs');
+  const post = (url, method = 'POST', nav = false) => ({
+    url: () => url, method: () => method, isNavigationRequest: () => nav, resourceType: () => 'fetch',
+  });
+  for (const market of ['CL', 'PE']) {
+    const c = cartLogoutContract(market);
+    const store = c.api.replace('/users/current', '');
+    const recommendations = store + '/recommendation/users/current/example';
+    const analytics = store + '/order/example/analytics';
+    for (const url of [recommendations, analytics, 'https://www.samsung.com/chat/api/livechat/cart/update-cart']) {
+      assert.equal(c.optionalBackground(post(url)), true);
+      assert.equal(c.guard('SKU').allow(post(url)), false);
+      assert.equal(c.optionalBackground(post(url, 'DELETE')), false);
+      assert.equal(c.optionalBackground(post(url, 'POST', true)), false);
+    }
+    for (const url of [analytics.replace('/analytics', '/submit'), recommendations + '/entries',
+      c.api + '/orders', c.api + '/carts/current/entries', c.api + '/addresses',
+      analytics.replace('samsung.com', 'example.org'), recommendations.replace('/v2/', '/v3/')]) {
+      assert.equal(c.optionalBackground(post(url)), false);
+    }
+  }
+  assert.equal(cartLogoutContract('MX', 'QST').optionalBackground(
+    post('https://www.samsung.com/chat/api/livechat/cart/update-cart')), false);
+});
+
+test('the verified empty S2 cart may initialize on the exact PDP without consuming Add', () => {
+  const access = guard(config.sku);
+  const init = { ...request('POST', api + '/carts?fields=FULL&lang=es_CL&curr=CLP'),
+    postData: () => '{}', frame: () => ({ url: () => config.pdpUrl.href }) };
+  assert.equal(access.allow(init), false);
+  assert.throws(() => access.verifiedEmptyCart(), /INVALID_SEQUENCE/);
+  access.startLogin();
+  access.finishLogin();
+  access.verifiedEmptyCart();
+  assert.equal(access.allow({ ...init, url: () => init.url() + '&oldCartId=previous' }), false);
+  assert.equal(access.allow({ ...init, postData: () => '{"entries":[]}' }), false);
+  assert.equal(access.allow({ ...init, frame: () => ({ url: () => root }) }), false);
+  assert.equal(access.allow(init), true);
+  access.armCart('cart-a');
+  assert.equal(access.allow(add), true);
+  assert.equal(access.allow(init), false);
+  access.verifyAdded();
+});
