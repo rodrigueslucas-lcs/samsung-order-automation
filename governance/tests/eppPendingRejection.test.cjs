@@ -17,3 +17,33 @@ test('a recorded rejection is reconciled read-only before normal new-order guard
 test('a possibly created order keeps the durable guard and never submits again',async()=>{const f=fixture({empty:false});await assert.rejects(f.run(),/AMBIGUOUS_EPP_ORDER_ATTEMPT/);assert.deepEqual(f.calls,['open','cart','history','stop']);});
 test('reconciliation refuses an unaccepted identity before visiting cart',async()=>{const f=fixture({accepted:false});await assert.rejects(f.run(),/AUTH_OR_ENTITLEMENT_REQUIRED/);assert.deepEqual(f.calls,['open','stop']);});
 for(const options of [{code:null},{code:500},{program:'other'}])test('unknown outcome or another programme is never released '+JSON.stringify(options),async()=>{const f=fixture(options);await assert.rejects(f.run(),/AMBIGUOUS_EPP_ORDER_ATTEMPT/);assert.deepEqual(f.calls,[]);});
+
+test('local MX S2 review preserves an explicitly reviewed 601 without claiming an order outcome', () => {
+  const { archiveReviewedAttempt } = require('../../scripts/review-mx-epp-sandbox-attempt.cjs');
+  const at = '2026-12-22T00:00:00.000Z';
+  const env = { ALLOW_ORDER_SUBMIT: '1', ALLOW_PAYMENT_SUBMIT: '1' };
+  const attempt = { at, market: 'MX', environment: 'S2', kind: 'card', status: 'SUBMITTING', providerBusinessCode: 601 };
+  let active, archived;
+  const io = {
+    readFileSync: (file, encoding) => encoding ? JSON.stringify(active) : Buffer.from(JSON.stringify(file.includes('reviewed-') ? archived : active)),
+    copyFileSync(source, target, flags) {
+      assert.equal(flags, fs.constants.COPYFILE_EXCL);
+      assert.match(target, /reviewed-unconfirmed-card-/);
+      archived = active;
+    },
+    unlinkSync() { active = null; },
+  };
+  for (const patch of [{ orderCode: 'existing' }, { providerBusinessCode: undefined }, { environment: 'S1' },
+    { kind: 'cash' }, { market: 'CL' }, { at: 'other' }, { status: 'OBSERVED_ORDER' }]) {
+    active = { ...attempt, ...patch };
+    assert.throws(() => archiveReviewedAttempt(at, env, 'local', io));
+  }
+  active = attempt;
+  for (const patch of [{ CI: '1' }, { JENKINS_URL: 'ci' }, { ALLOW_ORDER_SUBMIT: '0' }, { ALLOW_PAYMENT_SUBMIT: '0' }]) {
+    assert.throws(() => archiveReviewedAttempt(at, { ...env, ...patch }, 'local', io));
+  }
+  assert.equal(archived, undefined);
+  archiveReviewedAttempt(at, env, 'local', io);
+  assert.deepEqual(archived, attempt);
+  assert.equal(active, null);
+});
