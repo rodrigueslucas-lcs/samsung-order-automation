@@ -7,6 +7,11 @@ const affected = new Set([
 
 function withMxQstStock(config, title, env = process.env) {
   const id = /^SAM-(\d+)\b/.exec(title)?.[1];
+  if (id === '24981' && config.country === 'MX' && config.environment === 'S2' &&
+      !env.MX_QST_SKU && !env.MX_SMOKE_SKU && !env.MX_SMOKE_PDP_URL) {
+    const care = require('../../../../../utils/mxPdpCare.cjs');
+    return { ...config, sku: care.sku, pdpUrl: new URL(care.pdp) };
+  }
   if (!affected.has(id) || config.environment !== 'S2' || config.country !== 'MX' ||
       config.baseUrl.href !== 'https://stg2.shop.samsung.com/mx/' ||
       config.sku !== 'SM-F741BAKJLTM' || env.MX_QST_SKU || env.MX_SMOKE_SKU || env.MX_SMOKE_PDP_URL) return config;

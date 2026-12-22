@@ -5,7 +5,6 @@ import scope from '../../utils/mxStorefrontScope.cjs';
 export async function verifyMxCartCare(page, config, info, before) {
   const programme = before ? config : null;
   const sku = config.sku;
-  const main = page.getByRole('main');
   if (before && (!before.code || before.entries.length !== 1 || before.entries[0].product.code !== sku ||
       before.entries[0].quantity !== 1 || !Number.isInteger(before.entries[0].entryNumber))) {
     throw Error('MX_CARE_SINGLE_CART_ITEM_REQUIRED');
@@ -53,6 +52,11 @@ export async function verifyMxCartCare(page, config, info, before) {
   expect(response.ok()).toBe(true);
   const model = await response.json();
   if (before) expect(model.code).toBe(before.code);
+  return verifyLinkedMxCare(page, model, info, { sku, planSku, quoted });
+}
+
+export async function verifyLinkedMxCare(page, model, info, { sku, planSku, quoted }) {
+  const main = page.getByRole('main');
   expect(model.entries).toHaveLength(2);
   const service = model.entries.find(row => row.isServiceEntry);
   const phone = model.entries.find(row => !row.isServiceEntry);

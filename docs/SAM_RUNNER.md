@@ -122,6 +122,10 @@ Use `npm run sam -- SAM-25031 --env=S2 --headed` para **Cart value when Reg user
 
 O teste começa em um navegador temporário com a SECOND. Se o e-mail esperado não estiver configurado, o runner consulta a identidade da SECOND na Base Store de origem. Para CL e PE as consultas MX e CO devem identificar a mesma conta. A sessão da Base Store fica na origem. Conclua o login da SECOND no programa quando solicitado. Após o logout, o teste verifica a FIRST e o contato no checkout. Cada carrinho recebe um produto, sem compra ou limpeza automática.
 
+**SAM-24981 — Samsung Care+ na página do produto (MX S2)**
+
+Execute `npm run sam -- SAM-24981 --env=S2 --headed` com a aba MX do PreQA2 disponível e o carrinho de visitante vazio. Verifique o WMC com `npm run preqa2:health`. O teste usa uma aba temporária, seleciona o Galaxy S25+ de 512 GB na cor Negro Azulado e adiciona a proteção contra dano acidental. Depois de conferir o vínculo, o preço e o total, remove o produto de teste com o plano vinculado e confere o carrinho vazio. Um carrinho que já contém produtos é preservado. Não há pagamento.
+
 Para **Add trade-in from BC/PDP page**, use o mesmo formato com SAM-24980 no México ou SAM-24891 na Colômbia. Mantenha a aba PreQA2 do país disponível e o carrinho de visitante vazio. **Verfiy trade-in on cart page** (SAM-24894) usa a FIRST da Colômbia com carrinho vazio. Forneça o IMEI do aparelho de QA autorizado em `MX_TRADE_IN_IMEI` ou `CO_TRADE_IN_IMEI` pelo ambiente local protegido. Não inclua o valor em argumentos ou relatórios. Os três casos aguardam validação funcional da avaliação e do vínculo da troca no carrinho.
 
 ## Evidências e validação
