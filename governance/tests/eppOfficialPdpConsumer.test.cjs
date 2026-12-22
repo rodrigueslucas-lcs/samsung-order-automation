@@ -30,7 +30,11 @@ for(const [market,id,cartId,file]of cases)test(`${id} official consumer selects 
  test.step=(_,run)=>run();test.skip=condition=>{if(condition)throw Error('UNEXPECTED_SKIP')};
  const cart={validateProductInCart:async()=>calls.push('validated')};
  const cfg={market,sku:'APPROVED',pdpUrl:new URL('https://stg2.shop.samsung.com/'+market.toLowerCase()+'/multistore/qa/p/APPROVED'),plpUrl:null};
- const context={test,eppConfigModule:{getEppConfig:()=>cfg},addConfiguredEppProduct:async(_page,_cfg,options)=>{
+ const qstEppLoginTest=loginMarket=>{
+  assert.equal(loginMarket,market);
+  return test;
+ };
+ const context={test,qstEppLoginTest,eppConfigModule:{getEppConfig:()=>cfg},addConfiguredEppProduct:async(_page,_cfg,options)=>{
   calls.push(options.selectVariant===true?'VARIANT':'DIRECT');return cart;
  },validateEppCartUi:async()=>calls.push('cart-ui')};
  const source=fs.readFileSync(`tests/markets/${market.toLowerCase()}/qst/epp/${file}`,'utf8').replace(/^import .*;\r?\n/gm,'');
