@@ -15,6 +15,30 @@ test('CL Base native summary trigger still requires a visible tooltip above Back
  await fixture(html(0),page=>assert.rejects(proveTooltipAboveBackToTop(page)),'cart',new URL('https://stg2.shop.samsung.com/cl/'));
  await fixture(html(30),page=>assert.rejects(proveTooltipAboveBackToTop(page),/no tooltip trigger/),'cart',new URL('https://stg2.shop.samsung.com/co/'));
 });
+test('CL Alianzas S2 requires the native rewards tooltip above the footer control and a working return to top', async () => {
+  const root = new URL('https://stg2.shop.samsung.com/cl/multistore/alianzas/alianzas/');
+  const html = (z, click) => `
+    <style>
+      body { height: 1800px }
+      main { position: absolute; bottom: -900px }
+      button, [role=tooltip] { position: fixed; bottom: 10px; right: 10px; z-index: 10 }
+      [role=tooltip] { width: 200px; height: 60px; background: white; z-index: ${z} }
+    </style>
+    <main><div class="summary-rewards-benefit"><app-tooltip>
+      <span class="delivery-info-tooltip" tabindex="0" onmouseenter="tip.hidden=false" onmouseleave="tip.hidden=true">Info</span>
+    </app-tooltip></div></main>
+    <footer><button class="btn-back-to-top" onclick="${click}">Volver al inicio</button></footer>
+    <div id="tip" role="tooltip" hidden>Información de Rewards</div>`;
+  const working = html(30, 'window.scrollTo(0,0)');
+  await fixture(working, proveTooltipAboveBackToTop, 'cart', root);
+  await fixture(html(0, 'window.scrollTo(0,0)'), page =>
+    assert.rejects(proveTooltipAboveBackToTop(page), /behind the visible tooltip/), 'cart', root);
+  await fixture(html(30, ''), page =>
+    assert.rejects(proveTooltipAboveBackToTop(page), /must scroll the cart to the top/), 'cart', root);
+  await fixture(working, page => assert.rejects(proveTooltipAboveBackToTop(page), /no tooltip trigger/),
+    'cart', new URL('https://stg.shop.samsung.com/cl/multistore/alianzas/alianzas/'));
+});
+
 async function fixture(html, action, suffix = 'cart', root = config.rootUrl) {
   const context = await browser.newContext();
   try {

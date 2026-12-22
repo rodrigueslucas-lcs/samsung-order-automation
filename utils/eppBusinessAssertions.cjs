@@ -118,19 +118,21 @@ async function chooseConfiguredPdpFromPlp(page, config) {
 }
 
 async function proveTooltipAboveBackToTop(page) {
+  const route = new URL(page.url());
+  const clAlianzas = route.origin === 'https://stg2.shop.samsung.com' &&
+    route.pathname === '/cl/multistore/alianzas/alianzas/cart';
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   const back = page.getByRole('button', { name: /Back to top|Volver al inicio|Volver arriba|Ir arriba|Subir/i })
     .or(page.getByRole('link', { name: /Back to top|Volver al inicio|Volver arriba|Ir arriba|Subir/i })).filter({ visible: true }).first();
   await expect(back).toBeVisible({ timeout: 15000 });
   const tooltip = page.getByRole('tooltip').filter({ visible: true }).first();
   if (!(await tooltip.isVisible())) {
-    const route = new URL(page.url());
     const clBase = ['https://stg.shop.samsung.com','https://stg2.shop.samsung.com'].includes(route.origin) && route.pathname === '/cl/cart';
     const generic = page.getByRole('img', { name: 'service-item-title-tooltip', exact: true })
       .or(page.locator('[aria-describedby], [mattooltip], [ng-reflect-message]'));
-    // Native CL Base snapshot: keyboard-focusable summary tooltip, with an
+    // Native CL Base and Alianzas snapshots: keyboard-focusable summary tooltip, with an
     // aria-hidden decorative SVG instead of the service-specific image.
-    const trigger = (clBase ? generic.or(page.getByRole('main').locator('.summary-rewards-benefit app-tooltip .delivery-info-tooltip[tabindex="0"]')) : generic)
+    const trigger = (clBase || clAlianzas ? generic.or(page.getByRole('main').locator('.summary-rewards-benefit app-tooltip .delivery-info-tooltip[tabindex="0"]')) : generic)
       .filter({ visible: true }).last();
     if(await trigger.count()===0)throw Object.assign(new Error('The cart has no tooltip trigger for the official stacking scenario.'),{code:'EPP_TOOLTIP_TRIGGER_NOT_AVAILABLE'});
     await expect(trigger).toBeVisible();
@@ -169,6 +171,16 @@ async function proveTooltipAboveBackToTop(page) {
   }, backHandle);
   await backHandle.dispose();
   expect(result.tooltipOnTop, 'Official EPP expected result requires Back to Top behind the visible tooltip: '+JSON.stringify(result)).toBe(true);
+  if (clAlianzas) {
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toBeHidden();
+    expect(await page.evaluate(() => window.scrollY), 'Alianzas cart must be scrolled before Back to Top').toBeGreaterThan(0);
+    await back.and(page.locator('footer button.btn-back-to-top')).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY), {
+      message: 'Alianzas Back to Top must scroll the cart to the top',
+    }).toBe(0);
+    await expect(page).toHaveURL(route.href);
+  }
 }
 
 async function waitForEppContactEmail(page,config,{timeout=30000}={}){
