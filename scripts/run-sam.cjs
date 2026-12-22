@@ -43,7 +43,8 @@ function acquireForSam(run, {
       (run.suite === 'DST' && run.market === 'PE' && run.id === 'SAM-25108' &&
         run.cases[0].kind === 'quick-win' && run.env.DST_PE_STICKY_IDENTITY === 'guest') ||
       (run.suite === 'DST' && run.market === 'MX' &&
-        ((run.id === 'SAM-24973' && run.cases[0].kind === 'quick-win') ||
+        ((run.id === 'SAM-24973' && run.cases[0].kind === 'quick-win' &&
+          run.env.DST_MX_SUMMARY_IDENTITY === 'guest' && !run.env.DST_DIRECT_MX_SUMMARY_ID) ||
          (run.id === 'SAM-24978' && run.cases[0].kind === 'promotion'))) ||
       (run.suite === 'DST' && ['cart-promotion', 'cart-addons'].includes(run.cases[0].kind) &&
         run.cases[0].guestCart === true)

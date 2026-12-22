@@ -120,6 +120,24 @@ function plan(argv, source = process.env) {
   let command, output, runtime;
   if (suite === 'DST') {
     env.DST_ENVIRONMENT = environment;
+    delete env.DST_DIRECT_MX_SUMMARY_ID;
+    delete env.DST_MX_SUMMARY_IDENTITY;
+    if (!list && id === 'SAM-24973' && market === 'MX' && store === 'BASE_STORE') {
+      const identity = source.DST_MX_SUMMARY_IDENTITY || 'guest';
+      if (!['guest', 'registered'].includes(identity)) throw Error('Unknown MX summary identity.');
+      env.DST_MX_SUMMARY_IDENTITY = identity;
+      if (identity === 'registered') {
+        if (selection.env !== 'S2' || (source.DST_ENVIRONMENT && source.DST_ENVIRONMENT !== 'S2') ||
+            (source.MX_AUTH_SLOT || 'primary') !== 'primary' || debug || source.PWDEBUG || source.DEBUG ||
+            env.CI || env.JENKINS_URL || env.JENKINS_HOME || env.BUILD_TAG || env.AUTH_MARKET_LEASE ||
+            ['PAYMENT_SUBMIT', 'ORDER_SUBMIT', 'REWARDS_REDEEM', 'PROFILE_WRITE', 'CRONJOB_RUN']
+              .some(key => env['ALLOW_' + key] !== '0')) {
+          throw Error('Registered MX summary requires a direct local SAM-24973 --env=S2 with no write grants.');
+        }
+        env.DST_DIRECT_MX_SUMMARY_ID = id;
+        env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+      }
+    }
     // The general pymesmx fixture is a phone. Eco Renueva requires a TV.
     // Keep explicit product choices intact, including incomplete overrides.
     if (id === 'SAM-25027' && market === 'MX' && store === 'EPP' && environment === 'S2' &&

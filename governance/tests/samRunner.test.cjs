@@ -347,6 +347,27 @@ test('only a local keep-alive may defer a SAM before launch', () => {
   assert.equal(ms,16000);
 });
 
+test('CL PDP Trade-in is private and uses the exclusive CL lease only for a direct S2 execution', () => {
+  const { acquireForSam } = require('../../scripts/run-sam.cjs');
+  const id = 'SAM-24800';
+  const run = plan(['sam', id, '--env=S2'], { PW_VIDEO: '1', PW_TRACE: '1' });
+  assert.equal(run.cases[0].spec, 'tests/markets/cl/dst/base-store/pdp-trade.spec.js');
+  assert.equal(run.env.DST_DIRECT_TRADE_ID, id);
+  assert.equal(run.env.PLAYWRIGHT_NO_COPY_PROMPT, '1');
+  assert.equal(run.env.PW_TRACE, '0');
+  assert.equal(run.env.PW_VIDEO, '0');
+  assert.ok(run.command.includes('--trace=off'));
+  const lock = () => {};
+  assert.equal(acquireForSam(run, { acquire(market, environment, options) {
+    assert.deepEqual([market, environment, options], ['cl', 'S2', undefined]);
+    return lock;
+  } }), lock);
+  for (const flags of [[], ['--env=S2', '--list']]) {
+    assert.equal(plan(['sam', id, ...flags], { DST_DIRECT_TRADE_ID: id }).env.DST_DIRECT_TRADE_ID, '');
+  }
+  assert.equal(plan(['dst','--market=cl','--env=S2'], { DST_DIRECT_TRADE_ID: id }).env.DST_DIRECT_TRADE_ID, '');
+});
+
 test('anonymous mobile and guest carts may overlap only maintenance, with a single local guest owner', t => {
   const { acquireForSam } = require('../../scripts/run-sam.cjs');
   const { acquireMarketLease } = require('../../utils/authMarketLease.cjs');
@@ -372,6 +393,10 @@ test('anonymous mobile and guest carts may overlap only maintenance, with a sing
     else if (id === 'SAM-25108') {
       for (const identity of ['registered', undefined]) denied({env:{...run.env,DST_PE_STICKY_IDENTITY:identity}});
     } else if (['SAM-24973','SAM-24978'].includes(id)) {
+      if (id === 'SAM-24973') {
+        denied({env:{...run.env,DST_MX_SUMMARY_IDENTITY:'registered'}});
+        denied({env:{...run.env,DST_DIRECT_MX_SUMMARY_ID:id}});
+      }
       denied({cases:[{...run.cases[0],kind:id === 'SAM-24973' ? 'promotion' : 'quick-win'}]});
       denied({store:'EPP'});
       denied({suite:'QST'});

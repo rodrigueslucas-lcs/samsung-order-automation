@@ -4221,6 +4221,24 @@
       "writesProfile": true
     },
     {
+      "id": "SAM-24800",
+      "market": "CL",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/base-store/pdp-trade.spec.js",
+      "kind": "pdp-trade-in",
+      "block": "pdp-trade-in",
+      "title": "Add Recycle & Save (Trade-in) from BC/PDP page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct CL S2 guest with a named PreQA2 home, empty cart, eligible S25 Ultra and approved CL_QST_RECYCLE_SERIAL for the notebook."
+      ],
+      "stepsSha256": "f6724f28f77c5aa17fd7be5292d2292cc27faafc8259daa4c5c1597ec46f01a0",
+      "expectedSha256": "df5c90c974ca4bbdfde7ac8cdb7a9fa9e983de1877ba103cb6c7022ae08c3e4a"
+    },
+    {
       "id": "SAM-24801",
       "market": "CL",
       "store": "BASE_STORE",

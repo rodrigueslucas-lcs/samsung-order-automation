@@ -1,10 +1,12 @@
 import { validateMxGuestSummary } from '../../../../../flows/smb/dstMxCartSummary';
+import { validateMxRegisteredSummary } from '../../../../../flows/mx/dstRegisteredSummary';
 import { test } from '@playwright/test';
 import { withDstRegistered, contact, reachDelivery } from '../../../../../flows/smb/dstQuickWins';
 import { summary } from '../../../../../flows/smb/dstQuickWinAssertions';
 
 test.describe.configure({ timeout: 420000 });
 test('SAM-24973 @dst @mx @base-store @p2 - Cart summary details match native prices', async ({ browser }, info) => {
+  if (process.env.DST_MX_SUMMARY_IDENTITY === 'registered') return validateMxRegisteredSummary(browser, info);
   await validateMxGuestSummary(browser, info, 'SAM-24973');
 });
 test('SAM-24989 @dst @mx @base-store @p1 - Checkout summary values vouchers and promotions', async ({ browser }, info) => {

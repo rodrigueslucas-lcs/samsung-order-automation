@@ -104,7 +104,7 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     DST_DIRECT_TRADE_ID: !options.list && directId && options['--ids'] === directId && cases.length === 1 &&
       priority === 'P2' && env.DST_ENVIRONMENT === 'S2' && (
         (store === 'BASE_STORE' && cases[0].kind === 'pdp-trade-in' &&
-          directId === { MX: 'SAM-24980', CO: 'SAM-24891' }[market]) ||
+          directId === { MX: 'SAM-24980', CO: 'SAM-24891', CL: 'SAM-24800' }[market]) ||
         (market === 'CO' && cases[0].kind === 'trade-in' &&
           directId === { BASE_STORE: 'SAM-24894', EPP: 'SAM-24937' }[store])
       ) ? directId : '',
