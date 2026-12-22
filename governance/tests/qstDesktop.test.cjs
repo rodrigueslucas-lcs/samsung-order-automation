@@ -20,6 +20,19 @@ test('all seven observed pages require a clean desktop layout', () => {
   }
 });
 
+test('native desktop keeps the initial client size and every layout check', () => {
+  const nativeViewport = { width:1440, height:765 };
+  const data = { ...clean, ...nativeViewport };
+  assert.deepEqual(problems('home', data, { nativeViewport }), []);
+  assert.deepEqual(problems('home', data), ['viewport']);
+  for (const patch of [{ height:764 }, { width:1439 }, { overflow:true }, { copyright:false },
+    { broken:[1] }, { stretched:[2] }, { largestGap:766 }]) {
+    assert.ok(problems('pdp', { ...data, ...patch }, { nativeViewport }).length);
+  }
+  assert.deepEqual(problems('home', { ...clean, width:390 }, { nativeViewport:{ width:390,height:900 } }), ['viewport']);
+  assert.ok(problems('home', data, { nativeViewport, mobile:true }).includes('viewport'));
+});
+
 test('the mobile contract checks native touch and device dimensions separately', () => {
   const mobile = {...clean,width:390,height:844,touch:true,copyright:false};
   assert.deepEqual(problems('pdp', mobile, {mobile:true}), []);

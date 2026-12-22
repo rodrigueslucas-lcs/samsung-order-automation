@@ -114,9 +114,11 @@ function inspectLayout(waitFor = null) {
     touch:navigator.maxTouchPoints > 0, largestGap:Math.round(largestGap), visibleElements:boxes.length };
 }
 
-function problems(stage, data, { mobile = false } = {}) {
+function problems(stage, data, { mobile = false, nativeViewport } = {}) {
   const issues = [];
-  if (data.width !== (mobile ? 390 : 1440) || data.height !== (mobile ? 844 : 900) || data.overflow) issues.push('viewport');
+  const expected = mobile ? { width:390, height:844 } : nativeViewport ?? { width:1440, height:900 };
+  if (data.width !== expected.width || data.height !== expected.height || data.overflow ||
+      (!mobile && (data.width < 1024 || data.height < 600))) issues.push('viewport');
   if (mobile && !data.touch) issues.push('touch');
   if (data.broken.length) issues.push('broken images');
   if (data.stretched.length) issues.push('distorted images');
@@ -130,9 +132,15 @@ function problems(stage, data, { mobile = false } = {}) {
 function desktopJourney(page, info, config, { mobile = false } = {}) {
   const device = mobile ? 'mobile' : 'desktop';
   const checks = [];
+  let nativeViewport;
   const observe = stage => test.step('Verify ' + device + ' layout and images on ' + stage, async () => {
     const current = new URL(page.url());
     if (current.origin !== config.baseUrl.origin || !current.pathname.startsWith(config.baseUrl.pathname)) throw Error('DESKTOP_STOREFRONT_SCOPE');
+    // A headed window has browser chrome and an OS taskbar. Measure its
+    // content area once and require all seven pages to retain that size.
+    if (!mobile && page.viewportSize() === null && !nativeViewport) {
+      nativeViewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    }
     await page.evaluate(async () => {
       // Trigger native lazy loading without altering the DOM or image sources.
       const scroll = async y => {
@@ -141,7 +149,7 @@ function desktopJourney(page, info, config, { mobile = false } = {}) {
       };
       const top = window.scrollY;
       const height = document.documentElement.scrollHeight;
-      for (let y=0;y<height;y+=Math.floor(innerHeight * .8)) await scroll(y);
+      for (let y=0;y<height;y+=Math.max(1,Math.floor(innerHeight * .8))) await scroll(y);
       await scroll(top);
       await document.fonts.ready;
     });
@@ -157,7 +165,7 @@ function desktopJourney(page, info, config, { mobile = false } = {}) {
       return false;
     });
     const data = await page.evaluate(inspectLayout);
-    const result = { stage, ready, ...data, issues:problems(stage,data,{ mobile }) };
+    const result = { stage, ready, ...data, nativeViewport, issues:problems(stage,data,{ mobile, nativeViewport }) };
     checks.push(result);
     await info.attach(device + '-' + stage, {body:JSON.stringify(result),contentType:'application/json'});
     const mask = [page.locator('input:visible,textarea:visible,[contenteditable=true]:visible,iframe:visible,[data-sensitive]'),

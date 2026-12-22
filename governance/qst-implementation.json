@@ -6079,8 +6079,8 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "commit": "78e8c5181d143076f71a2675d9b64dec21fa571d",
-        "evidence": "test-results/sam/cl/s2/7a3cb90a-b44e-4bc3-a1b9-8dd402332de4/results.json",
+        "commit": "281bb9d07e27bf8096c0e4b7dafa2cbdc4cf1109",
+        "evidence": "test-results/sam/cl/s2/88d447ab-8106-4272-8804-91f82a6789c1/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -6088,10 +6088,10 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-21T21:06:49.332Z",
-        "resultSha256": "fcf7bf87612fec3cc6c41058a4eaf76a03c64a03ac1dbe81486f4bfddddba073",
-        "reason": "Desktop guest through payment. Only PDP copyright failed. No order submitted.",
-        "command": "CL_QST_SKU=SM-S928BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
+        "at": "2026-12-22T00:43:07.647Z",
+        "resultSha256": "5ab8d46855e73e67375a9c6396aaf169a4fff441977e0b6b1985b949c9d40d02",
+        "reason": "After native viewport fix all seven stages retained 1440x765. Only PDP copyright failed. No order.",
+        "command": "$env:CL_QST_SKU='SM-S928BZKKLTL'; npm run sam -- SAM-24806 --env=S2 --headed"
       },
       "implementationHistory": [
         {
@@ -6143,6 +6143,38 @@
           "resultSha256": "7cf3066581f9efb1e6d14c6c9d4b1a621924d12b438245aa2a9b55b122400caf",
           "reason": "Desktop guest through payment. Only PDP copyright failed. No order submitted.",
           "command": "CL_QST_SKU=SM-S938BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
+        },
+        {
+          "status": "FAIL",
+          "commit": "78e8c5181d143076f71a2675d9b64dec21fa571d",
+          "evidence": "test-results/sam/cl/s2/7a3cb90a-b44e-4bc3-a1b9-8dd402332de4/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-21T21:06:49.332Z",
+          "resultSha256": "fcf7bf87612fec3cc6c41058a4eaf76a03c64a03ac1dbe81486f4bfddddba073",
+          "reason": "Desktop guest through payment. Only PDP copyright failed. No order submitted.",
+          "command": "CL_QST_SKU=SM-S928BZKKLTL npm run sam -- SAM-24806 --env=S2 --headless"
+        },
+        {
+          "status": "FAIL",
+          "commit": "281bb9d07e27bf8096c0e4b7dafa2cbdc4cf1109",
+          "evidence": "test-results/sam/cl/s2/794894a6-31b2-4781-b0a7-0e8a28cf9e42/results.json",
+          "environment": "S2",
+          "verificationType": "CANONICAL_TARGETED_E2E",
+          "canonicalSpecExecuted": true,
+          "rawPlaywrightStatus": "failed",
+          "workingTreeExecution": true,
+          "rawEvidenceAvailable": true,
+          "manualIntervention": false,
+          "at": "2026-12-22T00:35:18.117Z",
+          "resultSha256": "04111e2ed7f240634be27c31617b370c734f7f9ca8ef6b8406882a61cef077a9",
+          "reason": "Native desktop measured 1440x765 across seven pages. Fixed-size assertion failed and PDP lacked copyright. No order.",
+          "command": "$env:CL_QST_SKU='SM-S928BZKKLTL'; npm run sam -- SAM-24806 --env=S2 --headed"
         }
       ]
     },
