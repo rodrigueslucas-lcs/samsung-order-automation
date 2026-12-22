@@ -68,7 +68,8 @@ test('Base Store and Membership VIP reject each other’s Delivery route and nat
 test('Membership VIP cleanup uses the original scoped ID after both lines change', async () => {
   const fixture = { street: 'QA AUTOMATION TEST', number: '297', department: 'Lima', province: 'Lima', district: 'Ancón' };
   const changed = { ...fixture, street: fixture.street + ' B', number: '298' };
-  const saved = { id: 'new', line1: fixture.street, line2: fixture.number, region: { name: 'Lima' }, town: 'Lima', district: 'Ancon' };
+  const saved = { id: 'new', line1: fixture.street, line2: fixture.number, region: { name: 'Lima' }, town: 'Lima', district: 'Ancon',
+    shippingAddress: true, billingAddress: false, visibleInAddressBook: true };
   const baseline = [{ ...saved, id: 'previous', line1: 'Existing' }];
   let rows = [...baseline, saved];
   const removed = [];

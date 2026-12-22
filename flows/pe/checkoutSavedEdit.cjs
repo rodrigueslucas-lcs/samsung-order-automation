@@ -45,13 +45,17 @@ function matches(row, fixture) {
 
 function ownership(before, original, changed) {
   const marked = row => [original.street, changed.street].includes(row.line1);
+  // PE can expose different shipping and billing IDs at the same location.
+  // This contract applies to address-book rows, not the checkout cart DTO.
+  const shipping = row => row?.shippingAddress === true && row.billingAddress === false &&
+    row.visibleInAddressBook === true;
   const baseline = contracts.addresses(before);
   if (baseline.some(marked)) throw Error('PE_CHECKOUT_ADDRESS_MARKER_EXISTS');
   let id, editing = false;
   return {
     pin(row) {
       if (id || !/^[A-Za-z0-9_-]+$/.test(row?.id || '') || baseline.some(old => old.id === row.id) ||
-          !matches(row, original)) throw Error('PE_CHECKOUT_NEW_ADDRESS_REQUIRED');
+          !shipping(row) || !matches(row, original)) throw Error('PE_CHECKOUT_NEW_ADDRESS_REQUIRED');
       id = row.id;
     },
     allowEdit() {
@@ -59,11 +63,15 @@ function ownership(before, original, changed) {
       editing = true;
     },
     owns(row) {
+      // Do not silently ignore a mirrored billing row during partial-save
+      // reconciliation. Stop before cleanup can issue its first DELETE.
+      if (marked(row) && !shipping(row)) throw Error('PE_CHECKOUT_ADDRESS_ROLE_UNPROVEN');
       return (!id || row.id === id) && (matches(row, original) || (editing && matches(row, changed)));
     },
     persisted(payload) {
       const rows = contracts.addresses(payload).filter(marked);
-      return Boolean(id && rows.length === 1 && rows[0].id === id && matches(rows[0], editing ? changed : original));
+      return Boolean(id && rows.length === 1 && rows[0].id === id && shipping(rows[0]) &&
+        matches(rows[0], editing ? changed : original));
     },
   };
 }

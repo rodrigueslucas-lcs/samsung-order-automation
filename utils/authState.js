@@ -229,7 +229,9 @@ function createAuthState({
     if (profileMenuTrigger === "hover" && profileMenuOpenAttempts > 1) await page.mouse.move(0, 0);
     await page.keyboard.press("Escape");
 
-    const verifyActiveMenu = s2Verifier &&
+    // The headed S2 checkout can render a guest menu before the session
+    // finishes loading, just like the keep-alive verifier.
+    const verifyActiveMenu = hostname === "stg2.shop.samsung.com" &&
       authenticatedMenuSelector?.startsWith('[role="menu"].profile-menu');
     const activeMenu = selector => page.locator(verifyActiveMenu
       ? selector + ':not(.mat-menu-panel-exit-animation):not(.mat-menu-panel-animating)'
@@ -273,8 +275,7 @@ function createAuthState({
       }
     }
 
-    // In a fresh S2 verifier the anonymous header can render first. Allow the
-    // normal logout wait to finish before deciding a new login is necessary.
+    // On S2 wait for positive proof before deciding a new login is necessary.
     if (!verifyActiveMenu && menuRoot && await menuRoot.locator('[data-an-la="login"]')
       .filter({ visible: true }).first().isVisible().catch(() => false)) {
       throw Object.assign(new Error(`The saved ${label} storefront session is signed out. ${AUTH_REFRESH_INSTRUCTION}`), { code: "AUTH_SIGNED_OUT" });

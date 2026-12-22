@@ -7,7 +7,8 @@ const { ownedAddressSession } = require('../../utils/dstOwnedAddressWrites.cjs')
 const api = 'https://s2-smb-api-cdn.ecom-stg.samsung.com/tokocommercewebservices/v2/pe/users/current/';
 const original = { street: 'QA AUTOMATION TEST', number: '297', department: 'Lima', province: 'Lima', district: 'Ancón' };
 const changed = { ...original, street: original.street + ' B', number: '298' };
-const saved = { id: 'owned', line1: original.street, line2: original.number, region: { name: 'Lima' }, town: 'Lima', district: 'Ancon' };
+const saved = { id: 'owned', line1: original.street, line2: original.number, region: { name: 'Lima' }, town: 'Lima', district: 'Ancon',
+  shippingAddress: true, billingAddress: false, visibleInAddressBook: true };
 const updated = { ...saved, line1: changed.street, line2: changed.number };
 const previous = { ...saved, id: 'existing', line1: 'Existing' };
 
@@ -38,6 +39,36 @@ test('PE rejects pre-existing, replaced, duplicate and partially edited addresse
   for (const rows of [[saved], [{ ...updated, id: 'other' }], [updated, { ...saved, id: 'extra' }],
     [{ ...updated, line2: saved.line2 }], [{ ...updated, line1: saved.line1 }]]) {
     assert.equal(owner.persisted(rows), false);
+  }
+});
+
+test('PE refuses a billing-only marker, role drift or a hidden address even with all five values unchanged', () => {
+  const owner = ownership([previous], original, changed);
+  for (const delta of [{ shippingAddress: false, billingAddress: true }, { billingAddress: true },
+    { shippingAddress: undefined }, { visibleInAddressBook: false }]) {
+    assert.throws(() => owner.pin({ ...saved, ...delta }), /NEW_ADDRESS_REQUIRED/);
+  }
+  owner.pin(saved);
+  assert.equal(owner.persisted([{ ...saved, billingAddress: true }]), false);
+  owner.allowEdit();
+  assert.equal(owner.persisted([{ ...updated, shippingAddress: false, billingAddress: true }]), false);
+});
+
+test('PE refuses cleanup when only a billing copy or a mirrored pair has the QA marker', async () => {
+  const billing = { ...saved, id: 'billing', shippingAddress: false, billingAddress: true };
+  for (const newlySeen of [[billing], [saved, billing]]) {
+    const owner = ownership([previous], original, changed);
+    const reads = { scope: { api }, read: async () => [previous, ...newlySeen],
+      addressRequest: () => ({ method: () => 'GET', url: () => api + 'addresses', allHeaders: async () => ({}) }) };
+    let deletes = 0;
+    const page = { context: () => ({ request: { delete: async () => {
+      deletes += 1;
+      return { ok: () => false };
+    } } }) };
+    const session = ownedAddressSession(page, reads, [previous], [original], owner.owns,
+      { ALLOW_PROFILE_WRITE: '1' }, { timeoutMs: 200 });
+    await assert.rejects(session.cleanup(), /ADDRESS_ROLE_UNPROVEN/);
+    assert.equal(deletes, 0);
   }
 });
 

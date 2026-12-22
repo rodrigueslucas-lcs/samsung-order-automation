@@ -2,14 +2,18 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createAuthState } = require('../../utils/authState');
 
-function scenario({ flicker = false, signedOut = false, logoutVisible = true, attempts = 2, market = 'CO' } = {}) {
+function scenario({ flicker = false, signedOut = false, logoutVisible = true, attempts = 2, market = 'CO', s2 = false, hydrates = false } = {}) {
   let openings = 0;
   let readyChecks = 0;
   let logoutChecks = 0;
   const moves = [];
   const locator = extra => ({ filter() { return this; }, last() { return this; }, first() { return this; }, ...extra });
   const login = locator({ isVisible: async () => signedOut, count: async () => Number(signedOut) });
-  const logout = locator({ waitFor: async () => { logoutChecks++; if (!logoutVisible) throw new Error('no logout'); } });
+  const logout = locator({ waitFor: async () => {
+    logoutChecks++;
+    if (!logoutVisible) throw new Error('no logout');
+    if (hydrates) signedOut = false;
+  } });
   const ready = locator({
     waitFor: async () => {
       if (flicker && openings === 1 && readyChecks++ > 0) throw new Error('menu closed during hydration');
@@ -18,20 +22,31 @@ function scenario({ flicker = false, signedOut = false, logoutVisible = true, at
   });
   const menu = locator({ getByText: () => logout, locator: selector => selector === '[data-an-la="login"]' ? login : locator({ isVisible:async()=>false,count:async()=>0 }) });
   const profile = locator({ waitFor: async () => {}, hover: async () => { openings++; }, click: async () => { throw new Error('must not toggle an open menu'); } });
+  const hostname = s2 ? 'stg2.shop.samsung.com' : 'stg.shop.samsung.com';
   const page = {
-    url: () => `https://stg.shop.samsung.com/${market.toLowerCase()}/`,
+    url: () => `https://${hostname}/${market.toLowerCase()}/`,
     mouse: { move: async (x, y) => moves.push([x, y]) }, keyboard: { press: async () => {} },
     getByRole: () => profile,
-    locator: selector => selector === 'menu-ready' ? ready : menu,
+    locator: selector => selector.startsWith('menu-ready') ? ready : menu,
   };
   const auth = createAuthState({
     authStatePath: 'test-results/unused-auth.json', sessionStoragePath: 'test-results/unused-session.json',
-    hostname: 'stg.shop.samsung.com', validationUrl: page.url(), label: `S1 ${market}`, refreshInstruction: `Refresh ${market} safely.`,
-    profileMenuTrigger: 'hover', authenticatedMenuSelector: 'profile-menu', profileMenuReadySelector: 'menu-ready',
+    hostname, validationUrl: page.url(), label: `${s2 ? 'S2' : 'S1'} ${market}`, refreshInstruction: `Refresh ${market} safely.`,
+    keepAlive: false, profileMenuTrigger: 'hover',
+    authenticatedMenuSelector: s2 ? '[role="menu"].profile-menu' : 'profile-menu', profileMenuReadySelector: 'menu-ready',
     profileMenuOpenAttempts: attempts,
   });
   return { validate: () => auth.validateCurrentPageAuthenticated(page), counts: () => ({ openings, logoutChecks, moves }) };
 }
+
+test('MX S2 runner waits for the hydrated header and rejects conflicting identity controls', async () => {
+  const options = { market: 'MX', s2: true, signedOut: true };
+  const state = scenario({ ...options, hydrates: true });
+  await state.validate();
+  assert.equal(state.counts().logoutChecks, 1);
+  await assert.rejects(scenario(options).validate(), { code: 'AUTH_NOT_PROVEN' });
+  await assert.rejects(scenario({ ...options, logoutVisible: false }).validate(), { code: 'AUTH_SIGNED_OUT' });
+});
 
 test('CO reopens a menu that closes between checks and still proves logout', async () => {
   const state = scenario({ flicker: true });
