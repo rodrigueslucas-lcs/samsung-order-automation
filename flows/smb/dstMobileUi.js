@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import { withDstGuestScenario } from './dstGuestRewards';
 import layout from './qstDesktop.cjs';
+import clMobile from '../cl/dstMobileUi.cjs';
 import { reachClGuestPayment } from '../cl/qstGuestDesktop';
 import { reachPeGuestPayment } from '../pe/storefrontCheckout';
 import { reachMxGuestPayment } from '../../tests/markets/mx/dst/base-store/mxFlows';
@@ -25,7 +26,7 @@ function reachMobileMxPayment(page, config, observeLayout) {
 }
 
 const mobileCases = {
-  'SAM-24834': ['CL', reachClGuestPayment],
+  'SAM-24834': ['CL', (page, cfg, observe) => reachClGuestPayment(page, clMobile.mobileUiProduct(cfg), observe)],
   'SAM-25107': ['PE', (page, cfg, observe) => reachPeGuestPayment(page, cfg, { observeDesktop: observe })],
   'SAM-25015': ['MX', reachMobileMxPayment],
   'SAM-24924': ['CO', (page, cfg, observe, info) => reachCoGuestPayment(page, cfg, observe, {
