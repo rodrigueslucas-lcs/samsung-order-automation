@@ -16,7 +16,17 @@ function readRequired(name) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+const secondUser = `pe-${suffix}-second-user.json`;
+const secondSession = `pe-${suffix}-second-session-storage.json`;
+const hasSecond = [secondUser, secondSession].every(file => fs.existsSync(path.join(authDir, file)));
+if (require('../utils/authMarketSlots.cjs').peSlot() === 'second' && !hasSecond) {
+  throw Error('PE SECOND requires both session artifacts.');
+}
 const bundle = {
+  second: hasSecond ? {
+    storageState: readRequired(secondUser),
+    sessionStorage: readRequired(secondSession),
+  } : null,
   schemaVersion: 1,
   market: "PE",
   environment,

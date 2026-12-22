@@ -18,17 +18,19 @@ const ENV_SUFFIX = ENV_NAME.toLowerCase();
 const ACCOUNT_HOSTNAME = "account.samsung.com";
 const setupUrl = CONFIG.setupUrl?.href || `https://${HOSTNAME}/getcookie.html`;
 const homeUrl = CONFIG.baseUrl.href;
-const profileDir = path.resolve(`playwright/profiles/${ENV_SUFFIX}-pe-qa`);
+const slot = require('../utils/authMarketSlots.cjs').peSlot();
+const profileDir = path.resolve(`playwright/profiles/${ENV_SUFFIX}-pe-${slot === "second" ? "second" : "qa"}`);
 const authDir = path.resolve("playwright/.auth");
-const authFile = path.join(authDir, `pe-${ENV_SUFFIX}-user.json`);
-const sessionStorageFile = path.join(authDir, `pe-${ENV_SUFFIX}-session-storage.json`);
+const slotInfix = slot === "second" ? "-second" : "";
+const authFile = path.join(authDir, `pe-${ENV_SUFFIX}${slotInfix}-user.json`);
+const sessionStorageFile = path.join(authDir, `pe-${ENV_SUFFIX}${slotInfix}-session-storage.json`);
 const interactiveTimeout = Number(process.env.PE_AUTH_INTERACTIVE_TIMEOUT_MS || 600000);
-const manualLogin = process.env.PE_AUTH_MANUAL === "1";
+const manualLogin = slot === "second" || process.env.PE_AUTH_MANUAL === "1";
 
 const { resolveRuntimeCredentials } = require('../utils/pePrimaryCredentials.cjs');
 
 async function connectDedicatedChrome() {
-  return connectAuthBrowser({ chromium, profileDir, market: "pe", environment: ENV_NAME, slot: "primary" });
+  return connectAuthBrowser({ chromium, profileDir, market: "pe", environment: ENV_NAME, slot });
 }
 
 function assertAllowedHost(page, allowed, step) {
@@ -177,6 +179,7 @@ async function loginPeSamsungAccount() {
       }
 
       if (menuState === "signed-out" && manualLogin) {
+        if (slot === "second") await require("../utils/authAccountQr.cjs").openSecondAccountQr(page, { slot });
         console.log(`[auth:login:pe] Samsung Account login is ready in the visible Chrome. Complete login/CAPTCHA/MFA manually; automation will resume after the authenticated PE ${ENV_NAME} return.`);
         page = await waitForManualStorefront(context, page, {
           hostname: HOSTNAME, market: "pe", timeout: interactiveTimeout,

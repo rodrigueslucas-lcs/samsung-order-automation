@@ -4,7 +4,7 @@ const { runNodeScript, verifyIdentity } = require('../../utils/authKeepAliveRunn
 const { cleanCycle } = require('../../utils/authOperationsStore.cjs');
 const { buildModel } = require('../../reporting/auth-operations/model.cjs');const { render } = require('../../reporting/auth-operations/render.cjs');
 const now=Date.parse('2026-10-25T23:00:00Z');const at=new Date(now).toISOString();
-function rows(status='HEALTHY'){return ['mx:primary','mx:second','pe:primary','co:primary','co:second','cl:primary'].map(key=>{const[market,slot]=key.split(':');return{market,slot,status};});}
+function rows(status='HEALTHY'){return ['mx:primary','mx:second','pe:primary','pe:second','co:primary','co:second','cl:primary','cl:second'].map(key=>{const[market,slot]=key.split(':');return{market,slot,status};});}
 function cycle(identities){return{schemaVersion:1,environment:'S2',startedAt:at,finishedAt:at,state:'COMPLETE',identities,events:[],finalized:[]};}
 function model(identities){return buildModel({cycles:[cycle(identities)],environment:'S2',now,scheduler:{status:'RUNNING',intervalMinutes:15}});}
 test('failure reporting emits only a typed enum, never private error text',()=>{
@@ -33,7 +33,7 @@ test('unverified session stays non-healthy in its explicit table row while sched
  const m=model(identities);assert.equal(m.sessions[0].reason,'STOREFRONT_MAINTENANCE');const html=render(m);
  assert.notEqual(m.sessions[0].health,'HEALTHY');const row=html.match(/<tr data-identity="mx:primary">[\s\S]*?<\/tr>/)?.[0];assert.ok(row);assert.doesNotMatch(row,/>HEALTHY</);assert.match(row,/TRANSIENT ERROR/);assert.match(html,/Last verified is the last successful check/);assert.ok(!html.includes('MANUAL ACTION REQUIRED'));
 });
-test('six proven healthy identities clear the unconfirmed banner; real human gates keep their own warning',()=>{
+test('eight proven healthy identities clear the unconfirmed banner; real human gates keep their own warning',()=>{
  assert.ok(!render(model(rows())).includes('AUTHENTICATION NOT CONFIRMED'));
  const identities=rows();identities[0].status='HUMAN_REQUIRED';assert.match(render(model(identities)),/MANUAL ACTION REQUIRED/);
 });

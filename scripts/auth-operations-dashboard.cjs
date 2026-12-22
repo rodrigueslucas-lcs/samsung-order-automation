@@ -46,8 +46,8 @@ function verificationReceipts(sourceRoot, environment) {
     const prefix = path.join(sourceRoot, 'playwright/.auth', market+'-'+environment.toLowerCase()+(slot==='second'?'-second':''));
     const marker = readMetadata(prefix+'-verified.json');
     if (marker?.environment !== environment || marker.hostname !== hostname) continue;
-    // CO and PE encode the slot in the filename only.
-    if ((marker.slot !== undefined || market==='mx' || market==='cl') && marker.slot !== slot) continue;
+    // Legacy PE primary and CO receipts can omit the slot.
+    if ((marker.slot !== undefined || market==='mx' || market==='cl' || (market==='pe' && slot==='second')) && marker.slot !== slot) continue;
     const matches = (suffix, mtime) => {
       const stat = fs.lstatSync(prefix+suffix);
       return stat.isFile() && stat.mtimeMs === mtime;

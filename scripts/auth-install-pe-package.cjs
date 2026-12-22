@@ -30,6 +30,13 @@ function write(name, value) {
   writeJsonAtomically(destination, value);
   try { fs.chmodSync(destination, 0o600); } catch {}
 }
+if (bundle.second && (!bundle.second.storageState || !bundle.second.sessionStorage)) {
+  throw Error('Incomplete PE SECOND session.');
+}
+if (bundle.second) {
+  write(`pe-${suffix}-second-user.json`, bundle.second.storageState);
+  write(`pe-${suffix}-second-session-storage.json`, bundle.second.sessionStorage);
+}
 write(`pe-${suffix}-user.json`, bundle.primary.storageState);
 write(`pe-${suffix}-session-storage.json`, bundle.primary.sessionStorage);
-console.log(`[auth:install:pe] READY · installed PE ${requested} primary session state.`);
+console.log(`[auth:install:pe] READY · installed PE ${requested} session package.`);

@@ -152,7 +152,7 @@ for (const market of ['mx', 'pe', 'co', 'cl']) for (const environment of ['S1', 
   test(`${market} ${environment} operator forwards environment and supported identity slot to every phase`, async () => {
     const calls = [], pending = [];
     const upper = market.toUpperCase();
-    const runtime = { env: { [`${upper}_QST_ENVIRONMENT`]: environment, [`${upper}_AUTH_SLOT`]: market === 'pe' ? 'primary' : 'second' }, exitCode: 0 };
+    const runtime = { env: { [`${upper}_QST_ENVIRONMENT`]: environment, [`${upper}_AUTH_SLOT`]: 'second' }, exitCode: 0 };
     vm.runInNewContext(fs.readFileSync(`scripts/auth-refresh-${market}.cjs`, 'utf8'), {
       process: runtime, console: { log() {}, error() {} }, require: name => {
         assert.equal(name, '../utils/authRefreshRunner.cjs');
@@ -165,8 +165,8 @@ for (const market of ['mx', 'pe', 'co', 'cl']) for (const environment of ['S1', 
     assert.equal(calls.length, 3);
     for (const call of calls) {
       assert.equal(call.env[`${upper}_QST_ENVIRONMENT`], environment);
-      assert.equal(call.env[`${upper}_AUTH_SLOT`], market === 'pe' ? 'primary' : 'second');
-      if (market !== 'pe') assert.equal(call.env[`${upper}_AUTH_MANUAL`], '1');
+      assert.equal(call.env[`${upper}_AUTH_SLOT`], 'second');
+      assert.equal(call.env[`${upper}_AUTH_MANUAL`], '1');
     }
   });
 }

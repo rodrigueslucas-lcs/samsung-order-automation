@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 const { writeJsonAtomically } = require('./atomicJson');
 const { VERIFICATION_ISSUES } = require('./authVerificationResult.cjs');
 
-const SLOTS = Object.freeze({ mx: ['primary', 'second'], pe: ['primary'], co: ['primary', 'second'], cl: ['primary'] });
+const { SLOTS } = require('./authMarketSlots.cjs');
 const STATUSES = new Set(['VERIFYING', 'HEALTHY', 'NEEDS_REFRESH', 'REFRESHING', 'RECOVERED', 'REFRESHED', 'HUMAN_REQUIRED', 'HANDOFF_ENDED', 'WAITING_PRIMARY', 'BUSY', 'FAILED', 'TRANSIENT_ERROR', 'UNPROVEN']);
 const FINAL_STATUSES = new Set(['READY', 'PACKAGE_FAILED', 'PUBLISH_FAILED', 'BROWSER_CLOSE_FAILED', 'SKIPPED']);
 const FILE = /^cycle-\d{13}-[a-f0-9-]{36}\.json$/;

@@ -3,11 +3,11 @@ test('Windows task runs immediately on user logon and every 15 minutes, without 
  const xml=buildTaskXml({root:'C:/QA & Test',executable:'C:/Node/node.exe',userSid:'S-1-5-21-123',start:new Date('2026-10-23T20:00:00Z')});
  assert.match(xml,/<Interval>PT15M<\/Interval>/);assert.match(xml,/<LogonTrigger><Enabled>true<\/Enabled><UserId>S-1-5-21-123<\/UserId><\/LogonTrigger>/);assert.match(xml,/<MultipleInstancesPolicy>IgnoreNew<\/MultipleInstancesPolicy>/);assert.match(xml,/<LogonType>InteractiveToken<\/LogonType>/);assert.match(xml,/--scheduled/);assert.match(xml,/&amp;/);assert.doesNotMatch(xml,/Password|apiToken|JENKINS_API_TOKEN/);assert.match(xml,/<ExecutionTimeLimit>PT75M/);
 });
-test('task ceiling covers six invalid identities without cutting off the SECOND recovery wave',()=>{
+test('task ceiling covers eight invalid identities without cutting off the SECOND recovery wave',()=>{
  const xml=buildTaskXml({userSid:'S-1-5-21-123'});
  const ceiling=Number(/<ExecutionTimeLimit>PT(\d+)M/.exec(xml)[1]);
- const verifyMinutes=Math.ceil(6/3)*2*4;
- const recoveryMinutes=(Math.ceil(4/2)+Math.ceil(2/2))*15;
+ const verifyMinutes=Math.ceil(8/4)*3*4;
+ const recoveryMinutes=(Math.ceil(4/4)+Math.ceil(4/4))*15;
  const finalizeMinutes=1+2;
  assert.ok(ceiling>verifyMinutes+recoveryMinutes+finalizeMinutes);
  assert.ok(ceiling<=90,'task remains bounded');
@@ -15,7 +15,7 @@ test('task ceiling covers six invalid identities without cutting off the SECOND 
 });
 test('scheduler cannot be enabled using only unit tests or partial CL/PE evidence',()=>{
  assert.throws(()=>assertHomologated({environment:'S2',ok:true,identities:[{market:'cl',slot:'primary',status:'HEALTHY'}]},'S2'));
- const identities=['mx:primary','mx:second','pe:primary','co:primary','co:second','cl:primary'].map(id=>{const [market,slot]=id.split(':');return {market,slot,status:'HEALTHY',audit:{accountPages:0,statePersisted:true}};});
+ const identities=['mx:primary','mx:second','pe:primary','pe:second','co:primary','co:second','cl:primary','cl:second'].map(id=>{const [market,slot]=id.split(':');return {market,slot,status:'HEALTHY',audit:{accountPages:0,statePersisted:true}};});
  const summary={environment:'S2',ok:true,identities,generatedAt:new Date().toISOString(),finalized:['mx','pe','co','cl'].map(market=>({market,status:'READY'}))};assert.doesNotThrow(()=>assertHomologated(summary,'S2'));
  summary.identities[0].audit.accountPages=1;assert.throws(()=>assertHomologated(summary,'S2'));
 });

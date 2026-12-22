@@ -3,7 +3,7 @@ const path = require('node:path');
 const { writeJsonAtomically } = require('./atomicJson');
 const { completeAccountLogin, closeRejectedAccountWindow } = require('./authAccountLogin.cjs');
 const { openAuthProfile } = require('./authStorefrontReady.cjs');
-const SLOTS = {mx:['primary','second'],pe:['primary'],co:['primary','second'],cl:['primary']};
+const { SLOTS } = require('./authMarketSlots.cjs');
 
 function credentialsForHandoff({market,slot}, {env=process.env,authRoot=path.resolve('playwright/.auth'),read=fs.readFileSync}={}) {
   if(!Object.hasOwn(SLOTS,market)||!SLOTS[market].includes(slot))return null;

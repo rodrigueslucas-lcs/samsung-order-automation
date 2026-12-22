@@ -11,6 +11,7 @@ function launch(market,environment,managed,slot='primary'){
   URL,console:{log:line=>output.push(line),error:()=>assert.fail('launcher error')},
   process:{platform:'win32',env:{LOCALAPPDATA:'C:/fixture',SAMSUNG_AUTH_MANAGED:managed?'1':'0',[`${market.toUpperCase()}_AUTH_SLOT`]:slot}},
   require:name=>{
+   if(name.includes('authMarketSlots'))return {peSlot:()=>require('../../utils/authMarketSlots.cjs').peSlot({PE_AUTH_SLOT:slot})};
    if(name==='node:fs')return {mkdirSync(){},existsSync:()=>true};
    if(name==='node:path')return path;
    if(name==='node:child_process')return {spawn:(_command,values)=>{args=values;return child;},spawnSync:()=>({status:0})};
@@ -41,7 +42,7 @@ for(const market of ['mx','pe','co'])for(const environment of ['S1','S2'])for(co
  if(managed){assert.match(r.output,/refresh will continue automatically/);assert.doesNotMatch(r.output,/Complete these steps manually|Run:.*auth:export/);}
  else assert.match(r.output,new RegExp(`auth:export:${market}`));
 });
-for(const market of ['mx','co'])for(const environment of ['S1','S2'])test(`${market} ${environment} managed SECOND retains its dedicated identity`,()=>{
+for(const market of ['mx','pe','co','cl'])for(const environment of ['S1','S2'])test(`${market} ${environment} managed SECOND retains its dedicated identity`,()=>{
  const r=launch(market,environment,true,'second');
  if(market==='mx')assert.equal(r.args.at(-1),'about:blank');
  assert.ok(r.args.some(arg=>arg.startsWith('--user-data-dir=')&&arg.endsWith(`${environment.toLowerCase()}-${market}-second`)));

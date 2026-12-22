@@ -1,10 +1,7 @@
 const { spawn } = require('node:child_process');
 
-const SUPPORTED_MARKETS = Object.freeze(['mx', 'pe', 'co', 'cl']);
-const SLOT_MARKETS = Object.freeze({
-  primary: Object.freeze(['mx', 'pe', 'co', 'cl']),
-  second: Object.freeze(['mx', 'co']),
-});
+const { markets: SUPPORTED_MARKETS } = require('./authMarketSlots.cjs');
+const SLOT_MARKETS = Object.freeze({ primary: SUPPORTED_MARKETS, second: SUPPORTED_MARKETS });
 
 function normalizeEnvironment(value) {
   const environment = String(value || 'S2').trim().toUpperCase();

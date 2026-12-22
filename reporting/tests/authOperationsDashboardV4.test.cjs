@@ -22,7 +22,7 @@ const primary = [
 function model({ action = false } = {}) {
   return {
     environment: 'S2', generatedAt: '2026-11-04T18:00:00.000Z',
-    sessions: [['mx','primary'],['mx','second'],['pe','primary'],['co','primary'],['co','second'],['cl','primary']].map(([market,slot]) => ({
+    sessions: [['mx','primary'],['mx','second'],['pe','primary'],['pe','second'],['co','primary'],['co','second'],['cl','primary'],['cl','second']].map(([market,slot]) => ({
       market, environment: 'S2', slot, health: 'HEALTHY',
       operation: 'IDLE', bundle: 'SAME', jenkins: 'UPDATED',
     })),
@@ -46,9 +46,9 @@ test('S2 summary renders four named primary EPP programmes and keeps alternative
   const html = view(model(), {}, helpers);
   assert.match(html, /class="kpi health-kpi green"/);
   assert.match(html, /<p>Base Store<\/p>/);
-  assert.match(html, /6<em> \/ 6 healthy<\/em>/);
+  assert.match(html, /8<em> \/ 8 healthy<\/em>/);
   assert.match(html, /aria-label="Base Store identities"/);
-  assert.equal((html.match(/data-identity="/g) || []).length, 6);
+  assert.equal((html.match(/data-identity="/g) || []).length, 8);
   assert.match(html, /SECOND/);
   assert.match(html, /FIRST/);
   assert.ok(html.indexOf('<p>Base Store</p>') < html.indexOf("epp-primary-kpi"));

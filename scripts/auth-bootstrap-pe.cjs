@@ -7,10 +7,12 @@ const { getPeQstConfig } = require("../config/markets/pe");
 const config = getPeQstConfig();
 const envSuffix = config.environment.toLowerCase();
 const HOSTNAME = config.baseUrl.hostname;
-const profileDir = path.resolve(`playwright/profiles/${envSuffix}-pe-qa`);
+const slot = require('../utils/authMarketSlots.cjs').peSlot();
+const profileDir = path.resolve(`playwright/profiles/${envSuffix}-pe-${slot === "second" ? "second" : "qa"}`);
 const authDir = path.resolve("playwright/.auth");
-const authFile = path.join(authDir, `pe-${envSuffix}-user.json`);
-const sessionStorageFile = path.join(authDir, `pe-${envSuffix}-session-storage.json`);
+const slotInfix = slot === "second" ? "-second" : "";
+const authFile = path.join(authDir, `pe-${envSuffix}${slotInfix}-user.json`);
+const sessionStorageFile = path.join(authDir, `pe-${envSuffix}${slotInfix}-session-storage.json`);
 const devToolsActivePortFile = path.join(profileDir, "DevToolsActivePort");
 
 let currentStep = `starting ${config.environment} PE export`;

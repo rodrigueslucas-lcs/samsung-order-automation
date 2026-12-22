@@ -5,7 +5,8 @@ const { getPeQstConfig } = require("../config/markets/pe");
 
 const config = getPeQstConfig();
 const envSuffix = config.environment.toLowerCase();
-const profileDir = path.resolve(`playwright/profiles/${envSuffix}-pe-qa`);
+const slot = require('../utils/authMarketSlots.cjs').peSlot();
+const profileDir = path.resolve(`playwright/profiles/${envSuffix}-pe-${slot === "second" ? "second" : "qa"}`);
 const launchUrl = config.setupUrl?.href || config.baseUrl.href;
 
 fs.mkdirSync(profileDir, { recursive: true });
@@ -53,7 +54,7 @@ chrome.once("error", (error) => {
 chrome.once("spawn", () => {
   chrome.unref();
   if (process.env.SAMSUNG_AUTH_MANAGED === "1") {
-    console.log(`[auth:login:pe] maximized ${config.environment} primary Chrome opened; refresh will continue automatically.`);
+    console.log(`[auth:login:pe] maximized ${config.environment} ${slot} Chrome opened; refresh will continue automatically.`);
     return;
   }
   console.log(`A maximized Chrome window was opened with the dedicated ${config.environment} PE QA profile.`);

@@ -5,7 +5,7 @@ const quiet = () => {};
 
 test('PE and CL finalize and release while MX and CO SECOND wait for the operator',async()=>{
   const s=cycleFixture();let release;const gate=new Promise(resolve=>{release=resolve;});
-  s.deps.verify=async identity=>({...identity,status:identity.slot==='second'?'NEEDS_REFRESH':'HEALTHY'});
+  s.deps.verify=async identity=>({...identity,status:identity.slot==='second'&&['mx','co'].includes(identity.market)?'NEEDS_REFRESH':'HEALTHY'});
   s.deps.recover=async identity=>{s.calls.push(`refresh:${identity.market}:${identity.slot}`);await gate;return{...identity,status:'RECOVERED'};};
   const running=runKeepAliveCycle({},s.deps);
   try{
@@ -102,18 +102,18 @@ test('missed interval checks never initiate login, consume security retries or r
   s.saved.set('co',{human:{second:true}});
   const result = await runKeepAliveCycle({verifyOnly:true},s.deps);
   assert.equal(result.ok,false);
-  assert.equal(s.calls.filter(c=>c.startsWith('verify:')).length,6);
+  assert.equal(s.calls.filter(c=>c.startsWith('verify:')).length,8);
   assert.equal(s.calls.filter(c=>c.startsWith('release:')).length,4);
   assert.ok(!s.calls.some(c=>/^(refresh|resume|finalize):/.test(c)));
   assert.deepEqual(s.saved.get('pe').securityBlocks.primary,denial);
   assert.equal(s.saved.get('co').human.second,true);
 });
-test('all six HEALTHY identities verify in parallel without login, package each market and release leases last', async () => {
+test('all eight HEALTHY identities verify in parallel without login, package each market and release leases last', async () => {
   const s = cycleFixture(); const result = await runKeepAliveCycle({}, s.deps);
-  assert.equal(result.ok, true); assert.equal(result.identities.length, 6); assert.equal(result.finalized.length, 4);
+  assert.equal(result.ok, true); assert.equal(result.identities.length, 8); assert.equal(result.finalized.length, 4);
   assert.ok(!s.calls.some(c => c.startsWith('refresh:')));
   for (const market of ['mx','pe','co','cl']) assert.ok(s.calls.indexOf('release:' + market) > s.calls.indexOf('finalize:' + market));
-  assert.ok(!s.calls.includes('verify:pe:second')); assert.ok(!s.calls.includes('verify:cl:second'));
+  assert.ok(s.calls.includes('verify:pe:second')); assert.ok(s.calls.includes('verify:cl:second'));
 });
 for (const [codes, expected, attempts] of [[[0], 'HEALTHY', 1], [[20,0], 'HEALTHY',2], [[20,20],'NEEDS_REFRESH',2], [[21,21],'TRANSIENT_ERROR',2], [[20,21],'UNPROVEN',2], [[1,1],'UNPROVEN',2]]) {
   test(`strict verifies ${codes.join('/')} produce ${expected}`, async () => {
@@ -175,12 +175,12 @@ test('market BUSY is not reported as READY and never verifies its profiles', asy
   const result = await runKeepAliveCycle({}, s.deps);
   assert.equal(result.ok, false); assert.equal(result.busy.length, 2); assert.ok(!s.calls.includes('verify:mx:primary')); assert.equal(result.finalized.filter(r => r.status === 'READY').length, 3);
 });
-for (const market of ['mx','co']) for (const environment of ['S1','S2']) test(`${market} ${environment} SECOND stays isolated`, () => {
+for (const market of ['mx','pe','co','cl']) for (const environment of ['S1','S2']) test(`${market} ${environment} SECOND stays isolated`, () => {
   const env = identityEnv(market, environment, 'second', { MX_AUTH_SLOT: 'primary', [`${market.toUpperCase()}_AUTH_AUTO_RENEW`]:'1' });
   assert.equal(env[`${market.toUpperCase()}_AUTH_SLOT`], 'second'); assert.equal(env[`${market.toUpperCase()}_AUTH_AUTO_RENEW`], '0');
   if (market === 'co') assert.equal(env.MX_AUTH_SLOT, undefined);
 });
-for (const market of ['pe','cl']) test(`${market} rejects SECOND`, () => assert.throws(() => identityEnv(market, 'S2', 'second')));
+test('unknown account slots are rejected', () => assert.throws(() => identityEnv('pe', 'S2', 'other')));
 function finalFixture({ same = true, packageCode = 0, publishCode = 0 } = {}) {
   const calls = [], saves = [];
   return { calls, saves, options: { market:'mx', environment:'S2', publish:true, env:{}, state:{publishedContentHash:same?'content':'old'}, beforeHash:'file-before' },
@@ -202,13 +202,13 @@ test('disabled publishing does not acknowledge the bundle as sent', async () => 
 
 test('explicit CL/PE scope never verifies, recovers, packages or leases MX/CO', async () => {
   const s=cycleFixture();const result=await runKeepAliveCycle({markets:['cl','pe']},s.deps);
-  assert.equal(result.ok,true);assert.deepEqual(result.identities.map(r=>r.market).sort(),['cl','pe']);
+  assert.equal(result.ok,true);assert.deepEqual(result.identities.map(r=>r.market+':'+r.slot).sort(),['cl:primary','cl:second','pe:primary','pe:second']);
   assert.ok(s.calls.every(c=>!/:mx(?::|$)|:co(?::|$)/.test(c)));
 });
 for(const audit of [undefined,{accountPages:1,statePersisted:true},{accountPages:0,statePersisted:false}])test('zero exit without strict audit cannot masquerade as HEALTHY '+JSON.stringify(audit),async()=>{const result=await verifyIdentity(id,{acquire:()=>()=>{},runScript:async()=>({code:0,audit}),pause:async()=>{},log:quiet});assert.equal(result.status,'UNPROVEN');});
 test('parallelism is bounded while queued operations are preserved after errors',async()=>{const {limitConcurrency}=require('../../utils/authKeepAliveRunner.cjs');const lane=limitConcurrency(2);let active=0,peak=0,finished=0;const results=await Promise.allSettled(Array.from({length:6},(_,i)=>lane(async()=>{active++;peak=Math.max(peak,active);try{await new Promise(r=>setTimeout(r,5));if(i===1)throw Error('fixture');finished++;}finally{active--;}})));assert.equal(peak,2);assert.equal(finished,5);assert.equal(results.filter(r=>r.status==='rejected').length,1);});
 test('all FIRST recoveries finish before any SECOND login begins',async()=>{const s=cycleFixture('NEEDS_REFRESH');let primary=0;s.deps.recover=async identity=>{if(identity.slot==='second')assert.equal(primary,4);else primary++;return {...identity,status:'RECOVERED'};};const result=await runKeepAliveCycle({},s.deps);assert.equal(result.ok,true);});
-test('pending FIRST human gate defers SECOND login windows',async()=>{const s=cycleFixture('NEEDS_REFRESH');s.deps.recover=async identity=>{assert.equal(identity.slot,'primary');return {...identity,status:'HUMAN_REQUIRED'};};const result=await runKeepAliveCycle({},s.deps);assert.equal(result.identities.filter(r=>r.status==='WAITING_PRIMARY').length,2);});
+test('pending FIRST human gate defers SECOND login windows',async()=>{const s=cycleFixture('NEEDS_REFRESH');s.deps.recover=async identity=>{assert.equal(identity.slot,'primary');return {...identity,status:'HUMAN_REQUIRED'};};const result=await runKeepAliveCycle({},s.deps);assert.equal(result.identities.filter(r=>r.status==='WAITING_PRIMARY').length,4);});
 for(const market of ['mx','pe','co','cl'])for(const environment of ['S1','S2'])test(`${market} ${environment} human wait retains ten minutes for password continuation after CAPTCHA`,async()=>{await recoverIdentity({market,environment,slot:'primary',env:{}},{securityGate:async()=>null,runScript:async(_script,env,options)=>{assert.equal(env[market.toUpperCase()+'_AUTH_INTERACTIVE_TIMEOUT_MS'],'600000');assert.equal(options.timeoutMs,900000);return{code:2,handoff:{passwordAttempted:false,emailPhase:'CHALLENGE'}};},log(){}});});
 
 test('completed child handoff audit is persisted before another market finishes its human wait',async()=>{const s=cycleFixture('NEEDS_REFRESH');let finish;const waiting=new Promise(resolve=>finish=resolve);s.deps.recover=async(identity,{onEvent})=>{onEvent({market:identity.market,slot:identity.slot,status:'HUMAN_REQUIRED'});if(identity.market==='cl')await waiting;return {...identity,env:undefined,status:'FAILED',humanPending:true,passwordAttempted:false,emailPhase:'CHALLENGE'};};const running=runKeepAliveCycle({markets:['pe','cl']},s.deps);try{await new Promise(resolve=>setImmediate(resolve));assert.equal(s.saved.get('pe').handoff.primary.passwordAttempted,false);assert.equal(s.saved.get('pe').handoff.primary.emailPhase,'CHALLENGE');}finally{finish();await running;}});
@@ -231,13 +231,13 @@ test('overnight lifecycle recovers after an expired handoff without treating net
 
 test('closed security denial remains blocked across cycles and cannot restart login',async()=>{const s=cycleFixture('NEEDS_REFRESH');s.saved.set('pe',{human:{primary:true}});let visible=true;s.deps.captureBrowser=async id=>id.market==='pe'?{closeSecurityBlocked:async persist=>{if(!visible)return false;await persist();visible=false;return true;},dispose:async()=>{}}:null;s.deps.recover=async id=>{if(id.market==='pe')assert.fail('closed denial must not restart login');return{...id,status:'RECOVERED'};};for(let cycle=0;cycle<2;cycle++){const result=await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(result.identities[0].reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');assert.equal(visible,false);assert.equal(s.saved.get('pe').securityBlocks.primary.reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');}});
 
-test('closed security gate does not prevent independent SECOND recovery',async()=>{const s=cycleFixture('NEEDS_REFRESH');s.saved.set('pe',{securityBlocks:{primary:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED'}}});s.deps.captureBrowser=async()=>null;s.deps.recover=async id=>{assert.notEqual(id.market,'pe');return{...id,status:'RECOVERED'};};const result=await runKeepAliveCycle({markets:['mx','pe','co']},s.deps);assert.ok(result.identities.filter(i=>i.slot==='second').every(i=>i.status==='RECOVERED'));assert.equal(s.saved.get('pe').human.primary,undefined);});
+test('closed security gate does not prevent independent SECOND recovery',async()=>{const s=cycleFixture('NEEDS_REFRESH');s.saved.set('pe',{securityBlocks:{primary:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED'}}});s.deps.captureBrowser=async()=>null;s.deps.recover=async id=>{assert.notEqual(id.market+':'+id.slot,'pe:primary');return{...id,status:'RECOVERED'};};const result=await runKeepAliveCycle({markets:['mx','pe','co']},s.deps);assert.ok(result.identities.filter(i=>i.slot==='second').every(i=>i.status==='RECOVERED'));assert.equal(s.saved.get('pe').human.primary,undefined);});
 
-test('explicit reviewed recovery rechecks an old security denial once and can recover without scheduled replay',async()=>{const s=cycleFixture('NEEDS_REFRESH');s.saved.set('pe',{securityBlocks:{primary:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:'2026-11-01T00:00:00Z'}}});let attempts=0;s.deps.captureBrowser=async()=>null;s.deps.recover=async id=>{attempts++;return{...id,status:'RECOVERED'};};const result=await runKeepAliveCycle({markets:['pe'],retrySecurityBlocked:true},s.deps);assert.equal(result.identities[0].status,'RECOVERED');assert.equal(attempts,1);assert.equal(s.saved.get('pe').securityReview.primary,undefined);assert.equal(s.saved.get('pe').securityBlocks.primary,undefined);});
+test('explicit reviewed recovery rechecks an old security denial once and can recover without scheduled replay',async()=>{const s=cycleFixture();s.deps.verify=async id=>({...id,status:id.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'});s.saved.set('pe',{securityBlocks:{primary:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:'2026-11-01T00:00:00Z'}}});let attempts=0;s.deps.captureBrowser=async()=>null;s.deps.recover=async id=>{attempts++;return{...id,status:'RECOVERED'};};const result=await runKeepAliveCycle({markets:['pe'],retrySecurityBlocked:true},s.deps);assert.equal(result.identities[0].status,'RECOVERED');assert.equal(attempts,1);assert.equal(s.saved.get('pe').securityReview.primary,undefined);assert.equal(s.saved.get('pe').securityBlocks.primary,undefined);});
 
-test('automatic Base security recovery waits one hour and is not repeated after a second denial',async()=>{const s=cycleFixture('NEEDS_REFRESH');const clock=Date.parse('2026-11-09T12:00:00Z');s.deps.now=()=>clock;s.saved.set('pe',{securityBlocks:{primary:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:new Date(clock-7200000).toISOString()}}});s.deps.captureBrowser=async()=>null;let attempts=0;s.deps.recover=async id=>{attempts++;s.saved.get('pe').securityBlocks.primary={reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:new Date(clock).toISOString()};return{...id,status:'HUMAN_REQUIRED',reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',humanPending:false};};await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(attempts,1);await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(attempts,1);assert.ok(s.saved.get('pe').securityReview.primary.automaticAttemptedAt);});
+test('automatic Base security recovery waits one hour and is not repeated after a second denial',async()=>{const s=cycleFixture();s.deps.verify=async id=>({...id,status:id.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'});const clock=Date.parse('2026-11-09T12:00:00Z');s.deps.now=()=>clock;s.saved.set('pe',{securityBlocks:{primary:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:new Date(clock-7200000).toISOString()}}});s.deps.captureBrowser=async()=>null;let attempts=0;s.deps.recover=async id=>{attempts++;s.saved.get('pe').securityBlocks.primary={reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:new Date(clock).toISOString()};return{...id,status:'HUMAN_REQUIRED',reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',humanPending:false};};await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(attempts,1);await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(attempts,1);assert.ok(s.saved.get('pe').securityReview.primary.automaticAttemptedAt);});
 
-test('child-recorded provider denial survives parent checkpoint finalization',async()=>{const s=cycleFixture('NEEDS_REFRESH');let attempts=0;s.deps.captureBrowser=async()=>null;s.deps.recover=async id=>{attempts++;s.saved.set(id.market,{...s.saved.get(id.market),securityBlocks:{[id.slot]:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:new Date().toISOString()}}});return{...id,status:'HUMAN_REQUIRED',reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',humanPending:true};};await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(s.saved.get('pe').securityBlocks.primary.reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');assert.equal(s.saved.get('pe').human.primary,undefined);await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(attempts,1);});
+test('child-recorded provider denial survives parent checkpoint finalization',async()=>{const s=cycleFixture();s.deps.verify=async id=>({...id,status:id.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'});let attempts=0;s.deps.captureBrowser=async()=>null;s.deps.recover=async id=>{attempts++;s.saved.set(id.market,{...s.saved.get(id.market),securityBlocks:{[id.slot]:{reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',at:new Date().toISOString()}}});return{...id,status:'HUMAN_REQUIRED',reason:'SAMSUNG_ACCOUNT_SECURITY_BLOCKED',humanPending:true};};await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(s.saved.get('pe').securityBlocks.primary.reason,'SAMSUNG_ACCOUNT_SECURITY_BLOCKED');assert.equal(s.saved.get('pe').human.primary,undefined);await runKeepAliveCycle({markets:['pe']},s.deps);assert.equal(attempts,1);});
 
 for(const [codes,expected] of [[[22,20,20],'NEEDS_REFRESH'],[[21,20,20],'NEEDS_REFRESH'],[[22,20,0],'HEALTHY'],[[21,20,21],'UNPROVEN'],[[22,20,22],'UNPROVEN']])test('startup inconclusive then signed-out gets one bounded confirmation '+codes.join(','),async()=>{let n=0;const result=await verifyIdentity(id,{acquire:()=>()=>{},runScript:async()=>{const code=codes[n++];return{code,diagnostic:code===20?"SIGNED_OUT":undefined,audit:code===0?{accountPages:0,statePersisted:true}:undefined};},pause:async()=>{},log:quiet});assert.equal(result.status,expected);assert.equal(n,3);if(expected==='NEEDS_REFRESH'){assert.deepEqual(result.verifyCodes.slice(-2),[20,20]);assert.equal(result.reason,'SIGNED_OUT');}});
 
@@ -245,7 +245,7 @@ for(const status of ['PACKAGE_FAILED','PUBLISH_FAILED'])test('healthy retained B
 
 test('healthy PE and CL close/publish/release while another FIRST awaits human verification',async()=>{const s=cycleFixture();let release;const gate=new Promise(r=>{release=r;});s.deps.verify=async identity=>({...identity,status:identity.market==='mx'&&identity.slot==='primary'?'NEEDS_REFRESH':'HEALTHY'});s.deps.recover=async identity=>{await gate;return{...identity,status:'RECOVERED'};};const running=runKeepAliveCycle({},s.deps);try{for(let i=0;i<50&&!s.calls.includes('release:cl');i++)await new Promise(r=>setImmediate(r));for(const m of ['pe','cl']){assert.ok(s.calls.includes('finalize:'+m));assert.ok(s.calls.includes('release:'+m));}assert.ok(!s.calls.includes('release:mx'));}finally{release();}assert.equal((await running).ok,true);for(const m of ['pe','cl'])assert.equal(s.calls.filter(x=>x==='finalize:'+m).length,1);});
 
-test('a PE disposal failure preserves proven session health and cannot abort other markets',async()=>{const s=cycleFixture();s.deps.captureBrowser=async({market})=>market==='pe'?{fingerprint:'owned-pe',closeVerified:async()=>{},dispose:async()=>{throw Error('fixture cleanup');}}:null;const r=await runKeepAliveCycle({},s.deps);assert.equal(r.identities.filter(x=>x.status==='HEALTHY').length,6);assert.equal(r.finalized.find(x=>x.market==='pe').status,'BROWSER_CLOSE_FAILED');assert.equal(r.finalized.filter(x=>x.status==='READY').length,3);assert.equal(r.ok,false);});
+test('a PE disposal failure preserves proven session health and cannot abort other markets',async()=>{const s=cycleFixture();s.deps.captureBrowser=async({market})=>market==='pe'?{fingerprint:'owned-pe',closeVerified:async()=>{},dispose:async()=>{throw Error('fixture cleanup');}}:null;const r=await runKeepAliveCycle({},s.deps);assert.equal(r.identities.filter(x=>x.status==='HEALTHY').length,8);assert.equal(r.finalized.find(x=>x.market==='pe').status,'BROWSER_CLOSE_FAILED');assert.equal(r.finalized.filter(x=>x.status==='READY').length,3);assert.equal(r.ok,false);});
 
 test('a CL FIRST challenge does not hold an independently verified MX pair or start a CO SECOND login', async () => {
   const s = cycleFixture();
@@ -273,8 +273,8 @@ test('a CL FIRST challenge does not hold an independently verified MX pair or st
     assert.ok(!s.calls.includes('finalize:co'));
   } finally { resume(); }
   assert.equal((await cycle).ok,true);
-  assert.equal(checked.length,6);
-  assert.equal(new Set(checked).size,6);
+  assert.equal(checked.length,8);
+  assert.equal(new Set(checked).size,8);
   for (const market of ['co','mx']) {
     for (const action of ['finalize','release']) assert.equal(s.calls.filter(v=>v===action+':'+market).length,1);
   }

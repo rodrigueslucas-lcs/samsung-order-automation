@@ -151,6 +151,7 @@ async function exportState(context, page) {
     if (existingAccountPage) {
       console.log("[auth:login:cl] resuming the existing Samsung Account tab; preserving login/CAPTCHA/MFA");
       await maximizeClWindow(page);
+      if (manual && slot === "second") await require("../utils/authAccountQr.cjs").openSecondAccountQr(page, { slot });
       if (!manual) await completeAccountLogin(page, { market: "cl", hostname: config.baseUrl.hostname, credentials: readCredentials, timeout: interactiveTimeout });
       page = await waitForClAuthenticatedReturn(context, { hostname: config.baseUrl.hostname, accountPage: existingAccountPage, readAccountState: accountState, timeout: interactiveTimeout });
       await exportState(context, page);
@@ -226,6 +227,7 @@ async function exportState(context, page) {
       }
 
       if (manual) {
+        if (slot === "second" && accountPage) await require("../utils/authAccountQr.cjs").openSecondAccountQr(accountPage, { slot });
         console.log("[auth:login:cl] Complete Samsung Account login/CAPTCHA/MFA manually in the opened browser.");
       } else if (new URL(page.url()).hostname === accountHostname) {
         await completeAccountLogin(page, { market: "cl", hostname: config.baseUrl.hostname, credentials, timeout: interactiveTimeout });

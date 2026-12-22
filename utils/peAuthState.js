@@ -7,9 +7,11 @@ const { getPeQstConfig, targetEnvironment } = require("../config/markets/pe");
 
 const PE_ENVIRONMENT = targetEnvironment();
 const PE_AUTH_SUFFIX = PE_ENVIRONMENT.toLowerCase();
-const PE_AUTH_STATE_PATH = path.resolve(`playwright/.auth/pe-${PE_AUTH_SUFFIX}-user.json`);
-const PE_AUTH_SESSION_STORAGE_PATH = path.resolve(`playwright/.auth/pe-${PE_AUTH_SUFFIX}-session-storage.json`);
-const PE_VERIFIED_STATE_PATH = path.resolve(`playwright/.auth/pe-${PE_AUTH_SUFFIX}-verified.json`);
+const PE_AUTH_SLOT = require("./authMarketSlots.cjs").peSlot();
+const slotInfix = PE_AUTH_SLOT === "second" ? "-second" : "";
+const PE_AUTH_STATE_PATH = path.resolve(`playwright/.auth/pe-${PE_AUTH_SUFFIX}${slotInfix}-user.json`);
+const PE_AUTH_SESSION_STORAGE_PATH = path.resolve(`playwright/.auth/pe-${PE_AUTH_SUFFIX}${slotInfix}-session-storage.json`);
+const PE_VERIFIED_STATE_PATH = path.resolve(`playwright/.auth/pe-${PE_AUTH_SUFFIX}${slotInfix}-verified.json`);
 
 function hasPeAuthState() {
   return fs.existsSync(PE_AUTH_STATE_PATH) && fs.existsSync(PE_AUTH_SESSION_STORAGE_PATH);
@@ -40,6 +42,7 @@ function getPeAuthState(environment = process.env) {
     loginScript: "scripts/auth-login-pe.cjs",
     autoRenewEnv: "PE_AUTH_AUTO_RENEW",
     env: {
+      PE_AUTH_SLOT,
       PE_QST_ENVIRONMENT: config.environment,
       PE_STOREFRONT_URL: config.baseUrl.href,
       ...(config.setupUrl ? { PE_SETUP_URL: config.setupUrl.href } : {}),
@@ -53,6 +56,7 @@ function markPeAuthStateVerified() {
   fs.mkdirSync(path.dirname(PE_VERIFIED_STATE_PATH), { recursive: true });
   writeJsonAtomically(PE_VERIFIED_STATE_PATH, {
     environment: PE_ENVIRONMENT,
+    slot: PE_AUTH_SLOT,
     hostname: getPeQstConfig().baseUrl.hostname,
     verifiedAt: new Date().toISOString(),
     authStateMtimeMs: fs.statSync(auth.AUTH_STATE_PATH).mtimeMs,
@@ -66,6 +70,7 @@ function hasVerifiedPeAuthState() {
   try {
     const marker = JSON.parse(fs.readFileSync(PE_VERIFIED_STATE_PATH, "utf8"));
     return marker.environment === PE_ENVIRONMENT &&
+      (marker.slot || "primary") === PE_AUTH_SLOT &&
       marker.hostname === getPeQstConfig().baseUrl.hostname &&
       marker.authStateMtimeMs === fs.statSync(auth.AUTH_STATE_PATH).mtimeMs &&
       marker.sessionStorageMtimeMs === fs.statSync(auth.AUTH_SESSION_STORAGE_PATH).mtimeMs;
@@ -75,6 +80,7 @@ function hasVerifiedPeAuthState() {
 }
 
 module.exports = {
+  PE_AUTH_SLOT,
   PE_ENVIRONMENT,
   PE_AUTH_SUFFIX,
   PE_AUTH_STATE_PATH,

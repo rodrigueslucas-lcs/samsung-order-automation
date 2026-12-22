@@ -1,7 +1,7 @@
 const { refreshAuth } = require("../utils/authRefreshRunner.cjs");
 const environment = String(process.env.PE_QST_ENVIRONMENT || process.env.ENVIRONMENT || "S2").toUpperCase();
 if (!["S1", "S2"].includes(environment)) throw new Error(`Unsupported PE auth environment: ${environment}.`);
-const accountSlot = "primary";
+const accountSlot = String(process.env.PE_AUTH_SLOT || "primary").toLowerCase();
 if (!["primary", "second"].includes(accountSlot)) throw new Error(`Unsupported PE auth slot: ${accountSlot}.`);
 const baseEnv = {
   ...process.env, PE_QST_ENVIRONMENT: environment, PE_AUTH_SLOT: accountSlot,

@@ -17,7 +17,7 @@ test('CL running and CO queued leave the independent MX and PE verifiers availab
   }});
  assert.equal(code,3);
  assert.equal(result.ok,false);
- assert.deepEqual(result.busy.map(r=>[r.market,r.slot,r.attempts]),[['co','primary',0],['co','second',0],['cl','primary',0]]);
+ assert.deepEqual(result.busy.map(r=>[r.market,r.slot,r.attempts]),[['co','primary',0],['co','second',0],['cl','primary',0],['cl','second',0]]);
  assert.equal(result.finalized.filter(r=>r.published===false).length,2);
 });
 test('unknown or regional Jenkins activity keeps every requested market closed',async()=>{

@@ -8,7 +8,7 @@ const { normalizeEnvironment } = require('./authRefreshAllRunner.cjs');
 const { sessionContentHash } = require('./authBundleContent.cjs');
 const { writeJsonAtomically } = require('./atomicJson');
 const { VERIFICATION_ISSUES } = require('./authVerificationResult.cjs');
-const MARKET_SLOTS = Object.freeze({ mx: Object.freeze(['primary','second']), pe: Object.freeze(['primary']), co: Object.freeze(['primary','second']), cl: Object.freeze(['primary']) });
+const { SLOTS: MARKET_SLOTS } = require('./authMarketSlots.cjs');
 const PACKAGE_SCRIPTS = Object.fromEntries(Object.keys(MARKET_SLOTS).map(m => [m, `scripts/auth-package-${m}.cjs`]));
 const PUBLISH_SCRIPTS = { mx: 'scripts/auth-publish-jenkins.cjs', pe: 'scripts/auth-publish-jenkins-pe.cjs', co: 'scripts/auth-publish-jenkins-co.cjs', cl: 'scripts/auth-publish-jenkins-cl.cjs' };
 const sessionBundlePath = (market, environment) => path.resolve('playwright/.session-packages', `${market}-${environment.toLowerCase()}-session-bundle.json`);
@@ -379,7 +379,7 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
           try{const handle=await captureBrowser({market,environment,slot});if(handle){record.resumeHandles||={};record.resumeHandles[slot]=handle;record.state.pendingClose={...record.state.pendingClose,[slot]:handle.fingerprint};saveState(market,target,record.state);}}catch{record.cleanupUnproven=true;}
         }}
         catch {record.checked[index]={market,environment,slot,status:'FAILED'};}
-      }).finally(()=>slot==='primary'?finishPrimaryOnly(record):undefined)));
+      })));
     };
     const finalizeRecords=async targets=>Promise.all(targets.map(async record=>{
       record.final={market:record.market,status:'SKIPPED',published:false};
@@ -425,7 +425,6 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
     // Startup must reach all four FIRST login windows before spending time on
     // SECOND health checks. Four independent FIRST gates must not queue behind
     // two ten-minute CAPTCHA waits while holding every market lease.
-    const finishPrimaryOnly=record=>MARKET_SLOTS[record.market].includes('second') ? undefined : finishMarket(record);
     const finishMarket=async record=>{
       if(record.finished)return;
       record.finished=true;
@@ -443,10 +442,6 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
       await verifySlot('primary', [record]);
       if (record.failed) return;
       await recoverSlot('primary', [record]);
-      if (!MARKET_SLOTS[record.market].includes('second')) {
-        await finishMarket(record);
-        return;
-      }
       const first = record.checked.find(i => i.slot === 'primary');
       if (['HEALTHY', 'RECOVERED'].includes(first.status)) {
         await finalizeRecords([record]); // close FIRST, never publish half a pair
