@@ -24,12 +24,22 @@ test('Trade-in is restricted to isolated single CO S2 cases with private capture
       ALLOW_PROFILE_WRITE: '0', ALLOW_PAYMENT_SUBMIT: '0', ALLOW_ORDER_SUBMIT: '0', ALLOW_CRONJOB_RUN: '0',
       ALLOW_REWARDS_REDEEM: '0', PW_VIDEO: '0', PW_TRACE: '0', PLAYWRIGHT_NO_COPY_PROMPT: '1',
       CO_TRADE_IN_IMEI: '0'.repeat(15) };
-    trade.scope(id, info, cfg, env);
+    assert.equal(trade.scope(id, info, cfg, env), env.CO_TRADE_IN_IMEI);
+    for (const missing of [undefined, '']) {
+      const local = { ...env, CO_TRADE_IN_IMEI: missing };
+      const imei = trade.scope(id, info, cfg, local);
+      assert.ok(/^00\d{13}$/.test(imei));
+      const sum = [...imei].reverse().reduce((acc, n, index) =>
+        acc + (index % 2 ? [0, 2, 4, 6, 8, 1, 3, 5, 7, 9][n] : Number(n)), 0);
+      assert.equal(sum % 10, 0);
+      assert.equal(local.CO_TRADE_IN_IMEI, missing);
+      assert.throws(() => trade.scope(id, info, cfg, { ...local, CI: '1' }));
+    }
     for (const patch of [{ DST_DIRECT_TRADE_ID: '' }, { DST_DIRECT_TRADE_ID: id === pdpId ? cartId : pdpId },
       { TEST_STORE: 'EPP' }, { CO_AUTH_SLOT: 'second' }, { TEST_MARKET: 'MX' }, { AUTH_MARKET_LEASE: '' },
       { ALLOW_PROFILE_WRITE: '1' }, { ALLOW_PAYMENT_SUBMIT: '1' }, { ALLOW_ORDER_SUBMIT: '1' },
       { PLAYWRIGHT_NO_COPY_PROMPT: '' }, { PW_TRACE: '1' }, { PW_VIDEO: '1' }, { DST_ENVIRONMENT: 'S1' },
-      { CO_TRADE_IN_IMEI: '' }, { CO_TRADE_IN_IMEI: 'not-a-number' }]) {
+      { CO_TRADE_IN_IMEI: 'not-a-number' }]) {
       assert.throws(() => trade.scope(id, info, cfg, { ...env, ...patch }));
     }
     assert.throws(() => trade.scope(id, { ...info, retry: 1 }, cfg, env));
@@ -121,4 +131,16 @@ test('Reject foreign cart writes, cross-market routes, checkout, WMC changes and
   gate.arm();
   assert.ok(gate.allow(request(multi), false));
   assert.equal(gate.allow(request(multi), false), false);
+});
+
+test('CO recommendations before cart binding neither block nor authorize a Trade-in write', () => {
+  const path = trade.apis[0] + '/tokocommercewebservices/v2/co/recommendation/users/current/getProductRecommendations';
+  const gate = trade.guard(pdpId, cfg);
+  assert.ok(gate.allow(request(path), false));
+  gate.verify();
+  gate.bind(empty);
+  assert.equal(gate.allow(request(multi), false), false);
+  for (const invalid of [request(path, 'DELETE'), request(path + '/extra'), request(path.replace('/co/', '/pe/'))]) {
+    assert.equal(trade.guard(pdpId, cfg).allow(invalid, false), false);
+  }
 });

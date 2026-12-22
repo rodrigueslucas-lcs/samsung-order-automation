@@ -9,6 +9,11 @@ const current = site + 'users/current/carts/current';
 const accessory = 'EF-QF741CTEGWW';
 const storefront = 'https://stg2.shop.samsung.com';
 
+function wmcCookies(cookies) {
+  const host = new URL(pdp).hostname;
+  return cookies.filter(cookie => cookie.domain.replace(/^\./, '') === host);
+}
+
 function scope(info, config, env = process.env) {
   if (!info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex ||
       config.market !== 'CL' || config.environment !== 'S2' || env.TEST_MARKET !== 'CL' ||
@@ -35,6 +40,8 @@ function requireEmpty(cart) {
 
 function allowedBundle(models) {
   const codes = String(models).split(',').map(value => value.trim());
+  // The add-on CTA includes the selected service between phone and gift.
+  if (codes[1] === 'trade-in') codes.splice(1, 1);
   if (codes[0] !== sku || codes.length > 2 || (codes.length === 2 && codes[1] !== accessory)) {
     throw Error('CL_TRADE_UNEXPECTED_BUYING_TOOL_BUNDLE');
   }
@@ -76,9 +83,12 @@ function guard(config) {
         isFinancialSubmission(method, url.href)) return false;
     if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return true;
     if (!commerce.includes(url.origin) && url.origin !== storefront) return false;
+    // Cart recommendations use POST for a read. Do not consume the one allowed add.
+    if (!denied && method === 'POST' && commerce.includes(url.origin) &&
+        url.pathname === site + 'recommendation/users/current/getProductRecommendations') return true;
     if (!denied && method === 'POST' && phase === 'assess' &&
         (url.pathname === current + '/assessment/TRADE_IN/json' ||
-         /^\/cl\/[A-Za-z0-9_-]+\/assessment\/TRADE_IN$/.test(url.pathname))) return true;
+         new RegExp('^' + site + '[A-Za-z0-9_-]+/assessment/TRADE_IN$').test(url.pathname))) return true;
     if (!denied && phase === 'add' && isAdd(request)) {
       submitted = request;
       phase = 'done';
@@ -108,4 +118,4 @@ function guard(config) {
   };
 }
 
-module.exports = { id, sku, pdp, site, current, commerce, scope, allowedBundle, cartProof, guard };
+module.exports = { id, sku, pdp, site, current, commerce, wmcCookies, scope, allowedBundle, cartProof, guard };

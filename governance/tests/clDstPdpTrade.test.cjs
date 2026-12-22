@@ -60,7 +60,9 @@ test('CL preserves existing carts, blocks foreign writes and only accepts the ar
 test('CL buying tool accepts only the observed phone and optional case', () => {
   assert.equal(trade.allowedBundle(trade.sku), undefined);
   assert.equal(trade.allowedBundle(trade.sku + ',EF-QF741CTEGWW'), 'EF-QF741CTEGWW');
-  for (const models of ['other', trade.sku + ',other', trade.sku + ',EF-QF741CTEGWW,other']) {
+  assert.equal(trade.allowedBundle(trade.sku + ',trade-in,EF-QF741CTEGWW'), 'EF-QF741CTEGWW');
+  assert.equal(trade.allowedBundle(trade.sku + ',trade-in'), undefined);
+  for (const models of [trade.sku + ',trade-in,trade-in', trade.sku + ',trade-in,other', 'other', trade.sku + ',other', trade.sku + ',EF-QF741CTEGWW,other']) {
     assert.throws(() => trade.allowedBundle(models), /BUNDLE/);
   }
 });
@@ -86,5 +88,40 @@ test('CL cart requires the same phone, provider, linked entry and an explicit CL
     const changed = structuredClone(cart);
     mutate(changed);
     assert.throws(() => trade.cartProof(changed, empty.code), /CL_TRADE/);
+  }
+});
+
+test('CL guest copies only the exact WMC host and leaves shared commerce sessions behind', () => {
+  const host = new URL(trade.pdp).hostname;
+  const cookies = [host, '.' + host, '.samsung.com', 'stg2.shop.samsung.com', 'other.' + host]
+    .map(domain => ({ domain }));
+  assert.deepEqual(trade.wmcCookies(cookies), cookies.slice(0, 2));
+});
+
+test('CL recommendations do not consume or authorize a cart write', () => {
+  const url = trade.commerce[0] + trade.site + 'recommendation/users/current/getProductRecommendations';
+  const gate = trade.guard(cfg);
+  assert.equal(gate.allow(req(url)), true);
+  gate.begin(empty);
+  assert.equal(gate.allow(req(assessment)), true);
+  assert.equal(gate.allow(req(url)), true);
+  assert.equal(gate.allow(req(add)), false);
+  assert.throws(() => gate.arm(), /NO_RETRY/);
+  for (const request of [req(url, 'DELETE'), req(url + '/extra'), req(url.replace('/cl/', '/co/')),
+    req(url.replace(trade.commerce[0], 'https://other.invalid'))]) {
+    assert.equal(trade.guard(cfg).allow(request), false);
+  }
+});
+
+test('CL assessment accepts one device segment only on the CL trade-in route', () => {
+  const path = trade.commerce[0] + trade.site + 'model_A-1/assessment/TRADE_IN';
+  const gate = trade.guard(cfg);
+  gate.begin(empty);
+  assert.equal(gate.allow(req(path)), true);
+  assert.equal(gate.allow(req(assessment)), true);
+  for (const changed of ['model/a', 'model%2fa', 'model%5ca', '']) {
+    const invalid = trade.guard(cfg);
+    invalid.begin(empty);
+    assert.equal(invalid.allow(req(path.replace('model_A-1', changed))), false);
   }
 });

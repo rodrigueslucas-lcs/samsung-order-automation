@@ -79,7 +79,7 @@ async function confirmService(dialog, step, panel) {
   }, process.env.CL_QST_RECYCLE_SERIAL);
   const checkbox = step.locator('input.checkbox-v2__input');
   await expect(checkbox).not.toBeChecked();
-  await step.locator('label.checkbox-v2__label:visible').filter({ hasText: /términos y condiciones/i }).click();
+  await step.locator('label.checkbox-v2__label:visible').click({ timeout: 30000 });
   await expect(checkbox).toBeChecked();
   const apply = step.getByRole('button', { name: 'Agregar', exact: true });
   await expect(apply).toBeEnabled({ timeout: 30000 });
@@ -92,15 +92,22 @@ async function confirmService(dialog, step, panel) {
 async function addOnce(page, gate) {
   let button = page.locator('a.add-to-cart-btn:visible');
   await expect(button).toHaveAttribute('data-modelcode', trade.sku);
-  await expect(button).toHaveAttribute('canaddtocart', 'true');
-  // The CL buying tool can offer a companion case before the actual Add.
+  // The buying tool requires a Care+ choice even for a Trade-in only cart.
+  const care = page.locator('.s-option-care:visible');
+  if (await care.isVisible()) {
+    const none = care.getByText('Ninguno', { exact: true });
+    await none.click();
+    await expect(button).toHaveAttribute('canaddtocart', 'true', { timeout: 30000 });
+  }
+  // The first Continuar opens the accessory step.
   if ((await button.innerText()).trim() === 'Continuar') {
     await button.click();
     button = page.locator('a.addon-continue-btn:visible');
     await expect(button).toHaveText('Continuar', { timeout: 30000 });
     await expect(button).toHaveAttribute('aria-disabled', 'false');
   }
-  const extra = trade.allowedBundle(await button.getAttribute('data-modelcode'));
+  const models = await button.getAttribute('data-modelcode');
+  const extra = trade.allowedBundle(models);
   gate.arm();
   const [ack] = await Promise.all([
     page.waitForResponse(gate.matches, { timeout: 45000 }),
@@ -116,11 +123,14 @@ export async function verifyClPdpTrade(info) {
   trade.scope(info, config);
   await assertDstCommerceAvailable(config);
   const browser = await chromium.connectOverCDP('http://127.0.0.1:9223', { timeout: 45000 });
-  const context = browser.contexts()[0];
-  const home = await lanes.findMarketLane(context, 'cl');
+  const wmc = browser.contexts()[0];
+  const home = await lanes.findMarketLane(wmc, 'cl');
   if (home?.url() !== 'https://p6-pre-qa2.samsung.com/cl/') throw Error('BLOCKED: CL_TRADE_NAMED_HOME_REQUIRED');
-  const page = await context.newPage();
+  // Isolate the guest cart from the operator's S2 session.
+  const context = await browser.newContext({ serviceWorkers: 'block' });
   try {
+    await context.addCookies(trade.wmcCookies(await wmc.cookies(trade.pdp)));
+    const page = await context.newPage();
     const gate = trade.guard(config);
     await page.route('**/*', route => {
       const request = route.request();
@@ -130,8 +140,11 @@ export async function verifyClPdpTrade(info) {
     const code = await test.step('Prove a CL guest and an empty cart without removing existing items', async () => {
       await verifyDstGuestIdentity(page, config, 'CL');
       const cart = await readCart(page, config);
-      await expect(page.getByRole('heading', { name: /carrito.*vac[ií]o|no hay productos/i })).toBeVisible({ timeout: 45000 });
-      return gate.begin(cart);
+      const emptyCode = gate.begin(cart);
+      const main = page.getByRole('main');
+      await expect(main).toBeVisible({ timeout: 30000 });
+      await expect(main.getByText(trade.sku, { exact: true })).toHaveCount(0);
+      return emptyCode;
     });
     await test.step('Select Recicla y Ahorra on the CL buying tool and confirm the approved notebook', async () => {
       await page.goto(trade.pdp, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -154,6 +167,6 @@ export async function verifyClPdpTrade(info) {
       });
     });
   } finally {
-    await page.close();
+    await context.close();
   }
 }

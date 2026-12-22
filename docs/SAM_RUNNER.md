@@ -126,7 +126,7 @@ O teste começa em um navegador temporário com a SECOND. Se o e-mail esperado n
 
 Execute `npm run sam -- SAM-24981 --env=S2 --headed` com a aba MX do PreQA2 disponível e o carrinho de visitante vazio. Verifique o WMC com `npm run preqa2:health`. O teste usa uma aba temporária, seleciona o Galaxy S25+ de 512 GB na cor Negro Azulado e adiciona a proteção contra dano acidental. Depois de conferir o vínculo, o preço e o total, remove o produto de teste com o plano vinculado e confere o carrinho vazio. Um carrinho que já contém produtos é preservado. Não há pagamento.
 
-Para **Add trade-in from BC/PDP page**, use o mesmo formato com SAM-24980 no México ou SAM-24891 na Colômbia. Mantenha a aba PreQA2 do país disponível e o carrinho de visitante vazio. **Verfiy trade-in on cart page** (SAM-24894) usa a FIRST da Colômbia com carrinho vazio. Forneça o IMEI do aparelho de QA autorizado em `MX_TRADE_IN_IMEI` ou `CO_TRADE_IN_IMEI` pelo ambiente local protegido. Não inclua o valor em argumentos ou relatórios. Os três casos aguardam validação funcional da avaliação e do vínculo da troca no carrinho.
+Para **Add trade-in from BC/PDP page**, use o mesmo formato com SAM-24980 no México ou SAM-24891 na Colômbia. Mantenha a aba PreQA2 do país disponível. No México, deixe o carrinho de visitante vazio. Na Colômbia, o SAM-24891 abre um carrinho de visitante isolado. **Verify trade-in on cart page** (SAM-24894) usa a FIRST da Colômbia com carrinho vazio. No México, forneça `MX_TRADE_IN_IMEI` pelo ambiente local protegido. Nas execuções locais de S2 de SAM-24891 e SAM-24894, a ausência de `CO_TRADE_IN_IMEI` gera um IMEI sintético de 15 dígitos com verificador Luhn. Para usar um aparelho de QA específico, configure a variável no ambiente local. Não inclua o valor em argumentos ou relatórios. Os três casos aguardam validação funcional da avaliação e do vínculo da troca no carrinho.
 
 ## Evidências e validação
 
@@ -168,7 +168,7 @@ try { npm run sam -- SAM-24973 --env=S2 --headed }
 finally { Remove-Item Env:DST_MX_SUMMARY_IDENTITY }
 ```
 
-No Chile, o **SAM-24800 — Add Recycle & Save from BC/PDP** depende da aba PreQA2 CL, de um carrinho de visitante vazio e da variável local `CL_QST_RECYCLE_SERIAL` com série de QA aprovada. Execute `npm run sam -- SAM-24800 --env=S2 --headed`. O resultado exige a avaliação e o vínculo ao produto no carrinho.
+No Chile, o **SAM-24800 — Add Recycle & Save from BC/PDP** depende da aba PreQA2 CL e da variável local `CL_QST_RECYCLE_SERIAL` com série de QA aprovada. A execução usa um carrinho de visitante isolado e preserva o carrinho da aba compartilhada. Execute `npm run sam -- SAM-24800 --env=S2 --headed`. A automação escolhe «Ninguno» em Samsung Care+, confirma a troca e verifica o serviço vinculado ao celular no carrinho.
 
 ### EPP S2 — e-mail de confirmação e rastreamento
 

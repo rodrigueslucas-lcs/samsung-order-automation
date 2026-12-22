@@ -56,9 +56,9 @@ async function once(page, gate, action, entry) {
   gate.verify();
 }
 
-// Use a device from the CO QA fixture only. Keep it out of locator text, step
+// Keep the test identifier out of locator text, step
 // names, error strings and screenshots, including when the field is replaced.
-async function identify(input) {
+async function identify(input, imei) {
   try {
     await input.evaluate((el, value) => {
       if (!(el instanceof HTMLInputElement) || el.value || el.disabled || el.readOnly) throw Error();
@@ -67,7 +67,7 @@ async function identify(input) {
       el.dispatchEvent(new Event('input', { bubbles: true }));
       el.dispatchEvent(new Event('change', { bubbles: true }));
       el.blur();
-    }, process.env.CO_TRADE_IN_IMEI, { timeout: 30000 });
+    }, imei, { timeout: 30000 });
   } catch {
     throw Error('BLOCKED: CO_TRADE_DEVICE_FIELD_REQUIRED');
   }
@@ -95,7 +95,7 @@ async function conditions(dialog, pdp) {
   await dialog.getByRole('button', { name: 'Continuar', exact: true }).click();
 }
 
-export async function cartQuote(page) {
+export async function cartQuote(page, imei = process.env.CO_TRADE_IN_IMEI) {
   const dialog = page.getByRole('dialog').filter({ visible: true });
   await expect(dialog).toContainText(offer);
   await dialog.getByText(/^smartphone$/i).click();
@@ -106,7 +106,7 @@ export async function cartQuote(page) {
   await next.click();
   await expect(dialog.getByText(/ingresa el imei o el serial/i)).toBeVisible();
   const price = await deviceQuote(dialog);
-  await identify(dialog.getByRole('textbox'));
+  await identify(dialog.getByRole('textbox'), imei);
   await expect(next).toBeEnabled({ timeout: 30000 });
   await next.click();
   await conditions(dialog, false);
@@ -115,11 +115,29 @@ export async function cartQuote(page) {
   return { price, finish: dialog.getByRole('button', { name: 'Finalizar', exact: true }) };
 }
 
-async function pdpQuote(page) {
+async function pdpQuote(page, imei) {
   const banner = page.locator('.nv16-country-selector__continue')
     .getByRole('button', { name: 'Continuar', exact: true });
   if (await banner.isVisible()) await banner.click();
   const panel = page.locator('.product__tradein_option:visible');
+  // The default FE and S26 can be marked Not for Sale. Stay on this PDP.
+  await page.waitForLoadState('load');
+  const unavailable = page.getByRole('button', { name: 'Not for Sale', exact: true });
+  const variants = [/^Galaxy S26 Pantalla/, /^Negro$/, /^512 GB/, /^Galaxy S26\+ Pantalla/, /^Negro$/];
+  for (const name of variants) {
+    if (await panel.isVisible() || !await unavailable.isVisible()) break;
+    const option = page.getByRole('radio', { name });
+    if (!await option.isVisible() || !await option.isEnabled() || await option.isChecked()) continue;
+    const oldSku = (await page.locator('body').innerText()).match(/\bSM-[A-Z0-9]+LTC\b/)?.[0];
+    if (!oldSku) break;
+    await option.press('Space');
+    await expect(option).toBeChecked({ timeout: 15000 });
+    await expect(page.locator('body')).not.toContainText(oldSku, { timeout: 15000 });
+    await expect(panel.or(unavailable).first()).toBeVisible({ timeout: 15000 });
+  }
+  if (!await panel.isVisible() && await unavailable.isVisible()) {
+    throw Error('BLOCKED: CO_TRADE_PDP_NOT_FOR_SALE');
+  }
   await expect(panel).toContainText(offer, { timeout: 45000 });
   const codes = [...new Set((await page.locator('body').innerText()).match(/\bSM-[A-Z0-9]+LTC\b/g) || [])];
   if (codes.length !== 1) throw Error('BLOCKED: CO_TRADE_SINGLE_VISIBLE_PDP_SKU_REQUIRED');
@@ -133,7 +151,7 @@ async function pdpQuote(page) {
   await conditions(step, true);
   await expect(step.locator('.trade-in-popup-v3__imei')).toBeVisible({ timeout: 30000 });
   const price = await deviceQuote(step);
-  await identify(step.locator('input.text-field-v2__input:visible'));
+  await identify(step.locator('input.text-field-v2__input:visible'), imei);
   await expect(step.getByText('Correcto', { exact: true })).toBeVisible({ timeout: 30000 });
   await step.locator('label.checkbox-v2__label:visible').click();
   await expect(step.locator('input.checkbox-v2__input:visible')).toBeChecked();
@@ -167,7 +185,7 @@ async function prove(page, info, config, gate, id, code, sku, price, entry) {
 
 export async function verifyCoCartTrade(browser, info) {
   const config = co.getCoQstConfig({ ...process.env, CO_QST_SKU: process.env.CO_QST_SKU || contract.cartSku });
-  contract.scope(cartId, info, config);
+  const imei = contract.scope(cartId, info, config);
   await withDstRegistered(browser, info, 'CO', cartId, async ({ page }) => {
     const gate = await protect(page, cartId, config);
     const code = await begin(page, config, gate);
@@ -179,7 +197,7 @@ export async function verifyCoCartTrade(browser, info) {
     const entry = contract.requireOffer(await readCart(page, config), code, config.sku);
     gate.assess();
     await page.getByRole('main').locator('button[data-an-la="add service:trade-in"]').click();
-    const { price, finish } = await test.step('Assess the approved A54 from the cart', () => cartQuote(page));
+    const { price, finish } = await test.step('Assess the approved A54 from the cart', () => cartQuote(page, imei));
     await once(page, gate, () => finish.click(), entry);
     await test.step('Verify the reloaded service and its delete icon without deleting it',
       () => prove(page, info, config, gate, cartId, code, config.sku, price, entry));
@@ -188,26 +206,30 @@ export async function verifyCoCartTrade(browser, info) {
 
 export async function verifyCoPdpTrade(info) {
   const config = co.getCoQstConfig();
-  contract.scope(pdpId, info, config);
+  const imei = contract.scope(pdpId, info, config);
   await assertDstCommerceAvailable(config);
   const browser = await chromium.connectOverCDP('http://127.0.0.1:9223', { timeout: 60000 });
-  const context = browser.contexts()[0];
-  const home = await lanes.findMarketLane(context, 'co');
+  const wmc = browser.contexts()[0];
+  const home = await lanes.findMarketLane(wmc, 'co');
   if (!home || !lanes.isMarketRoute(home.url(), 'co')) throw Error('BLOCKED: CO_TRADE_PREQA2_LANE_REQUIRED');
-  const page = await context.newPage();
+  // Keep the operator's identity and S2 cart out of this guest test.
+  const context = await browser.newContext({ serviceWorkers: 'block' });
   try {
+    const host = new URL(contract.pdp).hostname;
+    await context.addCookies((await wmc.cookies(contract.pdp)).filter(c => c.domain.replace(/^\./, '') === host));
+    const page = await context.newPage();
     const gate = await protect(page, pdpId, config);
     await verifyDstGuestIdentity(page, config, 'CO');
     const code = await begin(page, config, gate);
     await page.goto(contract.pdp, { waitUntil: 'domcontentloaded', timeout: 75000 });
     await expect(page).toHaveURL(contract.pdp);
     gate.assess();
-    const { sku, price } = await test.step('Confirm Estreno y Entrego on the CO PDP', () => pdpQuote(page));
+    const { sku, price } = await test.step('Confirm Estreno y Entrego on the CO PDP', () => pdpQuote(page, imei));
     const add = page.locator('a.add-to-cart-btn:visible').filter({ hasText: /Comprar ahora/i });
     await once(page, gate, () => add.click());
     await expect(page).toHaveURL(config.cartUrl.href, { timeout: 60000 });
     await prove(page, info, config, gate, pdpId, code, sku, price);
   } finally {
-    await page.close();
+    await context.close();
   }
 }

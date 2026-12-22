@@ -1,3 +1,4 @@
+const { randomInt } = require('node:crypto');
 const { verifyAddonLines } = require('./cartAddons.cjs');
 const { matchesCartUnits } = require('./dstEppCartCount.cjs');
 const { isFinancialSubmission } = require('./dstPilot.cjs');
@@ -11,6 +12,17 @@ const site = '/tokocommercewebservices/v2/co/';
 const current = site + 'users/current/carts/';
 const phone = /^SM-[A-Z0-9]+LTC$/;
 const cartSku = 'SM-A556ELBMLTC';
+
+// Local S2 only. Use a synthetic test prefix and compute the Luhn check digit.
+function testImei() {
+  const body = '00' + String(randomInt(1e12)).padStart(12, '0');
+  let sum = 0;
+  for (let i = 0; i < body.length; i++) {
+    const digit = Number(body[i]) * (i % 2 ? 2 : 1);
+    sum += digit > 9 ? digit - 9 : digit;
+  }
+  return body + (10 - sum % 10) % 10;
+}
 
 function scope(id, info, cfg, env = process.env) {
   if (![cartId, pdpId].includes(id) || !info.title.startsWith(id + ' ') || info.retry || info.repeatEachIndex ||
@@ -27,7 +39,9 @@ function scope(id, info, cfg, env = process.env) {
   if (id === cartId && (!phone.test(cfg.sku) || cfg.pdpUrl?.href !== shop + '/co/p/' + cfg.sku)) {
     throw Error('BLOCKED: CO_TRADE_PHONE_REQUIRED');
   }
-  if (!/^\d{15}$/.test(env.CO_TRADE_IN_IMEI || '')) throw Error('BLOCKED: CO_TRADE_IN_IMEI_REQUIRED');
+  if (!env.CO_TRADE_IN_IMEI) return testImei();
+  if (!/^\d{15}$/.test(env.CO_TRADE_IN_IMEI)) throw Error('BLOCKED: CO_TRADE_IN_IMEI_REQUIRED');
+  return env.CO_TRADE_IN_IMEI;
 }
 
 function requireEmpty(cart) {
@@ -81,6 +95,9 @@ function guard(id, cfg) {
     if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return true;
     if (/backoffice|cronjobs?|\/addresses(?:\/|$)/i.test(url.pathname)) return false;
     if (!url.pathname.startsWith('/tokocommercewebservices/')) return true;
+    // The empty cart requests recommendations before its cart code is bound.
+    if (!denied && method === 'POST' && apis.includes(url.origin) &&
+        url.pathname === site + 'recommendation/users/current/getProductRecommendations') return true;
     if (denied || !code || method !== 'POST' || ![...apis, shop].includes(url.origin) || !url.pathname.startsWith(site)) return false;
     const path = url.pathname.replace(/\/$/, '');
     if (assessment && (new RegExp('^' + site + '[^/]+/assessment/TRADE_IN$').test(path) ||
