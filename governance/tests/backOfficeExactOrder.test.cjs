@@ -24,3 +24,30 @@ test('basic order search distinguishes the complete number from suffixed rows in
     assert.deepEqual(result.hits, ['Order Nr.: ' + id + ', Status: TEMPORARY']);
   }
 });
+
+test('advanced order search commits the value on blur and never submits a cleared criterion', async () => {
+  const source = fs.readFileSync('pages/BackOfficeSearchPage.js', 'utf8')
+    .replace(/^import .*;\r?$/gm, '').replace('export default class', 'class');
+  const Orders = vm.runInNewContext(source + '\nBackOfficeSearchPage', {
+    BackOfficeOrderPage: class {},
+    expect: field => ({
+      toBeEditable: async () => assert.ok(field.fill),
+      toHaveValue: async value => assert.equal(await field.inputValue(), value),
+    }),
+  });
+  const orders = new Orders();
+  orders.waitForZkReady = async () => {};
+  const code = 'CL000000-00000000';
+  for (const resets of [0, 1, 2]) {
+    let value = '', fills = 0;
+    const field = {
+      fill: async text => { fills++; value = text; },
+      press: async key => { assert.equal(key, 'Tab'); if (fills <= resets) value = ''; },
+      inputValue: async () => value,
+    };
+    const fill = orders.fillOrderCriterion(field, code);
+    if (resets === 2) await assert.rejects(fill, { code: 'ERR_ASSERTION' });
+    else { await fill; assert.equal(value, code); }
+    assert.equal(fills, Math.min(2, resets + 1));
+  }
+});
