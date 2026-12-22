@@ -26,62 +26,42 @@ function observeCheckout(page, market) {
   };
 }
 
-// CO returns the gross amount with tax and a separate points debit. CL
-// reports the residual amount. Normalize only inside the Rewards journey.
-function rewardsOrder(order, market, cardAmount) {
-  if (!['CL','CO'].includes(market) || !Number.isSafeInteger(cardAmount) || cardAmount <= 0)
-    throw Error('REWARDS_ORDER_SCOPE_REQUIRED');
-  const currency = market === 'CO' ? 'COP' : 'CLP';
-  const amount = market === 'CO' ? 1 : 50;
-  const gross = order.totalPriceWithTax;
-  const net = order.totalPrice;
-  const burned = order.burnedRewardPoints;
-  // CL can return a 601 and still create a temporary order. Require the
-  // order itself to prove the debit, independently of the checkout split.
-  if ((market === 'CL' || burned != null) && Number(burned) !== amount)
-    throw Error('REWARDS_ORDER_DEBIT_MISMATCH');
-  if (net != null) {
-    if (net.value !== cardAmount || net.currencyIso !== currency)
-      throw Error('REWARDS_ORDER_TOTAL_MISMATCH');
-    return order;
-  }
-  if (market !== 'CO' || Number(burned) !== 1 || gross?.currencyIso !== 'COP' ||
-      gross.value !== cardAmount + 1) throw Error('REWARDS_ORDER_GROSS_MISMATCH');
-  return {...order, totalPrice:{currencyIso:currency, value:gross.value - 1}};
-}
-
-function createRewardsReader({market, read, sku, cardAmount}) {
-  const { createCausalOrderReadback } = require('../../utils/causalOrderReadback.cjs');
-  return createCausalOrderReadback({market,site:market.toLowerCase()}, {
-    sku, expectedTotal:cardAmount,
-    read:async path => {
-      const data = await read(path);
-      if (!path.startsWith('/users/current/orders/')) return data;
-      return rewardsOrder(data,market,cardAmount);
-    },
-  });
-}
-
 function matchReceipt(market, observed, full) {
-  if (!['CL','CO'].includes(market) || !new RegExp('^'+market+'[0-9]{6}-[0-9]{8}(?:_[0-9]+)?$').test(full))
+  if (!['CL','CO'].includes(market) || typeof full !== 'string' ||
+      !new RegExp('^'+market+'[0-9]{6}-[0-9]{8}(?:_[0-9]+)?$').test(full))
     return false;
   return observed === full || (market === 'CL' && observed === full.split('_')[0]);
 }
 
-// Only a unique new order after the recorded baseline can establish success.
-// Poll GETs only, never retry a payment or infer success from a cart code.
-async function confirmRewardsOrder({market, reader, baseline, observed, priorCode}) {
-  let created;
-  await expect.poll(async () => {
-    created = await reader.afterSubmit(baseline);
-    return Boolean(created);
-  }, {timeout:45000, intervals:[1000,2000,5000], message:market+'_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY'}).toBe(true);
-  const code = created.orderCode;
-  if (!matchReceipt(market,observed ?? code,code) ||
-      code.split('_')[0] === priorCode.split('_')[0] ||
-      [...baseline].some(id=>typeof id==='string' && id.split('_')[0]===code.split('_')[0]))
-    throw Error(market+'_REWARDS_ORDER_ID_MISMATCH_NO_RETRY');
-  return code;
+function receiptRoute(market, url) {
+  const path = /^\/(cl|co)\/(orderConfirmation|checkout\/order)(?:;orderCode=([^/;]+))?\/?$/i.exec(url.pathname);
+  if (url.origin !== 'https://stg2.shop.samsung.com' || path?.[1].toUpperCase() !== market ||
+      (market === 'CL' && path[2].toLowerCase() !== 'orderconfirmation')) return null;
+  const ids = url.searchParams.getAll('orderCode');
+  if (path[3]) ids.push(path[3]);
+  return ids;
 }
 
-module.exports = { observeCheckout, rewardsOrder, createRewardsReader, matchReceipt, confirmRewardsOrder };
+// A code in a response can arrive before the storefront confirms the payment.
+// Observe the original page only. Never open a receipt using a candidate ID.
+async function confirmRewardsOrder({page, market, observed, priorCode}) {
+  const mismatch = () => Error(market+'_REWARDS_ORDER_ID_MISMATCH_NO_RETRY');
+  if (!matchReceipt(market, observed, observed) || !matchReceipt(market, priorCode, priorCode) ||
+      observed.split('_')[0] === priorCode.split('_')[0]) throw mismatch();
+  await page.waitForURL(url => receiptRoute(market, url) !== null, {timeout:90000});
+  const publicCode = observed.split('_')[0];
+  const orderPattern = /\b[A-Z]{2}\d{6}-\d{8}(?:_\d+)?\b/;
+  const visible = page.getByText(orderPattern).filter({visible:true});
+  await visible.filter({hasText:new RegExp('\\b'+publicCode+'(?:_\\d+)?\\b')})
+    .first().waitFor({state:'visible', timeout:60000});
+  const codes = (await visible.allInnerTexts()).join(' ').match(new RegExp(orderPattern, 'g'));
+  const ids = receiptRoute(market, new URL(page.url()));
+  if (!ids || ids.length > 1) throw mismatch();
+  const full = ids[0] ?? observed;
+  if (!matchReceipt(market, observed, full)) throw mismatch();
+  // The public label can omit the suffix, but never replace it.
+  if (!codes?.length || codes.some(code => code !== full && code !== publicCode)) throw mismatch();
+  return full;
+}
+
+module.exports = { observeCheckout, matchReceipt, confirmRewardsOrder };

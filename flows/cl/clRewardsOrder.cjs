@@ -1,7 +1,7 @@
 const { expect } = require('@playwright/test');
 const journal = require('../../utils/rewardsOrderAttempt.cjs');
 const { prepareRewardsPayment, activeRewardsForm } = require('../smb/rewardsPayment.cjs');
-const { createRewardsReader, confirmRewardsOrder } = require('../smb/rewardsReadback.cjs');
+const { confirmRewardsOrder } = require('../smb/rewardsReadback.cjs');
 const causal = require('./causalOrderReadback.cjs');
 const cartPath = '/users/current/carts/current';
 
@@ -48,8 +48,7 @@ function verifyCardQuote(before, proof, cart, split, sku, code) {
   return net;
 }
 
-// Preserve the direct-card response before the order history check can
-// replace it with a reconciliation error. Never archive the payment payload.
+// Preserve the direct-card response and visible alert without the payment payload.
 function observeClRewardsSubmit(page, info) {
   const steps = [];
   const pending = [];
@@ -89,7 +88,7 @@ function observeClRewardsSubmit(page, info) {
 
 function isClRewardsCardRejection(proof, error) {
   if (!proof || proof.steps.length !== 1 ||
-      !/^CL_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY(?:\r?\n|$)/.test(error.message)) return false;
+      causal.captureFailureReason(error) !== proof.capture) return false;
   const [step] = proof.steps;
   if (step.http !== 200 || !/^cl-(?:UPPMercadoCC|mercadoCC)$/i.test(step.mode)) return false;
   if (step.businessCode === '601') return proof.capture === '601';
@@ -148,14 +147,11 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   await payment.validateCreditCardReady(card);
   const quote = async () => verifyCardQuote(before, proof, await readCart(), await split(), sku, cart.code);
   const cardAmount = await quote();
-  // The reconciled CL order total is the card remainder after redemption.
-  const reader = createRewardsReader({market:'CL',read,sku,cardAmount});
-  const baseline = await reader.beforeSubmit();
   if (await quote() !== cardAmount)
     throw Error('CL_REWARDS_QUOTE_CHANGED');
   await info.attach('CL card amount after Rewards', {body:JSON.stringify({sku,cardAmount,currency:'CLP'}),contentType:'application/json'});
   attempt.submitting();
-  let observed, capture, submission;
+  let observed, capture, submission, captureError;
   const finishEvidence = observeClRewardsSubmit(page, info);
   try {
     const result = await payment.placeOrderAndCapture({
@@ -167,25 +163,23 @@ async function completeClRewards({page, observer, sku, payment, card, info}) {
   } catch (error) {
     capture = causal.captureFailureReason(error);
     if (!capture) throw error;
+    captureError = error;
   } finally {
     submission = await finishEvidence(capture).catch(() => null);
   }
-  let code;
-  try {
-    code = await confirmRewardsOrder({market:'CL', reader, baseline, observed, priorCode});
-  } catch (error) {
-    if (!observed && isClRewardsCardRejection(submission, error)) {
-      throw Error('CL_S2_REWARDS_CARD_REJECTED_AFTER_50_POINTS: Mercado Pago rejected the balance. No confirmed order. Do not resubmit.', {cause:error});
+  if (captureError) {
+    if (isClRewardsCardRejection(submission, captureError)) {
+      throw Error('CL_S2_REWARDS_CARD_REJECTED_AFTER_50_POINTS: Mercado Pago rejected the balance. No confirmed order. Do not resubmit.', {cause:captureError});
     }
-    throw error;
+    throw captureError;
   }
+  if (submission?.steps.some(step => step.businessCode === '601') || submission?.alertVisible ||
+      ['TIMEOUT','ERROR_MESSAGE','PAYMENT_REJECTED'].includes(capture))
+    throw Error('CL_REWARDS_RECEIPT_UNPROVEN_NO_RETRY');
+  const code = await confirmRewardsOrder({market:'CL', page, observed, priorCode});
   attempt.observe(code);
-  if (!observed) {
-    await causal.showClReceipt(page, code);
-    await info.attach('CL Rewards native receipt', {body:await page.screenshot(),contentType:'image/png'});
-  }
   attempt.confirm(code);
-  await info.attach('CL Rewards order readback', {body:JSON.stringify({orderCode:code,capture,cardAmount,sku}),contentType:'application/json'});
+  await info.attach('CL Rewards native receipt', {body:JSON.stringify({orderCode:code,capture,cardAmount,sku}),contentType:'application/json'});
   return {orderCode:code, sku, quantity:1, cardAmount, ...proof, rewardsSubmitted:true, paymentSubmitted:true, orderSubmitted:true};
 }
 module.exports = { verifyCart, initialProof, verifySplit, verifyCardQuote, completeClRewards, observeClRewardsSubmit, isClRewardsCardRejection };

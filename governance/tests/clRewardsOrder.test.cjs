@@ -63,7 +63,7 @@ test('only a matching redeemed CL local journal can resume before payment', () =
   assert.throws(()=>journal.beginClFollowup(page,opts),/NOT_REDEEMED/);
 });
 
-test('CL Rewards saves the visible error and scoped response without payment data, even before a failed readback', async () => {
+test('CL Rewards saves the visible error and scoped response without payment data', async () => {
   const {EventEmitter} = require('node:events');
   const {observeClRewardsSubmit} = require('../../flows/cl/clRewardsOrder.cjs');
   const page = new EventEmitter();
@@ -99,13 +99,18 @@ test('CL Rewards saves the visible error and scoped response without payment dat
     [['cl-UPPMercadoCC',200,'601'],['cl-mercadoCC',200,'601']]);
 });
 
-test('CL card rejection requires a single scoped submit and exhausted reconciliation', () => {
+test('CL card rejection requires a single scoped submit and the exact matching capture error', () => {
   const {isClRewardsCardRejection:matches} = require('../../flows/cl/clRewardsOrder.cjs');
-  const error = Error('CL_REWARDS_ORDER_RECONCILIATION_REQUIRED_NO_RETRY\nCall log');
+  const error = Error('The single registered-card submit completed with TIMEOUT, but no order number was observable. Do not retry blindly.');
+  const rejected = Error('Payment submit returned submitOrderDataWsDto business code 601 despite HTTP success. Samsung confirmation was not proven. Do not retry blindly.');
   const step = {mode:'cl-mercadoCC',http:200};
   const proof = {steps:[step],alertVisible:true,capture:'TIMEOUT'};
   assert.equal(matches(proof,error),true);
-  assert.equal(matches({...proof,alertVisible:false,capture:'601',steps:[{...step,businessCode:'601'}]},error),true);
+  const direct = {...proof,alertVisible:false,capture:'601',steps:[{...step,businessCode:'601'}]};
+  assert.equal(matches(direct,rejected),true);
+  assert.equal(matches(direct,error),false);
+  assert.equal(matches(proof,rejected),false);
+  assert.equal(matches(direct,Error('Payment failed 601')),false);
   for (const change of [{steps:[]},{steps:[step,step]},{steps:[{...step,http:500}]},
     {steps:[{...step,mode:'cl-flowKhipu'}]},{steps:[{...step,businessCode:'501'}]},
     {alertVisible:false},{capture:'CONFIRMATION'}]) assert.equal(matches({...proof,...change},error),false);

@@ -120,8 +120,6 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
   await payment.fillCardData(card);
   await payment.validateCreditCardReady(card);
   const cardAmount = await agreedQuote(proof);
-  const reader = rewardsReadback.createRewardsReader({market:'CO',read,sku,cardAmount});
-  const baseline = await reader.beforeSubmit();
   const finalCart = await readCart();
   checkCart(finalCart,sku);
   if(finalCart.code !== cart.code || validateRemainder(proof,await readSplit(),finalCart.totalPrice.value) !== cardAmount ||
@@ -132,13 +130,14 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
   }),contentType:'application/json'});
   attempt.submitting();
   let result, responseProof;
+  const submitResponsePathPattern = /^\/tokocommercewebservices\/v2\/co\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/co-(?:UPP)?mercadoCC\/submitOrder$/i;
   // Capture only the card business outcome, never request data, redirect
   // URLs or provider payloads. An HTTP 200 alone cannot release a hold.
   const onSubmit = response => {
     const url = new URL(response.url());
     if (response.request().method() !== 'POST' ||
         url.origin !== 'https://s2-smb-api-cdn.ecom-stg.samsung.com' ||
-        !/^\/tokocommercewebservices\/v2\/co\/users\/[^/]+\/carts\/[^/]+\/paymentmodes\/co-(?:UPP)?mercadoCC\/submitOrder$/i.test(url.pathname)) return;
+        !submitResponsePathPattern.test(url.pathname)) return;
     responseProof = response.json().then(data=>({
       status:response.status(),
       code:data.type==='submitOrderDataWsDto' && /^[0-9]{1,4}$/.test(String(data.code)) ? String(data.code) : null,
@@ -149,6 +148,7 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
   page.on('response',onSubmit);
   try {
     result = await payment.placeOrderAndCapture({
+      submitResponsePathPattern,
       orderResponsePathPattern:/^\/tokocommercewebservices\/v2\/co\/users\/[^/]+\/orders\/[^/]+$/i,
     });
   } finally {
@@ -157,14 +157,15 @@ async function completeCoRewards({page, observer, sku, payment, card, info}) {
       body:JSON.stringify(await responseProof),contentType:'application/json',
     });
   }
+  const submission = await responseProof;
+  if (submission?.code === '601' || submission?.genericError ||
+      ['TIMEOUT','ERROR_MESSAGE','PAYMENT_REJECTED'].includes(result.outcome))
+    throw Error('CO_REWARDS_RECEIPT_UNPROVEN_NO_RETRY');
   const orderCode = result.orderCode;
   if (!/^CO\d{6}-\d{8}(?:_\d+)?$/.test(orderCode) || orderCode.split('_')[0] === priorCode)
     throw Error('CO_REWARDS_NEW_ORDER_REQUIRED');
   attempt.observe(orderCode);
-  await expect(page).toHaveURL(/\/co\/orderConfirmation|\/co\/checkout\/order/i,{timeout:90000});
-  await expect(page.getByText(orderCode.split('_')[0],{exact:false}).filter({visible:true}).first())
-    .toBeVisible({timeout:60000});
-  await rewardsReadback.confirmRewardsOrder({market:'CO',reader,baseline,observed:orderCode,priorCode});
+  await rewardsReadback.confirmRewardsOrder({market:'CO',page,observed:orderCode,priorCode});
   attempt.confirm(orderCode);
   return {orderCode,sku,quantity:1,cardAmount,...proof,rewardsSubmitted:true,paymentSubmitted:true,orderSubmitted:true};
 }
