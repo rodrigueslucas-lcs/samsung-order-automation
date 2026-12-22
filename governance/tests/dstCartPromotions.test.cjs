@@ -47,3 +47,42 @@ test('guest Cart reuses only the six reviewed any-guest contracts and existing m
 test('same-SKU gift cannot pass from the single rendered paid row',async()=>{
  const model=base('MXN');model.entries[1].product.code='SOURCE';await fixture({models:[model],giftLabelCount:2}).run();await assert.rejects(fixture({models:[model],giftLabelCount:1}).run());
 });
+
+test('CO requires a new, exact invalid voucher message after the click and rejects unrelated notices', async () => {
+  const co = { id: 'SAM-24887', market: 'CO', store: 'BASE_STORE' };
+  const message = 'Ingresa un código válido.';
+  async function exercise(entry, after, before = '') {
+    let text = before, filled = false;
+    const locate = matcher => ({
+      matches: () => matcher(text),
+      or(other) { return locate(value => matcher(value) || other.matches()); },
+      filter() { return this; }, first() { return this; },
+    });
+    const page = {
+      getByText: pattern => locate(value => pattern.test(value)),
+      getByRole(role) {
+        assert.equal(role, 'main');
+        return { getByText: (label, options) => locate(value => options.exact && label === value) };
+      },
+    };
+    const expect = locator => ({
+      toHaveCount: count => assert.equal(Number(locator.matches()), count),
+      toBeVisible: () => assert.ok(locator.matches()),
+    });
+    const applyInvalid = vm.runInNewContext(source + '\napplyInvalidCartVoucher;', { expect });
+    await applyInvalid(page, entry, {
+      fill: value => { assert.equal(value, 'INVALID-QA-COUPON-999'); filled = true; },
+    }, {
+      click: () => { assert.ok(filled); text = after; },
+    });
+  }
+  await exercise(co, message);
+  await exercise(co, 'Cupón inválido');
+  await assert.rejects(exercise(co, message, message));
+  for (const other of ['', 'Cupón de descuento', 'Ingresa un código válido. Otro aviso', 'Error de red']) {
+    await assert.rejects(exercise(co, other));
+  }
+  for (const patch of [{ id: 'SAM-24976' }, { market: 'PE' }, { store: 'EPP' }]) {
+    await assert.rejects(exercise({ ...co, ...patch }, message));
+  }
+});

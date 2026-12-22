@@ -3749,6 +3749,24 @@
       "expectedSha256": "023b4653e3ff851727ac6a989f73729f4e9dc7bd461f8e9b42ab7fdb18fcb068"
     },
     {
+      "id": "SAM-25071",
+      "market": "PE",
+      "store": "BASE_STORE",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/base-store/pdp-care.spec.js",
+      "kind": "pdp-care-plus",
+      "block": "pdp-care-plus",
+      "title": "Add SC+ from BC/PDP Page",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Dedicated PE PreQA2 WMC tab mapped to S2, SM-F731BLGAXXV with Care+ and an empty guest cart."
+      ],
+      "stepsSha256": "19ae0eaa5818a8e263e6893b4110a9ba6db3b1b38674e338945694f55b5fe134",
+      "expectedSha256": "769e6c2fd2d97fdb8ee08ce8474a116c45cc5ea026612560058e02a0c197de14"
+    },
+    {
       "id": "SAM-25072",
       "market": "PE",
       "store": "BASE_STORE",

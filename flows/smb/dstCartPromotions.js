@@ -76,11 +76,22 @@ export async function runCartPromotionCase(page, cart, config, entry) {
   expect(model.vouchers).toEqual([code]);
   await expect(main.getByText(code, { exact: false }).filter({ visible: true }).first()).toBeVisible();
   const accepted = model;
-  await input.fill('INVALID-QA-COUPON-999'); await apply.click();
-  const invalid = page.getByText(/(?:cup[oó]n|c[oó]digo|voucher).*(?:inv[aá]lid|incorrect|no existe|no es v[aá]lido)|(?:inv[aá]lid|incorrect).*(?:cup[oó]n|c[oó]digo|voucher)/i).filter({ visible: true });
-  await expect(invalid.first(), 'Invalid voucher must produce its intended business error').toBeVisible();
+  await applyInvalidCartVoucher(page, entry, input, apply);
   const rejected = await refreshCommercialCart(page, cart, config, entry);
   expect(rejected.vouchers).toEqual(accepted.vouchers);
   expect(rejected.totalPrice).toEqual(accepted.totalPrice);
   expect(rejected.totalDiscounts).toEqual(accepted.totalDiscounts);
+}
+
+export async function applyInvalidCartVoucher(page, entry, input, apply) {
+  let invalid = page.getByText(/(?:cup[oó]n|c[oó]digo|voucher).*(?:inv[aá]lid|incorrect|no existe|no es v[aá]lido)|(?:inv[aá]lid|incorrect).*(?:cup[oó]n|c[oó]digo|voucher)/i);
+  if (entry.id === 'SAM-24887' && entry.market === 'CO' && entry.store === 'BASE_STORE') {
+    // CO reports the rejection as an instruction. A message already on the
+    // page before this attempt cannot prove the invalid voucher was rejected.
+    invalid = invalid.or(page.getByRole('main').getByText('Ingresa un código válido.', { exact: true }));
+    await expect(invalid.filter({ visible: true })).toHaveCount(0);
+  }
+  await input.fill('INVALID-QA-COUPON-999');
+  await apply.click();
+  await expect(invalid.filter({ visible: true }).first(), 'Invalid voucher must produce its intended business error').toBeVisible();
 }
