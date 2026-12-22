@@ -34,7 +34,7 @@ export async function placeMxDebitOrder(browser, info) {
 
 async function prepareDebit(payment, card, info) {
   const page = payment.page;
-  const total = page.getByRole('heading', { name: /^Total$/i }).filter({ visible: true }).locator('..');
+  const total = page.getByRole('heading', { name: /^Total con IVA$/i }).filter({ visible: true }).locator('..');
   const amount = debit.autoApprovedTotal(await total.innerText());
   await expect(payment.creditCardOption).toHaveAttribute('aria-expanded', 'true');
   await expect(payment.creditCardOption.locator('img.mx-UPPMercadoCC')).toHaveCount(1);
@@ -107,9 +107,11 @@ async function placeGuestOrder(browser, info, id, verify) {
     const payment = new MarketPaymentPage(page, { market: 'MX', cardPanel: isDebit ? 'debit' : 'credit' });
     if (scope === 'EMAIL' || isDebit) payment.screenshot = async () => {};
     const card = isDebit ? debit.loadDebitFixture() : cardData.getMxTestCard();
-    await payment.selectCreditCard();
-    if (isDebit) await prepareDebit(payment, card, info);
-    else {
+    if (isDebit) {
+      await debit.openDebitForm(payment, info);
+      await prepareDebit(payment, card, info);
+    } else {
+      await payment.selectCreditCard();
       await payment.fillCardData(card);
       await payment.validateCreditCardReady(card);
     }

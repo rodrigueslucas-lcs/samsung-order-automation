@@ -6079,8 +6079,8 @@
       },
       "currentRuntime": {
         "status": "FAIL",
-        "commit": "281bb9d07e27bf8096c0e4b7dafa2cbdc4cf1109",
-        "evidence": "test-results/sam/cl/s2/88d447ab-8106-4272-8804-91f82a6789c1/results.json",
+        "commit": "69e4f562073ad65510190e3c268c3d2aa7bab67c",
+        "evidence": "test-results/sam/cl/s2/244240ae-cadd-4b19-8681-941e2253dba1/results.json",
         "environment": "S2",
         "verificationType": "CANONICAL_TARGETED_E2E",
         "canonicalSpecExecuted": true,
@@ -6088,10 +6088,10 @@
         "workingTreeExecution": true,
         "rawEvidenceAvailable": true,
         "manualIntervention": false,
-        "at": "2026-12-22T00:43:07.647Z",
-        "resultSha256": "5ab8d46855e73e67375a9c6396aaf169a4fff441977e0b6b1985b949c9d40d02",
-        "reason": "After native viewport fix all seven stages retained 1440x765. Only PDP copyright failed. No order.",
-        "command": "$env:CL_QST_SKU='SM-S928BZKKLTL'; npm run sam -- SAM-24806 --env=S2 --headed"
+        "at": "2026-12-22T01:36:10.991Z",
+        "resultSha256": "6df11cd0ad43bb2aebf165bfa1ce05b6e5e1b6aa54abf84a4cc099069138dcfd",
+        "reason": "Only product copyright failed across seven screens. S25 Ultra and S24 Ultra product CMS FooterSlot contains BreadcrumbComponent alone. Home includes FooterComponent and 2026 copyright. No order.",
+        "command": "$env:CL_QST_SKU='SM-S938BZKKLTL'; npm run sam -- SAM-24806 --env=S2 --headed"
       },
       "implementationHistory": [
         {
