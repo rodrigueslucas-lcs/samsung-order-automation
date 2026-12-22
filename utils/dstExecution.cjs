@@ -73,7 +73,8 @@ function executionPlan(argv, env = process.env, { directId } = {}) {
     (market === 'CL' && directId === 'SAM-24828' && cases[0].kind === 'guest-opinion') ||
     (market === 'CL' && directId === 'SAM-24829' && cases[0].kind === 'track-order')
   );
-  const receipt = cases.length === 1 && require('./dstEppReceipt.cjs').isReceipt(cases[0]);
+  const receipt = cases.length === 1 && require('./dstEppReceipt.cjs').isReceipt(cases[0]) &&
+    (cases[0].kind !== 'order-email' || env.VALIDATE_ORDER_EMAIL === '1');
   const submit = !options.list && ((store === 'BASE_STORE' && orderCase) || receipt) &&
     directId === cases[0].id && options['--ids'] === directId &&
     priority === 'P2' && env.DST_ENVIRONMENT === 'S2' &&

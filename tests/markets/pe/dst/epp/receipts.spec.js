@@ -1,3 +1,4 @@
+import { verifyEppFollowup } from '../../../../../flows/smb/dstEppFollowup';
 import { verifyEppOrderProcess } from '../../../../../flows/smb/dstEppOrderProcess';
 import { test } from '../../../../../utils/eppTestFixtures';
 import { placePeEppOrder } from '../../../../../flows/pe/dstEppReceipt';
@@ -26,4 +27,14 @@ test('SAM-25142 @dst @pe @epp @p2 @destructive - Review the Order button on orde
 
 test('SAM-25144 @dst @pe @epp @p2 @registered @destructive @backoffice - Order Process', async ({ browser, page }, info) => {
   await verifyEppOrderProcess(browser, page, info, 'PE', 'SAM-25144', placePeEppOrder);
+});
+
+test('SAM-25141 @dst @pe @epp @p2 @registered @destructive - Order confirmation email', async ({ page }, info) => {
+  test.setTimeout(840000);
+  await verifyEppFollowup(page, info, 'PE', 'SAM-25141', placePeEppOrder);
+});
+
+test('SAM-25143 @dst @pe @epp @p2 @registered @destructive - Track Order', async ({ page }, info) => {
+  test.setTimeout(840000);
+  await verifyEppFollowup(page, info, 'PE', 'SAM-25143', placePeEppOrder);
 });

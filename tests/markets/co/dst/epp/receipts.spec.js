@@ -1,3 +1,5 @@
+import { isFollowup } from '../../../../../utils/dstEppReceipt.cjs';
+import { verifyEppFollowup } from '../../../../../flows/smb/dstEppFollowup';
 import { verifyEppOrderProcess } from '../../../../../flows/smb/dstEppOrderProcess';
 import { test, expect } from '../../../../../utils/eppTestFixtures';
 import config from '../../../../../config/markets/epp';
@@ -16,7 +18,8 @@ import evidence from '../../../../../reporting/evidence/evidenceContext';
 test.use({ trace: 'off', screenshot: 'off', video: 'off', serviceWorkers: 'block' });
 test.describe.configure({ retries: 0, timeout: 480000 });
 
-async function verifyReceipt(page, info, id) {
+async function verifyReceipt(page, info, id, beforePayment) {
+  if (isFollowup(id) && typeof beforePayment !== 'function') throw Error('EPP_CHECKOUT_CONTACT_CHECK_REQUIRED');
   const started = Date.now();
   const cfg = config.getEppConfig('CO');
   receipt.requireCoReceipt(info, cfg, id);
@@ -45,7 +48,7 @@ async function verifyReceipt(page, info, id) {
   const coDeliveryProof = id === 'SAM-24948' ? watchCoHomeDelivery(page, cfg, info)
     : id === 'SAM-24949' ? watchCoPickup(page, cfg, info) : undefined;
   try {
-    await runEppPaymentPrerequisiteCase(page, cfg, { kind: 'card', coDeliveryProof });
+    await runEppPaymentPrerequisiteCase(page, cfg, { kind: 'card', beforePayment, coDeliveryProof });
     coDeliveryProof?.assertComplete();
   } finally {
     coDeliveryProof?.stop();
@@ -100,4 +103,14 @@ test('SAM-24957 @dst @co @epp @p2 @registered @destructive - Review the Order bu
 
 test('SAM-24959 @dst @co @epp @p2 @registered @destructive @backoffice - Order Process', async ({ browser, page }, info) => {
   await verifyEppOrderProcess(browser, page, info, 'CO', 'SAM-24959', verifyReceipt);
+});
+
+test('SAM-24956 @dst @co @epp @p2 @registered @destructive - Order confirmation email', async ({ page }, info) => {
+  test.setTimeout(840000);
+  await verifyEppFollowup(page, info, 'CO', 'SAM-24956', verifyReceipt);
+});
+
+test('SAM-24958 @dst @co @epp @p2 @registered @destructive - Track Order', async ({ page }, info) => {
+  test.setTimeout(840000);
+  await verifyEppFollowup(page, info, 'CO', 'SAM-24958', verifyReceipt);
 });

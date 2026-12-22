@@ -1,3 +1,4 @@
+import { isFollowup } from '../../utils/dstEppReceipt.cjs';
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
 import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
@@ -18,8 +19,9 @@ import causal from '../../utils/eppCausalOrderReadback.cjs';
 import assertions from '../../utils/eppBusinessAssertions.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
-export async function placePeEppOrder(page, info, id) {
-  if (!['SAM-25111', 'SAM-25133', 'SAM-25134', 'SAM-25142', 'SAM-25144'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
+export async function placePeEppOrder(page, info, id, beforePayment) {
+  if (isFollowup(id) && typeof beforePayment !== 'function') throw Error('EPP_CHECKOUT_CONTACT_CHECK_REQUIRED');
+  if (!['SAM-25111', 'SAM-25133', 'SAM-25134', 'SAM-25142', 'SAM-25144', 'SAM-25141', 'SAM-25143'].includes(id)) throw Error('PE_EPP_RECEIPT_CASE_REQUIRED');
   const homeDelivery = id === 'SAM-25133';
   const storePickup = id === 'SAM-25134';
   const config = dstEppConfiguration('PE');
@@ -74,6 +76,7 @@ export async function placePeEppOrder(page, info, id) {
     }
     await expect(page).toHaveURL(url => url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
     const started = Date.now();
+    if (beforePayment) await beforePayment();
     const result = await submitPeEppCard(page, config, capture, {
       async beforeSubmit() {
         const baseline = await reader.beforeSubmit();
@@ -109,7 +112,7 @@ export async function placePeEppOrder(page, info, id) {
       evidence.recordBusinessEvidence(info, { ...proof, homeDeliveryVerified: true });
       return;
     }
-    if (id === 'SAM-25144') {
+    if (id === 'SAM-25144' || isFollowup(id)) {
       evidence.recordBusinessEvidence(info, proof);
       return;
     }

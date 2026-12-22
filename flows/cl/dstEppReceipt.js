@@ -1,3 +1,4 @@
+import { isFollowup } from '../../utils/dstEppReceipt.cjs';
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
 import { readPreviousEppOrders, verifyEppOrderHistory } from '../smb/dstEppHistory';
@@ -40,8 +41,9 @@ async function readCurrentCart(page, observed) {
   throw Error('BLOCKED: CL_EPP_CART_NOT_READABLE');
 }
 
-export async function runClEppReceipt(page, info, id) {
-  if (!['SAM-24838', 'SAM-24859', 'SAM-24861', 'SAM-24868', 'SAM-24870'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
+export async function runClEppReceipt(page, info, id, beforePayment) {
+  if (isFollowup(id) && typeof beforePayment !== 'function') throw Error('EPP_CHECKOUT_CONTACT_CHECK_REQUIRED');
+  if (!['SAM-24838', 'SAM-24859', 'SAM-24861', 'SAM-24868', 'SAM-24870', 'SAM-24867', 'SAM-24869'].includes(id)) throw Error('CL_EPP_RECEIPT_SCOPE_REQUIRED');
   const config = dstEppConfiguration('CL');
   admission.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -89,6 +91,7 @@ export async function runClEppReceipt(page, info, id) {
     assertions.assertStoreRoute(page.url(), config, /^checkout\//);
     await expect(page).toHaveURL(url => url.searchParams.get('step') === 'CHECKOUT_STEP_PAYMENT');
     const started = Date.now();
+    if (beforePayment) await beforePayment();
     const result = await submitClEppCard(page, config, capture, {
       async beforeSubmit() {
         const baseline = await reader.beforeSubmit();

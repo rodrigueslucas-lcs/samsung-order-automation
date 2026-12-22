@@ -1,3 +1,4 @@
+import { verifyEppFollowup } from '../../../../../flows/smb/dstEppFollowup';
 import { verifyEppOrderProcess } from '../../../../../flows/smb/dstEppOrderProcess';
 import { test } from '../../../../../utils/eppTestFixtures';
 import { runClEppReceipt } from '../../../../../flows/cl/dstEppReceipt';
@@ -23,4 +24,14 @@ test('SAM-24868 @dst @cl @epp @p2 @registered @destructive - Review the Order bu
 
 test('SAM-24870 @dst @cl @epp @p2 @registered @destructive @backoffice - Order Process', async ({ browser, page }, info) => {
   await verifyEppOrderProcess(browser, page, info, 'CL', 'SAM-24870', runClEppReceipt);
+});
+
+test('SAM-24867 @dst @cl @epp @p2 @registered @destructive - Order confirmation email', async ({ page }, info) => {
+  test.setTimeout(840000);
+  await verifyEppFollowup(page, info, 'CL', 'SAM-24867', runClEppReceipt);
+});
+
+test('SAM-24869 @dst @cl @epp @p2 @registered @destructive - Track Order', async ({ page }, info) => {
+  test.setTimeout(840000);
+  await verifyEppFollowup(page, info, 'CL', 'SAM-24869', runClEppReceipt);
 });

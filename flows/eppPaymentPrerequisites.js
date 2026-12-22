@@ -31,7 +31,7 @@ function enforceEppPayment(condition, reason, cfg) {
 
 // Discovery alone cannot pass a payment case. A proven market adapter may
 // continue only under the explicit payment-submit opt-in below.
-export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,coDeliveryProof,mxHomeProof,mxPickupProof}={}) {
+export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProviderReady=null,beforePayment,coDeliveryProof,mxHomeProof,mxPickupProof}={}) {
   if (mxPickupProof || process.env.DST_DIRECT_ORDER_ID === 'SAM-25041') {
     if (!mxPickupProof || mxHomeProof || kind !== 'card' || cfg.market !== 'MX' ||
         cfg.environment !== 'S2' || cfg.program !== 'pymesmx' ||
@@ -130,6 +130,7 @@ export async function probeEppPaymentPrerequisites(page,cfg,{kind='card',onProvi
       await mxPickupProof.beforePayment();
       mxPickupProof.assertComplete();
     }
+    if (beforePayment) await beforePayment();
     if(onProviderReady)return await onProviderReady(page,cfg,capture,reconciliation);
     if(cash)return await inspectMxEppCash(page,cfg,capture,cash);
     return blocked('PAYMENT_FLOW_NOT_PROVEN','Provider is visible; its EPP backend, approved test-data and confirmation contract must be proven before enabling a submit adapter.','PROVIDER');

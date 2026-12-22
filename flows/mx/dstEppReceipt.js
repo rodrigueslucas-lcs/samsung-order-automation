@@ -1,3 +1,4 @@
+import { isFollowup } from '../../utils/dstEppReceipt.cjs';
 import { expect } from '@playwright/test';
 import { dstEppConfiguration } from '../smb/dstEppContext';
 import { watchMxHomeDelivery } from './dstEppDelivery';
@@ -13,7 +14,8 @@ import server from '../../utils/eppServerProof.cjs';
 import sessions from '../../utils/eppSession.cjs';
 import evidence from '../../reporting/evidence/evidenceContext';
 
-export async function placeMxEppReceipt(page, info, id) {
+export async function placeMxEppReceipt(page, info, id, beforePayment) {
+  if (isFollowup(id) && typeof beforePayment !== 'function') throw Error('EPP_CHECKOUT_CONTACT_CHECK_REQUIRED');
   const config = dstEppConfiguration('MX');
   receipts.assertReceiptRun(info, config, id);
   const runId = process.env.EPP_RUN_ID;
@@ -48,7 +50,7 @@ export async function placeMxEppReceipt(page, info, id) {
   const mxHomeProof = id === 'SAM-25040' ? watchMxHomeDelivery(page, config, info) : undefined;
   const mxPickupProof = id === 'SAM-25041' ? createMxEppPickupProof(page, config, info) : undefined;
   try {
-    await runEppPaymentPrerequisiteCase(page, config, { kind: 'card', mxHomeProof, mxPickupProof });
+    await runEppPaymentPrerequisiteCase(page, config, { kind: 'card', beforePayment, mxHomeProof, mxPickupProof });
     mxHomeProof?.assertComplete();
   } finally {
     mxHomeProof?.stop();

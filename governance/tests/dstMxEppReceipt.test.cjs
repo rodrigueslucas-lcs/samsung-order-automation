@@ -33,7 +33,7 @@ test('DST EPP proof rejects retries, pending recovery, cross-program routes and 
     const { market, id } = entry;
     const cfg = getEppConfig(market, { ENVIRONMENT: 'S2' });
     const info = { title: id + ' receipt' };
-    const { childEnv } = executionPlan([market, '--store', 'EPP', '--priority', 'P2', '--ids', id], grants, { directId: id });
+    const { childEnv } = executionPlan([market, '--store', 'EPP', '--priority', 'P2', '--ids', id], { ...grants, VALIDATE_ORDER_EMAIL: '1' }, { directId: id });
     assertReceiptRun(info, cfg, id, childEnv);
     for (const [i, c, e] of [
       [{ retry: 1 }], [{ repeatEachIndex: 1 }], [{ title: 'unrelated' }],

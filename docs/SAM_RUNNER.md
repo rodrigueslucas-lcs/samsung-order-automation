@@ -157,3 +157,32 @@ $env:PE_EPP_QST_LOGIN='interactive'
 try { npm run sam -- SAM-25109 --env=S2 --headed }
 finally { Remove-Item Env:PE_EPP_QST_LOGIN }
 ```
+
+### Resumo do carrinho registrado e avaliação de troca
+
+No México, o **SAM-24973 — Order Summary on cart page** usa visitante por padrão. Para validar o resumo com a FIRST já autenticada, rode no PowerShell
+
+```powershell
+$env:DST_MX_SUMMARY_IDENTITY='registered'
+try { npm run sam -- SAM-24973 --env=S2 --headed }
+finally { Remove-Item Env:DST_MX_SUMMARY_IDENTITY }
+```
+
+No Chile, o **SAM-24800 — Add Recycle & Save from BC/PDP** depende da aba PreQA2 CL, de um carrinho de visitante vazio e da variável local `CL_QST_RECYCLE_SERIAL` com série de QA aprovada. Execute `npm run sam -- SAM-24800 --env=S2 --headed`. O resultado exige a avaliação e o vínculo ao produto no carrinho.
+
+### EPP S2 — e-mail de confirmação e rastreamento
+
+| Cenário | MX | PE | CO | CL |
+| --- | --- | --- | --- | --- |
+| E-mail de confirmação do pedido | SAM-25048 | SAM-25141 | SAM-24956 | SAM-24867 |
+| Rastrear pedido por e-mail e número | SAM-25050 | SAM-25143 | SAM-24958 | SAM-24869 |
+
+Cada execução funcional cria um pedido de teste. Use um único ID por vez com a FIRST autorizada no programa, caixa sintética exclusiva e vazia, carrinho vazio e cartão sandbox. O rastreamento também exige um formulário de consulta do próprio programa. Se o endereço exibido no checkout divergir do destinatário validado, a execução para antes do pagamento.
+
+Para listar sem comprar, use `npm run sam -- SAM-25048 --env=S2 --list`. Para executar, substitua o ID do exemplo no PowerShell. Os parâmetros de escrita valem apenas para o processo filho.
+
+```powershell
+cmd.exe /d /c "set ALLOW_ORDER_SUBMIT=1&&set ALLOW_PAYMENT_SUBMIT=1&&set VALIDATE_ORDER_EMAIL=1&&npm run sam -- SAM-25048 --env=S2 --headed"
+```
+
+A validação de e-mail exige `VALIDATE_ORDER_EMAIL=1`. O rastreamento lê o código de verificação na mesma caixa. Se houver confirmação de pedido e a prova posterior falhar, confira a evidência do pedido antes de iniciar outra compra.

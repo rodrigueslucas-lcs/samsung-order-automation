@@ -1,4 +1,12 @@
 const receipts = {
+  'SAM-25048': ['MX', 'order-email'],
+  'SAM-25050': ['MX', 'track-order'],
+  'SAM-24867': ['CL', 'order-email'],
+  'SAM-24869': ['CL', 'track-order'],
+  'SAM-25141': ['PE', 'order-email'],
+  'SAM-25143': ['PE', 'track-order'],
+  'SAM-24956': ['CO', 'order-email'],
+  'SAM-24958': ['CO', 'track-order'],
   'SAM-25019': ['MX', 'my-orders'],
   'SAM-24838': ['CL', 'my-orders'],
   'SAM-24928': ['CO', 'my-orders'],
@@ -24,6 +32,10 @@ const receipts = {
   'SAM-25144': ['PE', 'order-process'],
 };
 
+function isFollowup(id) {
+  return ['order-email', 'track-order'].includes(receipts[id]?.[1]);
+}
+
 function isReceipt(entry) {
   const contract = receipts[entry.id];
   return entry.store === 'EPP' && Array.isArray(contract) && contract[0] === entry.market && contract[1] === entry.kind;
@@ -33,7 +45,7 @@ function assertReceiptRun(info, config, id, env = process.env) {
   const [market, kind] = receipts[id] || [];
   const program = { MX: 'pymesmx', CL: 'alianzas', PE: 'pe_membership_vip', CO: 'co_epp_agre' }[market];
   const root = 'https://stg2.shop.samsung.com/' + market?.toLowerCase() + '/multistore/' + program + '/' + program + '/';
-  if (!program || config.market !== market || config.program !== program || config.environment !== 'S2' ||
+  if ((kind === 'order-email' && env.VALIDATE_ORDER_EMAIL !== '1') || !program || config.market !== market || config.program !== program || config.environment !== 'S2' ||
       config.authSlot !== 'primary' || config.rootUrl.href !== root || config.cartUrl.href !== root + 'cart' ||
       env.TEST_STORE !== 'EPP' || env.TEST_SUITE !== 'DST' || env.DST_PRIORITY !== 'P2' ||
       env.TEST_MARKET !== market || env.DST_ENVIRONMENT !== 'S2' || env.ENVIRONMENT !== 'S2' ||
@@ -45,4 +57,4 @@ function assertReceiptRun(info, config, id, env = process.env) {
   }
 }
 
-module.exports = { isReceipt, assertReceiptRun };
+module.exports = { isFollowup, isReceipt, assertReceiptRun };

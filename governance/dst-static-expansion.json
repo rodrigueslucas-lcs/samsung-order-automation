@@ -4509,6 +4509,158 @@
       ],
       "stepsSha256": "e9650f5305167e0788ed9672f247eab894f23f59a49e30f68f5ceac42b6a2a4b",
       "expectedSha256": "413f5a3a09368c5d7250760d096a73dbc07b805fb1b14278e46e7178e02bcfae"
+    },
+    {
+      "id": "SAM-25048",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "order-email",
+      "block": "order-email",
+      "title": "Order confirmation email",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "VALIDATE_ORDER_EMAIL=1 and new order confirmation email."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "ec7fe89dd6c91d1fc283969a89c41b082bf64ebaf1c3e2d71041b3d971a6c7b6"
+    },
+    {
+      "id": "SAM-25050",
+      "market": "MX",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/mx/dst/epp/receipts.spec.js",
+      "kind": "track-order",
+      "block": "track-order",
+      "title": "Track Order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "Programme tracking form, same checkout email and newly confirmed order ID."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "0e0a206638d30be84d00911bde37eebdae3bcacbe3d01384e5ef76128e8bcda4"
+    },
+    {
+      "id": "SAM-24867",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "order-email",
+      "block": "order-email",
+      "title": "Order confirmation email",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "VALIDATE_ORDER_EMAIL=1 and new order confirmation email."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "ec7fe89dd6c91d1fc283969a89c41b082bf64ebaf1c3e2d71041b3d971a6c7b6"
+    },
+    {
+      "id": "SAM-24869",
+      "market": "CL",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/cl/dst/epp/receipts.spec.js",
+      "kind": "track-order",
+      "block": "track-order",
+      "title": "Track Order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "Programme tracking form, same checkout email and newly confirmed order ID."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "6fa3c87dcfd7cc21255739edac70c327857570b3dba06f6f93d839736843e07c"
+    },
+    {
+      "id": "SAM-25141",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "order-email",
+      "block": "order-email",
+      "title": "Order confirmation email",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "VALIDATE_ORDER_EMAIL=1 and new order confirmation email."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "ec7fe89dd6c91d1fc283969a89c41b082bf64ebaf1c3e2d71041b3d971a6c7b6"
+    },
+    {
+      "id": "SAM-25143",
+      "market": "PE",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/pe/dst/epp/receipts.spec.js",
+      "kind": "track-order",
+      "block": "track-order",
+      "title": "Track Order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "Programme tracking form, same checkout email and newly confirmed order ID."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "6fa3c87dcfd7cc21255739edac70c327857570b3dba06f6f93d839736843e07c"
+    },
+    {
+      "id": "SAM-24956",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "order-email",
+      "block": "order-email",
+      "title": "Order confirmation email",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "VALIDATE_ORDER_EMAIL=1 and new order confirmation email."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "ec7fe89dd6c91d1fc283969a89c41b082bf64ebaf1c3e2d71041b3d971a6c7b6"
+    },
+    {
+      "id": "SAM-24958",
+      "market": "CO",
+      "store": "EPP",
+      "priority": "P2",
+      "sourcePriority": "High",
+      "spec": "tests/markets/co/dst/epp/receipts.spec.js",
+      "kind": "track-order",
+      "block": "track-order",
+      "title": "Track Order",
+      "definitionStatus": "OFFICIAL_DETAILED_EXPORT_REVIEWED",
+      "executionStatus": "NOT_VERIFIED",
+      "dependencies": [
+        "Direct S2 only, explicit payment and order grants, empty cart, entitled FIRST with matching synthetic QA inbox, sandbox card and no pending payment.",
+        "Programme tracking form, same checkout email and newly confirmed order ID."
+      ],
+      "stepsSha256": "2928b37e67bbe020e29bd0b75642bbcec85a45f3fcc9d5ccfdc115d2bd599154",
+      "expectedSha256": "0e0a206638d30be84d00911bde37eebdae3bcacbe3d01384e5ef76128e8bcda4"
     }
   ]
 }
