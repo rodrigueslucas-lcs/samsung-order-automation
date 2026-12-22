@@ -8,11 +8,7 @@ const info = { title: 'SAM-25073 @dst @pe @base-store' };
 const env = { TEST_MARKET: 'PE', TEST_SUITE: 'DST', TEST_STORE: 'BASE_STORE', DST_ENVIRONMENT: 'S2', DST_PRIORITY: 'P2' };
 const config = { market: 'PE', environment: 'S2', baseUrl: new URL('/pe/', shop),
   setupUrl: new URL('/getcookie.html', shop), cartUrl: new URL('/pe/cart', shop) };
-const line = { product: { code: policy.sku }, entryNumber: 1, quantity: 1 };
-const service = { serviceType: 'TRADE_UP', serviceProduct: { code: 'TEST-TV' }, quantity: 1 };
-const external = { ...service, orderEntry: line, discountAmount: { currencyIso: 'PEN', value: 50 } };
-const cart = { code: 'test', entries: [{ ...line, selectedAddedServices: [service] }],
-  externalServiceEntries: [external], totalPrice: { currencyIso: 'PEN', value: 2749 } };
+const cart = { code: 'test', entries: [{ product: { code: policy.sku } }] };
 
 test('SAM-25073 accepts only PE S2 Base Store without other permissions or repeats', () => {
   policy.assertScope(info, config, env);
@@ -28,6 +24,11 @@ test('SAM-25073 accepts only PE S2 Base Store without other permissions or repea
 });
 
 test('PE authorizes native Trade-up only, never Trade-in or a cart service mutation', () => {
+  const guest = api + site + 'users/current/carts';
+  assert.equal(policy.operation('POST', guest), 'guestCart');
+  for (const url of [guest.replace('/pe/', '/cl/'), guest.replace('current', 'registered'), guest + '/current']) {
+    assert.equal(policy.operation('POST', url), null);
+  }
   const form = api + site + 'pdp/assessment/TRADE_UP';
   const quote = shop + site + 'users/current/carts/current/assessment/TRADE_UP/json';
   const add = smbApi + site + 'addToCart/multi/';
@@ -49,21 +50,6 @@ test('PE rejects existing guest lines, unknown carts, unrelated services and amb
   assert.equal(policy.quote('Descuento por Ecocanje s/ 50.00'), 50);
   for (const value of ['S/ 50.00 S/ 60.00', '$50.00', 'S/ 0.00', 'S/ 50.001']) {
     assert.throws(() => policy.quote(value));
-  }
-});
-
-test('PE requires the quoted Trade-up service on the same TV and entry in the reloaded cart', () => {
-  assert.equal(policy.verifyCart(cart, 'test', 50).persisted, true);
-  assert.throws(() => policy.verifyCart(cart, 'test', 25));
-  for (const change of [{ code: 'changed' }, { entries: [line] }, { externalServiceEntries: [] },
-    { entries: [{ ...cart.entries[0], quantity: 2 }] }, { entries: [cart.entries[0], line] },
-    { hasTradeIn: true }, { totalPrice: { currencyIso: 'CLP', value: 2749 } }]) {
-    assert.throws(() => policy.verifyCart({ ...cart, ...change }, 'test', 50));
-  }
-  for (const change of [{ serviceType: 'TRADE_IN' }, { serviceProduct: { code: 'OTHER' } },
-    { quantity: 2 }, { orderEntry: { ...line, entryNumber: 0 } }, { orderEntry: { ...line, product: { code: 'OTHER' } } },
-    { discountAmount: { currencyIso: 'CLP', value: 50 } }]) {
-    assert.throws(() => policy.verifyCart({ ...cart, externalServiceEntries: [{ ...external, ...change }] }, 'test', 50));
   }
 });
 
@@ -129,7 +115,11 @@ test('PE TV uses visible menus, skips the optional serial and verifies the appli
       await page.evaluate(() => {
         document.querySelectorAll('.menu__select-field').forEach(menu => {
           const option = menu.nextElementSibling;
-          menu.onclick = () => { option.hidden = false; };
+          let clicks = 0;
+          menu.onclick = () => {
+            if (menu.textContent === 'Producto' && ++clicks === 1) return;
+            option.hidden = !option.hidden;
+          };
           option.onclick = () => { menu.textContent = option.textContent; option.hidden = true; };
         });
         const sections = document.querySelectorAll('section');

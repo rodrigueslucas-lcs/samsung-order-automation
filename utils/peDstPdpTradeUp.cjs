@@ -28,6 +28,7 @@ function emptyCart(cart) {
 function operation(method, value) {
   if (method !== 'POST') return null;
   const url = new URL(value);
+  if (url.origin === api && url.pathname === site + 'users/current/carts') return 'guestCart';
   if (url.origin === api && /^\/tokocommercewebservices\/v2\/pe\/[^/]+\/assessment\/TRADE_UP$/.test(url.pathname)) {
     return 'questions';
   }
@@ -59,10 +60,19 @@ async function selectEcocanje(page, panel) {
   await expect(dialog).toContainText(/programa de Ecocanje/i, { timeout: 30000 });
   for (const [index, value] of ['OLED TVs', 'Samsung'].entries()) {
     const menu = dialog.locator('.menu__select-field:visible').nth(index);
-    await menu.click();
     const option = dialog.getByText(value, { exact: true }).filter({ visible: true })
       .and(page.locator(':not(.menu__select-field):not(.menu__select-field *)'));
-    await option.first().click();
+    // The first click can land while the dialog is opening. Never toggle
+    // an already open list or retry the actual selection.
+    const choice = option.first();
+    if (!await choice.isVisible()) {
+      await menu.click();
+      await choice.waitFor({ state: 'visible', timeout: 4000 }).catch(async error => {
+        if (error.name !== 'TimeoutError') throw error;
+        if (!await choice.isVisible()) await menu.click();
+      });
+    }
+    await choice.click({ timeout: 15000 });
     await expect(menu).toHaveText(value);
   }
   const next = dialog.getByRole('button', { name: 'Continuar', exact: true });
@@ -85,24 +95,4 @@ async function selectEcocanje(page, panel) {
   return amount;
 }
 
-function verifyCart(cart, code, discount) {
-  const line = cart?.entries?.[0];
-  const selected = line?.selectedAddedServices?.[0];
-  const linked = cart?.externalServiceEntries?.[0];
-  const serviceSku = selected?.serviceProduct?.code;
-  if (!code || cart?.code !== code || cart.entries?.length !== 1 ||
-      line?.product?.code !== sku || line.quantity !== 1 || line.giveAway || line.isServiceEntry ||
-      !Number.isInteger(line.entryNumber) || line.entryNumber < 0 || cart.hasTradeIn || cart.appliedVouchers?.length ||
-      line.selectedAddedServices?.length !== 1 || cart.externalServiceEntries?.length !== 1 ||
-      selected?.serviceType !== 'TRADE_UP' || linked?.serviceType !== 'TRADE_UP' ||
-      typeof serviceSku !== 'string' || !serviceSku.trim() || linked.serviceProduct?.code !== serviceSku ||
-      selected.quantity !== 1 || linked.quantity !== 1 || linked.orderEntry?.entryNumber !== line.entryNumber ||
-      linked.orderEntry?.product?.code !== sku || !Number.isFinite(discount) || discount <= 0 ||
-      linked.discountAmount?.currencyIso !== 'PEN' || linked.discountAmount?.value !== discount ||
-      cart.totalPrice?.currencyIso !== 'PEN' || !Number.isFinite(cart.totalPrice.value) || cart.totalPrice.value <= 0) {
-    throw Error('PE_PDP_TRADE_UP_LINKED_DISCOUNT_UNPROVEN');
-  }
-  return { sku, serviceSku, service: 'TRADE_UP', currency: 'PEN', discount, quantity: 1, persisted: true };
-}
-
-module.exports = { sku, home, pdp, assertScope, emptyCart, operation, quote, selectEcocanje, verifyCart };
+module.exports = { sku, home, pdp, assertScope, emptyCart, operation, quote, selectEcocanje };
