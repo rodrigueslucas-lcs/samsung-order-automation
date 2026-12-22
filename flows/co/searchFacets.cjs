@@ -43,7 +43,10 @@ async function withSearchTab(run, market = 'co') {
         }
       },
       selectFacet: async text => {
-        const label = page.locator('label.checkbox-v3__label').filter({ hasText: text, visible: true });
+        if (market === 'cl' && !/^\d+\s*L$/i.test(text)) throw Error('Expected a CL capacity label');
+        const label = market === 'cl'
+          ? page.locator('label.checkbox-v3__label[for^="Capacidad"]').filter({ hasText: new RegExp('^\\s*' + text + '\\s*$'), visible: true })
+          : page.locator('label.checkbox-v3__label').filter({ hasText: text, visible: true });
         const toggle = label.locator('xpath=ancestor::li[contains(@class,"aisearch-filter__item")][1]')
           .locator('button.aisearch-filter__title-anchor').first();
         if (await toggle.getAttribute('aria-expanded', { timeout: 10000 }) === 'false') {
@@ -107,6 +110,11 @@ function listing(market = 'co') {
     capacity: label.innerText.trim(),
     checked: label.control?.checked,
     left: rect.right <= cards[0].getBoundingClientRect().left,
+    ...(market === 'cl' ? {
+      available: labels.filter(el => el.control && !el.control.disabled &&
+        el.getBoundingClientRect().right <= cards[0].getBoundingClientRect().left).map(el => el.innerText.trim()),
+      selected: labels.filter(el => el.control?.checked).map(el => el.innerText.trim()),
+    } : {}),
     capacities: cards.map(card => card.querySelector('.aisearch-product__capacity-wrap .is-checked .option-selector-v3__size-text')?.innerText.trim()),
     skus: cards.map(card => card.innerText.match(/Sku Information:\s*([A-Z0-9/-]+)/i)?.[1]),
   };

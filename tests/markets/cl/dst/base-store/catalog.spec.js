@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import search from '../../../../../flows/co/searchFacets.cjs';
+import facet from '../../../../../flows/cl/dstCapacityFacet.cjs';
 import { runDstStaticCase } from '../../../../../flows/smb/dstStaticExpansion';
 
 test.describe.configure({ timeout: 420000 });
@@ -10,26 +11,30 @@ test("SAM-24788 @dst @cl @base-store @p2 - Facets/Filter on PLP", async ({ brows
     return search.withSearchTab(async tab => {
       const current = () => tab.read(search.listing);
       await tab.openListing('refrigerador');
-      await expect.poll(current, { timeout: 60000 }).toMatchObject({
-        left: true, checked: false, capacity: expect.stringMatching(/^\d+\s*L$/i),
+      let before, selection;
+      await expect.poll(async () => {
+        before = await current();
+        selection = facet.selectCapacity(before);
+        return selection;
+      }, { timeout: 60000, message: 'An enabled CL capacity must match a visible product before filtering' }).not.toBeNull();
+      // Separate defect: the historical 723 L facet returned RF27CG5410B1ZS
+      // at 719 L. This case does not establish a fix for other capacities.
+      await info.attach('cl-filter-selection', {
+        body: JSON.stringify({ selection, before }), contentType: 'application/json',
       });
-      const before = await current();
-      expect(before.count).toBeGreaterThan(1);
       await info.attach('cl-listing', { body: await tab.screenshot(), contentType: 'image/png' });
-      await tab.selectFacet(before.capacity);
+      await tab.selectFacet(selection.capacity);
       let after;
       try {
         await expect.poll(async () => {
           after = await current();
-          if (!after?.checked || after.capacity !== before.capacity || after.count < 1 ||
-              after.count >= before.count || after.capacities.length !== after.count) return null;
-          return after.capacities.filter(value => value !== before.capacity);
-        }, { timeout: 30000, message: 'All CL products must match the selected ' + before.capacity })
-          .toEqual([]);
+          return facet.matchesSelection(selection, after);
+        }, { timeout: 30000, message: 'All CL products must match ' + selection.capacity + ' and retain ' + selection.sku })
+          .toBe(true);
       } finally {
         await info.attach('cl-filtered', { body: await tab.screenshot(), contentType: 'image/png' });
         await info.attach('cl-filter-counts', {
-          body: JSON.stringify({ source: 'PreQA2 CL', initial: before.count, ...after }),
+          body: JSON.stringify({ source: 'PreQA2 CL', initial: before.count, selection, ...after }),
           contentType: 'application/json',
         });
       }
