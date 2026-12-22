@@ -33,16 +33,19 @@ export async function withShippingCheck(browser, info, auth, checkout) {
       }
       await orders.expectPerspective('admin');
       await orders.openAdminOrders();
-      await orders.openAdvancedSearch();
+      await orders.ensureAdminBasicSearch();
     });
     return await checkout(async window => {
       return test.step('Check the new order for Shipping Requested after 5 to 10 minutes', async () =>
         policy.verifyShipping(window, async orderCode => {
           // Reload only the admin UI, never the receipt or payment page.
-          await admin.goto(url, { waitUntil: 'domcontentloaded' });
+          if (new URL(admin.url()).origin !== origin) throw Error('ORDER_PROCESS_ADMIN_ORIGIN_CHANGED');
+          await admin.reload({ waitUntil: 'domcontentloaded' });
           await orders.expectPerspective('admin');
           await orders.openAdminOrders();
-          const row = await orders.searchAdminOrderAdvanced(orderCode);
+          // The advanced grid can reset its criterion when the view is restored.
+          // Basic search also returns split orders. Require the exact receipt row.
+          const row = await orders.searchAdminOrder(orderCode);
           await orders.openAdminOrderByCode(orderCode, row);
           return orders.readOpenAdminOrderStatus(orderCode);
         }, observation => info.attach('S2 BackOffice order status', {

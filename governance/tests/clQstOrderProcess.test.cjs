@@ -27,15 +27,15 @@ function fixture(env, permit = true, loginError) {
   const code = 'CL261218-12345678_1';
   const browser = { newContext: async options => {
     assert.equal(options.storageState.cookies.length, 0);
-    return { route:async () => {}, newPage:async () => ({ goto:async url => assert.equal(url, policy.s2) }),
+    return { route:async () => {}, newPage:async () => ({ url:() => policy.s2, reload:async options => assert.equal(options.waitUntil, 'domcontentloaded') }),
       close:async () => calls.push('closed') };
   } };
   class BackOfficeSearchPage {
     async login() { calls.push('login'); if (loginError) throw Error(loginError); }
     async expectPerspective(role) { assert.equal(role, 'admin'); }
     async openAdminOrders() {}
-    async openAdvancedSearch() { if (!permit) throw Error('no access'); calls.push('search ready'); }
-    async searchAdminOrderAdvanced(value) { assert.equal(value, code); return 'matched row'; }
+    async ensureAdminBasicSearch() { if (!permit) throw Error('no access'); calls.push('search ready'); }
+    async searchAdminOrder(value) { assert.equal(value, code); return 'matched row'; }
     async openAdminOrderByCode(value, row) { assert.equal(value, code); assert.equal(row, 'matched row'); }
     async readOpenAdminOrderStatus(value) { calls.push(value); return 'Shipping Requested'; }
   }
