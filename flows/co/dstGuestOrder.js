@@ -6,6 +6,7 @@ import { watchCoGuestPickup } from './dstGuestPickup';
 import { verifyDstGuestIdentity } from '../smb/dstGuestRewards';
 import safety from '../smb/dstPilotSafety';
 import reminder from './notificationReminder.cjs';
+import guestFields from './guestCardFields.cjs';
 import MarketPaymentPage from '../../pages/MarketPaymentPage';
 import CoDebitPayment from './debitPayment';
 import debit from '../../utils/coDebit.cjs';
@@ -41,6 +42,7 @@ export async function placeCoDstGuestOrder(browser, info, id, verify) {
       mask: [page.locator('input, iframe, .address-details, .address__formatted-address, [data-activestepname="CHECKOUT_STEP_PAYMENT"]')],
     });
     let preparedPath;
+    const hosted = id === 'SAM-24921' ? guestFields.watchPreparation() : null;
     let armed = false;
     let submitted;
     let sent = 0;
@@ -56,6 +58,9 @@ export async function placeCoDstGuestOrder(browser, info, id, verify) {
         if (!preparedPath && !armed && body?.initialSubmit === true &&
             Object.keys(body).every(key => ['code','checksum','merchantReference','initialSubmit'].includes(key))) {
           preparedPath = url.pathname;
+          // Observe only the already-authorized initial request. Do not issue
+          // a second preparation or accept another cart's response.
+          hosted?.observe(request);
           return route.continue();
         }
         if (armed && !sent && preparedPath === url.pathname && body?.paymentModeCode === 'co-UPPMercadoCC' &&
@@ -84,7 +89,8 @@ export async function placeCoDstGuestOrder(browser, info, id, verify) {
       await expect(panel).toBeVisible({ timeout: 90000 });
       if (await panel.getAttribute('aria-expanded') !== 'true') await panel.click();
       await expect(panel).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.frameLocator('iframe[name="cardNumber"]').locator('#cardNumber')).toBeEditable({ timeout: 60000 });
+      if (hosted) await hosted.waitForFields(page, info);
+      else await expect(page.frameLocator('iframe[name="cardNumber"]').locator('#cardNumber')).toBeEditable({ timeout: 60000 });
       await expect(panel).toHaveAttribute('aria-expanded', 'true');
     }
     await payment.selectCreditCard();
