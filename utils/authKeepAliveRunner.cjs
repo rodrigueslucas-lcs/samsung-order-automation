@@ -436,36 +436,31 @@ async function runKeepAliveCycle({ environment = 'S2', markets = Object.keys(MAR
         finally{try{record.release?.();record.release=null;}catch{record.final={market:record.market,status:'LEASE_RELEASE_FAILED',published:false};}}
       }
     };
-    const verifyPair = async record => {
-      await verifySlot('second', [record]);
-      const second = record.checked.find(i=>i.slot==='second');
-      if (second.status === 'HEALTHY') {
-        // Reconcile security flags before publication. HEALTHY cannot open a login.
-        await recoverSlot('second', [record]);
-        await finishMarket(record);
-      }
-    };
-    // A slow FIRST probe in PE must not retain CL or delay CO's read-only
-    // SECOND check. Interactive SECOND recovery still waits for all FIRSTs.
-    const verified = new Set();
+    // Read-only SECOND verification depends only on its own FIRST finishing.
+    // A terminal result must not hold this market during another market's CAPTCHA.
+    // Keep the global FIRST barrier for interactive SECOND logins.
     await Promise.all(records.map(async record => {
       await verifySlot('primary', [record]);
       if (record.failed) return;
       await recoverSlot('primary', [record]);
-      const first = record.checked.find(i=>i.slot==='primary');
-      if (['HEALTHY','RECOVERED'].includes(first.status)) {
-        verified.add(record);
-        if (!MARKET_SLOTS[record.market].includes('second')) {
-          await finishMarket(record);
-        } else {
-          await finalizeRecords([record]); // close FIRST, never publish half a pair
-          await verifyPair(record);
-        }
+      if (!MARKET_SLOTS[record.market].includes('second')) {
+        await finishMarket(record);
+        return;
+      }
+      const first = record.checked.find(i => i.slot === 'primary');
+      if (['HEALTHY', 'RECOVERED'].includes(first.status)) {
+        await finalizeRecords([record]); // close FIRST, never publish half a pair
+      }
+      await verifySlot('second', [record]);
+      const second = record.checked.find(i => i.slot === 'second');
+      if (second.status !== 'NEEDS_REFRESH' || verifyOnly) {
+        // Only NEEDS_REFRESH can initiate a login. Reconcile security state
+        // before releasing, even when the check was inconclusive.
+        await recoverSlot('second', [record]);
+        await finishMarket(record);
       }
     }));
-    await Promise.all(records.map(finishPrimaryOnly));
-    const pending = records.filter(r=>!r.finished);
-    await verifySlot('second', pending.filter(r=>!verified.has(r)));
+    const pending = records.filter(r => !r.finished);
     // A deferred or completed SECOND must release its own market even when
     // another market is still waiting for a QR. Keep the FIRST phase barrier.
     await Promise.all(pending.map(async record=>{

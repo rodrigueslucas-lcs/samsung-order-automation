@@ -362,3 +362,35 @@ test('S2 maintenance avoids both MX leases, login and publish, but other markets
   assert.equal(s.saved.has('mx'),false);
   for(const market of ['pe','cl','co']) assert.ok(s.calls.includes('finalize:'+market));
 });
+
+for (const status of ['TRANSIENT_ERROR', 'HEALTHY']) {
+  test('CO FIRST denial and ' + status + ' SECOND release before unrelated CL CAPTCHA', async () => {
+    const s = cycleFixture();
+    const denial = { reason: 'SAMSUNG_ACCOUNT_SECURITY_BLOCKED', at: new Date().toISOString() };
+    s.saved.set('co', { securityBlocks: { primary: denial } });
+    let resume;
+    const gate = new Promise(resolve => { resume = resolve; });
+    s.deps.verify = async identity => {
+      s.calls.push('verify:' + identity.market + ':' + identity.slot);
+      return { ...identity, status: identity.slot === 'second' ? status : 'NEEDS_REFRESH' };
+    };
+    s.deps.recover = async identity => {
+      s.calls.push('login:' + identity.market + ':' + identity.slot);
+      if (identity.market === 'cl') await gate;
+      return { ...identity, status: 'HUMAN_REQUIRED' };
+    };
+    const running = runKeepAliveCycle({ markets: ['co', 'cl'] }, s.deps);
+    try {
+      for (let i = 0; i < 50 && !s.calls.includes('release:co'); i++) await new Promise(resolve => setImmediate(resolve));
+      assert.ok(s.calls.includes('login:cl:primary'));
+      assert.ok(!s.calls.includes('release:cl'));
+      assert.ok(s.calls.includes('release:co'));
+    } finally { resume(); }
+    const result = await running;
+    assert.equal(result.ok, false);
+    assert.equal(s.calls.filter(action => action === 'verify:co:second').length, 1);
+    assert.equal(s.calls.filter(action => action === 'release:co').length, 1);
+    assert.ok(!s.calls.some(action => action.startsWith('login:co:') || action === 'finalize:co'));
+    assert.deepEqual(s.saved.get('co').securityBlocks.primary, denial);
+  });
+}
