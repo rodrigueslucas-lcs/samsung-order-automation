@@ -1,6 +1,24 @@
 const { defects, rejectionMessage } = require('../utils/pePaymentDefects.cjs');
 
 function matchesKnownDefectEvidence(defect, result) {
+  if (defect.jira === 'RT-806712') {
+    if (defect.market !== 'CL' || defect.environment !== 'S2' || defect.store !== 'BASE_STORE' ||
+        defect.samId !== 'SAM-24806' || result.blockedReason ||
+        !['FAIL','FAILED'].includes(String(result.status).toUpperCase()) ||
+        (result.errorCount != null && result.errorCount !== 1) || result.errors?.length > 1) return false;
+    // qstDesktop verifies the seven stages first. Require its complete diff, not a keyword in a stack trace.
+    const matches = text => {
+      if (typeof text !== 'string') return false;
+      const message = require('node:util').stripVTControlCharacters(text).replace(/\r/g, '');
+      const [heading, assertion, counts, diff] = message.split(/\n\n+/);
+      return heading?.replace(/^Error: /, '') === 'desktop visual findings by page' &&
+        assertion === 'expect(received).toEqual(expected) // deep equality' &&
+        /^- Expected\s+- 1\n\+ Received\s+\+ 8$/.test(counts) &&
+        diff?.replace(/[ \t]+/g, ' ') === '- Array []\n+ Array [\n+ Array [\n+ "pdp",\n+ Array [\n+ "copyright",\n+ ],\n+ ],\n+ ]';
+    };
+    return matches(result.error?.message || result.error || result.statusDetails?.message) &&
+      (!result.errors?.length || matches(result.errors[0]?.message || result.errors[0]));
+  }
   if (defect.jira === 'RT-746043' && defect.market === 'CO' && defect.store === 'BASE_STORE' && defect.samId === 'SAM-24911') {
     const env = defect.environment;
     if (!['S1','S2'].includes(env) || result.errors?.length > 1 || result.errorCount > 1) return false;

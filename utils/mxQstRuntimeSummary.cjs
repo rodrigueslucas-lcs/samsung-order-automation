@@ -116,7 +116,7 @@ function buildMxQstRuntimeSummary(report, {
         samId, title: spec.title, market, store, suite, environment, status,
         // Playwright code frames contain " | " too. Preserve the actual count instead of parsing joined messages.
         ...(failed && ((market === 'PE' && peDefects.some(d => d.id === samId)) ||
-          (market === 'CL' && samId === 'SAM-24825')) ? { errorCount: errors.length } : {}),
+          (market === 'CL' && ['SAM-24825', 'SAM-24806'].includes(samId))) ? { errorCount: errors.length } : {}),
         failureType: heldSubmission ? "PAYMENT_OUTCOME_UNCONFIRMED" : classifyFailure(status, reason),
         duration: results.reduce((sum, result) => sum + (result.duration || 0), 0),
         error: status === "FAIL" ? errors.join(" | ") || null : null,

@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "defects": [
     {
+      "market": "CL",
+      "environment": "S2",
+      "store": "BASE_STORE",
+      "samId": "SAM-24806",
+      "jira": "RT-806712",
+      "url": "https://jira.secext.samsung.net/browse/RT-806712",
+      "title": "Copyright notice missing from product detail page footer on desktop",
+      "classification": "KNOWN_DEFECT",
+      "status": "OPEN",
+      "priority": "Assign Priority",
+      "rootCause": "TBD",
+      "notes": "Zephyr 3300395. Only the missing PDP copyright in the completed seven-screen desktop audit is non-gating. Any other finding or execution error remains a failure."
+    },
+    {
       "market": "CO",
       "environment": "S2",
       "store": "BASE_STORE",
