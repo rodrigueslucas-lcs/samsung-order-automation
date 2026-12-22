@@ -6,6 +6,19 @@ const { plan, parse } = require('../../utils/samRunner.cjs');
 const { beforePayment } = require('../../utils/samRunnerPause.cjs');
 const { verifyResults } = require('../../scripts/run-sam.cjs');
 
+test('PE Rewards enables minimum redemption for one explicit S2 new order only', () => {
+  const args = ['sam', 'SAM-25098', '--env=S2', '--headed'];
+  const run = plan([...args, '--new-order'], {});
+  assert.equal(run.env.DST_DIRECT_ORDER_ID, 'SAM-25098');
+  assert.equal(run.env.ALLOW_REWARDS_REDEEM, '1');
+  assert.equal(run.env.ALLOW_PAYMENT_SUBMIT, '1');
+  assert.equal(run.env.ALLOW_ORDER_SUBMIT, '1');
+  assert.equal(run.env.ALLOW_PROFILE_WRITE, '0');
+  assert.ok(run.env.LOCAL_SAM_ORDER_RUN);
+  assert.equal(plan(args, {}).env.ALLOW_REWARDS_REDEEM, '0');
+  assert.equal(plan([...args, '--new-order', '--list'], {}).env.ALLOW_REWARDS_REDEEM, '0');
+});
+
 test('MX mobile checkout uses an isolated guest only for the direct S2 run by default', () => {
   const run = (id, env = {}) => plan(['sam', id, '--env=S2', '--headed'], env).env;
   const mobile = run('SAM-25016');

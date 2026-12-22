@@ -42,6 +42,21 @@ const mode = { code: 'pe-rewardsPaymentMode', params: Object.entries({
 const cart = { code: 'qa', entries: [{ product: { code: config.sku }, quantity: 1 }],
   totalPrice: { value: 5528.50, currencyIso: 'PEN' } };
 const initial = () => contract.beforeRedemption(cart, config.sku, mode, { maxCartRewardPoints: 90 });
+test('PE Rewards accepts only the selected single unsplit QA line before and after delivery', () => {
+  const time = '1797943479407';
+  const line = { ...cart.entries[0], addToCartTime: new Date(Number(time)).toISOString() };
+  const current = { ...cart, type: 'cartWsDTO', entries: [line] };
+  const verify = (changes = {}, state = {}, at = time) =>
+    contract.verifyExistingCart({ ...current, ...changes }, config.sku, at, state, cart.code);
+  assert.equal(verify(), cart.code);
+  for (const change of [{ code: 'other' }, { entries: [line, line] }, { paymentInfo: {} },
+    { appliedVouchers: [{}] }, { burnedRewardPoints: 10 }, { orderCode: 'old' }, { hasTradeIn: true }]) {
+    assert.throws(() => verify(change));
+  }
+  assert.throws(() => verify({}, { splitRemainingAmountInt: 100 }));
+  assert.throws(() => verify({}, { redeemPoints: 1 }));
+  assert.throws(() => verify({}, {}, '1797943479408'));
+});
 const split = { redeemPoints: '90.0', splitRemainingAmountInt: '5518.50' };
 
 test('PE Rewards preserves a pre-existing account cart, vouchers and prior payments', () => {
@@ -173,6 +188,7 @@ function journey(fault) {
   });
   expect.poll = fn => ({ toBe: async value => assert.equal(await fn(), value) });
   const ctx = {
+    process: { env: {} },
     contract: { ...contract, assertScope: (cfg, info) => contract.assertScope(cfg, info, executionPlan(args, opts, direct).childEnv) },
     pe: { getPeQstConfig: () => config }, test: { step: (_, fn) => fn() }, expect,
     holds: { submissionHold: () => ({

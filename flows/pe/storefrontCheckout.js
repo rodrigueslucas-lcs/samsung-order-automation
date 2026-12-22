@@ -171,13 +171,18 @@ export async function reachPeGuestPayment(page, config, options = {}) {
 
 export async function reachPeRegisteredDelivery(page, config, options = {}) {
   const testInfo = test.info();
-  if (options.requireEmptyCart) {
+  let cart;
+  if (options.verifyExistingCart) {
+    await test.step("Cart · Verify the selected QA cart before checkout", options.verifyExistingCart);
+    cart = new CartPage(page, { sku: config.sku, cartUrl: config.cartUrl.href });
+    await expect(page.getByRole('main').getByText(config.sku, { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 30000 });
+  } else if (options.requireEmptyCart) {
     await test.step("Cart · Verify empty account cart without resetting it", options.requireEmptyCart);
   } else {
     const cleanCart = new CartPage(page, { cartUrl: config.cartUrl.href });
     await test.step("Cart · Reset authenticated cart", () => cleanCart.clearPeCartAndConfirmEmpty());
   }
-  const cart = await addConfiguredProductToPeCart(page, config);
+  if (!cart) cart = await addConfiguredProductToPeCart(page, config);
   await options.observeStage?.("cart", page);
   await test.step("Checkout · Continue as registered customer", () =>
     captureBusinessExchange(page, testInfo, "Registered Checkout Entry", () =>

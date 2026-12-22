@@ -37,6 +37,18 @@ function cartTotal(cart, sku, code) {
   return cents(cart.totalPrice.value);
 }
 
+function verifyExistingCart(cart, sku, addedAt, split, code) {
+  cartTotal(cart, sku, code);
+  const item = cart.entries[0];
+  if (cart.type !== 'cartWsDTO' || !/^\d{13}$/.test(addedAt) || Date.parse(item.addToCartTime) !== Number(addedAt) ||
+      !split || split.redeemPoints != null || split.splitRemainingAmountInt != null ||
+      cart.burnedRewardPoints || cart.paymentInfo || cart.orderCode || cart.appliedVouchers?.length ||
+      cart.externalServiceEntries?.length || item.selectedAddedServices?.length || cart.hasTradeIn) {
+    throw Error('PE_REWARDS_SELECTED_CART_CHANGED_OR_ALREADY_PAID');
+  }
+  return cart.code;
+}
+
 function beforeRedemption(cart, sku, mode, split) {
   const gross = cartTotal(cart, sku);
   if (!split || split.splitRemainingAmountInt != null || split.redeemPoints != null || cart.paymentInfo ||
@@ -66,4 +78,4 @@ function verifyDebit(order, before) {
   return order;
 }
 
-module.exports = { id, points, assertScope, requireEmpty, cartTotal, beforeRedemption, verifySplit, verifyDebit };
+module.exports = { id, points, assertScope, requireEmpty, cartTotal, verifyExistingCart, beforeRedemption, verifySplit, verifyDebit };

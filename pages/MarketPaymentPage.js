@@ -142,6 +142,14 @@ export default class MarketPaymentPage extends PaymentPage {
       });
       if (!mode) throw new Error("PE_NATIVE_CREDIT_MODE_UNPROVEN");
       this.creditCardOption = panel.filter({ has: this.page.locator(`img.payment-image.${mode}`) });
+      // A Rewards split leaves other card forms mounted with the same IDs.
+      // Resolve each field relative to the hosted number frame, including after a re-render.
+      const numberFrame = this.page.locator('iframe[name="cardNumber"]:visible');
+      this.cardHolderInput = numberFrame
+        .locator('xpath=ancestor::*[.//input[@id="input-checkout__cardholderName"]][1]')
+        .locator('input[id="input-checkout__cardholderName"]:visible');
+      const installmentRegion = numberFrame.locator('xpath=ancestor::*[.//select or .//*[@role="combobox"]][1]');
+      this.installmentsCombobox = this.installmentsCombobox.and(installmentRegion.locator('*'));
       await super.selectCreditCard();
       this.selectedPeCreditMode = mode;
       return;

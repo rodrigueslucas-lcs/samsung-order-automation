@@ -25,6 +25,27 @@ function panel(upp, mode) {
   </div>`;
 }
 
+test('PE Rewards uses the hosted card form between two other forms with identical controls', async () => {
+  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
+  try {
+    const page = await browser.newPage();
+    const holder = '<input id="input-checkout__cardholderName">';
+    const fields = '<div>' + holder + '</div><select aria-label="Cuántas cuotas"><option value="1">1</option></select>';
+    const stale = '<section>' + fields + '</section>';
+    const active = '<section id="active"><div><iframe name="cardNumber" srcdoc="<input id=cardNumber>"></iframe></div>' + fields + '</section>';
+    await page.route('**/*', route => route.fulfill({ contentType: 'text/html; charset=utf-8',
+      body: panel(true, 'pe-UPPMercadoCC') + stale + active + stale }));
+    await page.goto(checkout);
+    const payment = new MarketPaymentPage(page, { market: 'PE', requirePeNativeCard: true });
+    await payment.selectCreditCard();
+    await payment.cardHolderInput.fill('QA');
+    assert.deepEqual(await page.locator('section input').evaluateAll(items => items.map(i => i.value)), ['', 'QA', '']);
+    assert.equal(await payment.installmentsCombobox.evaluate(el => el.closest('section').id), 'active');
+    await page.locator('#active').evaluate((el, html) => el.insertAdjacentHTML('beforeend', html), holder);
+    await assert.rejects(payment.cardHolderInput.fill('other'), /strict mode violation/);
+  } finally { await browser.close(); }
+});
+
 test('PE registered checkout waits through the card re-render and never enters wallets', async () => {
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
   try {

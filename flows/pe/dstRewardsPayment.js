@@ -28,8 +28,15 @@ export async function runPeRewardsPayment(page, info) {
   const cart = () => read(path + '?fields=FULL');
   const split = () => read(path + '/rewards/getSplitPaymentRemainingAmount?lang=es_PE&curr=PEN');
   try {
+    const addedAt = process.env.PE_REWARDS_CART_ADDED_AT;
+    let selected;
+    if (addedAt && !process.env.LOCAL_SAM_ORDER_RUN) throw Error('PE_REWARDS_EXPLICIT_NEW_ORDER_REQUIRED');
     await reachPeRegisteredPayment(page, config, {
       expectedPaymentMode: /Tarjeta de Crédito \/ Débito/i,
+      verifyExistingCart: addedAt && (async () => {
+        await page.goto(config.cartUrl.href, { waitUntil: 'domcontentloaded' });
+        selected = contract.verifyExistingCart(await cart(), config.sku, addedAt, await split());
+      }),
       requireEmptyCart: async () => {
         await page.goto(config.cartUrl.href, { waitUntil: 'domcontentloaded' });
         contract.requireEmpty(await cart());
@@ -37,7 +44,13 @@ export async function runPeRewardsPayment(page, info) {
     });
     const prepared = await rewards.prepareRewardsPayment(page, 'PE');
     const details = await read(path + '/paymentmodes/pe-rewardsPaymentMode/details?lang=es_PE&curr=PEN');
-    const before = contract.beforeRedemption(await cart(), config.sku, details, await split());
+    const current = await cart();
+    const initialSplit = await split();
+    if (addedAt) {
+      if (!selected) throw Error('PE_REWARDS_CART_NOT_VERIFIED');
+      contract.verifyExistingCart(current, config.sku, addedAt, initialSplit, selected);
+    }
+    const before = contract.beforeRedemption(current, config.sku, details, initialSplit);
     const active = rewards.activeRewardsForm(page, 'PE');
     const submit = active.getByRole('button', { name: prepared.action, exact: true });
     await test.step('Redeem exactly the native PE minimum and prove the remaining PEN amount', async () => {

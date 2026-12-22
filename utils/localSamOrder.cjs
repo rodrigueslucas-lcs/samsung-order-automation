@@ -19,10 +19,11 @@ function configure(selection, env) {
   }
   if (selection.list) return;
   const rewards = id === 'SAM-24915' || id === 'SAM-24825';
+  const peRewards = market === 'PE' && suite === 'DST' && id === 'SAM-25098';
   Object.assign(env, {
     LOCAL_SAM_ORDER_RUN: randomUUID(),
     ALLOW_PAYMENT_SUBMIT:'1', ALLOW_ORDER_SUBMIT:'1',
-    ALLOW_REWARDS_REDEEM: rewards ? '1' : '0',
+    ALLOW_REWARDS_REDEEM: rewards || peRewards ? '1' : '0',
     ALLOW_PROFILE_WRITE:'0', ALLOW_CRONJOB_RUN:'0',
   });
   delete env.CO_REWARDS_RESUME_AT;
